@@ -140,8 +140,9 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 ## 8. Essais et publication
 
-- [ ] **TODO-8.1**: Construction de l'APK et de l'IPA par GitHub, envoi à TestFlight. Dépend de : TODO-5.8.
-  - Reste à faire par l'utilisateur : application « Roadlink » à créer dans App Store Connect et Google Play Console ; secrets à poser dans le dépôt (le guide sera écrit avec l'action).
+- [~] **TODO-8.1**: Construction de l'APK et de l'IPA par GitHub, envoi à TestFlight. Dépend de : TODO-5.8.
+  - Fait (2026-12-17) : workflows `AppAndroidAPK.yml` et `AppIphoneIPA.yml`, scripts de release (sur le modèle de NautiLink) ; le build n'a pas été vérifié avant son premier passage. Signature et envoi à TestFlight par secrets optionnels, sautés s'ils manquent.
+  - Reste à faire par l'utilisateur : application « Roadlink » à créer dans App Store Connect et Google Play Console ; secrets et variables à créer, listés dans [publication-stores.md](../etudes/publication-stores.md).
 - [ ] **TODO-8.2**: Essais réels sur iPhone et Android : une marche, une sortie à vélo, un trajet en train ; batterie mesurée sur 4 heures. Dépend de : TODO-8.1.
 - [~] **TODO-8.3**: Avertissement bêta de Roadlink, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
   - Fait (2026-12-17) : sections 2 et 3 de l'avertissement réécrites à terre dans les cinq langues (plus de réglementation maritime, VHF ni chef de bord ; « pas un équipement de sécurité », 112, responsabilité du voyageur) ; essai des mots marins mis à jour. Texte proposé, non validé : à relire (TODO-1.3). `flutter analyze` et `flutter test` n'ont pas tourné ici (AppVerification les lance après envoi).

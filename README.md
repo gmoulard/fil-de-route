@@ -20,6 +20,10 @@ Roadlink utilise le même serveur que [NautiLink](https://github.com/gmoulard/na
 | Site de présentation | 0.2.0, sur [GitHub Pages](https://gmoulard.github.io/roadlink/) | Page unique à sections, sur le modèle du site de NautiLink, en français et en anglais |
 | Serveur commun | voir [NautiLink](https://github.com/gmoulard/nautilink#versions) | |
 
+## Télécharger l'application mobile
+
+L'APK Android et l'IPA iPhone (non signée) sont dans la [dernière release](https://github.com/gmoulard/roadlink/releases/latest), avec leurs empreintes `SHA256SUMS.txt` : `roadlink-android.apk`, `roadlink-iphone.ipa`. Pas encore à installer pour de vrai (écrans encore marins) ; construction décrite dans [publication-stores.md](docs/etudes/publication-stores.md).
+
 Compatibilité : [docs/09-versions.md](docs/09-versions.md).
 
 ## Documents

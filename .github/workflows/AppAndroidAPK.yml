@@ -1,0 +1,176 @@
+name: AppAndroidAPK
+
+# Construit l'APK Android de l'application Flutter (app/)  :
+#   roadlink-android.apk  vraie application (ROADLINK_MODE=reel, serveur api commune)
+#   roadlink-android-<version>-<commit court>.apk  la même, au nom qui porte sa
+#                       version 
+#   COMMITS.txt         « fichier commit version build » de chaque APK (artefact seulement)
+# Plus d'APK de démonstration . Les APK sont publiés en artefact « apk »
+# et, sur main, dans la release GitHub de la construction  :
+# « Application <version> (build <build>) », étiquette app-v<version>-<build>,
+# marquée « latest », avec SHA256SUMS.txt ; le workflow « AppIphoneIPA » du
+# même commit y ajoute l'IPA (même build) : le premier des deux crée la
+# release, le second y ajoute son fichier (job « release », un à la fois par
+# étiquette). Le site ne publie plus les fichiers. Avec la clé fixe, construit
+# aussi l'AAB pour Google Play (artefact « aab-google-play »,
+# roadlink<version>-<build>.aab), importé à la main dans la Play Console
+# (docs/etudes/publication-stores.md).
+# Versions : version de app/pubspec.yaml ; build =
+# nombre de commits de main (git rev-list --count HEAD), le même que l'IPA du
+# même commit.
+# Déclenchement : push sur main qui touche app/ ou ce fichier ; lancement manuel (Actions → AppAndroidAPK → Run workflow).
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/AppAndroidAPK.yml", ".github/scripts/publier-release.sh", ".github/scripts/release-necessaire.sh"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-android
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+  # Vraie application (ROADLINK_MODE=reel).
+  APK_PROD: roadlink-android.apk
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build = nombre de commits 
+      - id: v
+        name: Version et build
+        env:
+          # Connexion par Google (RG-CPT-02) : identifiants clients OAuth,
+          # variables du dépôt (Settings > Secrets and variables > Actions >
+          # Variables), publiques, pas des secrets. Vides : bouton désactivé.
+          GOOGLE_SERVEUR: ${{ vars.ROADLINK_GOOGLE_SERVEUR }}
+          GOOGLE_IOS: ${{ vars.ROADLINK_GOOGLE_IOS }}
+          # Connexion par Apple sur Android  : Services ID d'Apple.
+          APPLE_SERVICE: ${{ vars.ROADLINK_APPLE_SERVICE }}
+        run: |
+          # Version de l'application : partie avant « + » de app/pubspec.yaml.
+          version=$(sed -nE 's/^version: *([^+ ]+).*/\1/p' app/pubspec.yaml)
+          build=$(git rev-list --count HEAD)
+          {
+            echo "version=$version"; echo "build=$build"
+            defines="--build-number=$build --dart-define=ROADLINK_VERSION=$version --dart-define=ROADLINK_BUILD=$build --dart-define=ROADLINK_COMMIT=$GITHUB_SHA"
+            [ -n "$GOOGLE_SERVEUR" ] && defines="$defines --dart-define=ROADLINK_GOOGLE_SERVEUR=$GOOGLE_SERVEUR"
+            [ -n "$GOOGLE_IOS" ] && defines="$defines --dart-define=ROADLINK_GOOGLE_IOS=$GOOGLE_IOS"
+            [ -n "$APPLE_SERVICE" ] && defines="$defines --dart-define=ROADLINK_APPLE_SERVICE=$APPLE_SERVICE"
+            echo "defines=$defines"
+          } >> "$GITHUB_OUTPUT"
+          [ -n "$GOOGLE_SERVEUR" ] || echo "::notice title=Connexion Google::variable ROADLINK_GOOGLE_SERVEUR absente : bouton Google désactivé"
+          echo "Application V$version, build $build, commit ${GITHUB_SHA::7}"
+          # Release seulement si app/ a changé depuis la dernière .
+          echo "release=$(bash .github/scripts/release-necessaire.sh)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Tests
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: APK Android (vraie application)
+        working-directory: app
+        env:
+          DEFINES: ${{ steps.v.outputs.defines }}
+          VERSION: ${{ steps.v.outputs.version }}
+          BUILD: ${{ steps.v.outputs.build }}
+          # Clé de signature fixe de la production  : les mises à jour
+          # s'installent par-dessus la version précédente. Sans ces secrets,
+          # clé de débogage (une désinstallation à chaque version).
+          CLE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ROADLINK_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ROADLINK_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ROADLINK_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$CLE_BASE64" ]; then
+            echo "$CLE_BASE64" | base64 -d > "$RUNNER_TEMP/roadlink-production.jks"
+            export ROADLINK_KEYSTORE="$RUNNER_TEMP/roadlink-production.jks"
+            echo "APK de production signé avec la clé fixe"
+          else
+            echo "::warning::Secrets de signature absents : APK de production signé avec une clé de débogage"
+          fi
+          flutter build apk --release $DEFINES
+          # Android App Bundle pour Google Play (docs/etudes/publication-stores.md),
+          # mêmes définitions et même clé ; seulement avec la clé fixe (un AAB
+          # signé avec la clé de débogage est refusé par la Play Console).
+          if [ -n "$CLE_BASE64" ]; then
+            flutter build appbundle --release $DEFINES
+            mkdir -p ../google-play
+            cp build/app/outputs/bundle/release/app-release.aab "../google-play/roadlink$VERSION-$BUILD.aab"
+          fi
+          rm -f "$RUNNER_TEMP/roadlink-production.jks"
+          unset ROADLINK_KEYSTORE
+          mkdir -p ../livrables
+          cp build/app/outputs/flutter-apk/app-release.apk "../livrables/$APK_PROD"
+          # Même fichier au nom qui porte la version et le commit court .
+          nom="roadlink-android-$VERSION-${GITHUB_SHA::7}.apk"
+          cp "../livrables/$APK_PROD" "../livrables/$nom"
+          {
+            echo "$APK_PROD $GITHUB_SHA $VERSION $BUILD"
+            echo "$nom $GITHUB_SHA $VERSION $BUILD"
+          } > ../livrables/COMMITS.txt
+          cat ../livrables/COMMITS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: livrables
+          if-no-files-found: error
+          retention-days: 90
+      # AAB pour Google Play : artefact à part, hors de la release GitHub.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab-google-play
+          path: google-play
+          if-no-files-found: ignore
+          retention-days: 90
+
+  # Release GitHub de la construction , sur main seulement et quand app/
+  # a changé depuis la dernière release (release-necessaire.sh) : créée par le
+  # premier des workflows « AppAndroidAPK » et « AppIphoneIPA » d'un commit,
+  # complétée par le second ; un seul job « release » à la fois par étiquette.
+  release:
+    needs: apk
+    if: github.ref == 'refs/heads/main' && needs.apk.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: app-release-${{ needs.apk.outputs.version }}-${{ needs.apk.outputs.build }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: livrables
+      - name: Publier dans la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.apk.outputs.version }}
+          BUILD: ${{ needs.apk.outputs.build }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/publier-release.sh livrables

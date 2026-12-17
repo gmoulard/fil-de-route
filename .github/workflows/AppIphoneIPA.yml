@@ -1,0 +1,306 @@
+name: AppIphoneIPA
+
+# Construit l'application iPhone de l'application Flutter (app/)  :
+#   roadlink-iphone.ipa         vraie application (ROADLINK_MODE=reel), non signée
+#                                (pas de signature) : installée avec
+#                                AltStore ou Sideloadly et un identifiant Apple ;
+#                                plus d'IPA de démonstration 
+#   roadlink-iphone-<version>-<commit court>.ipa  la même, au nom qui porte sa version 
+#   COMMITS.txt                  « fichier commit version build » de l'IPA (artefact seulement)
+# L'IPA est publiée en artefact « ipa » et, sur main, dans la release GitHub de
+# la construction , créée par le premier des workflows « AppAndroidAPK »
+# et « AppIphoneIPA » du même commit (même build) et complétée par le
+# second (job « release », voir AppAndroidAPK.yml) ; le site ne la publie plus.
+# App Store  : le job « ios » construit aussi une version
+# signée et l'envoie à App Store Connect quand les secrets APPLE_TEAM_ID,
+# APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID et
+# APP_STORE_CONNECT_KEY_P8 sont posés (guide : docs/etudes/publication-stores.md) ; sans
+# eux l'étape est sautée, sans échec. L'envoi n'a lieu que sur demande
+# explicite  : lancement manuel avec la case « envoyer_app_store »
+# cochée ; un push sur main construit l'IPA sans rien envoyer à Apple.
+# Versions : version de app/pubspec.yaml ; build =
+# nombre de commits de main (git rev-list --count HEAD), le même que l'APK du
+# même commit.
+# Déclenchement : les mêmes cas que l'APK : push sur main qui touche
+# app/ ou ce fichier ; lancement manuel
+# (Actions → AppIphoneIPA → Run workflow).
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/AppIphoneIPA.yml", ".github/scripts/publier-release.sh", ".github/scripts/release-necessaire.sh"]
+  workflow_dispatch:
+    inputs:
+      envoyer_app_store:
+        description: "Envoyer la version signée à App Store Connect (TestFlight)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-iphone
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+  IPA_PROD: roadlink-iphone.ipa
+
+jobs:
+  tests:
+    # Sur Ubuntu, avant la construction sur macOS (plus chère).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Tests
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+  ios:
+    needs: tests
+    runs-on: xcode-27   # macos-latest n'a que Xcode 26
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build = nombre de commits 
+      - name: Xcode 27 (SDK iOS 27, exigé par l'App Store dès avril 2027, ITMS-90725)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27'
+      - name: Version de Xcode et du SDK
+        run: xcodebuild -version && xcodebuild -showsdks | grep -i iphoneos
+      - id: v
+        name: Version et build
+        env:
+          # Connexion par Google (RG-CPT-02) : identifiants clients OAuth,
+          # variables du dépôt (Settings > Secrets and variables > Actions >
+          # Variables), publiques, pas des secrets. Vides : bouton désactivé.
+          GOOGLE_SERVEUR: ${{ vars.ROADLINK_GOOGLE_SERVEUR }}
+          GOOGLE_IOS: ${{ vars.ROADLINK_GOOGLE_IOS }}
+        run: |
+          # Version de l'application : partie avant « + » de app/pubspec.yaml.
+          version=$(sed -nE 's/^version: *([^+ ]+).*/\1/p' app/pubspec.yaml)
+          build=$(git rev-list --count HEAD)
+          {
+            echo "version=$version"; echo "build=$build"
+            defines="--build-number=$build --dart-define=ROADLINK_VERSION=$version --dart-define=ROADLINK_BUILD=$build --dart-define=ROADLINK_COMMIT=$GITHUB_SHA"
+            [ -n "$GOOGLE_SERVEUR" ] && defines="$defines --dart-define=ROADLINK_GOOGLE_SERVEUR=$GOOGLE_SERVEUR"
+            [ -n "$GOOGLE_IOS" ] && defines="$defines --dart-define=ROADLINK_GOOGLE_IOS=$GOOGLE_IOS"
+            echo "defines=$defines"
+          } >> "$GITHUB_OUTPUT"
+          [ -n "$GOOGLE_SERVEUR" ] || echo "::notice title=Connexion Google::variable ROADLINK_GOOGLE_SERVEUR absente : bouton Google désactivé"
+          echo "Application V$version, build $build, commit ${GITHUB_SHA::7}"
+          # Release seulement si app/ a changé depuis la dernière .
+          echo "release=$(bash .github/scripts/release-necessaire.sh)" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # Connexion par Google sur iPhone : le retour de la page de Google se fait
+      # par un schéma d'URL, l'identifiant client iOS inversé
+      # (com.googleusercontent.apps.<…>), ajouté ici à Info.plist.
+      - name: Schéma d'URL de la connexion Google
+        working-directory: app
+        env:
+          GOOGLE_IOS: ${{ vars.ROADLINK_GOOGLE_IOS }}
+        run: |
+          if [ -z "$GOOGLE_IOS" ]; then
+            echo "::notice title=Connexion Google::variable ROADLINK_GOOGLE_IOS absente : pas de connexion Google sur iPhone"
+            exit 0
+          fi
+          schema="com.googleusercontent.apps.${GOOGLE_IOS%.apps.googleusercontent.com}"
+          pl=ios/Runner/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" "$pl" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" "$pl"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleTypeRole string Editor" "$pl"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" "$pl"
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $schema" "$pl"
+          echo "Schéma ajouté : $schema"
+      - name: Application iPhone non signée (vraie application)
+        working-directory: app
+        env:
+          DEFINES: ${{ steps.v.outputs.defines }}
+          VERSION: ${{ steps.v.outputs.version }}
+          BUILD: ${{ steps.v.outputs.build }}
+        run: |
+          flutter pub get
+          # Mêmes définitions que l'APK de production.
+          flutter build ios --release --no-codesign $DEFINES
+          rm -rf ipa && mkdir -p ipa/Payload ../livrables
+          cp -R build/ios/iphoneos/Runner.app ipa/Payload/
+          (cd ipa && zip -qr "../../livrables/$IPA_PROD" Payload)
+          # Même fichier au nom qui porte la version et le commit court .
+          nom="roadlink-iphone-$VERSION-${GITHUB_SHA::7}.ipa"
+          cp "../livrables/$IPA_PROD" "../livrables/$nom"
+          { echo "$IPA_PROD $GITHUB_SHA $VERSION $BUILD"; echo "$nom $GITHUB_SHA $VERSION $BUILD"; } > ../livrables/COMMITS.txt
+          cat ../livrables/COMMITS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: livrables
+          if-no-files-found: error
+          retention-days: 90
+      # Version signée pour l'App Store , après l'IPA non
+      # signée, publiée dans la release quand app/ change . Signature automatique gérée par
+      # Apple (« cloud signing ») avec la clé d'API App Store Connect ; envoi à
+      # App Store Connect (TestFlight interne, puis soumission à la main).
+      # Un échec ici ne retire pas l'IPA non signée (continue-on-error) :
+      # il se lit dans le journal de l'étape et dans le résumé de l'exécution.
+      - name: App Store (version signée envoyée à App Store Connect)
+        # Seulement sur demande explicite .
+        if: github.event_name == 'workflow_dispatch' && inputs.envoyer_app_store
+        continue-on-error: true
+        working-directory: app
+        env:
+          DEFINES: ${{ steps.v.outputs.defines }}
+          BUILD: ${{ steps.v.outputs.build }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          # Contenu du fichier AuthKey_<id>.p8 tel quel (texte « -----BEGIN
+          # PRIVATE KEY----- … ») ; une version en base64 est aussi acceptée.
+          ASC_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          APPLE_CONNEXION: ${{ vars.ROADLINK_APPLE }}
+        run: |
+          manquants=""
+          [ -n "$APPLE_TEAM_ID" ] || manquants="$manquants APPLE_TEAM_ID"
+          [ -n "$ASC_KEY_ID" ] || manquants="$manquants APP_STORE_CONNECT_KEY_ID"
+          [ -n "$ASC_ISSUER_ID" ] || manquants="$manquants APP_STORE_CONNECT_ISSUER_ID"
+          [ -n "$ASC_KEY_P8" ] || manquants="$manquants APP_STORE_CONNECT_KEY_P8"
+          if [ -n "$manquants" ]; then
+            echo "::notice title=App Store::Étape sautée : secrets absents :$manquants (guide : docs/etudes/publication-stores.md)"
+            exit 0
+          fi
+          # Clé d'API : seulement sur la machine de construction, effacée à la fin.
+          dossier="$HOME/.appstoreconnect/private_keys"
+          cle="$dossier/AuthKey_$ASC_KEY_ID.p8"
+          mkdir -p "$dossier"
+          trap 'rm -f "$cle"' EXIT
+          (
+            umask 077
+            if printf '%s' "$ASC_KEY_P8" | grep -q 'BEGIN PRIVATE KEY'; then
+              printf '%s\n' "$ASC_KEY_P8" > "$cle"
+            else
+              printf '%s' "$ASC_KEY_P8" | base64 --decode > "$cle"
+            fi
+          )
+          if ! grep -q 'BEGIN PRIVATE KEY' "$cle"; then
+            echo "::error title=App Store::APP_STORE_CONNECT_KEY_P8 n'est pas le contenu d'un fichier .p8"
+            exit 1
+          fi
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$cle"
+                -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          # Réglages Flutter (définitions, numéro de build, version de
+          # pubspec.yaml) sans construire : xcodebuild compile ensuite le code
+          # Dart en mode release, avec les mêmes définitions que l'IPA non signée.
+          # --no-codesign : Flutter ne cherche pas de certificat.
+          # Connexion par Apple (RG-CPT-02) : seulement dans cette version
+          # signée, qui porte le droit com.apple.developer.applesignin ; l'IPA
+          # non signée (Sideloadly, AltStore) ne peut pas l'utiliser.
+          # Variable du dépôt ROADLINK_APPLE=1 une fois « Sign In with Apple »
+          # coché sur l'identifiant org.moulard.roadlink (docs/etudes/publication-stores.md).
+          [ "$APPLE_CONNEXION" = 1 ] && DEFINES="$DEFINES --dart-define=ROADLINK_APPLE=1"
+          flutter build ios --release --config-only --no-codesign $DEFINES
+          archive="$RUNNER_TEMP/Roadlink.xcarchive"
+          export_dir="$RUNNER_TEMP/app-store"
+          rm -rf "$archive" "$export_dir"
+          # Archive sans signature : signer l'archive demandait un certificat
+          # « Apple Development » neuf à chaque exécution (machine vierge), et
+          # Apple en limite le nombre (« maximum number of certificates »).
+          # Seul l'export ci-dessous signe, avec le certificat de distribution
+          # géré par Apple (« cloud signing »).
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$archive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGNING_ALLOWED=NO \
+            archive
+          # Signature ad hoc qui porte les droits (Runner.entitlements) :
+          # l'export reprend les droits de la signature existante ; sans elle,
+          # notifications push et connexion Apple seraient perdues.
+          app="$archive/Products/Applications/Runner.app"
+          for f in "$app"/Frameworks/*.framework "$app"/Frameworks/*.dylib; do
+            [ -e "$f" ] && codesign --force --sign - "$f"
+          done
+          codesign --force --sign - --entitlements ios/Runner/Runner.entitlements "$app"
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$archive" -exportPath "$export_dir" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" "${AUTH[@]}"
+          ipa=$(ls "$export_dir"/*.ipa | head -n 1)
+          echo "IPA de l'App Store : $ipa"
+          # Contrôle : signée pour la distribution, avec les deux droits.
+          verif="$RUNNER_TEMP/verif-ipa"
+          rm -rf "$verif" && mkdir -p "$verif" && unzip -q "$ipa" -d "$verif"
+          signe="$verif/Payload/Runner.app"
+          codesign -dvv "$signe" 2>&1 | grep '^Authority=' || true
+          droits=$(codesign -d --entitlements - --xml "$signe" 2>/dev/null | plutil -convert xml1 -o - - )
+          echo "$droits"
+          for d in aps-environment com.apple.developer.applesignin; do
+            if ! printf '%s' "$droits" | grep -q "<key>$d</key>"; then
+              echo "::error title=App Store::droit $d absent de l'IPA signée"
+              exit 1
+            fi
+          done
+          if ! codesign -dvv "$signe" 2>&1 | grep -q '^Authority=Apple Distribution'; then
+            echo "::error title=App Store::IPA non signée par un certificat Apple Distribution"
+            exit 1
+          fi
+          # altool lit la clé dans ~/.appstoreconnect/private_keys/AuthKey_<id>.p8.
+          xcrun altool --upload-app --type ios --file "$ipa" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+          version=$(sed -nE 's/^version: *([^+ ]+).*/\1/p' pubspec.yaml)
+          echo "::notice title=App Store::Version $version, build $BUILD envoyée à App Store Connect (traitement par Apple : 10 à 30 minutes, puis TestFlight)"
+
+  # Release GitHub de la construction , sur main seulement et quand app/
+  # a changé depuis la dernière release (release-necessaire.sh) : créée par le
+  # premier des workflows « AppAndroidAPK » et « AppIphoneIPA » d'un commit,
+  # complétée par le second ; un seul job « release » à la fois par étiquette.
+  release:
+    needs: ios
+    if: github.ref == 'refs/heads/main' && needs.ios.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: app-release-${{ needs.ios.outputs.version }}-${{ needs.ios.outputs.build }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: ipa
+          path: livrables
+      - name: Publier dans la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.ios.outputs.version }}
+          BUILD: ${{ needs.ios.outputs.build }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/publier-release.sh livrables

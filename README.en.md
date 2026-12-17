@@ -22,6 +22,10 @@ Roadlink uses the same server as [NautiLink](https://github.com/gmoulard/nautili
 | Website | 0.2.0, on [GitHub Pages](https://gmoulard.github.io/roadlink/) | Single page with sections, modelled on the NautiLink site, in French and English |
 | Shared server | see [NautiLink](https://github.com/gmoulard/nautilink/blob/main/README.en.md) | |
 
+## Download the mobile app
+
+The Android APK and the (unsigned) iPhone IPA are in the [latest release](https://github.com/gmoulard/roadlink/releases/latest), with their `SHA256SUMS.txt` checksums: `roadlink-android.apk`, `roadlink-iphone.ipa`. Not yet ready to really install (screens are still maritime); build described in [publication-stores.md](docs/etudes/publication-stores.md) (French).
+
 ## Documents
 
 The documents are in French. Start with the [scope](docs/01-cahier-des-charges.md), the [business rules](docs/02-regles-metier.md), the [roadmap](docs/todo/TODO.md) and the [mock-ups](docs/maquettes/README.md).
