@@ -66,8 +66,3 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Les serveurs gratuits d'OpenStreetMap n'offrent aucune garantie de service.
 - Proposition : commencer avec eux, comme NautiLink, et prévoir un hébergeur payant si l'application grandit ([étude](etudes/cartes.md)).
 
-## <a id="q-16"></a>Q-16 — « Tout va bien ? »
-
-- Priorité : bloquant.
-- Question : Au bout de combien de temps sans bouger le téléphone demande-t-il « Tout va bien ? » ([RG-VEI-02](02-regles-metier.md#rg-vei-02)) ? Combien de temps pour répondre ? Trop tôt, il dérange pendant un pique-nique ; trop tard, il ne sert à rien. Un voyageur rentré chez lui qui a oublié d'arrêter ne doit pas alarmer tous ses amis.
-- Proposition : la question vient après 1 heure à moins de 50 mètres, sonne et vibre toutes les 2 minutes, et laisse 10 minutes pour répondre. Trois boutons : « Tout va bien », « Je suis rentré », « SOS ». Elle revient après chaque nouvelle heure sans bouger. Aucune question à moins de 200 mètres du départ : seul le rappel d'arrêt ([RG-SOR-09](02-regles-metier.md#rg-sor-09)) s'y applique.

@@ -34,7 +34,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 - [~] **TODO-1.2**: Détails de la sortie. Dépend de : aucune. Bloque TODO-4.3.
   - Tranché le 2026-12-17 : rappel d'arrêt ([D-27](../07-decisions.md#d-27)), aventure sans nom ([D-28](../07-decisions.md#d-28)), notification « Tout va bien » ([D-29](../07-decisions.md#d-29)). Reste : « En pause » ([Q-06](../06-questions-ouvertes.md#q-06)).
 - [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
-  - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)). Reste : délais de « Tout va bien ? » ([Q-16](../06-questions-ouvertes.md#q-16)), texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)).
+  - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)).
 - [ ] **TODO-1.4**: Identifiant de l'application, domaine et adresse de la page de suivi ([Q-10](../06-questions-ouvertes.md#q-10)). Dépend de : aucune. Bloque TODO-5.1 pour l'identifiant.
 - [ ] **TODO-1.5**: Aventure à plusieurs ([Q-08](../06-questions-ouvertes.md#q-08)). Dépend de : aucune. Bloque LOT-10.
 
