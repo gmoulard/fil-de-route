@@ -38,6 +38,7 @@ Compatibilité : [docs/09-versions.md](docs/09-versions.md).
 | [`docs/09-versions.md`](docs/09-versions.md) | Versions et compatibilité. |
 | [`docs/etudes/api-commune.md`](docs/etudes/api-commune.md) | Étude : ce que l'API de NautiLink fait déjà, ce qu'il faut y ajouter. |
 | [`docs/etudes/cartes.md`](docs/etudes/cartes.md) | Étude : fonds de carte. |
+| [`docs/etudes/couverture-reseau.md`](docs/etudes/couverture-reseau.md) | Étude : couverture du réseau mobile à terre, dans les alertes, sur la page de suivi et dans l'application ; partie commune dans NautiLink. |
 | [`docs/textes/conduite-apres-sos.md`](docs/textes/conduite-apres-sos.md) | Texte montré après un SOS. |
 | [`docs/tests/scenarios-fonctionnels.md`](docs/tests/scenarios-fonctionnels.md) | Scénarios de tests `TS-…`. |
 | [`docs/maquettes/`](docs/maquettes/README.md) | Maquettes des écrans. |

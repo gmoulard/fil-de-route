@@ -1,0 +1,72 @@
+# Couverture du réseau mobile à terre
+
+Étude des demandes de l'utilisateur du 2026-12-17 : « Pour Fil de Route, comment prévoir les zones où le téléphone n'aura pas de réseau ? », « Tu peux intégrer la couverture réseau dans l'application ? », puis « dans les messages d'alerte, indiquer quel est le taux de couverture, où trouver l'info et donner les cartes avec le bon [opérateur], pour aider les personnes à savoir s'il y a un risque ».
+
+L'utilisateur a demandé de ne pas modifier le code : cette étude dit ce qu'il faut faire. La partie commune (données de l'Arcep, opérateur du téléphone, serveur, alerte de retard) est dans l'étude de NautiLink, qui fait foi : [couverture-reseau.md de NautiLink](https://github.com/gmoulard/nautilink/blob/main/docs/etudes/couverture-reseau.md) (questions NL-Q-112 à NL-Q-116, lots NL-LOT-53 et NL-LOT-54). Ce document ne dit que ce qui change à terre. Choix à faire : [Q-19](../06-questions-ouvertes.md#q-19) ; travail : [TODO](../todo/TODO.md) (LOT-13).
+
+> **État** : rédigé le 2026-12-17. **Rien n'est codé.**
+
+## 1. Pourquoi c'est plus important à terre
+
+- Les sorties de Fil de Route passent par des vallées, des forêts et la montagne, où le réseau manque souvent ; le [cahier des charges](../01-cahier-des-charges.md#5-risques) en fait un risque (« Zones sans réseau »).
+- Après 1 heure sans point, le serveur prévient tous les amis ([RG-VEI-04](../02-regles-metier.md#rg-vei-04)). Le message dit aujourd'hui, en général, que c'est fréquent dans une zone sans réseau ([RG-VEI-05](../02-regles-metier.md#rg-vei-05)). Avec les cartes de l'Arcep, il peut dire si **ce lieu-là** est couvert : l'alerte devient plus utile et reste crédible.
+- La page de suivi affiche « Pas de réseau » quand aucun point n'est arrivé depuis 60 minutes ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)) et explique que les points arrivent plus tard sans réseau ([RG-WEB-03](../02-regles-metier.md#rg-web-03)). Elle peut montrer la couverture autour du dernier point.
+- Les cartes de l'Arcep décrivent la couverture **dehors** (et dedans) : c'est le cas d'un randonneur ou d'un cycliste. Elles disent moins bien ce qui se passe en voiture ou en train.
+
+## 2. Ce que Fil de Route ajouterait
+
+### 2.1 Alerte « Aucune position » renseignée
+
+Même contenu que l'alerte de retard de NautiLink (étude de NautiLink, § 4), avec les mots de Fil de Route (*voyageur*, *sortie*) et sans mot marin ([RG-APP-07](../02-regles-metier.md#rg-app-07)). Le paragraphe remplace la phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05). Exemple d'e-mail (proposition, non validée) :
+
+```text
+Aucune position de Léa depuis 14:32 (13:32 UTC).
+Dernier point connu : 14:32, https://maps.google.com/?q=45.0921,6.0712
+
+Réseau mobile au dernier point connu
+Orange, d'après la carte théorique de l'Arcep (2026 T2) :
+- Internet (points) : pas de couverture
+- Appels et SMS : couverture limitée
+- Dans un rayon de 4 km : 20 % de la zone couverte en Internet
+D'après l'Arcep, Orange ne capte pas à cet endroit : l'absence de points
+s'explique souvent par le manque de réseau.
+Carte de couverture : <lien vers la page de suivi, couche « Couverture »>
+Vérifier sur le site de l'Arcep : https://monreseaumobile.arcep.fr
+Carte théorique, qui ne garantit rien : suivez la conduite à tenir ci-dessous.
+
+Que faire : appeler Léa ; sans réponse, prévenir les secours au 112 en donnant cette position.
+```
+
+- **Rayon** : la distance parcourue en 1 heure à la vitesse moyenne de la sortie, entre 2 et 20 km, comme dans NautiLink : environ 4 km à pied, 15 à 20 km à vélo.
+- **Lieu bien couvert** : « Cet endroit est couvert : une absence de points y est moins habituelle. » La conduite à tenir de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) reste la même dans tous les cas.
+
+### 2.2 Page de suivi
+
+- Sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)), une ligne : « Zone peu couverte par Orange d'après l'Arcep » ou « Zone couverte par Orange d'après l'Arcep ».
+- Couche « Couverture » sur la carte de la page, avec la légende, la source et un lien vers « Mon réseau mobile ». C'est la carte « avec le bon opérateur » donnée par l'alerte : pas besoin d'une page à part, comme dans NautiLink.
+
+### 2.3 Application
+
+- **Départ** : sur l'écran de départ, une carte de la couverture autour de soi, pour voir avant de partir si la vallée est couverte.
+- **Sortie en cours** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04)) : couche « Couverture » sur la carte. Au départ, avec du réseau, les dalles de couverture de l'opérateur sont gardées sur le téléphone autour du départ. [RG-CAR-02](../02-regles-metier.md#rg-car-02) interdit les cartes hors ligne d'OpenStreetMap, pas ces dalles, qui viennent du serveur commun : sans réseau, le tracé s'affiche sur un fond uni avec la couverture par-dessus.
+- **Logbook** ([RG-LOG-01](../02-regles-metier.md#rg-log-01)) : tronçons dont les points sont arrivés en retard, en pointillé (« Points arrivés en retard (pas de réseau ?) »).
+- **SOS** : après un SOS ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)), si l'opérateur du voyageur ne capte pas à cet endroit, rappeler que le 112 passe par le réseau de n'importe quel opérateur. Proposition à valider avec le texte de [Q-11](../06-questions-ouvertes.md#q-11).
+- **Paramètres** ([RG-PRM-01](../02-regles-metier.md#rg-prm-01)) : « Réseau de mon téléphone », repris de NautiLink (NL-Q-113). C'est un réglage de l'appareil, pas du compte : il suit la SIM.
+
+## 3. Ce qui reste commun
+
+Données de l'Arcep, préparation de la grille et des dalles, opérateur du téléphone, couverture au point, alerte de retard et page de couverture se font une seule fois, dans le dépôt NautiLink, sur une branche, et ne sont mis en service qu'avec l'accord de l'utilisateur ([D-25](../07-decisions.md#d-25)). Fil de Route ajoute ses textes et ses écrans.
+
+| Action de Fil de Route | Contenu | Action de NautiLink dont elle dépend |
+|------------------------|---------|--------------------------------------|
+| TODO-2.6 | Cette étude ; points à vérifier à terre | NL-TODO-2.86 |
+| TODO-1.6 | Décision [Q-19](../06-questions-ouvertes.md#q-19) | NL-TODO-1.34 |
+| TODO-4.10 | Alerte d'une sortie renseignée, textes à terre | NL-TODO-4.59, TODO-4.4 |
+| TODO-5.17 | Départ, sortie en cours, logbook, SOS, « Paramètres » | NL-TODO-5.94, NL-TODO-5.95 |
+| TODO-6.4 | Page de suivi | NL-TODO-6.61, TODO-6.1 |
+
+## 4. À vérifier à terre (TODO-2.6)
+
+1. Cinq lieux de randonnée connus pour manquer de réseau (fond de vallée des Alpes, Pyrénées, Cévennes, Vosges, Morvan) : niveau donné par la grille et constat sur place.
+2. Vitesse moyenne d'une sortie pour le rayon : moyenne depuis le départ ou sur la dernière heure, pauses comprises ou non.
+3. Taille des dalles gardées sur le téléphone pour un rayon de 30 km.

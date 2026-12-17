@@ -73,3 +73,15 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : bloquant (pour [TODO-5.16](todo/TODO.md)).
 - Question : Comment faire sonner « Tout va bien ? » ([RG-VEI-02](02-regles-metier.md#rg-vei-02)) quand le téléphone est en silencieux ? Sur Android, Google Play retire la permission plein écran aux applications autres que réveil et appels ; sur iPhone, AlarmKit n'existe qu'à partir d'iOS 26 et Critical Alerts dépend d'Apple. Voir [l'étude](etudes/veille-telephone.md).
 - Proposition : AlarmKit sur iPhone récent, canal d'alarme et permission plein écran demandée sur Android ; prévenir le voyageur au départ quand son téléphone ne peut pas sonner ; demander Critical Alerts à Apple.
+
+## <a id="q-19"></a>Q-19 — Couverture du réseau mobile dans Fil de Route
+
+- Priorité : lancement.
+- Question : demande de l'utilisateur du 2026-12-17 : indiquer dans les alertes le taux de couverture, où trouver l'information et les cartes du bon opérateur, pour aider les amis à juger du risque ; intégrer la couverture dans l'application. Les choix communs sont dans NautiLink (NL-Q-112 : contenu des alertes ; NL-Q-113 : opérateur du téléphone ; NL-Q-114 : cartes ; NL-Q-115 : préparation des données). À terre, que garde-t-on ? Voir [l'étude](etudes/couverture-reseau.md).
+- Proposition (non validée) :
+  - alerte « Aucune position de <voyageur> depuis <heure> » ([RG-VEI-05](02-regles-metier.md#rg-vei-05)) : le paragraphe « Réseau mobile » de NautiLink remplace la phrase générale sur les zones sans réseau ; rayon égal à la distance parcourue en 1 heure à la vitesse moyenne de la sortie, entre 2 et 20 km ;
+  - page de suivi : une ligne sous « Pas de réseau » ([RG-SOR-06](02-regles-metier.md#rg-sor-06)) et une couche « Couverture » sur sa carte, qui sert de carte de couverture pour les liens des alertes ;
+  - application : carte de la couverture sur l'écran de départ, couche « Couverture » sur la sortie en cours, dalles gardées autour du départ (permis : ce ne sont pas des dalles d'OpenStreetMap, [RG-CAR-02](02-regles-metier.md#rg-car-02)), points arrivés en retard en pointillé dans le logbook ;
+  - « Que faire maintenant » ([RG-SOS-04](02-regles-metier.md#rg-sos-04)) : si l'opérateur du voyageur ne capte pas, rappeler que le 112 passe par tous les réseaux ;
+  - « Réseau de mon téléphone » dans « Paramètres », réglage de l'appareil.
+- Autres choix possibles : pas de carte sur l'écran de départ, pour ne pas le charger ; rayon fixe de 3 km.
