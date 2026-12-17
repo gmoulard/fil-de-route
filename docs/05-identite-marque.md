@@ -10,7 +10,7 @@ Thème : l'aventure, dans le style d'une affiche de parc naturel en aplats.
 
 ## 2. Idée
 
-Une affiche de parc naturel : montagnes, sapins et lacs en aplats verts. Le fil jaune sert à la fois de sentier, de tracé et de logbook ([D-15](07-decisions.md#d-15)).
+Une affiche de parc naturel : montagnes, collines à courbes de niveau et lacs en aplats verts. Le fil jaune sert à la fois de sentier, de tracé et de logbook ([D-15](07-decisions.md#d-15)).
 
 ## 3. Logo
 
@@ -33,7 +33,7 @@ Une affiche de parc naturel : montagnes, sapins et lacs en aplats verts. Le fil 
 | Neige | `#F1F5F2` | Fond des pages, neige des sommets |
 | Lichen | `#DCE7E0` | Fond des cadres et des tuiles |
 | Vert sapin | `#173B2D` | Boutons, en-têtes, fond de l'icône |
-| Forêt | `#2E6049` | Liens, sapins |
+| Forêt | `#2E6049` | Liens, courbes de niveau des cartes |
 | Versant | `#9DBFAE` | Montagnes des illustrations |
 | Ciel | `#C5DDD6` | Ciel, fonds de carte |
 | Fil jaune | `#FFC61A` | Fil, tracés, rose des vents, bouton « Partir », « Tout va bien » |
