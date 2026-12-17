@@ -43,4 +43,4 @@ Les règles citées font foi. Un parcours ne crée aucune règle.
 
 ## 7. Partir à plusieurs
 
-À écrire quand [Q-08](06-questions-ouvertes.md#q-08) est tranchée.
+Règles : [RG-GRP-01](02-regles-metier.md#rg-grp-01) à [RG-GRP-03](02-regles-metier.md#rg-grp-03) ; écrans à dessiner avec les maquettes (TODO-3.3).

@@ -30,12 +30,6 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : L'altitude du GPS d'un téléphone est imprécise et gonfle le dénivelé. Faut-il la lisser, ou prendre l'altitude du terrain dans un service extérieur ?
 - Proposition : altitude du GPS lissée, affichée comme une estimation ; comparer ensuite avec un service d'altitude sur de vraies sorties.
 
-## <a id="q-08"></a>Q-08 — Aventure à plusieurs
-
-- Priorité : bloquant.
-- Question : Qui peut inviter ? Qui termine ? Quel tracé est montré quand deux téléphones envoient des points ? Les amis de chacun voient-ils l'aventure entière ? Que devient-elle si un participant supprime son compte ?
-- Proposition : le créateur invite et termine pour tous, chacun peut quitter avant ; un tracé par participant ; les amis de chaque participant voient toute l'aventure ; les lignes d'un compte supprimé sont retirées.
-
 ## <a id="q-09"></a>Q-09 — SMS automatiques sur Android
 
 - Priorité : lancement.

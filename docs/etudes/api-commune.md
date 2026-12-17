@@ -35,7 +35,7 @@ L'ajout central est un seul champ, **l'application**, porté par le bateau et pa
 | A7 | Le nom NautiLink, ses couleurs et ses mots sont écrits dans une cinquantaine de fichiers, en cinq langues. | Une « marque » par application : nom, couleurs, logo, adresse, expéditeur, vocabulaire, pour les e-mails, les notifications, les SMS et les pages Web | TODO-4.5 |
 | A8 | Un seul paquet Android, un seul identifiant iPhone et un seul produit payant sont réglés. | Réglages par application ; l'achat reste rattaché au compte, donc commun | TODO-4.6 |
 | A9 | Aucune altitude n'est enregistrée. | Champ facultatif `altitude` de la position, dénivelé calculé ([Q-07](../06-questions-ouvertes.md#q-07)) | TODO-4.7 |
-| A10 | « Rejoindre » ne marche qu'entre les téléphones d'un même compte. | Participants de comptes différents, auteur de chaque événement ([Q-08](../06-questions-ouvertes.md#q-08)) | TODO-4.8 |
+| A10 | « Rejoindre » ne marche qu'entre les téléphones d'un même compte. | Participants de comptes différents, auteur de chaque événement ([RG-GRP-03](../02-regles-metier.md#rg-grp-03)) | TODO-4.8 |
 | A11 | Aucune alerte ne part du téléphone sans être un SOS. | Alerte « ne répond pas » envoyée par le téléphone, avec sa fin ; réglage de la veille ; notification « Tout va bien » que l'ami peut couper ([RG-VEI-03](../02-regles-metier.md#rg-vei-03), [RG-SOR-05](../02-regles-metier.md#rg-sor-05)) | TODO-4.9 |
 
 ## 4. Ce qu'un ami voit

@@ -19,7 +19,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [ ] |
 | LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [ ] |
 | LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [ ] |
-| LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 ; [Q-08](../06-questions-ouvertes.md#q-08) | [ ] |
+| LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [ ] |
 | LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [ ] |
 | LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [ ] |
 
@@ -35,7 +35,6 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Tranché le 2026-12-17 : rappel d'arrêt ([D-27](../07-decisions.md#d-27)), aventure sans nom ([D-28](../07-decisions.md#d-28)), notification « Tout va bien » ([D-29](../07-decisions.md#d-29)). Reste : « En pause » ([Q-06](../06-questions-ouvertes.md#q-06)).
 - [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
   - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)).
-- [ ] **TODO-1.5**: Aventure à plusieurs ([Q-08](../06-questions-ouvertes.md#q-08)). Dépend de : aucune. Bloque LOT-10.
 
 ## 2. Études
 

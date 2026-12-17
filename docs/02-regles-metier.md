@@ -122,7 +122,7 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 
 - <a id="rg-grp-01"></a>**RG-GRP-01** — Des utilisateurs qui ont chacun leur compte rejoignent une même aventure. Elle forme un seul logbook et une seule page, commune à leurs books ([D-17](07-decisions.md#d-17)).
 - <a id="rg-grp-02"></a>**RG-GRP-02** — Chaque ligne du logbook porte le prénom de son auteur. Chacun modifie ou retire seulement ce qu'il a écrit ([D-17](07-decisions.md#d-17)).
-- <a id="rg-grp-03"></a>**RG-GRP-03** — Qui invite, qui termine, quel tracé est montré et quels amis voient l'aventure : [Q-08](06-questions-ouvertes.md#q-08).
+- <a id="rg-grp-03"></a>**RG-GRP-03** — Le créateur de l'aventure invite les participants et la termine pour tous ; chacun peut la quitter avant. La carte montre un tracé par participant. Les amis de chaque participant voient toute l'aventure. Quand un participant supprime son compte, ses lignes et son tracé sont retirés ([D-33](07-decisions.md#d-33)).
 
 ## 9. SOS
 
