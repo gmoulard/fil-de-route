@@ -34,7 +34,7 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 
 - Priorité : bloquant.
 - Question : Texte montré au voyageur et aux amis après un SOS à terre. Il engage la sécurité : il doit être relu.
-- Proposition : texte de travail dans [textes/conduite-apres-sos.md](textes/conduite-apres-sos.md), à valider par l'utilisateur.
+- Proposition : texte de travail dans [textes/conduite-apres-sos.md](textes/conduite-apres-sos.md), réécrit d'après la page de Ma Sécurité ([D-42](07-decisions.md#d-42)), à valider par l'utilisateur.
 - Relu le 2026-12-17 par l'utilisateur : texte refusé, à réécrire puis à faire relire par un secouriste.
 
 ## <a id="q-12"></a>Q-12 — Partir depuis le Web
