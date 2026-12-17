@@ -72,4 +72,4 @@ Phrases courtes, au « vous ». On parle de ce que fait le téléphone, jamais d
 
 ## 11. Reste à faire
 
-Exports PNG du logo, icônes Android et iPhone, images des stores : [TODO-3.4](todo/TODO.md).
+Icônes de l'application : `outils/icones.py` les fabrique toutes à partir de ce logo. Reste : images des stores, [TODO-3.4](todo/TODO.md).

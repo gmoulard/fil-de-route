@@ -25,7 +25,7 @@ Dépôt de Fil de Route : spécification fonctionnelle, application mobile (Flut
 | Fonds de carte | `docs/etudes/cartes.md` |
 | Maquettes des écrans | `docs/maquettes/` |
 | Application mobile (Flutter 3.47.9) | `app/`, voir `app/README.md` |
-| Icône provisoire de l'application | `outils/icones.py` |
+| Icônes de l'application | `outils/icones.py` |
 
 ## Ordre de priorité en cas d'écart
 

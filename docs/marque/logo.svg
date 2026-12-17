@@ -2,7 +2,7 @@
 <clipPath id="c"><rect x="4" y="4" width="112" height="112" rx="30"/></clipPath>
 <rect x="4" y="4" width="112" height="112" rx="30" fill="#173B2D"/>
 <g clip-path="url(#c)">
-<rect x="4" y="4" width="112" height="70" fill="#C5DDD6"/>
+<rect x="4" y="4" width="112" height="88" fill="#C5DDD6"/>
 <g transform="translate(86 30)"><path d="M0 -15 L3 -3 L15 0 L3 3 L0 15 L-3 3 L-15 0 L-3 -3Z" fill="#FFC61A" stroke="#14231C" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 -15 L3 -3 L0 0Z M15 0 L3 3 L0 0Z M0 15 L-3 3 L0 0Z M-15 0 L-3 -3 L0 0Z" fill="#14231C"/><path d="M6.5 -6.5 L2 0 L0 -2Z M6.5 6.5 L0 2 L2 0Z M-6.5 6.5 L-2 0 L0 2Z M-6.5 -6.5 L0 -2 L-2 0Z" fill="#14231C"/><circle r="2" fill="#fff" stroke="#14231C" stroke-width="1"/></g>
 <path d="M4 78 L38 38 L58 60 L74 44 L116 82 V116 H4Z" fill="#9DBFAE"/>
 <path d="M38 38 L46 47 L41 45 L35 49 L31 46Z M74 44 L81 51 L76 50 L71 53 L68 50Z" fill="#F1F5F2"/>
