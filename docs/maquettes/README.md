@@ -14,6 +14,6 @@ Maquettes du 2026-12-17 ([D-15](../07-decisions.md#d-15)). Les textes sont des e
 |---|---|---|---|---|
 | ![Page de suivi](proches.png) | ![Logbook](logbook.png) | ![Book](book.png) | ![Mes amis](amis.png) | ![Paramètres](parametres.png) |
 
-Les écrans sont dessinés par `source/build.py` et `source/paysage.py` (Python, numpy, contourpy), à lancer dans un dossier qui contient un sous-dossier `project/`.
+Les écrans sont dessinés par `source/build.py` et `source/paysage.py` (Python, numpy, contourpy), à lancer dans un dossier qui contient un sous-dossier `project/`. Les paysages portent des courbes de niveau, pas de rangées de sapins. `source/rendu.js` (Node, Playwright) exporte les PNG : `node rendu.js project/ <dossier des PNG>`.
 
 Restent à dessiner : SOS et « Que faire maintenant » (TODO-3.2), partir à plusieurs (TODO-3.3).

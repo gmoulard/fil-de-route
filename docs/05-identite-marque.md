@@ -64,7 +64,7 @@ Trait de 2 px aux bouts arrondis, en vert sapin, sur une tuile lichen aux coins 
 
 ## 9. Illustration
 
-Aplats sans dégradé : ciel, versants, forêt, sapins, trois plans au plus, neige sur les sommets. Les photos des voyageurs restent dans leurs moments.
+Aplats sans dégradé : ciel, versants et collines, trois plans au plus, neige sur les sommets. Pas de rangée de sapins : les collines et les cartes portent des courbes de niveau, d'un ton plus clair que leur fond. Les photos des voyageurs restent dans leurs moments.
 
 ## 10. Ton
 

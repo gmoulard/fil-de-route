@@ -1,17 +1,6 @@
-import numpy as np, contourpy, json, datetime, random
+import json, datetime, random
 from paysage import *
 INK='#14231C';GR='#F1F5F2';PINE='#173B2D';MUT='#4B5F55';LIC='#DCE7E0';Y='#FFC61A';SOS='#C22F2F';LN='#2E6049'
-def contours(w,h,seed,n=9,step=13):
-    r=np.random.RandomState(seed); xs=np.arange(-20,w+21,step); ys=np.arange(-20,h+21,step)
-    X,Y_=np.meshgrid(xs,ys); Z=np.zeros_like(X,float)
-    for _ in range(7):
-        cx,cy=r.uniform(0,w),r.uniform(0,h); s=r.uniform(55,120); Z+=r.uniform(.5,1)*np.exp(-((X-cx)**2+((Y_-cy)*1.2)**2)/(2*s*s))
-    d=''
-    for L in np.linspace(Z.min()+.12,Z.max()-.06,n):
-        for p in contourpy.contour_generator(xs,ys,Z).lines(L):
-            if len(p)<8: continue
-            d+='M'+' '.join(f'{a:.0f},{b:.0f}' for a,b in p)
-    return d
 def smooth(p):
     d=f'M{p[0][0]} {p[0][1]}'
     for i in range(len(p)-1):
@@ -50,7 +39,7 @@ def page(f,title,w,h,body,js='',props='{}'):
     open('project/'+f,'w').write(HEAD%title+f'<div style="width: {w}px; height: {h}px; box-sizing: border-box; overflow: hidden; position: relative; display: flex; flex-direction: column; background: {GR}; color: {INK}; font-family: Figtree, sans-serif; font-size: 16px; line-height: 1.4">\n'+body+f'\n</div>\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{json.dumps(pr)}\'>\nclass Component extends DCLogic {{\n{js or "renderVals() { return {}; }"}\n}}\n</script>\n</body>\n</html>\n')
 DISP="font-family: 'Bricolage Grotesque', sans-serif"
 W=390
-def lisiere(h,seed,c=GR): return f'<g transform="translate(0 {h})">'+foret([(0,0),(120,-3),(260,2),(390,-2)],c,seed,17,16,34)+'</g>'
+def lisiere(h,seed,c=GR): return colline(W,h,[(0,h-12),(100,h-17),(210,h-9),(310,h-15),(390,h-10)],c)
 def mapsvg(h,seed,inner,label,w=W,trace=(),bord=GR,**k):
     cr=f'<text x="{w-8}" y="{h-(26 if bord else 8)}" text-anchor="end" font-family="Figtree, sans-serif" font-size="11" fill="#22382D" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" paint-order="stroke">© les contributeurs d’OpenStreetMap</text>'
     return f'<svg role="img" aria-label="{label}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display: block; flex: none">{osm(w,h,seed,trace,**k)}{inner}{cr}'+(lisiere(h,seed,bord) if bord else '')+'</svg>'
@@ -115,7 +104,7 @@ b=f'''<div style="position: relative; height: 344px; flex: none; overflow: hidde
 <div style="display: flex; flex-direction: column; gap: 18px; padding: 24px 20px 28px"><h2 style="margin: 0; {DISP}; font-size: 22px; line-height: 1.1; font-weight: 700">Ses moments</h2>
 <div style="display: flex; flex-direction: column; gap: 8px"><div role="img" aria-label="Photo de l'étang" style="width: 100%; height: 170px; border-radius: 14px; overflow: hidden">{etang(350,170)}</div><div style="display: flex; justify-content: space-between; gap: 12px"><span>L'étang, enfin au soleil.</span><span style="color: {MUT}; font-variant-numeric: tabular-nums">15:20</span></div></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #C3D1C9"><span>Un chevreuil a traversé juste devant moi.</span><span style="color: {MUT}; font-variant-numeric: tabular-nums">14:48</span></div></div>
-<div style="margin-top: auto">{svg(390,44,foret([(0,44),(390,44)],PINE,12,17,22,42))}</div><div style="padding: 12px 20px 26px; background: {PINE}; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; {DISP}; font-size: 20px; line-height: 1.2; font-weight: 700">Fil de Route, le road book gratuit de vos aventures.</p><a href="Accueil.dc.html" style="display: flex; align-items: center; min-height: 44px; color: {Y}; font-size: 16px; font-weight: 700; text-underline-offset: 4px">Partir à mon tour</a></div>'''
+<div style="margin-top: auto">{svg(390,44,colline(390,44,[(0,30),(130,20),(260,32),(390,22)],PINE))}</div><div style="padding: 12px 20px 26px; background: {PINE}; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; {DISP}; font-size: 20px; line-height: 1.2; font-weight: 700">Fil de Route, le road book gratuit de vos aventures.</p><a href="Accueil.dc.html" style="display: flex; align-items: center; min-height: 44px; color: {Y}; font-size: 16px; font-weight: 700; text-underline-offset: 4px">Partir à mon tour</a></div>'''
 page('Proches.dc.html','Page de suivi',W,1250,b)
 
 # 4 — Logbook

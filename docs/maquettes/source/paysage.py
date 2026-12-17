@@ -1,4 +1,5 @@
 import random, math
+import numpy as np, contourpy
 SKY='#C5DDD6';SUN='#FFE39A';FAR='#8DB3AB';FARS='#7BA39B';SNOW='#F2F8F6';MID='#5B8C80';MIDS='#4D7D72';H1='#3A6E5C';H2='#255343';FG='#12342A';LAC='#8FC3C9';Y='#FFC61A'
 def jag(p,r,amp,n=3):
     for _ in range(n):
@@ -42,12 +43,28 @@ def sapin(x,y,h):
     R=[(x+a*w,y-h+b*h) for a,b in k]; L=[(2*x-a,b) for a,b in reversed(R[1:])]
     f=(lambda v:f'{v:.0f}') if h>40 else (lambda v:f'{v:.1f}'.rstrip('0').rstrip('.'))
     return 'M'+'L'.join(f'{f(a)} {f(b)}' for a,b in R+L)+'Z'
+def eclaircir(c,t):
+    r,g,b=(int(c[k:k+2],16) for k in (1,3,5)); return '#%02X%02X%02X'%tuple(round(v+(255-v)*t) for v in (r,g,b))
 def foret(pts,c,seed,pas,h0,h1,trous=()):
-    r=random.Random(seed); x=pts[0][0]; d=''
-    while x<pts[-1][0]:
-        if not any(a<x<b for a,b in trous): d+=sapin(x,ysur(pts,x)+h0*.18,r.uniform(h0,h1))
-        x+=pas*r.uniform(.6,1.4)
-    return f'<path d="{d}" fill="{c}"></path>'
+    """courbes de niveau sous le haut de la colline, à la place d'une rangée de sapins"""
+    r=random.Random(seed); d=''; x0,x1=pts[0][0],pts[-1][0]; n=max(int((x1-x0)/14),4)
+    for k in range(3):
+        dy=h0*(.32+.42*k); ph=r.uniform(0,6.3); A=r.uniform(.8,2.2)
+        q=[(x0+(x1-x0)*i/n,ysur(pts,x0+(x1-x0)*i/n)+dy+A*math.sin(ph+i*.9)) for i in range(n+1)]
+        d+=lisse(q)
+    w=1.6 if h0>20 else 1.1
+    return f'<path d="{d}" fill="none" stroke="{eclaircir(c,.2)}" stroke-width="{w}" stroke-linecap="round"></path>'
+def contours(w,h,seed,n=9,step=13):
+    r=np.random.RandomState(seed); xs=np.arange(-20,w+21,step); ys=np.arange(-20,h+21,step)
+    X,Y_=np.meshgrid(xs,ys); Z=np.zeros_like(X,float)
+    for _ in range(7):
+        cx,cy=r.uniform(0,w),r.uniform(0,h); s=r.uniform(55,120); Z+=r.uniform(.5,1)*np.exp(-((X-cx)**2+((Y_-cy)*1.2)**2)/(2*s*s))
+    d=''
+    for L in np.linspace(Z.min()+.12,Z.max()-.06,n):
+        for p in contourpy.contour_generator(xs,ys,Z).lines(L):
+            if len(p)<8: continue
+            d+='M'+' '.join(f'{a:.0f},{b:.0f}' for a,b in p)
+    return d
 def sentier(pts,w0,w1,c=Y):
     """ruban qui s'affine avec la distance"""
     q=[]
@@ -105,11 +122,7 @@ def osm(w,h,seed,trace=(),lac=None,prairies=(),routes=(),chemins=(),riviere=None
     for p in list(prairies)+([lac] if lac else []):
         T+=[(p[0]+p[2]*x,p[1]+p[3]*y+8) for x in (-.8,-.4,0,.4,.8) for y in (-.6,0,.6)]
     for x,y,*_ in noms: T+=[(x+k,y) for k in (-40,-20,0,20,40)]
-    d=''
-    for _ in range(int(w*h/1100)):
-        x,y=R.uniform(4,w-4),R.uniform(18,h-4)
-        if all((x-a)**2+(y-8-b)**2>22**2 for a,b in T): d+=sapin(x,y,R.uniform(13,20))
-    o+=f'<path d="{d}" fill="{OT}"></path>'
+    o+=f'<path d="{contours(w,h,seed)}" fill="none" stroke="{OT}" stroke-width="1.3"></path>'
     if riviere: o+=f'<path d="{lisse(riviere)}" fill="none" stroke="{OE}" stroke-width="5" stroke-linecap="round"></path>'
     if lac: o+=f'<path d="{tache(*lac,R)}" fill="{OE}"></path>'
     c=''.join(lisse(p) for p in chemins); o+=f'<path d="{c}" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-opacity="0.75"></path><path d="{c}" fill="none" stroke="#C0603F" stroke-width="1.8" stroke-dasharray="5 4"></path>'
