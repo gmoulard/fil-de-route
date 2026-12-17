@@ -19,6 +19,7 @@ Actions de la [feuille de route](TODO.md) réalisées et validées (`[x]`), reti
 ## 2. Études
 
 - [x] **TODO-2.1**: Ce que l'API de NautiLink fait déjà et les dix ajouts nécessaires : [étude](../etudes/api-commune.md) (2026-12-17, [D-21](../07-decisions.md#d-21) à [D-24](../07-decisions.md#d-24)).
+- [x] **TODO-2.7**: Application renommée « Roadlink » : spécification, textes, identifiant `org.moulard.roadlink`, paquet, logo, images des stores ; dépôt `gmoulard/roadlink` (2026-12-17, [D-37](../07-decisions.md#d-37), [D-40](../07-decisions.md#d-40) ; marqué fait par l'utilisateur, la marque côté serveur reste dans TODO-4.5).
 
 ## 3. Préparation et maquettes
 

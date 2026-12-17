@@ -52,9 +52,6 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Critères d'acceptation : les trois points du [§ 4 de l'étude](../etudes/couverture-reseau.md#4-à-vérifier-à-terre-todo-26) constatés et notés.
   - Fait (2026-12-17) : étude écrite, sans code, à la demande de l'utilisateur ; décisions prises le 2026-12-17 ([D-36](../07-decisions.md#d-36), TODO-1.6). Reste : les trois points à vérifier.
 
-- [~] **TODO-2.7**: Renommer l'application en « Roadlink » ([D-37](../07-decisions.md#d-37), [D-40](../07-decisions.md#d-40)), demande du 2026-12-17. Fait : spécification, README et `CLAUDE.md` ; textes de `app/` dans les cinq langues, nom affiché, identifiant `org.moulard.roadlink` (Android, iPhone), paquet `roadlink`, variables `ROADLINK_*`, logo, maquettes et aperçu du README refaits, images des stores refaites (`outils/stores.py`). Reste : renommer le dépôt GitHub en `gmoulard/roadlink` (Settings du dépôt, refusé depuis une session cloud ; les liens de l'application et de la licence pointent déjà vers la nouvelle adresse), marque côté serveur (TODO-4.5), installation sous le nouvel identifiant sur un téléphone. Dépend de : aucune.
-  - Critères d'acceptation : plus aucun « Fil de Route » affiché dans l'application, les messages et les images ; l'application s'installe sous le nouvel identifiant.
-
 ## 3. Préparation et maquettes
 
 - [ ] **TODO-3.2**: Maquettes de la confirmation du SOS, de « Que faire maintenant », de la question « Tout va bien ? » et du réglage de la veille dans « Paramètres ». Dépend de : TODO-1.3.
