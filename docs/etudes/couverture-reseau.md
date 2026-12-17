@@ -17,10 +17,10 @@ L'utilisateur a demandé de ne pas modifier le code : cette étude dit ce qu'il 
 
 ### 2.1 Alerte « Aucune position » renseignée
 
-Même contenu que l'alerte de retard de NautiLink (étude de NautiLink, § 4), avec les mots de Fil de Route (*voyageur*, *sortie*) et sans mot marin ([RG-APP-07](../02-regles-metier.md#rg-app-07)). Le paragraphe remplace la phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05). Exemple d'e-mail (proposition, non validée) :
+Tranché dans NautiLink le 2026-12-17 (NL-D-378, règle NL-RG-NOT-11) : niveau au dernier point, taux de couverture dans un rayon égal à la distance parcourue en 1 heure à la vitesse moyenne (entre 2 et 20 km : environ 4 km à pied, 15 à 20 km à vélo), carte et liens, **pas de phrase d'aide** ; une phrase dans la notification ; rien dans les SMS du serveur ; une ligne dans l'e-mail SOS. Fil de Route le reprend avec ses mots (*voyageur*, *sortie*, *points*), sans mot marin ([RG-APP-07](../02-regles-metier.md#rg-app-07)). La phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05) reste. Exemple d'e-mail :
 
 ```text
-Aucune position de Léa depuis 14:32 (13:32 UTC).
+Aucune position de Léa depuis 14:32 (13:32 UTC). C'est fréquent dans une zone sans réseau.
 Dernier point connu : 14:32, https://maps.google.com/?q=45.0921,6.0712
 
 Réseau mobile au dernier point connu
@@ -28,8 +28,6 @@ Orange, d'après la carte théorique de l'Arcep (2026 T2) :
 - Internet (points) : pas de couverture
 - Appels et SMS : couverture limitée
 - Dans un rayon de 4 km : 20 % de la zone couverte en Internet
-D'après l'Arcep, Orange ne capte pas à cet endroit : l'absence de points
-s'explique souvent par le manque de réseau.
 Carte de couverture : <lien vers la page de suivi, couche « Couverture »>
 Vérifier sur le site de l'Arcep : https://monreseaumobile.arcep.fr
 Carte théorique, qui ne garantit rien : suivez la conduite à tenir ci-dessous.
@@ -37,8 +35,8 @@ Carte théorique, qui ne garantit rien : suivez la conduite à tenir ci-dessous.
 Que faire : appeler Léa ; sans réponse, prévenir les secours au 112 en donnant cette position.
 ```
 
-- **Rayon** : la distance parcourue en 1 heure à la vitesse moyenne de la sortie, entre 2 et 20 km, comme dans NautiLink : environ 4 km à pied, 15 à 20 km à vélo.
-- **Lieu bien couvert** : « Cet endroit est couvert : une absence de points y est moins habituelle. » La conduite à tenir de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) reste la même dans tous les cas.
+- La conduite à tenir de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) reste la même dans tous les cas.
+- **SOS** : l'e-mail SOS d'une sortie porte aussi la ligne « Réseau <opérateur> au point du SOS » (NL-RG-NOT-11).
 
 ### 2.2 Page de suivi
 
@@ -68,5 +66,5 @@ Données de l'Arcep, préparation de la grille et des dalles, opérateur du tél
 ## 4. À vérifier à terre (TODO-2.6)
 
 1. Cinq lieux de randonnée connus pour manquer de réseau (fond de vallée des Alpes, Pyrénées, Cévennes, Vosges, Morvan) : niveau donné par la grille et constat sur place.
-2. Vitesse moyenne d'une sortie pour le rayon : moyenne depuis le départ ou sur la dernière heure, pauses comprises ou non.
+2. Vitesse moyenne d'une sortie pour le rayon (NL-RG-NOT-11) : moyenne depuis le départ, pauses comprises ou non.
 3. Taille des dalles gardées sur le téléphone pour un rayon de 30 km.

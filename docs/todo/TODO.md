@@ -96,7 +96,7 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 - [ ] **TODO-4.8**: Participants de comptes différents, auteur de chaque ligne (ajout A10, [RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-1.5, TODO-4.3.
 - [ ] **TODO-4.9**: Veille : alerte « ne répond pas » envoyée par le téléphone et sa fin, réglage de la veille, notification « Tout va bien » que l'ami peut couper (ajout A11, [RG-VEI-01](../02-regles-metier.md#rg-vei-01), [RG-VEI-03](../02-regles-metier.md#rg-vei-03), [RG-VEI-06](../02-regles-metier.md#rg-vei-06), [RG-SOR-05](../02-regles-metier.md#rg-sor-05)). Dépend de : TODO-4.3, TODO-4.4.
 
-- [!] **TODO-4.10**: Alerte d'une sortie renseignée : paragraphe « Réseau mobile » de NautiLink avec les mots de Fil de Route, à la place de la phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05), en cinq langues ; lien vers la page de suivi avec la couche « Couverture ». Dépend de : TODO-1.6, TODO-4.4, NL-TODO-4.59.
+- [!] **TODO-4.10**: Alerte d'une sortie renseignée (NL-RG-NOT-11, NL-D-378) : paragraphe « Réseau mobile » avec les mots de Fil de Route, après la phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05), phrase de la notification, ligne de l'e-mail SOS, en cinq langues ; lien vers la page de suivi avec la couche « Couverture ». Dépend de : TODO-1.6, TODO-4.4, NL-TODO-4.59.
   - Critères d'acceptation : aucun mot marin dans le paragraphe ; conduite à tenir de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) inchangée ; alerte de retard de NautiLink inchangée ; essais Go de chaque niveau de couverture.
 
 ## 5. Application mobile
