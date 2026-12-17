@@ -12,7 +12,6 @@
   "@buildCommit": {"placeholders": {"commit": {"type": "String"}}},
   "footerSiteLink": "Sito di Fil de Route",
   "sosButton": "SOS - Mayday",
-  "panButton": "PAN - Incidente",
   "cancel": "Annulla",
   "close": "Chiudi",
   "ok": "OK",

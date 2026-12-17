@@ -100,7 +100,7 @@ void main() {
     });
   }
 
-  testWidgets('SOS et PAN à la taille des autres boutons (NL-D-325)', (
+  testWidgets('SOS à la taille des autres boutons (NL-D-325)', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -113,13 +113,12 @@ void main() {
           body: Column(
             children: [
               SosButton(onPressed: () {}),
-              PanButton(onPressed: () {}),
             ],
           ),
         ),
       ),
     );
-    for (final libelle in ['SOS - Mayday', 'PAN - Incident']) {
+    for (final libelle in ['SOS - Mayday']) {
       final style = DefaultTextStyle.of(
         tester.element(find.text(libelle)),
       ).style;

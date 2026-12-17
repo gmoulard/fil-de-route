@@ -1069,67 +1069,24 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
     );
   }
 
-  /// Fenêtre de « NOTE » (note) ou de « PAN - Incident » (incident ou avarie,
-  /// NL-D-225) ; pour un incident, texte et pièce jointe facultatifs,
-  /// photo ou note vocale, photo ou note vocale (NL-RG-JRN-11, NL-D-165).
+  /// Fenêtre de « NOTE » : texte obligatoire (NL-RG-JRN-11). Pas de
+  /// « PAN - Incident » à terre (RG-APP-07).
   Future<({bool incident, String texte, String piece})?> _saisieNote(
-    bool avecMedias, {
-    bool incident = false,
-  }) {
+    bool avecMedias,
+  ) {
     final l = AppLocalizations.of(context);
-    // NL-RG-JRN-11, NL-D-211 : texte d'un incident prérempli avec « Avarie sur
-    // <bateau> : », curseur à la fin ; le modèle seul compte comme vide.
-    final bateau = _depot(context).conduite.enCours?.bateauNom.trim() ?? '';
-    final modele = !incident || bateau.isEmpty
-        ? null
-        : l.incidentTemplate(bateau);
-    final c = modele == null ? TextEditingController() : prerempli(modele);
-    var piece = 'aucune';
+    final c = TextEditingController();
     return showDialog<({bool incident, String texte, String piece})>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, majDialogue) => AlertDialog(
-          title: Text(incident ? l.panButton : l.noteTitle),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextField(
-                  key: const Key('note-text'),
-                  controller: c,
-                  autofocus: true,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                    hintText: incident ? l.incidentHint : l.noteHint,
-                  ),
-                ),
-                if (incident && avecMedias) ...[
-                  const SizedBox(height: 12),
-                  Text(l.incidentAttachment),
-                  RadioGroup<String>(
-                    groupValue: piece,
-                    onChanged: (v) => majDialogue(() => piece = v ?? piece),
-                    child: Column(
-                      children: [
-                        for (final (v, t) in [
-                          ('aucune', l.attachmentNone),
-                          ('photo', l.attachmentPhoto),
-                          ('vocal', l.attachmentVoice),
-                        ])
-                          RadioListTile<String>(
-                            key: Key('incident-piece-$v'),
-                            value: v,
-                            dense: true,
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(t),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
+          title: Text(l.noteTitle),
+          content: TextField(
+            key: const Key('note-text'),
+            controller: c,
+            autofocus: true,
+            maxLines: 3,
+            decoration: InputDecoration(hintText: l.noteHint),
           ),
           actions: [
             TextButton(
@@ -1137,15 +1094,13 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
               child: Text(l.cancel),
             ),
             TextButton(
-              // NL-RG-JRN-11 : texte obligatoire pour une note, facultatif pour
-              // un incident ; sans texte, la fenêtre d'une note reste ouverte.
               onPressed: () {
-                final texte = sansModele(c.text, modele);
-                if (texte.isEmpty && !incident) return;
+                final texte = c.text.trim();
+                if (texte.isEmpty) return;
                 Navigator.pop(ctx, (
-                  incident: incident,
+                  incident: false,
                   texte: texte,
-                  piece: incident ? piece : 'aucune',
+                  piece: 'aucune',
                 ));
               },
               child: Text(l.validateSend),
@@ -1154,63 +1109,6 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
         ),
       ),
     );
-  }
-
-  /// Incident ou avarie (NL-RG-JRN-11, NL-D-165), avec sa pièce jointe éventuelle :
-  /// photo prise ou note vocale enregistrée comme par « Photo » et « Vocal ».
-  Future<EtatEnvoi?> _incident(
-    DepotReel depot,
-    ({bool incident, String texte, String piece}) s,
-  ) async {
-    final c = depot.conduite;
-    final medias = depot.medias;
-    final l = AppLocalizations.of(context);
-    if (s.piece == 'aucune' || medias == null) return c.incident(s.texte);
-    final id = depot.file.nouvelId();
-    if (s.piece == 'photo') {
-      final f = await medias.photo(id);
-      if (f == null) return null;
-      return c.incident(
-        s.texte,
-        id: id,
-        chemin: f.chemin,
-        typeMedia: 'image/jpeg',
-        taille: f.tailleOctets,
-      );
-    }
-    if (!await medias.commencerVocal(id)) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l.micRefused)));
-      }
-      return null;
-    }
-    if (!mounted) return null;
-    final r = await showDialog<(FichierMedia, int)>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => _EnregistrementVocal(medias: medias),
-    );
-    if (r == null) return null;
-    return c.incident(
-      s.texte,
-      id: id,
-      chemin: r.$1.chemin,
-      typeMedia: 'audio/mp4',
-      taille: r.$1.tailleOctets,
-      dureeSecondes: r.$2,
-    );
-  }
-
-  /// « PAN - Incident » : saisie de l'incident ou de l'avarie, envoi et
-  /// résultat (NL-RG-JRN-11, NL-RG-COM-03, NL-D-225).
-  void _pan(DepotReel depot) {
-    final l = AppLocalizations.of(context);
-    _envoyer(l.incidentSent, 'incident', () async {
-      final s = await _saisieNote(depot.medias != null, incident: true);
-      if (s == null) return null;
-      return _incident(depot, s);
-    });
   }
 
   List<Widget> _boutons(DepotReel depot, AppLocalizations l) {
@@ -1483,23 +1381,10 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                         const SizedBox(height: 8),
                         ..._boutons(depot, l),
                         const SizedBox(height: 24),
-                        // NL-RG-SOS-01, NL-RG-JRN-11, NL-D-225 : « PAN - Incident » à
-                        // côté de « SOS - Mayday », seulement en navigation.
-                        Row(
-                          children: [
-                            Expanded(
-                              child: PanButton(
-                                key: const Key('pan-incident'),
-                                onPressed: envoi ? null : () => _pan(depot),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: SosButton(
-                                onPressed: () => confirmSosReel(context),
-                              ),
-                            ),
-                          ],
+                        // RG-SOS-01 : « SOS » seul, en pleine largeur ; pas de
+                        // « PAN - Incident » à terre (RG-APP-07).
+                        SosButton(
+                          onPressed: () => confirmSosReel(context),
                         ),
                         const SizedBox(height: 12),
                         // NL-RG-NAV-39 : la fin reste au téléphone qui a démarré.
@@ -1662,7 +1547,6 @@ class _PoliceCommune extends StatelessWidget {
           for (final t in [
             l.sendPosition,
             l.speedCourseButton,
-            l.panButton,
             l.sosButton,
           ])
             (t, deux),

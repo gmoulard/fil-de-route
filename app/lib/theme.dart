@@ -784,20 +784,6 @@ class SosButton extends StatelessWidget {
   );
 }
 
-/// Bouton rouge « PAN - Incident » de l'écran de navigation, à côté de
-/// « SOS - Mayday » : saisie d'un incident ou d'une avarie (NL-RG-JRN-11, NL-D-225).
-class PanButton extends StatelessWidget {
-  const PanButton({super.key, required this.onPressed});
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) => _BoutonRouge(
-    onPressed: onPressed,
-    icon: Icons.report_problem_outlined,
-    label: AppLocalizations.of(context).panButton,
-  );
-}
-
 /// Bouton rouge (`#D94343`) des alertes ; le libellé se réduit pour tenir
 /// quand deux boutons sont côte à côte.
 class _BoutonRouge extends StatelessWidget {

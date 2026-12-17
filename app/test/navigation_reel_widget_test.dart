@@ -524,67 +524,6 @@ void main() {
     },
   );
 
-  testWidgets(
-    '« PAN - Incident » à côté de « SOS - Mayday » : texte et photo facultatifs, SMS (NL-TODO-5.11, NL-TODO-5.32, NL-RG-JRN-11, NL-D-165, NL-D-225)',
-    (tester) async {
-      await naviguer(tester);
-      // NL-D-225 : plus de choix « Incident - avarie » dans la fenêtre de NOTE.
-      await toucher(tester, 'Note');
-      expect(find.text('Incident - avarie'), findsNothing);
-      expect(find.byKey(const Key('incident-piece-photo')), findsNothing);
-      await toucher(tester, 'Annuler');
-      await toucher(tester, 'PAN - Incident');
-      // NL-RG-JRN-11, NL-D-211 : texte modèle, curseur à la fin ; laissé seul, il
-      // compte comme vide, et le texte est facultatif : l'incident part sans
-      // texte (NL-RG-JRN-11).
-      final note = tester.widget<TextField>(find.byKey(const Key('note-text')));
-      expect(note.controller!.text, 'Avarie sur Alizé : ');
-      expect(
-        note.controller!.selection.baseOffset,
-        'Avarie sur Alizé : '.length,
-      );
-      await toucher(tester, 'Valider l\'envoi');
-      expect(find.text('Incident - avarie envoyé'), findsOneWidget);
-      await toucher(tester, 'OK');
-      expect(evenements().single['texte'], isNull);
-      await toucher(tester, 'PAN - Incident');
-      await tester.enterText(
-        find.byKey(const Key('note-text')),
-        'Voie d\'eau au presse-étoupe',
-      );
-      await tester.pump();
-      await toucher(tester, 'Valider l\'envoi');
-      expect(find.text('Incident - avarie envoyé'), findsOneWidget);
-      await toucher(tester, 'OK');
-      // NL-RG-SMS-02 : SMS du type « Incidents - avaries », avec le lien de l'événement.
-      expect(sms.preremplis.last.$2, contains('incident - avarie'));
-      expect(
-        sms.preremplis.last.$2,
-        contains('Note : Voie d\'eau au presse-étoupe'),
-      );
-      expect(sms.preremplis.last.$2, contains('Détails : https://'));
-      expect(find.text('Voie d\'eau au presse-étoupe'), findsOneWidget);
-
-      // une seule pièce jointe : photo
-      await toucher(tester, 'PAN - Incident');
-      await tester.enterText(find.byKey(const Key('note-text')), 'Safran');
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('incident-piece-photo')));
-      await tester.pump();
-      await toucher(tester, 'Valider l\'envoi');
-      expect(find.text('Incident - avarie envoyé'), findsOneWidget);
-      await toucher(tester, 'OK');
-
-      final evts = evenements();
-      expect(evts.map((e) => e['type']), ['incident', 'incident', 'incident']);
-      expect(evts[0]['texte'], isNull);
-      expect(evts[1]['texte'], 'Voie d\'eau au presse-étoupe');
-      expect(evts[1]['fichier'], isNull);
-      expect((evts[2]['fichier'] as Map)['typeMedia'], 'image/jpeg');
-      expect(serveur.fichiers.length, 1);
-    },
-  );
-
   testWidgets('Vocal : micro refusé, message', (tester) async {
     await naviguer(tester);
     medias.micro = false;
@@ -703,7 +642,7 @@ void main() {
     await attendre(tester);
     expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
     await toucher(tester, "J'ai compris");
-    expect(find.text('PAN - Incident'), findsOneWidget);
+    expect(find.byKey(const Key('send-position')), findsOneWidget);
   });
 
   testWidgets(
@@ -1098,7 +1037,6 @@ void main() {
         'Note',
         'Photo',
         'Vocal',
-        'PAN - Incident',
         'SOS - Mayday',
         'Terminer la navigation',
       ]) {
