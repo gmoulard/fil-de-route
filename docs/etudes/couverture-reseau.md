@@ -45,6 +45,8 @@ Que faire : appeler Léa ; sans réponse, prévenir les secours au 112 en donnan
 
 ### 2.3 Application
 
+Tranché dans NautiLink le 2026-12-17 (NL-D-380, règles NL-RG-NAV-58 et NL-RG-NAV-59) : bouton « Couverture » désactivé par défaut, couverture gardée 30 km autour du départ, pointillé quand les points arrivent avec plus de 10 minutes de retard, pas d'avertissement au départ. Reste propre à Fil de Route ([Q-19](../06-questions-ouvertes.md#q-19)) : la carte de l'écran de départ, la ligne de la page de suivi, le rappel du 112.
+
 - **Départ** : sur l'écran de départ, une carte de la couverture autour de soi, pour voir avant de partir si la vallée est couverte.
 - **Sortie en cours** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04)) : couche « Couverture » sur la carte. Au départ, avec du réseau, les dalles de couverture de l'opérateur sont gardées sur le téléphone autour du départ. [RG-CAR-02](../02-regles-metier.md#rg-car-02) interdit les cartes hors ligne d'OpenStreetMap, pas ces dalles, qui viennent du serveur commun : sans réseau, le tracé s'affiche sur un fond uni avec la couverture par-dessus.
 - **Logbook** ([RG-LOG-01](../02-regles-metier.md#rg-log-01)) : tronçons dont les points sont arrivés en retard, en pointillé (« Points arrivés en retard (pas de réseau ?) »).
