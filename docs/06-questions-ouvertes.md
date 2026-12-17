@@ -73,9 +73,3 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : bloquant (pour [TODO-5.16](todo/TODO.md)).
 - Question : Comment faire sonner « Tout va bien ? » ([RG-VEI-02](02-regles-metier.md#rg-vei-02)) quand le téléphone est en silencieux ? Sur Android, Google Play retire la permission plein écran aux applications autres que réveil et appels ; sur iPhone, AlarmKit n'existe qu'à partir d'iOS 26 et Critical Alerts dépend d'Apple. Voir [l'étude](etudes/veille-telephone.md).
 - Proposition : AlarmKit sur iPhone récent, canal d'alarme et permission plein écran demandée sur Android ; prévenir le voyageur au départ quand son téléphone ne peut pas sonner ; demander Critical Alerts à Apple.
-
-## <a id="q-19"></a>Q-19 — Bornes du délai « Pas de réseau »
-
-- Priorité : avant l'écran de départ (TODO-5.4).
-- Question : Délai le plus court et le plus long du menu de [RG-SOR-02](02-regles-metier.md#rg-sor-02) ([D-38](07-decisions.md#d-38)).
-- Proposition (non validée) : de 15 minutes à 4 heures.
