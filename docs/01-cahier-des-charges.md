@@ -10,7 +10,7 @@ Quatre principes guident tous les écrans :
 
 - **Rassurer sans pister** : des points précis et des « Tout va bien », pour des amis choisis, dont l'accès se retire à tout moment.
 - **Partager par envie** : une photo, une note ou un message vocal part quand le voyageur le décide.
-- **Rien d'automatique** : l'application ne prévient jamais un proche à la place du voyageur.
+- **Veiller** : si le voyageur ne répond plus, ses amis sont prévenus. Sinon, l'application n'envoie rien à sa place.
 - **Garder** : le logbook note chaque étape, le book réunit toutes les aventures.
 
 ## 2. Périmètre de la première version
@@ -20,7 +20,7 @@ Quatre principes guident tous les écrans :
 | Partir | Type de sortie, nom, amis alertés | RG-TYP, RG-SOR |
 | Rassurer | Point toutes les 5 minutes, « Tout va bien », signe de vie, rappel d'arrêt | RG-SOR |
 | Partager un moment | Note, photo, message vocal | RG-SOR-07 |
-| Être secouru | SOS vers tous les amis, 112 et 114 | RG-SOS |
+| Être secouru | SOS vers tous les amis, 112 et 114 ; veille quand le voyageur ne peut plus le presser | RG-SOS, RG-VEI |
 | Vitesse et cap | Écran de NautiLink, en km/h, avec la boussole à l'arrêt | RG-VIT |
 | Raconter | Logbook, book, carte générale, statistiques | RG-LOG, RG-BOK |
 | Partager | Amis, invitations, lien de l'aventure, page de suivi | RG-PAR, RG-WEB |
@@ -58,7 +58,7 @@ Maquettes : dossier [`maquettes/`](maquettes/README.md).
 | Book | `Book` | RG-BOK |
 | Mes amis | `Amis` | RG-PAR |
 | Paramètres | `Parametres` | [RG-PRM-01](02-regles-metier.md#rg-prm-01) |
-| SOS et « Que faire maintenant » | à dessiner | RG-SOS |
+| SOS, « Que faire maintenant », « Tout va bien ? » | à dessiner | RG-SOS, RG-VEI |
 | Partir à plusieurs | à dessiner | RG-GRP |
 
 ## 5. Risques
@@ -66,7 +66,7 @@ Maquettes : dossier [`maquettes/`](maquettes/README.md).
 - **Production de NautiLink** : le serveur commun sert déjà une application publiée. Chaque ajout passe par une branche, par tous les essais du serveur, et n'est mis en service qu'avec l'accord de l'utilisateur ([D-25](07-decisions.md#d-25)).
 - **App Store** : Apple peut refuser une application trop proche d'une autre. Les écrans et les fonctions doivent être vraiment différents de ceux de NautiLink.
 - **SMS automatiques sur Android** : [Q-09](06-questions-ouvertes.md#q-09).
-- **Zones sans réseau** : les points arrivent en retard. Les amis doivent lire « Pas de réseau depuis… », pas croire à un accident ([RG-SOR-06](02-regles-metier.md#rg-sor-06)).
+- **Zones sans réseau** : les points arrivent en retard. Après 1 heure, les amis sont prévenus même si tout va bien ([RG-VEI-04](02-regles-metier.md#rg-vei-04)) : le message doit dire que c'est fréquent, pour que l'alerte reste crédible ([RG-SOR-06](02-regles-metier.md#rg-sor-06)).
 - **Vie privée** : les amis actuels de NautiLink verront les sorties à terre dès la première ([D-23](07-decisions.md#d-23)). L'application le dit avant la première sortie d'un compte qui a déjà des amis (à écrire avec TODO-5.4).
 
 ## 6. Évolutions futures

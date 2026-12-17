@@ -24,6 +24,7 @@ Le serveur est commun à Fil de Route et à NautiLink ([RG-APP-01](02-regles-met
 | **Lien de l'aventure** | Adresse secrète qui ouvre une aventure sans compte, en lecture seule ([RG-PAR-04](02-regles-metier.md#rg-par-04)). À ne pas confondre avec un lien d'invitation. | `lienPublic` |
 | **Page de suivi** | Page Web de l'aventure, ouverte par les amis et par le lien ([RG-WEB-01](02-regles-metier.md#rg-web-01)). | `/public/<jeton>` |
 | **Rappel d'arrêt** | Notification au voyageur, et à lui seul, quand il semble avoir oublié d'arrêter ([RG-SOR-09](02-regles-metier.md#rg-sor-09)). | aucun |
+| **Veille** | Surveillance activée d'office pendant une sortie : question « Tout va bien ? » quand le téléphone ne bouge plus, et alerte aux amis sans réponse ou sans position ([RG-VEI-01](02-regles-metier.md#rg-vei-01)). À ne pas confondre avec le *rappel d'arrêt*, qui ne prévient que le voyageur. | alerte de retard, pour l'absence de position |
 | **SOS** | Alerte que le voyageur envoie lui-même à tous ses amis ([RG-SOS-01](02-regles-metier.md#rg-sos-01)). | `alerte-sos` |
 | **Offre gratuite**, **Abonnement** | Les mêmes que dans NautiLink ; un seul abonnement vaut pour les deux applications ([RG-ECO-01](02-regles-metier.md#rg-eco-01)). | `abonnement` |
 | **Serveur commun** | Serveur de NautiLink (dossier `server/` de son dépôt), utilisé par les deux applications. | |

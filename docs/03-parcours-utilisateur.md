@@ -39,6 +39,7 @@ Les règles citées font foi. Un parcours ne crée aucune règle.
 1. « SOS », puis la confirmation ([RG-SOS-02](02-regles-metier.md#rg-sos-02)).
 2. Tous les amis sont prévenus par tous les moyens connus.
 3. « Que faire maintenant » rappelle d'appeler le 112 ([RG-SOS-04](02-regles-metier.md#rg-sos-04)).
+4. Si le voyageur ne peut plus presser le SOS, le téléphone demande « Tout va bien ? ». Sans réponse, ou sans position pendant 1 heure, tous ses amis sont prévenus ([RG-VEI-01](02-regles-metier.md#rg-vei-01)).
 
 ## 7. Partir à plusieurs
 

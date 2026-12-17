@@ -11,6 +11,7 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 - <a id="rg-app-03"></a>**RG-APP-03** — La liste d'amis est commune. Un ami qui suit toutes les aventures d'une personne suit ses navigations en mer et ses sorties à terre, sans réglage à part ([D-23](07-decisions.md#d-23)). Un accès donné pour une seule navigation ou une seule sortie ne vaut que pour elle (NL-RG-PAR-02).
 - <a id="rg-app-04"></a>**RG-APP-04** — Chaque sortie porte l'application qui l'a créée. Le nom, les textes, les liens, les e-mails, les SMS et les notifications d'une sortie sont ceux de Fil de Route ; ceux d'une navigation restent ceux de NautiLink ([D-21](07-decisions.md#d-21)).
 - <a id="rg-app-05"></a>**RG-APP-05** — Rien ne change pour NautiLink : une version de NautiLink déjà installée garde exactement le même comportement. Toute évolution de l'API est un ajout ([D-21](07-decisions.md#d-21)).
+- <a id="rg-app-08"></a>**RG-APP-08** — Chaque application n'affiche que ce qu'elle a créé : Fil de Route les sorties à terre, NautiLink les navigations en mer. Un ami reçoit toujours le message avec le lien, qui ouvre la page de suivi dans son navigateur Internet, sans installer l'autre application ([D-26](07-decisions.md#d-26)).
 - <a id="rg-app-06"></a>**RG-APP-06** — Règles de NautiLink qui valent aussi pour Fil de Route, avec les mots du [glossaire](00-glossaire.md) :
 
 | Sujet | Règles communes |
@@ -22,11 +23,11 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 | Amis, invitations, accès, lien | NL-RG-CTC-01 à NL-RG-CTC-06, NL-RG-PAR-01 à NL-RG-PAR-15 |
 | SOS : destinataires, position transmise, historique | NL-RG-SOS-03 à NL-RG-SOS-06, NL-RG-SOS-09 à NL-RG-SOS-16, NL-RG-SOS-18 à NL-RG-SOS-21 |
 | Offre gratuite et abonnement | NL-RG-ECO-06 à NL-RG-ECO-09, NL-RG-ECO-11, NL-RG-ECO-13 à NL-RG-ECO-15 |
-| E-mails et notifications | NL-RG-NOT-01 à NL-RG-NOT-06, NL-RG-NOT-08, NL-RG-NOT-10 |
+| E-mails, notifications, alerte sans position | NL-RG-NOT-01 à NL-RG-NOT-06, NL-RG-NOT-08 à NL-RG-NOT-10 |
 | Conservation des données | NL-RG-DON-01 à NL-RG-DON-03 |
 | iPhone, Android | NL-RG-IOS-01 à NL-RG-IOS-10, NL-RG-AND-01 à NL-RG-AND-09 |
 
-- <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Fil de Route : la météo relevée par le serveur, les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination, le forum et l'alerte de retard (NL-RG-NOT-09) ([D-20](07-decisions.md#d-20)).
+- <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Fil de Route : la météo relevée par le serveur, les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination et le forum ([D-20](07-decisions.md#d-20)).
 
 ## 2. Types de sortie
 
@@ -41,10 +42,10 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 ## 3. Sorties
 
 - <a id="rg-sor-01"></a>**RG-SOR-01** — Une sortie commence quand le voyageur touche « Partir ». Rien ne démarre tout seul ([D-03](07-decisions.md#d-03)).
-- <a id="rg-sor-02"></a>**RG-SOR-02** — L'écran de départ demande le type de sortie, le nom de l'aventure et les amis alertés, et propose « Ajouter un ami » et « Partir à plusieurs ». Le nom est facultatif ; celui d'une aventure sans nom : [Q-14](06-questions-ouvertes.md#q-14) ([D-15](07-decisions.md#d-15)).
+- <a id="rg-sor-02"></a>**RG-SOR-02** — L'écran de départ demande le type de sortie, le nom de l'aventure et les amis alertés, et propose « Ajouter un ami » et « Partir à plusieurs ». Le nom est facultatif : sans nom, l'aventure s'appelle d'après son type et sa date, « Balade du 17 décembre », modifiable ensuite ([D-15](07-decisions.md#d-15), [D-28](07-decisions.md#d-28)).
 - <a id="rg-sor-03"></a>**RG-SOR-03** — Pendant la sortie, un point précis part toutes les 5 minutes, quel que soit le type (NL-RG-NAV-05). Aucune zone floue ne l'arrondit ([D-08](07-decisions.md#d-08)).
 - <a id="rg-sor-04"></a>**RG-SOR-04** — L'écran de la sortie en cours montre l'heure du dernier point envoyé, la durée et la distance, puis « Tout va bien », les moments (« Note », « Photo », « Voix »), « Vitesse et cap », « Logbook », « Envoyer le lien », « Réglages », « SOS » et « Je suis rentré » ([D-15](07-decisions.md#d-15)).
-- <a id="rg-sor-05"></a>**RG-SOR-05** — « Tout va bien » s'envoie en un geste, sans confirmation, avec l'heure et le point. Il s'inscrit dans le logbook. Il part par SMS si le voyageur a activé ce message ([RG-PRM-01](#rg-prm-01)). Notification aux amis : [Q-15](06-questions-ouvertes.md#q-15) ([D-04](07-decisions.md#d-04)).
+- <a id="rg-sor-05"></a>**RG-SOR-05** — « Tout va bien » s'envoie en un geste, sans confirmation, avec l'heure et le point. Il s'inscrit dans le logbook. Il part par SMS si le voyageur a activé ce message ([RG-PRM-01](#rg-prm-01)). Chaque ami qui suit l'aventure reçoit une notification, qu'il peut couper dans ses « Paramètres » ([D-04](07-decisions.md#d-04), [D-29](07-decisions.md#d-29)).
 - <a id="rg-sor-06"></a>**RG-SOR-06** — Les amis lisent deux phrases, chacune avec son heure : d'abord le dernier « Tout va bien » de la sortie, s'il y en a eu un, puis le signe de vie du téléphone. Un SOS passe avant tout ([D-04](07-decisions.md#d-04)).
 
 | Situation | Phrase |
@@ -57,12 +58,21 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 
 - <a id="rg-sor-07"></a>**RG-SOR-07** — Un moment (note, photo, message vocal) part seulement quand le voyageur le partage, à son point précis. Une photo ou un message vocal suit les limites de NL-RG-JRN-04 et NL-RG-JRN-08 ([D-02](07-decisions.md#d-02)).
 - <a id="rg-sor-08"></a>**RG-SOR-08** — « Je suis rentré » termine la sortie après une confirmation, envoie l'arrivée aux amis alertés et ouvre la page de l'aventure dans le book. Sans réseau, l'arrivée est gardée avec son heure réelle et envoyée au retour du réseau (NL-RG-NAV-14) ([D-15](07-decisions.md#d-15)).
-- <a id="rg-sor-09"></a>**RG-SOR-09** — Rappel d'arrêt : quand le voyageur semble avoir oublié d'arrêter, l'application lui envoie une notification, à lui seul. Elle n'arrête jamais la sortie elle-même et ne prévient personne d'autre. Le rappel se désactive dans « Paramètres ». Conditions de déclenchement : [Q-05](06-questions-ouvertes.md#q-05) ([D-03](07-decisions.md#d-03)).
+- <a id="rg-sor-09"></a>**RG-SOR-09** — Rappel d'arrêt : l'application propose d'arrêter quand le téléphone ne s'est pas éloigné de plus de 20 mètres pendant 2 heures, ou quand il est revenu à moins de 200 mètres du départ depuis 20 minutes. La notification va au voyageur seul, et revient toutes les 2 heures. L'application n'arrête jamais la sortie elle-même. Le rappel se désactive dans « Paramètres » ([D-03](07-decisions.md#d-03), [D-27](07-decisions.md#d-27)).
 - <a id="rg-sor-10"></a>**RG-SOR-10** — À l'arrêt, après un oubli, l'application propose l'heure réelle de retour. Le voyageur la confirme ou la corrige ; la durée et le tracé s'arrêtent à cette heure, et le logbook dit « Corrigée : arrêt oublié jusqu'à <heure> » ([D-03](07-decisions.md#d-03)).
 - <a id="rg-sor-11"></a>**RG-SOR-11** — « Réglages » change, pour cette sortie seulement, le nom de l'aventure, les amis alertés et le lien ([D-14](07-decisions.md#d-14)).
 - <a id="rg-sor-12"></a>**RG-SOR-12** — Un téléphone a au plus une sortie en cours dans Fil de Route. Une navigation NautiLink peut être en cours en même temps ([D-21](07-decisions.md#d-21)).
 - <a id="rg-sor-13"></a>**RG-SOR-13** — Après une fermeture forcée ou un redémarrage du téléphone, la sortie reste en cours et les points reprennent à la réouverture de l'application (NL-RG-NAV-12).
-- <a id="rg-sor-14"></a>**RG-SOR-14** — L'application ne prévient jamais un proche à la place du voyageur : ni alerte de retard, ni alerte d'immobilité. Seuls partent d'eux-mêmes le départ, l'arrivée et les points ([D-03](07-decisions.md#d-03)).
+- <a id="rg-sor-14"></a>**RG-SOR-14** — ~~L'application ne prévient jamais un proche à la place du voyageur : ni alerte de retard, ni alerte d'immobilité.~~ Remplacée par la veille, [RG-VEI-01](#rg-vei-01) à [RG-VEI-06](#rg-vei-06) ([D-30](07-decisions.md#d-30)).
+
+### 3.1 Veille
+
+- <a id="rg-vei-01"></a>**RG-VEI-01** — Pendant une sortie, l'application veille sur le voyageur : s'il ne peut plus presser le SOS, tous ses amis sont prévenus. La veille est activée d'office à chaque sortie et se coupe dans « Paramètres » ([D-30](07-decisions.md#d-30)).
+- <a id="rg-vei-02"></a>**RG-VEI-02** — Quand le téléphone ne bouge plus, il sonne et demande au voyageur « Tout va bien ? ». Répondre suffit : personne n'est prévenu. Délais, boutons et retour à la maison : [Q-16](06-questions-ouvertes.md#q-16) ([D-30](07-decisions.md#d-30)).
+- <a id="rg-vei-03"></a>**RG-VEI-03** — Sans réponse, tous les amis sont prévenus par tous les moyens connus, cochés au départ ou non, comme pour un SOS (NL-RG-SOS-05, NL-RG-SOS-06) ([D-30](07-decisions.md#d-30)).
+- <a id="rg-vei-04"></a>**RG-VEI-04** — Quand le serveur ne reçoit aucun point pendant 1 heure, il prévient tous les amis, une seule fois jusqu'au point suivant, comme dans NautiLink (NL-RG-NOT-09). Cela couvre un téléphone éteint, cassé ou sans réseau ([D-30](07-decisions.md#d-30)).
+- <a id="rg-vei-05"></a>**RG-VEI-05** — Ces messages ne s'appellent pas « SOS ». Ils disent ce que l'on sait : « <voyageur> ne répond pas depuis <heure> » ou « Aucune position de <voyageur> depuis <heure> », avec le dernier point connu, puis la conduite à tenir de [RG-SOS-03](#rg-sos-03). Le second ajoute que c'est fréquent dans une zone sans réseau ([D-30](07-decisions.md#d-30)).
+- <a id="rg-vei-06"></a>**RG-VEI-06** — Dès que le voyageur répond, qu'un point arrive ou que la sortie se termine, ceux qui ont été prévenus, et eux seuls, reçoivent la fin de l'alerte (NL-RG-NOT-09) ([D-30](07-decisions.md#d-30)).
 
 ## 4. Vitesse et cap
 
@@ -120,7 +130,7 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 - <a id="rg-sos-02"></a>**RG-SOS-02** — L'appui ouvre une confirmation, avec un champ facultatif « Que se passe-t-il ? ». L'alerte part à la confirmation, à tous les amis et par tous les moyens connus (NL-RG-SOS-05, NL-RG-SOS-06) ([D-18](07-decisions.md#d-18)).
 - <a id="rg-sos-03"></a>**RG-SOS-03** — Le message donne le nom et le téléphone du voyageur, le type de sortie, ce qui se passe, la position avec son heure et un lien vers une carte. Puis la conduite à tenir : appeler le voyageur, et sans réponse prévenir les secours au 112, en donnant cette position. Aucune mention de la VHF, du CROSS ni du Mayday ([D-18](07-decisions.md#d-18)).
 - <a id="rg-sos-04"></a>**RG-SOS-04** — Après l'envoi, l'écran « Que faire maintenant » rappelle au voyageur que son SOS ne remplace pas les secours, et propose d'appeler le 112, ou en France d'écrire au 114 par SMS pour qui ne peut pas téléphoner. Texte à valider : [Q-11](06-questions-ouvertes.md#q-11) ([D-18](07-decisions.md#d-18)).
-- <a id="rg-sos-05"></a>**RG-SOS-05** — Le SOS part seulement si le voyageur le décide. Personne inconsciente ou téléphone cassé : [Q-02](06-questions-ouvertes.md#q-02) ([D-03](07-decisions.md#d-03)).
+- <a id="rg-sos-05"></a>**RG-SOS-05** — Un message « SOS » part seulement quand le voyageur le confirme. S'il ne peut plus le faire, la veille prévient ses amis ([RG-VEI-01](#rg-vei-01)) ([D-03](07-decisions.md#d-03), [D-30](07-decisions.md#d-30)).
 
 ## 10. Paramètres
 
@@ -129,11 +139,11 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 | Rubrique | Réglages | Par défaut |
 |----------|----------|------------|
 | Mon compte | Nom, téléphone, offre et abonnement | Version gratuite |
-| Mes sorties | Mes amis ; un lien pour chaque nouvelle aventure ; rappel d'arrêt | Lien et rappel activés |
+| Mes sorties | Mes amis ; un lien pour chaque nouvelle aventure ; rappel d'arrêt ; prévenir mes amis si je ne réponds plus | Lien, rappel et veille activés |
 | Mes types de sortie | Retirer un type ajouté | Les quatre types toujours proposés |
 | Vitesse et cap | Unité de vitesse (sur le téléphone) | km/h |
 | SMS à mes amis | Interrupteur général ; départ, arrivée, « Tout va bien », notes, photos, messages vocaux | Départ et arrivée activés, le reste désactivé |
-| Quand je suis un ami | Notifications de départ, d'arrivée et de photo ; e-mail ; SMS | Tout activé |
+| Quand je suis un ami | Notifications de départ, d'arrivée, de photo et de « Tout va bien » ; e-mail ; SMS | Tout activé |
 | Langue | Français, anglais, espagnol, italien, allemand | Celle du téléphone, sinon l'anglais |
 | Compte | « Me déconnecter », « Supprimer mon compte » | Aucun |
 

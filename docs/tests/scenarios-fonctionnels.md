@@ -9,7 +9,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-SOS-01** ([RG-SOS-01](../02-regles-metier.md#rg-sos-01)) — Étant donné un compte sans abonnement, quand le voyageur ouvre l'écran de départ puis une sortie en cours, alors le bouton rouge « SOS » est présent et actif sur les deux.
 - **TS-SOS-02** ([RG-SOS-02](../02-regles-metier.md#rg-sos-02)) — Étant donné une sortie en cours et trois amis, dont un décoché au départ, quand le voyageur confirme un SOS, alors les trois amis sont prévenus ; sans confirmation, rien ne part.
 - **TS-SOS-03** ([RG-SOS-03](../02-regles-metier.md#rg-sos-03)) — Étant donné une sortie à vélo, quand un SOS part, alors le message donne le nom, le téléphone, « vélo », la position avec son heure et le 112 ; il ne contient ni « VHF », ni « CROSS », ni « Mayday », ni « bateau ».
-- **TS-SOS-04** ([RG-SOS-05](../02-regles-metier.md#rg-sos-05)) — Étant donné une sortie en cours et un téléphone éteint depuis 3 heures, quand personne ne touche au bouton SOS, alors aucun ami ne reçoit d'alerte.
+- **TS-SOS-04** ([RG-SOS-05](../02-regles-metier.md#rg-sos-05)) — Étant donné une sortie en cours, quand personne ne confirme le SOS, alors aucun message intitulé « SOS » ne part, même si la veille prévient les amis.
 
 ## 2. Deux applications, un serveur
 
@@ -17,6 +17,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-APP-02** ([RG-APP-03](../02-regles-metier.md#rg-app-03)) — Étant donné un ami qui suit toutes les navigations d'une personne dans NautiLink, quand cette personne part à vélo avec Fil de Route, alors cet ami peut suivre la sortie sans nouvelle invitation.
 - **TS-APP-03** ([RG-APP-03](../02-regles-metier.md#rg-app-03)) — Étant donné un ami qui n'a accès qu'à une seule navigation, quand la personne part à vélo, alors cet ami ne voit pas la sortie.
 - **TS-APP-04** ([RG-APP-04](../02-regles-metier.md#rg-app-04)) — Étant donné une sortie Fil de Route, quand les e-mails, SMS et notifications partent, alors aucun ne contient « NautiLink », « navigation » ou « bateau ».
+- **TS-APP-07** ([RG-APP-08](../02-regles-metier.md#rg-app-08)) — Étant donné un compte avec une navigation en mer et une sortie à vélo, quand il ouvre le book de Fil de Route puis le log de nav de NautiLink, alors le premier ne montre que la sortie et le second que la navigation.
 - **TS-APP-05** ([RG-APP-05](../02-regles-metier.md#rg-app-05)) — Étant donné une version de NautiLink installée avant Fil de Route, quand elle démarre, suit et termine une navigation, alors tout se passe comme avant, alerte de retard comprise.
 - **TS-APP-06** ([RG-APP-07](../02-regles-metier.md#rg-app-07)) — Étant donné l'application dans chacune des cinq langues, quand on ouvre tous les écrans, alors aucun ne parle de météo marine, de bateau, d'équipage ni de VHF.
 
@@ -35,8 +36,17 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-SOR-03** ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)) — Étant donné un « Tout va bien » puis des points qui avancent, quand un ami ouvre la page, alors il lit « Tout va bien » avec l'heure de son envoi, puis « En mouvement » avec l'heure du dernier point.
 - **TS-SOR-04** ([RG-SOR-08](../02-regles-metier.md#rg-sor-08)) — Étant donné un téléphone sans réseau, quand le voyageur touche « Je suis rentré » et confirme, alors la sortie se termine sur le téléphone et l'arrivée part au retour du réseau avec son heure réelle.
 - **TS-SOR-05** ([RG-SOR-10](../02-regles-metier.md#rg-sor-10)) — Étant donné une arrivée à 16:20 et un arrêt oublié jusqu'à 18:05, quand le voyageur arrête et confirme l'heure proposée, alors la durée s'arrête à 16:20 et le logbook dit « Corrigée : arrêt oublié jusqu'à 18:05 ».
-- **TS-SOR-06** ([RG-SOR-14](../02-regles-metier.md#rg-sor-14)) — Étant donné une sortie en cours, quand aucun point n'arrive pendant 3 heures, alors aucun ami n'est prévenu ; la page de suivi dit « Pas de réseau » avec le dernier point connu.
+- **TS-SOR-06** ([RG-SOR-09](../02-regles-metier.md#rg-sor-09)) — Étant donné une sortie en cours et un téléphone immobile depuis 2 heures, quand le rappel d'arrêt part, alors seul le voyageur le reçoit et la sortie reste en cours.
+- **TS-SOR-08** ([RG-SOR-02](../02-regles-metier.md#rg-sor-02)) — Étant donné un départ en balade sans nom le 17 décembre, quand la sortie commence, alors elle s'appelle « Balade du 17 décembre », et son nom peut être changé.
 - **TS-SOR-07** ([RG-SOR-12](../02-regles-metier.md#rg-sor-12)) — Étant donné une navigation NautiLink en cours sur le téléphone, quand le voyageur part avec Fil de Route, alors les deux sont en cours et gardent chacune leurs points.
+
+### 4.1 Veille
+
+- **TS-VEI-01** ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)) — Étant donné un voyageur arrêté pour déjeuner, quand le téléphone demande « Tout va bien ? » et qu'il répond, alors aucun ami n'est prévenu.
+- **TS-VEI-02** ([RG-VEI-03](../02-regles-metier.md#rg-vei-03), [RG-VEI-05](../02-regles-metier.md#rg-vei-05)) — Étant donné un ami décoché au départ, quand le voyageur ne répond pas, alors cet ami est prévenu comme les autres ; le message dit « ne répond pas », donne le dernier point et le 112, et ne s'appelle pas « SOS ».
+- **TS-VEI-03** ([RG-VEI-04](../02-regles-metier.md#rg-vei-04)) — Étant donné un téléphone éteint pendant une sortie, quand 1 heure passe, alors tous les amis sont prévenus une seule fois, et pas de nouveau 1 heure plus tard.
+- **TS-VEI-04** ([RG-VEI-06](../02-regles-metier.md#rg-vei-06)) — Étant donné des amis prévenus après 1 heure sans réseau, quand un point arrive, alors ces amis, et eux seuls, reçoivent la fin de l'alerte avec cette position.
+- **TS-VEI-05** ([RG-VEI-01](../02-regles-metier.md#rg-vei-01)) — Étant donné la veille coupée dans « Paramètres », quand le téléphone reste immobile puis s'éteint, alors aucun ami n'est prévenu ; le bouton SOS marche toujours.
 
 ## 5. Vitesse et cap
 

@@ -11,11 +11,11 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | Lot | Titre | Actions | Dépend de | État |
 |-----|-------|---------|-----------|------|
 | LOT-1 | Dépôt, spécification et feuille de route | TODO-0.1, TODO-0.2, TODO-0.3, TODO-2.1 | aucun | [x] |
-| LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [ ] |
+| LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [~] |
 | LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3 | LOT-1 | [~] |
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [ ] |
 | LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7 | LOT-2, LOT-3, LOT-4 | [ ] |
-| LOT-6 | SOS à terre | TODO-3.2, TODO-5.8 | LOT-2, LOT-4 | [ ] |
+| LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [ ] |
 | LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [ ] |
 | LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [ ] |
 | LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [ ] |
@@ -31,9 +31,10 @@ Tout est réalisé : voir [Actions réalisées](Todo-done.md).
 
 Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règle écrite dans les règles métier, question retirée des questions ouvertes.
 
-- [ ] **TODO-1.1**: Ce que montre chaque application ([Q-04](../06-questions-ouvertes.md#q-04)). Dépend de : aucune. Bloque TODO-4.1.
-- [ ] **TODO-1.2**: Détails de la sortie : rappel d'arrêt ([Q-05](../06-questions-ouvertes.md#q-05)), « En pause » ([Q-06](../06-questions-ouvertes.md#q-06)), aventure sans nom ([Q-14](../06-questions-ouvertes.md#q-14)), notification « Tout va bien » ([Q-15](../06-questions-ouvertes.md#q-15)). Dépend de : aucune. Bloque TODO-5.4 à TODO-5.7.
-- [ ] **TODO-1.3**: Sécurité : SOS impossible à presser ([Q-02](../06-questions-ouvertes.md#q-02)), texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)). Dépend de : aucune. Bloque TODO-5.8.
+- [~] **TODO-1.2**: Détails de la sortie. Dépend de : aucune. Bloque TODO-4.3.
+  - Tranché le 2026-12-17 : rappel d'arrêt ([D-27](../07-decisions.md#d-27)), aventure sans nom ([D-28](../07-decisions.md#d-28)), notification « Tout va bien » ([D-29](../07-decisions.md#d-29)). Reste : « En pause » ([Q-06](../06-questions-ouvertes.md#q-06)).
+- [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
+  - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)). Reste : délais de « Tout va bien ? » ([Q-16](../06-questions-ouvertes.md#q-16)), texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)).
 - [ ] **TODO-1.4**: Identifiant de l'application, domaine et adresse de la page de suivi ([Q-10](../06-questions-ouvertes.md#q-10)). Dépend de : aucune. Bloque TODO-5.1 pour l'identifiant.
 - [ ] **TODO-1.5**: Aventure à plusieurs ([Q-08](../06-questions-ouvertes.md#q-08)). Dépend de : aucune. Bloque LOT-10.
 
@@ -46,12 +47,15 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 - [ ] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
   - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.
 
+- [ ] **TODO-2.5**: Veille : faire sonner un téléphone en silencieux ou en veille, sur Android et sur iPhone (où Apple réserve ce droit à certaines applications), et détecter l'immobilité sans vider la batterie ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)). Dépend de : aucune.
+  - Critères d'acceptation : règles d'Apple et de Google lues et citées ; ce qui sonne vraiment, et dans quel cas rien ne sonne, écrit dans une étude.
+
 ## 3. Préparation et maquettes
 
 - [~] **TODO-3.1**: Vérification automatique de l'application : workflow « AppVerification », analyse et essais à chaque envoi qui touche `app/`. Dépend de : TODO-5.1.
   - Critères d'acceptation : le workflow passe sur `main` et échoue quand un essai échoue.
   - Fait (2026-12-17) : `.github/workflows/AppVerification.yml`.
-- [ ] **TODO-3.2**: Maquettes de la confirmation du SOS et de « Que faire maintenant ». Dépend de : TODO-1.3.
+- [ ] **TODO-3.2**: Maquettes de la confirmation du SOS, de « Que faire maintenant », de la question « Tout va bien ? » et du réglage de la veille dans « Paramètres ». Dépend de : TODO-1.3.
   - Critères d'acceptation : écrans ajoutés au dossier `maquettes/`, regardés par l'utilisateur.
 - [ ] **TODO-3.3**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.
 - [ ] **TODO-3.4**: Logo et icône de l'application, images des stores. Dépend de : TODO-2.2.
@@ -64,20 +68,21 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ; essais existants du serveur verts sans être modifiés ; un essai qui vérifie que NautiLink n'a pas changé ; `openapi.yaml` à jour ; mise en service seulement avec l'accord de l'utilisateur ([D-25](../07-decisions.md#d-25)). Constats : [étude](../etudes/api-commune.md).
 
-- [ ] **TODO-4.1**: Champ `application` sur la navigation, le bateau et l'appareil, et filtre sur les listes (ajout A1, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-APP-05](../02-regles-metier.md#rg-app-05)). Dépend de : TODO-1.1 pour le contenu des listes.
+- [ ] **TODO-4.1**: Champ `application` sur la navigation, le bateau et l'appareil, et filtre sur les listes (ajout A1, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-APP-05](../02-regles-metier.md#rg-app-05)). Dépend de : aucune. Contenu des listes : [RG-APP-08](../02-regles-metier.md#rg-app-08).
   - Critères d'acceptation : sans le champ, réponses identiques à celles d'avant ; une sortie créée par Fil de Route n'apparaît pas dans une application NautiLink déjà installée.
 - [ ] **TODO-4.2**: Types de sortie (ajout A2, [RG-TYP-01](../02-regles-metier.md#rg-typ-01) à [RG-TYP-06](../02-regles-metier.md#rg-typ-06)) : création, ordre du dernier utilisé, retrait sans perte des sorties. Dépend de : TODO-4.1.
   - Critères d'acceptation : « moto » ajouté sur un téléphone apparaît en premier sur un autre ; « Moto » et « moto » ne font qu'un type ; un type retiré garde ses sorties.
 - [ ] **TODO-4.3**: Événement « Tout va bien » (ajout A3, [RG-SOR-05](../02-regles-metier.md#rg-sor-05)) et phrase du signe de vie (RG-SOR-06). Dépend de : TODO-4.1, TODO-1.2.
   - Critères d'acceptation : chaque situation du tableau de [RG-SOR-06](../02-regles-metier.md#rg-sor-06) donne sa phrase, avec la bonne heure.
-- [ ] **TODO-4.4**: Pour une sortie : pas d'alerte de retard, pas de météo en mer, SOS à terre (ajouts A4 à A6, [RG-SOR-14](../02-regles-metier.md#rg-sor-14), [RG-SOS-03](../02-regles-metier.md#rg-sos-03)). Dépend de : TODO-4.1, TODO-1.3 pour le texte du SOS.
-  - Critères d'acceptation : une heure sans point ne prévient personne pour une sortie, et prévient toujours pour une navigation ; aucun mot marin dans le SOS d'une sortie.
+- [ ] **TODO-4.4**: Pour une sortie : alerte après 1 heure sans position et SOS avec un texte à terre, pas de météo en mer (ajouts A4 à A6, [RG-VEI-04](../02-regles-metier.md#rg-vei-04), [RG-VEI-05](../02-regles-metier.md#rg-vei-05), [RG-SOS-03](../02-regles-metier.md#rg-sos-03)). Dépend de : TODO-4.1, TODO-1.3 pour le texte.
+  - Critères d'acceptation : une heure sans point prévient tous les amis, une seule fois, puis leur annonce la fin ; rien si la veille est coupée ; aucun mot marin dans les messages d'une sortie ; alerte de retard d'une navigation inchangée.
 - [ ] **TODO-4.5**: Marque par application : e-mails, notifications, SMS et pages Web aux couleurs et au vocabulaire de Fil de Route, en cinq langues (ajout A7, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-WEB-02](../02-regles-metier.md#rg-web-02)). Dépend de : TODO-4.1.
   - Critères d'acceptation : aucun message d'une sortie ne contient « NautiLink », « navigation » ou « bateau » ; ceux d'une navigation sont inchangés.
 - [ ] **TODO-4.6**: Réglages par application : paquet Android, identifiant iPhone, produit payant, notifications (ajout A8, [RG-ECO-02](../02-regles-metier.md#rg-eco-02)). Dépend de : TODO-4.1, TODO-1.4.
   - Critères d'acceptation : un achat d'essai fait dans une application ouvre l'abonnement dans l'autre.
 - [ ] **TODO-4.7**: Altitude des points et dénivelé (ajout A9, [RG-BOK-04](../02-regles-metier.md#rg-bok-04)). Dépend de : TODO-4.1.
 - [ ] **TODO-4.8**: Participants de comptes différents, auteur de chaque ligne (ajout A10, [RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-1.5, TODO-4.3.
+- [ ] **TODO-4.9**: Veille : alerte « ne répond pas » envoyée par le téléphone et sa fin, réglage de la veille, notification « Tout va bien » que l'ami peut couper (ajout A11, [RG-VEI-01](../02-regles-metier.md#rg-vei-01), [RG-VEI-03](../02-regles-metier.md#rg-vei-03), [RG-VEI-06](../02-regles-metier.md#rg-vei-06), [RG-SOR-05](../02-regles-metier.md#rg-sor-05)). Dépend de : TODO-4.3, TODO-4.4.
 
 ## 5. Application mobile
 
@@ -104,6 +109,8 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [ ] **TODO-5.13**: « Paramètres » ([RG-PRM-01](../02-regles-metier.md#rg-prm-01), [RG-PRM-02](../02-regles-metier.md#rg-prm-02), [RG-TYP-06](../02-regles-metier.md#rg-typ-06)). Dépend de : TODO-5.12.
 - [ ] **TODO-5.14**: « Offre et abonnement » commun ([RG-ECO-02](../02-regles-metier.md#rg-eco-02), [RG-ECO-03](../02-regles-metier.md#rg-eco-03)). Dépend de : TODO-4.6, TODO-2.4.
 - [ ] **TODO-5.15**: Partir à plusieurs ([RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-3.3, TODO-4.8.
+- [ ] **TODO-5.16**: Veille : détection de l'immobilité, question « Tout va bien ? », alerte sans réponse ([RG-VEI-01](../02-regles-metier.md#rg-vei-01) à [RG-VEI-06](../02-regles-metier.md#rg-vei-06)). Dépend de : TODO-1.3, TODO-2.5, TODO-3.2, TODO-4.9.
+  - Critères d'acceptation : essayé sur un vrai téléphone, écran éteint et en silencieux ; aucun ami prévenu pendant une pause où le voyageur répond, ni après un retour près du départ.
 
 ## 6. Web
 

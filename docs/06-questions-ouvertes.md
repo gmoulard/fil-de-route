@@ -12,29 +12,11 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Vérifier « Fil de Route » à l'INPI (classes 9, 39 et 42), les noms de domaine, les réseaux sociaux et les deux stores. Une recherche rapide sur Internet n'a trouvé aucune application de ce nom ; les bases de marques et les domaines n'ont pas été consultés. Google Play refuse « gratuit » dans le titre d'une application.
 - Proposition : titre « Fil de Route : Logbook » dans les stores, accroche gardée pour le site et les affiches.
 
-## <a id="q-02"></a>Q-02 — SOS impossible à presser
-
-- Priorité : bloquant.
-- Question : Sans alerte automatique ([D-03](07-decisions.md#d-03)), une personne inconsciente n'est pas signalée. Faut-il une option, désactivée par défaut, qui prévient un proche choisi ?
-- Proposition : ne rien ajouter à la première version, et le dire clairement dans l'avertissement.
-
 ## <a id="q-03"></a>Q-03 — Publicité
 
 - Priorité : plus tard.
 - Question : Faut-il un peu de publicité dans la version gratuite ?
 - Proposition : lancer sans publicité. Si elle vient un jour : dans le book seulement, sans utiliser la position, jamais pendant une sortie, sur le SOS ou sur la page de suivi, et aucune pour les abonnés.
-
-## <a id="q-04"></a>Q-04 — Ce que montre chaque application
-
-- Priorité : bloquant.
-- Question : Avec un serveur commun, le book de Fil de Route montre-t-il aussi les navigations en mer, et le log de nav de NautiLink les sorties à terre ? Un ami qui n'a que NautiLink doit pouvoir suivre une sortie à terre ([D-23](07-decisions.md#d-23)).
-- Proposition : chaque application liste seulement les siennes ; un ami reçoit toujours l'e-mail, le SMS ou la notification avec le lien, qui ouvre la page de suivi dans son navigateur Internet.
-
-## <a id="q-05"></a>Q-05 — Rappel d'arrêt
-
-- Priorité : bloquant.
-- Question : Au bout de combien de temps sans bouger, et à partir de quelle distance du point de départ, l'application rappelle-t-elle d'arrêter ?
-- Proposition : immobile depuis 2 heures (moins de 20 mètres, comme NL-RG-NAV-24), ou revenu à moins de 200 mètres du départ depuis 20 minutes ; nouveau rappel toutes les 2 heures.
 
 ## <a id="q-06"></a>Q-06 — « En pause »
 
@@ -84,14 +66,8 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Les serveurs gratuits d'OpenStreetMap n'offrent aucune garantie de service.
 - Proposition : commencer avec eux, comme NautiLink, et prévoir un hébergeur payant si l'application grandit ([étude](etudes/cartes.md)).
 
-## <a id="q-14"></a>Q-14 — Aventure sans nom
+## <a id="q-16"></a>Q-16 — « Tout va bien ? »
 
 - Priorité : bloquant.
-- Question : Comment s'appelle une aventure partie sans nom ?
-- Proposition : « Balade du 17 décembre », modifiable ensuite.
-
-## <a id="q-15"></a>Q-15 — Notification « Tout va bien »
-
-- Priorité : bloquant.
-- Question : Les amis reçoivent-ils une notification à chaque « Tout va bien », ou le lisent-ils seulement sur la page de suivi ?
-- Proposition : une notification, que chaque ami peut couper dans « Paramètres ».
+- Question : Au bout de combien de temps sans bouger le téléphone demande-t-il « Tout va bien ? » ([RG-VEI-02](02-regles-metier.md#rg-vei-02)) ? Combien de temps pour répondre ? Trop tôt, il dérange pendant un pique-nique ; trop tard, il ne sert à rien. Un voyageur rentré chez lui qui a oublié d'arrêter ne doit pas alarmer tous ses amis.
+- Proposition : la question vient après 1 heure à moins de 50 mètres, sonne et vibre toutes les 2 minutes, et laisse 10 minutes pour répondre. Trois boutons : « Tout va bien », « Je suis rentré », « SOS ». Elle revient après chaque nouvelle heure sans bouger. Aucune question à moins de 200 mètres du départ : seul le rappel d'arrêt ([RG-SOR-09](02-regles-metier.md#rg-sor-09)) s'y applique.
