@@ -11,6 +11,7 @@ Actions de la [feuille de route](TODO.md) réalisées et validées (`[x]`), reti
 ## 1. Décisions
 
 - [x] **TODO-1.1**: Ce que montre chaque application (2026-12-17, [D-26](../07-decisions.md#d-26)).
+- [x] **TODO-1.4**: Identifiant, domaine et adresse de la page de suivi (2026-12-17, [D-32](../07-decisions.md#d-32)).
 
 ## 2. Études
 

@@ -163,6 +163,6 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 ## 13. Page de suivi
 
 - <a id="rg-web-01"></a>**RG-WEB-01** — Les amis et ceux qui ont le lien ouvrent l'aventure dans un navigateur Internet, sans installer l'application : les phrases de [RG-SOR-06](#rg-sor-06), la carte, les moments et le logbook, en lecture seule ([D-10](07-decisions.md#d-10)).
-- <a id="rg-web-02"></a>**RG-WEB-02** — La page porte le nom, les couleurs et les textes de Fil de Route, même si elle vient du serveur commun ([RG-APP-04](#rg-app-04)). Adresse de la page : [Q-10](06-questions-ouvertes.md#q-10).
+- <a id="rg-web-02"></a>**RG-WEB-02** — La page porte le nom, les couleurs et les textes de Fil de Route, même si elle vient du serveur commun ([RG-APP-04](#rg-app-04)). En attendant le domaine de Fil de Route ([Q-01](06-questions-ouvertes.md#q-01)), elle est à l'adresse du serveur de NautiLink ([D-32](07-decisions.md#d-32)).
 - <a id="rg-web-03"></a>**RG-WEB-03** — La page explique qu'un point arrive toutes les 5 minutes et que, sans réseau, les points arrivent plus tard, tous ensemble ([D-04](07-decisions.md#d-04)).
 - <a id="rg-web-04"></a>**RG-WEB-04** — Partir depuis l'Application web, comme dans NautiLink (NL-RG-WEB-01) : [Q-12](06-questions-ouvertes.md#q-12).

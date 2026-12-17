@@ -35,7 +35,6 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Tranché le 2026-12-17 : rappel d'arrêt ([D-27](../07-decisions.md#d-27)), aventure sans nom ([D-28](../07-decisions.md#d-28)), notification « Tout va bien » ([D-29](../07-decisions.md#d-29)). Reste : « En pause » ([Q-06](../06-questions-ouvertes.md#q-06)).
 - [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
   - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)).
-- [ ] **TODO-1.4**: Identifiant de l'application, domaine et adresse de la page de suivi ([Q-10](../06-questions-ouvertes.md#q-10)). Dépend de : aucune. Bloque TODO-5.1 pour l'identifiant.
 - [ ] **TODO-1.5**: Aventure à plusieurs ([Q-08](../06-questions-ouvertes.md#q-08)). Dépend de : aucune. Bloque LOT-10.
 
 ## 2. Études
@@ -88,9 +87,9 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 
 Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
 
-- [~] **TODO-5.1**: Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Fil de Route, branchée sur l'API commune. Dépend de : TODO-1.4 (en attendant : identifiant proposé par [Q-10](../06-questions-ouvertes.md#q-10)).
+- [~] **TODO-5.1**: Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Fil de Route, branchée sur l'API commune. Dépend de : TODO-1.4.
   - Critères d'acceptation : elle s'installe à côté de NautiLink sur le même téléphone ; aucun secret ni identifiant de NautiLink n'est repris ; les cartes s'identifient comme Fil de Route.
-  - Fait (2026-12-17) : copie de NautiLink 0.6.23 (commit `2ce98aa`), version 0.0.1 ; identifiant provisoire `org.moulard.filderoute` ([Q-10](../06-questions-ouvertes.md#q-10)), icône provisoire (`outils/icones.py`), règles citées dans le code préfixées `NL-`. Reste : installation à côté de NautiLink à constater sur un téléphone ; adresse de contact et pages de NautiLink encore citées, faute de site et d'adresse propres (TODO-1.4, TODO-6.3).
+  - Fait (2026-12-17) : copie de NautiLink 0.6.23 (commit `2ce98aa`), version 0.0.1 ; identifiant `org.moulard.filderoute` ([D-32](../07-decisions.md#d-32)), icône provisoire (`outils/icones.py`), règles citées dans le code préfixées `NL-`. Reste : installation à côté de NautiLink à constater sur un téléphone ; adresse de contact et pages de NautiLink encore citées, faute de site et d'adresse propres (TODO-1.4, TODO-6.3).
 - [~] **TODO-5.2**: Retrait de ce qui ne vaut pas à terre ([RG-APP-07](../02-regles-metier.md#rg-app-07)) : météo, Windy, balisage, mémo, « PAN - Incident », chef de bord, personnes à bord, fiche bateau, destination, sponsor, mode démonstration. Dépend de : TODO-5.1.
   - Critères d'acceptation : aucun mot marin dans les textes affichés, dans les cinq langues ; un essai le vérifie.
   - Fait (2026-12-17) : météo (boutons, réglage, SMS du début, pages), Windy, balisage marin des cartes, mémo en mer, sponsor, vagues du pied de page. Reste : « PAN - Incident », chef de bord, personnes à bord, fiche bateau, destination, mode démonstration, mots marins des autres textes.

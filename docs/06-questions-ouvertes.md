@@ -42,12 +42,6 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Google Play demande une autorisation propre à chaque application pour envoyer des SMS sans geste de l'utilisateur.
 - Proposition : première version avec des SMS préremplis, que le voyageur envoie d'un geste, comme sur iPhone ; demande à Google Play ensuite.
 
-## <a id="q-10"></a>Q-10 — Identifiants et adresses
-
-- Priorité : bloquant.
-- Question : Identifiant de l'application dans les stores, nom de domaine du site, adresse de la page de suivi.
-- Proposition : `org.moulard.filderoute` sur iPhone et Android ; domaine à choisir après [Q-01](06-questions-ouvertes.md#q-01) ; en attendant, page de suivi à l'adresse du serveur de NautiLink, aux couleurs de Fil de Route.
-
 ## <a id="q-11"></a>Q-11 — Texte « Que faire maintenant »
 
 - Priorité : bloquant.
