@@ -1,0 +1,97 @@
+name: GooglePlaySoumission
+
+# Envoie à Google Play le dernier AAB généré de l'application Android (
+# NL-D-277, NL-TODO-8.4), sans passer par la page de la Play Console. Ne construit
+# rien : reprend l'AAB (artefact « aab-google-play », roadlink<version>-<build>.aab)
+# construit et signé avec la clé fixe par le workflow « AppAndroidAPK », l'envoie
+# par l'API Google Play Developer, crée la version sur la piste avec ses notes
+# de version (tirées de la ligne « Application mobile » du tableau « Versions »
+# du README.md, sans fichier à écrire, comme NL-D-273) et valide : la version part
+# à l'examen de Google.
+#
+# Déclenchement : manuel seulement (Actions → GooglePlaySoumission → Run
+# workflow, NL-D-278) : AAB de la dernière exécution réussie de « AppAndroidAPK »
+# sur main, piste au choix, case « soumettre » décochée pour créer un brouillon
+# à finir dans la Play Console.
+#
+# Secret : GOOGLE_PLAY_COMPTE_SERVICE, fichier JSON de la clé d'un compte de
+# service invité dans la Play Console avec le droit de publier
+# (docs/etudes/publication-stores.md). La clé de l'AAB est celle de
+# « AppAndroidAPK » (ANDROID_KEYSTORE_*, NL-D-145).
+on:
+  workflow_dispatch:
+    inputs:
+      piste:
+        description: "Piste de Google Play"
+        type: choice
+        options: [alpha, internal, beta, production]
+        default: alpha
+      soumettre:
+        description: "Déployer et envoyer à l'examen (décoché : brouillon dans la Play Console)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read   # télécharger l'artefact de « AppAndroidAPK »
+
+concurrency:
+  group: google-play-soumission
+  cancel-in-progress: false
+
+jobs:
+  soumettre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4   # README.md, pour les notes de version
+      - name: Secret présent
+        env:
+          COMPTE: ${{ secrets.GOOGLE_PLAY_COMPTE_SERVICE }}
+        run: |
+          if [ -z "$COMPTE" ]; then
+            echo "::error title=Google Play::secret GOOGLE_PLAY_COMPTE_SERVICE absent (docs/etudes/publication-stores.md)"
+            exit 1
+          fi
+      - name: Dernier AAB généré
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PISTE: ${{ inputs.piste }}
+        run: |
+          piste="${PISTE:-alpha}"
+          run=$(gh run list -R "$GITHUB_REPOSITORY" --workflow AppAndroidAPK.yml --branch main \
+                  --status success -L 1 --json databaseId --jq '.[0].databaseId')
+          if [ -z "$run" ]; then
+            echo "::error title=Google Play::aucune exécution réussie de AppAndroidAPK sur main"
+            exit 1
+          fi
+          if ! gh run download "$run" -R "$GITHUB_REPOSITORY" -n aab-google-play -D aab; then
+            echo "::error title=Google Play::pas d'artefact « aab-google-play » dans l'exécution $run de AppAndroidAPK (clé fixe absente, ou artefact de plus de 90 jours)"
+            exit 1
+          fi
+          aab=$(ls aab/*.aab | head -1)
+          nom=$(basename "$aab")
+          if [[ ! "$nom" =~ ^roadlink(.+)-([0-9]+)\.aab$ ]]; then
+            echo "::error title=Google Play::nom d'AAB inattendu : $nom (attendu roadlink<version>-<build>.aab)"
+            exit 1
+          fi
+          {
+            echo "aab=$aab"; echo "version=${BASH_REMATCH[1]}"; echo "build=${BASH_REMATCH[2]}"; echo "piste=$piste"
+          } >> "$GITHUB_OUTPUT"
+          echo "AAB $nom de l'exécution $run de AppAndroidAPK, piste $piste"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances
+        run: pip install --quiet "google-auth[requests]==2.36.0"
+      - name: Envoyer à Google Play
+        env:
+          GOOGLE_PLAY_COMPTE: ${{ secrets.GOOGLE_PLAY_COMPTE_SERVICE }}
+          AAB: ${{ steps.v.outputs.aab }}
+          PAQUET: org.moulard.roadlink
+          VERSION: ${{ steps.v.outputs.version }}
+          BUILD: ${{ steps.v.outputs.build }}
+          PISTE: ${{ steps.v.outputs.piste }}
+          SOUMETTRE: ${{ inputs.soumettre && '1' || '0' }}
+        run: python3 .github/scripts/soumettre-google-play.py
