@@ -70,8 +70,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ; essais existants du serveur verts sans être modifiés ; un essai qui vérifie que NautiLink n'a pas changé ; `openapi.yaml` à jour ; mise en service seulement avec l'accord de l'utilisateur ([D-25](../07-decisions.md#d-25)). Constats : [étude](../etudes/api-commune.md).
 
-- [ ] **TODO-4.1**: Champ `application` sur la navigation, le bateau et l'appareil, et filtre sur les listes (ajout A1, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-APP-05](../02-regles-metier.md#rg-app-05)). Dépend de : aucune. Contenu des listes : [RG-APP-08](../02-regles-metier.md#rg-app-08).
+- [~] **TODO-4.1**: Champ `application` sur la navigation, le bateau et l'appareil, et filtre sur les listes (ajout A1, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-APP-05](../02-regles-metier.md#rg-app-05)). Dépend de : aucune. Contenu des listes : [RG-APP-08](../02-regles-metier.md#rg-app-08).
   - Critères d'acceptation : sans le champ, réponses identiques à celles d'avant ; une sortie créée par Fil de Route n'apparaît pas dans une application NautiLink déjà installée.
+  - Fait dans NautiLink, branche `fil-de-route/lot-4` (commit 2e7b57c) : colonne `application` (migration 47), champ facultatif absent des réponses de NautiLink, filtre `?application=` sur `GET /v1/bateaux` et `GET /v1/navigations`, essai `TestApplicationFilDeRoute` passé. Reste : fusion dans main de NautiLink après accord de l'utilisateur.
 - [ ] **TODO-4.2**: Types de sortie (ajout A2, [RG-TYP-01](../02-regles-metier.md#rg-typ-01) à [RG-TYP-06](../02-regles-metier.md#rg-typ-06)) : création, ordre du dernier utilisé, retrait sans perte des sorties. Dépend de : TODO-4.1.
   - Critères d'acceptation : « moto » ajouté sur un téléphone apparaît en premier sur un autre ; « Moto » et « moto » ne font qu'un type ; un type retiré garde ses sorties.
 - [ ] **TODO-4.3**: Événement « Tout va bien » (ajout A3, [RG-SOR-05](../02-regles-metier.md#rg-sor-05)) et phrase du signe de vie (RG-SOR-06). Dépend de : TODO-4.1, TODO-1.2.
