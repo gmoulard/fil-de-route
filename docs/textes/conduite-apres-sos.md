@@ -2,7 +2,7 @@
 
 Textes de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) et [RG-SOS-04](../02-regles-metier.md#rg-sos-04), inclus dans l'application et lisibles sans réseau.
 
-**Statut : texte de travail du 2026-12-17, non validé ([Q-11](../06-questions-ouvertes.md#q-11)).** Numéros vérifiés le 2026-12-17 sur [service-public.gouv.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33954) et [aphp.fr](https://www.aphp.fr/actualites/le-114-est-le-service-public-gratuit-reserve-aux-personnes-sourdes-sourdaveugles) : le 112 est le numéro d'urgence européen ; le 114, en France, reçoit les SMS des personnes qui ne peuvent pas téléphoner. Le 114 n'est pas à proposer hors de France.
+**Statut : texte de travail du 2026-12-17, refusé le 2026-12-17, à réécrire et à faire relire par un secouriste ([Q-11](../06-questions-ouvertes.md#q-11)).** Numéros vérifiés le 2026-12-17 sur [service-public.gouv.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33954) et [aphp.fr](https://www.aphp.fr/actualites/le-114-est-le-service-public-gratuit-reserve-aux-personnes-sourdes-sourdaveugles) : le 112 est le numéro d'urgence européen ; le 114, en France, reçoit les SMS des personnes qui ne peuvent pas téléphoner. Le 114 n'est pas à proposer hors de France.
 
 ## Au voyageur
 
