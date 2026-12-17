@@ -46,7 +46,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.
   - Fait (2026-12-17) : [étude](../etudes/abonnement-commun.md) des règles d'Apple (3.1.1, 3.1.2(a), 3.1.3(b)) et du règlement sur les paiements de Google ; texte de l'écran d'achat proposé, non validé. Reste : conditions du partage chez Apple, vente croisée de Google, type d'achat ([Q-17](../06-questions-ouvertes.md#q-17)), puis validation du texte.
 
-- [ ] **TODO-2.5**: Veille : faire sonner un téléphone en silencieux ou en veille, sur Android et sur iPhone (où Apple réserve ce droit à certaines applications), et détecter l'immobilité sans vider la batterie ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)). Dépend de : aucune.
+- [~] **TODO-2.5**: Veille : faire sonner un téléphone en silencieux ou en veille, sur Android et sur iPhone (où Apple réserve ce droit à certaines applications), et détecter l'immobilité sans vider la batterie ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)). Dépend de : aucune. Fait (2026-12-17) : étude [veille-telephone](../etudes/veille-telephone.md), question [Q-18](../06-questions-ouvertes.md#q-18). Reste : relire setAlarmClock, « Ne pas déranger », Time Sensitive, CMMotionActivity et géorepérage ; trancher Q-18 ; essais sur téléphones.
   - Critères d'acceptation : règles d'Apple et de Google lues et citées ; ce qui sonne vraiment, et dans quel cas rien ne sonne, écrit dans une étude.
 
 ## 3. Préparation et maquettes
