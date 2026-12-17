@@ -125,7 +125,6 @@ void main() {
       );
       // RG-APP-07 : pas de personnes à bord.
       expect(find.byKey(const Key('persons')), findsNothing);
-      expect(menu.value, 2);
 
       await demarrer(tester);
       // NL-RG-COM-03 : résultat de chaque circuit.

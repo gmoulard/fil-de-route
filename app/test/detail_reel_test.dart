@@ -65,7 +65,8 @@ void main() {
           }
         }
       }
-      expect(valeurs, containsAll(['1', 'Alizé', '2', 'Marin', 'Belle-Île']));
+      expect(valeurs, containsAll(['1', 'Alizé', 'Belle-Île']));
+      expect(valeurs, isNot(contains('Marin'))); // RG-APP-07 : pas de chef de bord
       expect(find.text('Dauphins par le travers'), findsWidgets);
       // Lecture seule : aucun champ de saisie sur l'écran de détail.
       expect(find.byType(TextField), findsNothing);
