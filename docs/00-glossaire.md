@@ -1,0 +1,30 @@
+# Fil de Route — Glossaire
+
+Ces termes ont le même sens dans tous les documents du dépôt. Un document qui emploie un autre mot pour la même notion doit être corrigé.
+
+Le serveur est commun à Fil de Route et à NautiLink ([RG-APP-01](02-regles-metier.md#rg-app-01)). Son API garde ses mots d'origine ; la dernière colonne donne le mot de l'API quand il est différent.
+
+| Terme | Définition | Mot de l'API |
+|-------|------------|--------------|
+| **Utilisateur** | Personne qui a un compte. Le même compte sert dans Fil de Route et dans NautiLink ([RG-APP-02](02-regles-metier.md#rg-app-02)). | `utilisateur` |
+| **Compte par défaut** | Compte créé d'office au premier lancement, sans e-mail ni mot de passe, jusqu'à « Protéger mon compte » (NL-RG-CPT-18). | `par-defaut` |
+| **Voyageur** | Rôle d'un utilisateur pendant ses propres sorties. | `navigateur` |
+| **Ami** | Personne de la liste unique du voyageur. Il suit ses aventures et reçoit ses messages et ses SOS ([RG-PAR-01](02-regles-metier.md#rg-par-01)). | `ami`, `contact` |
+| **Participant** | Utilisateur qui a rejoint l'aventure d'un autre et y écrit ([RG-GRP-01](02-regles-metier.md#rg-grp-01)). À ne pas confondre avec un ami, qui regarde seulement. | à créer |
+| **Sortie** | Période entre « Partir » et « Je suis rentré ». États : *en cours*, *terminée*, *dans la corbeille*. | `navigation` |
+| **Aventure** | La sortie telle qu'elle est nommée, partagée et racontée. Même objet que la *sortie* : « aventure » est le mot des écrans pour le nom, le lien et le book. | `navigation` |
+| **Type de sortie** | Façon de partir : balade, marche, roller, vélo, ou un type ajouté par le voyageur, par exemple moto ([RG-TYP-01](02-regles-metier.md#rg-typ-01)). | `bateau` d'application `fil_de_route` (proposition, [étude](etudes/api-commune.md)) |
+| **Point** | Coordonnées GPS précises, avec l'heure de leur acquisition. Un point part toutes les 5 minutes ([RG-SOR-03](02-regles-metier.md#rg-sor-03)). | `position_automatique` |
+| **« Tout va bien »** | Message envoyé d'un geste par le voyageur, avec son heure et son point ([RG-SOR-05](02-regles-metier.md#rg-sor-05)). | à créer |
+| **Signe de vie** | Phrase déduite des points reçus : « En mouvement », « En pause », « Pas de réseau ». Elle décrit le téléphone, pas la personne ([RG-SOR-06](02-regles-metier.md#rg-sor-06)). | calculé |
+| **Moment** | Note, photo ou message vocal partagé pendant ou après la sortie ([RG-SOR-07](02-regles-metier.md#rg-sor-07)). | `note`, `photo`, `note_vocale`, `ajout` |
+| **Logbook** | Journal d'une sortie, heure par heure ([RG-LOG-01](02-regles-metier.md#rg-log-01)). | `evenements` |
+| **Book** | Ensemble des aventures d'un voyageur : pages, carte générale et statistiques ([RG-BOK-01](02-regles-metier.md#rg-bok-01)). | liste des `navigations` |
+| **Amis alertés** | Liste des amis au départ, avec leurs cases « E-mail » et « SMS » ([RG-PAR-05](02-regles-metier.md#rg-par-05)). | `personnesAlertees` |
+| **Lien de l'aventure** | Adresse secrète qui ouvre une aventure sans compte, en lecture seule ([RG-PAR-04](02-regles-metier.md#rg-par-04)). À ne pas confondre avec un lien d'invitation. | `lienPublic` |
+| **Page de suivi** | Page Web de l'aventure, ouverte par les amis et par le lien ([RG-WEB-01](02-regles-metier.md#rg-web-01)). | `/public/<jeton>` |
+| **Rappel d'arrêt** | Notification au voyageur, et à lui seul, quand il semble avoir oublié d'arrêter ([RG-SOR-09](02-regles-metier.md#rg-sor-09)). | aucun |
+| **SOS** | Alerte que le voyageur envoie lui-même à tous ses amis ([RG-SOS-01](02-regles-metier.md#rg-sos-01)). | `alerte-sos` |
+| **Offre gratuite**, **Abonnement** | Les mêmes que dans NautiLink ; un seul abonnement vaut pour les deux applications ([RG-ECO-01](02-regles-metier.md#rg-eco-01)). | `abonnement` |
+| **Serveur commun** | Serveur de NautiLink (dossier `server/` de son dépôt), utilisé par les deux applications. | |
+| **NL-…** | Préfixe d'un identifiant du dépôt NautiLink : `NL-RG-PAR-15` est la règle de même numéro de [ses règles métier](https://github.com/gmoulard/nautilink/blob/main/docs/02-regles-metier.md), `NL-D-367` la décision de même numéro de [son journal](https://github.com/gmoulard/nautilink/blob/main/docs/07-decisions.md). | |

@@ -1,0 +1,63 @@
+# Fil de Route — Scénarios de tests fonctionnels
+
+Scénarios tirés des [règles métier](../02-regles-metier.md). Chacun porte un identifiant `TS-<DOMAINE>-<nn>` et cite la règle qu'il vérifie. Une règle qui renvoie à une question ouverte n'est pas testée tant que la question n'est pas tranchée. Les règles communes ont leurs scénarios dans le dépôt NautiLink.
+
+Format : **Étant donné** (situation de départ), **Quand** (action), **Alors** (résultat attendu).
+
+## 1. SOS
+
+- **TS-SOS-01** ([RG-SOS-01](../02-regles-metier.md#rg-sos-01)) — Étant donné un compte sans abonnement, quand le voyageur ouvre l'écran de départ puis une sortie en cours, alors le bouton rouge « SOS » est présent et actif sur les deux.
+- **TS-SOS-02** ([RG-SOS-02](../02-regles-metier.md#rg-sos-02)) — Étant donné une sortie en cours et trois amis, dont un décoché au départ, quand le voyageur confirme un SOS, alors les trois amis sont prévenus ; sans confirmation, rien ne part.
+- **TS-SOS-03** ([RG-SOS-03](../02-regles-metier.md#rg-sos-03)) — Étant donné une sortie à vélo, quand un SOS part, alors le message donne le nom, le téléphone, « vélo », la position avec son heure et le 112 ; il ne contient ni « VHF », ni « CROSS », ni « Mayday », ni « bateau ».
+- **TS-SOS-04** ([RG-SOS-05](../02-regles-metier.md#rg-sos-05)) — Étant donné une sortie en cours et un téléphone éteint depuis 3 heures, quand personne ne touche au bouton SOS, alors aucun ami ne reçoit d'alerte.
+
+## 2. Deux applications, un serveur
+
+- **TS-APP-01** ([RG-APP-02](../02-regles-metier.md#rg-app-02)) — Étant donné un compte créé dans NautiLink, quand son propriétaire se connecte dans Fil de Route avec les mêmes identifiants, alors il retrouve son nom, son téléphone et ses amis.
+- **TS-APP-02** ([RG-APP-03](../02-regles-metier.md#rg-app-03)) — Étant donné un ami qui suit toutes les navigations d'une personne dans NautiLink, quand cette personne part à vélo avec Fil de Route, alors cet ami peut suivre la sortie sans nouvelle invitation.
+- **TS-APP-03** ([RG-APP-03](../02-regles-metier.md#rg-app-03)) — Étant donné un ami qui n'a accès qu'à une seule navigation, quand la personne part à vélo, alors cet ami ne voit pas la sortie.
+- **TS-APP-04** ([RG-APP-04](../02-regles-metier.md#rg-app-04)) — Étant donné une sortie Fil de Route, quand les e-mails, SMS et notifications partent, alors aucun ne contient « NautiLink », « navigation » ou « bateau ».
+- **TS-APP-05** ([RG-APP-05](../02-regles-metier.md#rg-app-05)) — Étant donné une version de NautiLink installée avant Fil de Route, quand elle démarre, suit et termine une navigation, alors tout se passe comme avant, alerte de retard comprise.
+- **TS-APP-06** ([RG-APP-07](../02-regles-metier.md#rg-app-07)) — Étant donné l'application dans chacune des cinq langues, quand on ouvre tous les écrans, alors aucun ne parle de météo marine, de bateau, d'équipage ni de VHF.
+
+## 3. Types de sortie
+
+- **TS-TYP-01** ([RG-TYP-01](../02-regles-metier.md#rg-typ-01), [RG-TYP-04](../02-regles-metier.md#rg-typ-04)) — Étant donné un compte neuf, quand il ouvre l'écran de départ, alors « Balade », « Marche », « Roller » et « Vélo » sont proposés dans cet ordre, « Balade » sélectionné.
+- **TS-TYP-02** ([RG-TYP-02](../02-regles-metier.md#rg-typ-02)) — Étant donné un type « Moto » déjà ajouté, quand le voyageur ajoute « moto » avec un espace à la fin, alors « Moto » est sélectionné et aucun type n'est créé.
+- **TS-TYP-03** ([RG-TYP-03](../02-regles-metier.md#rg-typ-03), [RG-TYP-04](../02-regles-metier.md#rg-typ-04)) — Étant donné des sorties faites en moto, puis à vélo, quand le voyageur ouvre l'écran de départ, alors l'ordre est « Vélo », « Moto », « Balade », « Marche », « Roller », « Vélo » sélectionné.
+- **TS-TYP-04** ([RG-TYP-05](../02-regles-metier.md#rg-typ-05)) — Étant donné « Moto » ajouté sur un téléphone, quand le même compte ouvre l'application sur un autre, alors « Moto » y est proposé.
+- **TS-TYP-05** ([RG-TYP-06](../02-regles-metier.md#rg-typ-06)) — Étant donné deux sorties en moto, quand le voyageur retire « Moto » dans « Paramètres », alors « Moto » n'est plus proposé et les deux sorties restent dans le book comme sorties en moto.
+
+## 4. Sorties
+
+- **TS-SOR-01** ([RG-SOR-03](../02-regles-metier.md#rg-sor-03)) — Étant donné une sortie en cours, écran éteint, quand 30 minutes passent avec du réseau, alors six points précis sont arrivés, à une minute près.
+- **TS-SOR-02** ([RG-SOR-05](../02-regles-metier.md#rg-sor-05)) — Étant donné une sortie en cours, quand le voyageur touche « Tout va bien », alors l'envoi part sans confirmation, le logbook a une ligne et la page de suivi affiche « Tout va bien » avec l'heure.
+- **TS-SOR-03** ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)) — Étant donné un « Tout va bien » puis des points qui avancent, quand un ami ouvre la page, alors il lit « Tout va bien » avec l'heure de son envoi, puis « En mouvement » avec l'heure du dernier point.
+- **TS-SOR-04** ([RG-SOR-08](../02-regles-metier.md#rg-sor-08)) — Étant donné un téléphone sans réseau, quand le voyageur touche « Je suis rentré » et confirme, alors la sortie se termine sur le téléphone et l'arrivée part au retour du réseau avec son heure réelle.
+- **TS-SOR-05** ([RG-SOR-10](../02-regles-metier.md#rg-sor-10)) — Étant donné une arrivée à 16:20 et un arrêt oublié jusqu'à 18:05, quand le voyageur arrête et confirme l'heure proposée, alors la durée s'arrête à 16:20 et le logbook dit « Corrigée : arrêt oublié jusqu'à 18:05 ».
+- **TS-SOR-06** ([RG-SOR-14](../02-regles-metier.md#rg-sor-14)) — Étant donné une sortie en cours, quand aucun point n'arrive pendant 3 heures, alors aucun ami n'est prévenu ; la page de suivi dit « Pas de réseau » avec le dernier point connu.
+- **TS-SOR-07** ([RG-SOR-12](../02-regles-metier.md#rg-sor-12)) — Étant donné une navigation NautiLink en cours sur le téléphone, quand le voyageur part avec Fil de Route, alors les deux sont en cours et gardent chacune leurs points.
+
+## 5. Vitesse et cap
+
+- **TS-VIT-01** ([RG-VIT-04](../02-regles-metier.md#rg-vit-04)) — Étant donné l'écran ouvert, quand le voyageur marche puis s'arrête et tourne sur lui-même, alors le cap suit d'abord la direction de marche (« GPS »), puis celle du téléphone (« Boussole »).
+- **TS-VIT-02** ([RG-VIT-07](../02-regles-metier.md#rg-vit-07)) — Étant donné l'unité « mph » choisie sur un téléphone, quand le même compte ouvre l'écran sur un autre téléphone, alors l'unité y est km/h.
+- **TS-VIT-03** ([RG-VIT-01](../02-regles-metier.md#rg-vit-01)) — Étant donné l'écran ouvert pendant 10 minutes, quand on lit le logbook, alors aucune ligne n'a été ajoutée à part les points habituels.
+
+## 6. Logbook et book
+
+- **TS-LOG-01** ([RG-LOG-02](../02-regles-metier.md#rg-log-02)) — Étant donné une note dans le logbook, quand une personne ouvre le lien de l'aventure sans compte, alors elle lit cette note.
+- **TS-LOG-02** ([RG-LOG-03](../02-regles-metier.md#rg-log-03)) — Étant donné une heure sans réseau avec deux notes et une photo, quand le réseau revient, alors tout arrive une seule fois, aux heures du téléphone.
+- **TS-LOG-03** ([RG-LOG-01](../02-regles-metier.md#rg-log-01), [RG-LOG-04](../02-regles-metier.md#rg-log-04)) — Étant donné une aventure terminée, quand le voyageur ouvre le logbook, alors il peut modifier ses notes et ses photos, et ne peut modifier ni un point, ni un « Tout va bien », ni un SOS.
+- **TS-BOK-01** ([RG-BOK-03](../02-regles-metier.md#rg-bok-03)) — Étant donné trois balades et deux sorties à vélo dans l'année, quand le voyageur choisit « Vélo », alors la liste et les chiffres ne comptent que les deux sorties à vélo.
+
+## 7. Partage
+
+- **TS-PAR-01** ([RG-PAR-02](../02-regles-metier.md#rg-par-02)) — Étant donné une aventure en cours, quand une personne sans lien ni accès essaie l'adresse de l'aventure, alors elle ne voit rien ; l'aventure n'apparaît dans aucune liste ni moteur de recherche.
+- **TS-PAR-02** ([RG-PAR-04](../02-regles-metier.md#rg-par-04)) — Étant donné un lien envoyé, quand le voyageur crée un nouveau lien, alors l'ancien ne s'ouvre plus et le nouveau s'ouvre.
+- **TS-PAR-03** ([RG-PAR-05](../02-regles-metier.md#rg-par-05)) — Étant donné un ami décoché pour les e-mails et les SMS, quand la sortie démarre, alors il ne reçoit rien mais peut ouvrir l'aventure.
+
+## 8. Abonnement et paramètres
+
+- **TS-ECO-01** ([RG-ECO-02](../02-regles-metier.md#rg-eco-02), [RG-ECO-03](../02-regles-metier.md#rg-eco-03)) — Étant donné un abonnement acheté dans NautiLink, quand le même compte ouvre « Offre et abonnement » dans Fil de Route, alors l'abonnement est actif avec sa date de fin et aucun achat n'est proposé.
+- **TS-PRM-01** ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)) — Étant donné le nom changé dans Fil de Route, quand le compte ouvre NautiLink, alors le nouveau nom y est affiché.

@@ -1,0 +1,21 @@
+# Fil de Route — Versions et compatibilité
+
+## 1. Composants
+
+| Composant | Contenu | Version dans |
+|-----------|---------|--------------|
+| **Application** | Application Flutter, Android et iPhone | `version:` de `app/pubspec.yaml` |
+| **Site** | Site de présentation | `site/VERSION` |
+| **Serveur commun** | API, pages Web, administration | [`server/VERSION`](https://github.com/gmoulard/nautilink/blob/main/server/VERSION) du dépôt NautiLink |
+
+Format `MAJEUR.MINEUR.CORRECTIF` : correctif sans changement de comportement, mineur pour une nouvelle fonction compatible, majeur pour une rupture.
+
+Changer une version : dans le même commit, une ligne dans la matrice ci-dessous et le tableau « Versions » de [`README.md`](../README.md) et de [`README.en.md`](../README.en.md).
+
+## 2. Matrice de compatibilité
+
+La plus récente en haut.
+
+| Date | Application | Site | Serveur commun nécessaire | Contenu |
+|------|-------------|------|---------------------------|---------|
+| 2026-12-17 | aucune | aucun | aucun | Spécification seule |
