@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fil_de_route/l10n/app_localizations.dart';
@@ -8,17 +10,42 @@ import 'package:fil_de_route/theme.dart';
 /// foncé, non choisi en turquoise clair ; NL-D-232 annulée par NL-D-243), thème
 /// sombre de NL-D-235 ; le bleu des
 /// liens n'est jamais celui d'un bouton.
+/// Rapport de contraste WCAG 2.1 entre deux couleurs opaques.
+double contraste(Color a, Color b) {
+  final la = a.computeLuminance(), lb = b.computeLuminance();
+  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+}
+
 void main() {
+  // TODO-5.3 : contrastes AA (4,5:1) des couleurs de la charte
+  // (docs/05-identite-marque.md §4) pour le texte et les boutons.
+  test('contrastes AA de la charte', () {
+    for (final (texte, fond) in [
+      (NlColors.encre, NlColors.neige),
+      (NlColors.encre, NlColors.lichen),
+      (NlColors.encre, NlColors.ciel),
+      (NlColors.encreDouce, NlColors.neige),
+      (NlColors.encreDouce, NlColors.lichen),
+      (NlColors.foret, NlColors.neige),
+      (NlColors.white, NlColors.vertSapin),
+      (NlColors.encre, NlColors.filJaune),
+      (NlColors.white, NlColors.alert),
+    ]) {
+      expect(contraste(texte, fond), greaterThanOrEqualTo(4.5),
+          reason: '$texte sur $fond');
+    }
+  });
+
   const choisi = {WidgetState.selected};
   const rien = <WidgetState>{};
 
   for (final (luminosite, action, surAction, choix, surChoix) in [
     (
       Brightness.light,
-      const Color(0xFF0B7F86),
+      const Color(0xFF173B2D),
       const Color(0xFFFFFFFF),
-      const Color(0xFFD9F2F3),
-      const Color(0xFF0B2A55),
+      const Color(0xFFDCE7E0),
+      const Color(0xFF14231C),
     ),
     (
       Brightness.dark,

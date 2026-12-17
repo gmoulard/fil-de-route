@@ -54,3 +54,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Les serveurs gratuits d'OpenStreetMap n'offrent aucune garantie de service.
 - Proposition : commencer avec eux, comme NautiLink, et prévoir un hébergeur payant si l'application grandit ([étude](etudes/cartes.md)).
 
+
+## <a id="q-14"></a>Q-14 — Thème sombre et fond des écrans
+
+- Priorité : lancement.
+- Question : La [charte](05-identite-marque.md) ne donne ni couleurs pour le thème sombre ni image de fond des écrans ; l'application garde le thème sombre bleu et rouge de NautiLink et la photo de mer en fond.
+- Proposition (non validée) : thème sombre en vert sapin et neige avec le fil jaune ; fond des écrans en aplat neige avec collines à courbes de niveau, comme les [maquettes](maquettes/).
