@@ -31,9 +31,12 @@ jobs:
           flutter-version: "3.47.9"
           channel: stable
           cache: true
-      - name: Analyse et essais
+      - name: Analyse
         working-directory: app
         run: |
           flutter pub get
           flutter analyze
-          flutter test
+      - name: Essais   # lancés même si l'analyse échoue, pour tout voir en une fois
+        if: success() || failure()
+        working-directory: app
+        run: flutter test
