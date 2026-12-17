@@ -49,8 +49,7 @@ const _horsEssai = {'logMonths'};
 
 /// Textes encore marins, en attendant leur action.
 const _enAttente = <String, List<String>>{
-  // TODO-5.2 : fiche bateau,
-  // démonstration, encore utilisés par les écrans.
+  // TODO-5.2 : fiche bateau, encore utilisée par les écrans.
   'TODO-5.2': [
     'boat', 'boatAdd', 'boatDelete', 'boatDeleteBody', 'boatDeleteTitle',
     'boatDeleteTripsTitle', 'boatDeleted', 'boatHomePort', 'boatMotorboat',
@@ -59,14 +58,12 @@ const _enAttente = <String, List<String>>{
     'sosReelChooseBoat', 'sosReelNoBoat', 'sosReelMotorboat',
     'sosReelSailboat', 'sosAfterUnknownBoat', 'sosSmsSecond',
     'sosConfirmText', 'sosProblemTemplate', 'joinQuestion',
-    'chooseFollowerText', 'chooseNavigatorText', 'chooseNavigatorTitle',
   ],
   // TODO-5.8 : SOS à terre, avec les textes de docs/textes/.
   'TODO-5.8': [
     'sosButton', 'sosQuestion', 'sosAfterStep1', 'sosAfterStep2',
     'sosAfterStep4', 'sosAfterStep5', 'sosSmsProcedure',
     'sosSmsProcedureNoPhone', 'homeDistressHint', 'iosSosOffline',
-    'firstVoyageText',
   ],
   // TODO-1.3 : avertissement de sécurité.
   'TODO-1.3': [
@@ -74,7 +71,7 @@ const _enAttente = <String, List<String>>{
   ],
   // TODO-5.11 : kilomètres et km/h au lieu des milles et des nœuds.
   'TODO-5.11': [
-    'distanceNm', 'distanceTravelled', 'logMile', 'logMiles', 'nearPlace',
+    'distanceNm', 'distanceTravelled', 'logMile', 'logMiles',
     'knotsUnit',
   ],
   // TODO-5.3 : image de fond par défaut.

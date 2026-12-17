@@ -911,34 +911,9 @@ const String buildCommit = String.fromEnvironment('ROADLINK_COMMIT');
 /// Dépôt affiché dans le pied de page.
 const String repositoryUrl = 'https://github.com/gmoulard/roadlink';
 
-/// Bandeau rappelant que tout est simulé.
-class DemoBanner extends StatelessWidget {
-  const DemoBanner({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: NlColors.beta,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Text(
-        AppLocalizations.of(context).demoBanner,
-        style: const TextStyle(
-          color: NlColors.betaFg,
-          fontWeight: FontWeight.w600,
-          fontSize: 13,
-        ),
-        textAlign: TextAlign.center,
-      ),
-    );
-  }
-}
-
-/// Cadre de tous les écrans (`MaterialApp.builder`). Dans la démonstration
-/// (figée, NL-D-144), le pied de page [BuildFooterLine] reste fixé en bas de
-/// l'écran (NL-D-128) ; dans la vraie application, il est intégré à la fin de
-/// chaque page, après les boutons, avec le lien vers le mémo sécurité en mer
-/// (`PiedDePage`, NL-D-166).
+/// Cadre de tous les écrans (`MaterialApp.builder`) : le pied de page est
+/// intégré à la fin de chaque page (`PiedDePage`, NL-D-166). Sans dépôt
+/// (essais d'un écran seul), [BuildFooterLine] reste fixé en bas (NL-D-128).
 /// Fond d'eau derrière tous les écrans de la vraie application
 /// (`assets/paysage.png`, D-35) ; les pages le laissent voir par
 /// leur fond translucide ([nlTheme]).

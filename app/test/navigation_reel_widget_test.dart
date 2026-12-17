@@ -359,7 +359,7 @@ void main() {
     (tester) async {
       await naviguer(tester);
       final depot =
-          tester.widget<RoadlinkApp>(find.byType(RoadlinkApp)).depot!
+          tester.widget<RoadlinkApp>(find.byType(RoadlinkApp)).depot
               as DepotReel;
       Future<void> relire() async {
         unawaited(depot.relireQuota(toutDeSuite: true));

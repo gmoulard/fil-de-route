@@ -1,26 +1,21 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'data.dart';
 import 'depot/depot.dart';
-import 'depot/depot_demo.dart';
 import 'l10n/app_localizations.dart';
 import 'reel/depot_reel.dart';
 import 'screens/compte_par_defaut.dart';
 import 'screens/connexion.dart';
-import 'screens/dashboard.dart';
 import 'screens/home.dart';
 import 'screens/langue.dart';
 import 'screens/navigation_reel.dart';
 import 'screens/pied.dart';
 import 'screens/suivi_reel.dart';
-import 'screens/warning.dart';
 import 'theme.dart';
 
 /// Toujours la vraie application : pas de mode démonstration à terre
-/// (RG-APP-07). La démonstration héritée de NautiLink ne sert plus qu'aux essais.
+/// (RG-APP-07).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
@@ -29,15 +24,6 @@ Future<void> main() async {
       langueDuTelephone: !bool.hasEnvironment('ROADLINK_LANG'),
     ),
   );
-}
-
-/// Donne l'état du prototype à tous les écrans.
-class AppScope extends InheritedNotifier<AppState> {
-  const AppScope({super.key, required AppState state, required super.child})
-    : super(notifier: state);
-
-  static AppState of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
 }
 
 /// Langue de l'interface : français par défaut (langue de référence, NL-TODO-9.2).
@@ -55,7 +41,7 @@ class RoadlinkApp extends StatefulWidget {
   const RoadlinkApp({
     super.key,
     this.locale = const Locale(kDefaultLanguage),
-    this.depot,
+    required this.depot,
     this.langueDuTelephone = false,
   });
   final Locale locale;
@@ -65,17 +51,15 @@ class RoadlinkApp extends StatefulWidget {
   /// autre langue.
   final bool langueDuTelephone;
 
-  /// Dépôt de données ; par défaut celui du mode choisi à la construction (NL-D-127).
-  final Depot? depot;
+  /// Dépôt de données : le vrai, ou celui d'un faux serveur dans les essais.
+  final Depot depot;
 
   @override
   State<RoadlinkApp> createState() => _RoadlinkAppState();
 }
 
-class _RoadlinkAppState extends State<RoadlinkApp>
-    with WidgetsBindingObserver {
-  final state = AppState();
-  late final Depot depot = widget.depot ?? DepotDemo(state);
+class _RoadlinkAppState extends State<RoadlinkApp> with WidgetsBindingObserver {
+  late final Depot depot = widget.depot;
 
   @override
   void initState() {
@@ -148,27 +132,24 @@ class _RoadlinkAppState extends State<RoadlinkApp>
 
   @override
   Widget build(BuildContext context) {
-    return AppScope(
-      state: state,
-      child: DepotScope(
-        depot: depot,
-        child: MaterialApp(
-          navigatorKey: navigateurApp,
-          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-          locale: _locale(),
-          // Langue du téléphone : le français, ou l'anglais pour toute autre
-          // langue (NL-RG-PRM-03, NL-D-255).
-          localeResolutionCallback: (l, supportees) =>
-              Locale(langueParDefaut(l?.languageCode)),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          debugShowCheckedModeBanner: false,
-          theme: nlTheme(Brightness.light, reel: !depot.demonstration),
-          darkTheme: nlTheme(Brightness.dark, reel: !depot.demonstration),
-          // Pied de page de tous les écrans : licence, dépôt, version (NL-D-128).
-          builder: (context, child) => AppFrame(child: child!),
-          home: const _Root(),
-        ),
+    return DepotScope(
+      depot: depot,
+      child: MaterialApp(
+        navigatorKey: navigateurApp,
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        locale: _locale(),
+        // Langue du téléphone : le français, ou l'anglais pour toute autre
+        // langue (NL-RG-PRM-03, NL-D-255).
+        localeResolutionCallback: (l, supportees) =>
+            Locale(langueParDefaut(l?.languageCode)),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        debugShowCheckedModeBanner: false,
+        theme: nlTheme(Brightness.light, reel: true),
+        darkTheme: nlTheme(Brightness.dark, reel: true),
+        // Pied de page de tous les écrans : licence, dépôt, version (NL-D-128).
+        builder: (context, child) => AppFrame(child: child!),
+        home: const _Root(),
       ),
     );
   }
@@ -180,142 +161,20 @@ class _Root extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final depot = DepotScope.of(context);
-    if (!depot.demonstration) {
-      // Vraie application : connexion d'abord ; une session ouverte reste
-      // ouverte hors connexion, sur les données locales (NL-RG-COM-06).
-      return switch (depot.etatSession) {
-        EtatSession.chargement => const Scaffold(
-          body: PageAvecPied(child: CircularProgressIndicator()),
-        ),
-        // Premier lancement : avertissement bêta, puis compte par défaut
-        // créé d'office (NL-RG-CPT-18) ; un compte protégé déjà ouvert sur ce
-        // téléphone revient à la connexion (NL-D-279).
-        EtatSession.deconnecte =>
-          depot is DepotReel && depot.premierLancement
-              ? const PremierLancementScreen()
-              : const ConnexionScreen(),
-        EtatSession.connecte => const HomeScreen(),
-      };
-    }
-    final state = AppScope.of(context);
-    if (!state.warningAccepted) return const WarningScreen();
-    return kIsWeb ? const ChooseSideScreen() : const HomeScreen();
-  }
-}
-
-/// Démonstration Web : choisir le côté à essayer.
-class ChooseSideScreen extends StatelessWidget {
-  const ChooseSideScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l.chooseTitle)),
-      body: Column(
-        children: [
-          const DemoBanner(),
-          Expanded(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
-                child: ListView(
-                  padding: const EdgeInsets.all(20),
-                  shrinkWrap: true,
-                  children: [
-                    Text(
-                      l.chooseQuestion,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    const SizedBox(height: 20),
-                    _SideCard(
-                      icon: Icons.sailing,
-                      title: l.chooseNavigatorTitle,
-                      text: l.chooseNavigatorText,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const PhoneFrame(child: HomeScreen()),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    _SideCard(
-                      icon: Icons.dashboard_outlined,
-                      title: l.chooseFollowerTitle,
-                      text: l.chooseFollowerText,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const DashboardScreen(),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+    // Connexion d'abord ; une session ouverte reste ouverte hors connexion,
+    // sur les données locales (NL-RG-COM-06).
+    return switch (depot.etatSession) {
+      EtatSession.chargement => const Scaffold(
+        body: PageAvecPied(child: CircularProgressIndicator()),
       ),
-    );
-  }
-}
-
-class _SideCard extends StatelessWidget {
-  const _SideCard({
-    required this.icon,
-    required this.title,
-    required this.text,
-    required this.onTap,
-  });
-  final IconData icon;
-  final String title;
-  final String text;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
-        leading: Icon(icon, size: 36, color: NlColors.teal),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Text(text),
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: onTap,
-      ),
-    );
-  }
-}
-
-/// Sur grand écran, montre l'application mobile dans un cadre de téléphone.
-class PhoneFrame extends StatelessWidget {
-  const PhoneFrame({super.key, required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, c) {
-        if (c.maxWidth < 600) return child;
-        return ColoredBox(
-          color: NlColors.navy,
-          child: Center(
-            child: Container(
-              width: 412,
-              height: (c.maxHeight - 40).clamp(500, 900).toDouble(),
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(32),
-                border: Border.all(color: Colors.black, width: 10),
-              ),
-              child: child,
-            ),
-          ),
-        );
-      },
-    );
+      // Premier lancement : avertissement bêta, puis compte par défaut
+      // créé d'office (NL-RG-CPT-18) ; un compte protégé déjà ouvert sur ce
+      // téléphone revient à la connexion (NL-D-279).
+      EtatSession.deconnecte =>
+        depot is DepotReel && depot.premierLancement
+            ? const PremierLancementScreen()
+            : const ConnexionScreen(),
+      EtatSession.connecte => const HomeScreen(),
+    };
   }
 }

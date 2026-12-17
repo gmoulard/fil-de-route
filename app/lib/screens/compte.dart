@@ -161,13 +161,12 @@ class ContactsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final depot = DepotScope.of(context);
     final l = AppLocalizations.of(context);
-    final demo = depot.demonstration;
     final refus = depot is DepotReel ? depot.compte.dernierRefus : null;
     final liste = ListView(
       padding: const EdgeInsets.all(16),
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
-        if (!demo && depot.horsConnexion)
+        if (depot.horsConnexion)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
@@ -195,7 +194,7 @@ class ContactsScreen extends StatelessWidget {
         Text(l.contactsFriends),
         const SizedBox(height: 12),
         for (final c in depot.contacts) _CarteContact(contact: c),
-        if (!demo) ...[
+        ...[
           const SizedBox(height: 8),
           // NL-D-266 : compte par défaut pas encore créé, ajout au retour du réseau.
           if (depot is DepotReel && depot.compteEnAttente)
@@ -227,9 +226,7 @@ class ContactsScreen extends StatelessWidget {
     );
     return Scaffold(
       appBar: AppBar(title: Text(l.menuContacts)),
-      body: demo
-          ? liste
-          : RefreshIndicator(onRefresh: depot.actualiser, child: liste),
+      body: RefreshIndicator(onRefresh: depot.actualiser, child: liste),
     );
   }
 }
@@ -243,18 +240,16 @@ class _CarteContact extends StatelessWidget {
     final depot = DepotScope.of(context);
     final l = AppLocalizations.of(context);
     final c = contact;
-    final demo = depot.demonstration;
     final entete = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(c.nom, style: const TextStyle(fontWeight: FontWeight.w700)),
         Text([c.telephone, c.email].whereType<String>().join(' · ')),
-        if (!demo)
-          Text(
-            etatInvitationLabel(l, c),
-            key: Key('invitation-state-${c.id}'),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+        Text(
+          etatInvitationLabel(l, c),
+          key: Key('invitation-state-${c.id}'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         if (c.enAttente)
           Text(
             l.contactPending,
@@ -269,24 +264,21 @@ class _CarteContact extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (demo)
-              entete
-            else
-              InkWell(
-                key: Key('contact-${c.id}'),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => ContactScreen(contactId: c.id),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(child: entete),
-                    const Icon(Icons.chevron_right),
-                  ],
+            InkWell(
+              key: Key('contact-${c.id}'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => ContactScreen(contactId: c.id),
                 ),
               ),
-            if (!demo && depot is DepotReel && peutRenvoyerInvitation(c))
+              child: Row(
+                children: [
+                  Expanded(child: entete),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+            if (depot is DepotReel && peutRenvoyerInvitation(c))
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
@@ -826,14 +818,9 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final depot = DepotScope.of(context);
     final l = AppLocalizations.of(context);
-    final demo = depot.demonstration;
     final theme = Theme.of(context);
     // Valeurs d'un nouveau compte tant que rien n'est reçu (NL-RG-PRM-06).
     final p = depot.parametres ?? ParametresGeneraux.depuisJson(const {})!;
-    // Démonstration seulement (NL-D-342).
-    final frequence = frequencies.contains(p.frequenceParDefaut)
-        ? p.frequenceParDefaut
-        : 30;
     final reel = depot is DepotReel ? depot : null;
     Widget titre(String texte, String cle) => Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -853,29 +840,9 @@ class SettingsScreen extends StatelessWidget {
     final rouge = theme.colorScheme.error;
     final navigationSms = <Widget>[
       if (reel != null) titre(l.settingsVoyageSms, 'settings-voyage-sms'),
-      if (demo) ...[
-        DropdownButtonFormField<int>(
-          key: ValueKey('frequence-$frequence'),
-          isExpanded: true,
-          initialValue: frequence,
-          decoration: InputDecoration(
-            labelText: l.defaultFrequency,
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            for (final f in frequencies)
-              DropdownMenuItem(value: f, child: Text(frequencyLabel(l, f))),
-          ],
-          onChanged: (v) {
-            if (v == null) return;
-            depot.modifierParametres({'frequenceParDefaut': v});
-          },
-        ),
-        const SizedBox(height: 16),
-      ],
       // iPhone : SMS préremplis, sans positions automatiques ni MMS
       // (NL-RG-IOS-10, NL-D-303).
-      if (!demo && _plateforme(depot) == 'ios')
+      if (_plateforme(depot) == 'ios')
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(l.settingsIphone, key: const Key('settings-iphone')),
@@ -891,7 +858,7 @@ class SettingsScreen extends StatelessWidget {
       ),
       for (final (type, cle) in typesSms)
         // Positions automatiques : plus aucun SMS (NL-RG-SMS-02, NL-D-342).
-        if (demo || type != SmsType.autoPosition)
+        if (type != SmsType.autoPosition)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(smsTypeLabel(l, type)),
@@ -902,16 +869,15 @@ class SettingsScreen extends StatelessWidget {
                   })
                 : null,
           ),
-      if (!demo)
-        SwitchListTile(
-          key: const Key('photo-mms'),
-          contentPadding: EdgeInsets.zero,
-          title: Text(l.photoAsMms),
-          value: p.photoEnMms,
-          onChanged: p.smsActifs
-              ? (v) => depot.modifierParametres({'photoEnMms': v})
-              : null,
-        ),
+      SwitchListTile(
+        key: const Key('photo-mms'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(l.photoAsMms),
+        value: p.photoEnMms,
+        onChanged: p.smsActifs
+            ? (v) => depot.modifierParametres({'photoEnMms': v})
+            : null,
+      ),
       const SizedBox(height: 8),
       Text(l.sosAlwaysSent),
     ];
@@ -926,11 +892,10 @@ class SettingsScreen extends StatelessWidget {
               padding: EdgeInsets.only(bottom: 16),
               child: BandeauCompteParDefaut(),
             ),
-          if (!demo)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
-              child: Text(l.settingsSynced, style: theme.textTheme.bodySmall),
-            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 16),
+            child: Text(l.settingsSynced, style: theme.textTheme.bodySmall),
+          ),
           if (reel != null && reel.profil != null)
             bloc([
               titre(l.menuAccount, 'settings-account'),

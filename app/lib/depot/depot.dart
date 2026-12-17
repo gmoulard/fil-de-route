@@ -145,15 +145,12 @@ class VitesseRoute {
 /// Dépôt de données de l'application : navigations, bateaux, contacts,
 /// paramètres, quota et alertes SOS, avec la session de l'utilisateur.
 ///
-/// Deux implémentations (NL-D-127) : [demonstration] vrai pour les données
-/// d'exemple du prototype (`lib/data.dart`, rien n'est envoyé), faux pour la
-/// vraie application branchée sur le serveur, avec sa base locale et sa file
-/// d'attente (`lib/reel/`).
+/// Une implémentation : la vraie application branchée sur le serveur, avec sa
+/// base locale et sa file d'attente (`lib/reel/`) ; pas de démonstration à
+/// terre (RG-APP-07). Les essais en donnent une sur un faux serveur.
 abstract class Depot extends ChangeNotifier {
-  bool get demonstration;
-
   /// Fond d'écran personnel du compte (NL-RG-PRM-08) ; vide : image par défaut
-  /// (`assets/paysage.png`). Toujours vide dans la démonstration.
+  /// (`assets/paysage.png`).
   final ValueNotifier<Uint8List?> fondEcran = ValueNotifier(null);
 
   EtatSession get etatSession;
@@ -217,10 +214,7 @@ class DepotScope extends InheritedNotifier<Depot> {
   static Depot of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<DepotScope>()!.notifier!;
 
-  /// Vrai dans la vraie application (dépôt réel au-dessus de [context]) ;
-  /// faux dans la démonstration ou sans dépôt.
-  static bool reel(BuildContext context) {
-    final d = context.getInheritedWidgetOfExactType<DepotScope>()?.notifier;
-    return d != null && !d.demonstration;
-  }
+  /// Vrai quand un dépôt est au-dessus de [context] ; faux sans dépôt.
+  static bool reel(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<DepotScope>()?.notifier != null;
 }

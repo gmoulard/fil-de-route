@@ -5,7 +5,6 @@ import '../config.dart';
 import '../data.dart';
 import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
-import '../main.dart';
 import '../reel/achats.dart';
 import '../reel/depot_reel.dart';
 import '../theme.dart';
@@ -13,9 +12,7 @@ import 'pied.dart';
 import 'compte.dart';
 import 'compte_par_defaut.dart';
 import 'connexion.dart';
-import 'dashboard.dart';
 import 'detail_reel.dart';
-import 'navigation.dart';
 import 'navigation_reel.dart';
 import 'suivi_reel.dart';
 
@@ -25,35 +22,25 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
     final depot = DepotScope.of(context);
     final l = AppLocalizations.of(context);
-    final demo = depot.demonstration;
     final quota = depot.quota;
     final enCours = depot.navigationEnCours;
     final profil = depot.profil;
-    // NL-D-178, NL-TODO-5.14 : dans la vraie application, les trois boutons de
-    // l'accueil sont de la même couleur (SOS à part) ; la démonstration,
-    // figée (NL-D-144), garde « Reprendre » et « Navigations enregistrées » en
-    // contour.
+    // NL-D-178, NL-TODO-5.14 : les trois boutons de l'accueil sont de la même
+    // couleur (SOS à part).
     Widget bouton({
       required VoidCallback? onPressed,
       required IconData icon,
       required String label,
-    }) => demo
-        ? OutlinedButton.icon(
-            onPressed: onPressed,
-            icon: Icon(icon),
-            label: Text(label),
-          )
-        : FilledButton.icon(
-            onPressed: onPressed,
-            icon: Icon(icon),
-            label: Text(label),
-          );
+    }) => FilledButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon),
+      label: Text(label),
+    );
     final contenu = <Widget>[
       // Clôture automatique apprise du serveur (NL-RG-ECO-12).
-      if (!demo) const NavigationCloturee(),
+      const NavigationCloturee(),
       // Lien de confirmation ouvert : message jusqu'à sa fermeture (NL-D-285).
       if (depot is DepotReel && depot.adresseConfirmee) ...[
         Card(
@@ -71,14 +58,11 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 12),
       ],
       // NL-RG-CPT-09 ne vaut pas pour un compte par défaut (NL-RG-CPT-21, NL-D-283).
-      if (!demo &&
-          profil != null &&
-          !profil.emailVerifie &&
-          !profil.parDefaut) ...[
+      if (profil != null && !profil.emailVerifie && !profil.parDefaut) ...[
         _EmailNonVerifie(email: profil.email),
         const SizedBox(height: 12),
       ],
-      if (!demo && enCours != null) ...[
+      if (enCours != null) ...[
         const SizedBox(height: 12),
         Text(
           l.voyageInProgress(enCours.nom),
@@ -91,46 +75,29 @@ class HomeScreen extends StatelessWidget {
         // NL-D-177, NL-RG-NAV-39 : un téléphone sans navigation, démarrée ou
         // rejointe, peut en démarrer une, même si une autre est en cours
         // sur un autre bateau du compte.
-        onPressed:
-            (demo
-                ? state.current != null
-                : (depot as DepotReel).conduite.enCours != null)
+        onPressed: (depot as DepotReel).conduite.enCours != null
             ? null
-            : () => demo ? openStart(context) : openStartReel(context),
+            : () => openStartReel(context),
         icon: const Icon(Icons.play_arrow),
         label: Text(l.startVoyage),
       ),
       const SizedBox(height: 12),
       bouton(
-        onPressed: (demo ? state.current == null : enCours == null)
-            ? null
-            : () => demo
-                  ? Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const NavigationScreen(),
-                      ),
-                    )
-                  : openNavigationReel(context),
+        onPressed: enCours == null ? null : () => openNavigationReel(context),
         icon: Icons.restore,
         label: l.resumeVoyage,
       ),
       const SizedBox(height: 12),
       bouton(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => demo
-                ? const DashboardScreen(onlyMine: true)
-                : const SavedVoyagesScreen(),
-          ),
-        ),
+        onPressed: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const SavedVoyagesScreen())),
         icon: Icons.history,
-        // « Log de nav » dans la vraie application (NL-D-253).
-        label: demo ? l.savedVoyages : l.logNav,
+        // « Log de nav » (NL-D-253).
+        label: l.logNav,
       ),
       const SizedBox(height: 32),
-      SosButton(
-        onPressed: () => demo ? confirmSos(context) : confirmSosReel(context),
-      ),
+      SosButton(onPressed: () => confirmSosReel(context)),
       const SizedBox(height: 8),
       Text(
         l.homeDistressHint,
@@ -154,22 +121,6 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-      if (demo) ...[
-        // Petit lien vers le site de présentation (NL-TODO-3.13).
-        Center(
-          child: InkWell(
-            onTap: () => launchUrl(
-              Uri.parse(siteUrl),
-              mode: LaunchMode.externalApplication,
-            ),
-            child: Text(
-              l.footerSiteLink,
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(decoration: TextDecoration.underline),
-            ),
-          ),
-        ),
-      ],
       // Pied de page en fin de page (NL-D-166).
       const PiedDePage(),
     ];
@@ -205,7 +156,7 @@ class HomeScreen extends StatelessWidget {
           'quota' => const QuotaScreen(),
           'sos' => const SosHistoryScreen(),
           'assistance' => const AssistanceScreen(),
-          _ => const DashboardScreen(),
+          _ => const AssistanceScreen(),
         };
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
       },
@@ -215,9 +166,7 @@ class HomeScreen extends StatelessWidget {
         entree('contacts', Icons.people_outline, l.menuContacts),
         entree('params', Icons.settings_outlined, l.menuSettings),
         entree('quota', Icons.data_usage, l.menuQuota),
-        if (demo)
-          entree('web', Icons.dashboard_outlined, l.menuDashboard)
-        else ...[
+        ...[
           // Vue ami : navigations des amis dans « Navigations
           // enregistrées » (NL-RG-IOS-05, NL-RG-AND-09, NL-D-234).
           entree('sos', Icons.warning_amber_rounded, l.menuSosHistory),
@@ -225,33 +174,13 @@ class HomeScreen extends StatelessWidget {
           entree('assistance', Icons.help_outline, l.menuAssistance),
           // Compte sans mot de passe : pas de déconnexion, qui le perdrait ;
           // « Se connecter » ouvre la connexion (NL-RG-CPT-22, NL-D-281, NL-D-293).
-          if (depot is DepotReel && depot.compteParDefaut)
+          if (depot.compteParDefaut)
             entree('connexion', Icons.login, l.loginButton)
           else
             entree('logout', Icons.logout, l.logout),
         ],
       ],
     );
-    if (demo) {
-      // Démonstration figée (NL-D-144) : barre de titre et bandeau d'origine.
-      return Scaffold(
-        appBar: AppBar(title: Text(l.appTitle), actions: [menu]),
-        body: Column(
-          children: [
-            const DemoBanner(),
-            Expanded(
-              child: RadarBackground(
-                child: ListView(
-                  padding: const EdgeInsets.all(20),
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: contenu,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
     // Vraie application (NL-D-178) : bandeau photo du bateau et vague blanche en
     // haut, menu ⋮ posé sur la photo ; plus de bandeau « Version bêta ».
     final theme = Theme.of(context);
@@ -276,32 +205,31 @@ class HomeScreen extends StatelessWidget {
               // Plus de bandeau du compte sans mot de passe sur l'accueil
               // (NL-D-283) : il reste dans « Paramètres » (NL-RG-CPT-22).
               // NL-RG-ADM-06 : annonces de l'administrateur, jusqu'à leur fermeture.
-              if (depot is DepotReel)
-                for (final a in depot.annonces)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                    child: Material(
-                      color: NlColors.teal,
-                      borderRadius: BorderRadius.circular(22),
-                      child: ListTile(
-                        key: Key('annonce-${a.id}'),
-                        dense: true,
-                        leading: const Icon(
-                          Icons.campaign,
-                          color: NlColors.white,
-                        ),
-                        title: Text(
-                          a.texte,
-                          style: const TextStyle(color: NlColors.white),
-                        ),
-                        trailing: IconButton(
-                          tooltip: l.close,
-                          icon: const Icon(Icons.close, color: NlColors.white),
-                          onPressed: () => depot.fermerAnnonce(a.id),
-                        ),
+              for (final a in depot.annonces)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Material(
+                    color: NlColors.teal,
+                    borderRadius: BorderRadius.circular(22),
+                    child: ListTile(
+                      key: Key('annonce-${a.id}'),
+                      dense: true,
+                      leading: const Icon(
+                        Icons.campaign,
+                        color: NlColors.white,
+                      ),
+                      title: Text(
+                        a.texte,
+                        style: const TextStyle(color: NlColors.white),
+                      ),
+                      trailing: IconButton(
+                        tooltip: l.close,
+                        icon: const Icon(Icons.close, color: NlColors.white),
+                        onPressed: () => depot.fermerAnnonce(a.id),
                       ),
                     ),
                   ),
+                ),
               Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 560),
@@ -622,73 +550,6 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
 /// NL-TODO-6.2), sur le domaine de l'Application web (NL-D-237).
 String voyagePageUrl(String id) => '$kWebUrl/navigations/$id';
 
-Future<void> openStart(BuildContext context) async {
-  final state = AppScope.of(context);
-  final l = AppLocalizations.of(context);
-  if (!state.firstVoyageReminderSeen) {
-    // Rappel avant la première navigation sur ce téléphone (NL-RG-NAV-23).
-    final ok = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.firstVoyageTitle),
-        content: Text(l.firstVoyageText),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.cancel),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(minimumSize: const Size(120, 44)),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.understood),
-          ),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    state.seeFirstReminder();
-  }
-  if (!context.mounted) return;
-  Navigator.of(context)
-      .push(MaterialPageRoute(builder: (_) => const StartScreen()));
-}
-
-class SmsSettings extends StatelessWidget {
-  const SmsSettings({super.key, required this.state});
-  final AppState state;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        SwitchListTile(
-          title: Text(
-            AppLocalizations.of(context).smsEnabled,
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-          value: state.smsEnabled,
-          onChanged: (v) {
-            state.smsEnabled = v;
-            state.touch();
-          },
-        ),
-        for (final k in state.smsByType.keys)
-          SwitchListTile(
-            title: Text(smsTypeLabel(AppLocalizations.of(context), k)),
-            value: state.smsByType[k]!,
-            onChanged: state.smsEnabled
-                ? (v) {
-                    state.smsByType[k] = v;
-                    state.touch();
-                  }
-                : null,
-          ),
-      ],
-    );
-  }
-}
-
 /// Offre et abonnement (NL-RG-ECO-09, NL-D-367) : navigation gratuite sans limite,
 /// ce qui est limité sans abonnement, abonnement.
 class QuotaScreen extends StatelessWidget {
@@ -715,8 +576,7 @@ class QuotaScreen extends StatelessWidget {
             if (q?.abonnementActif != true) Text(l.freeOfferText),
             const SizedBox(height: 8),
             // Dernier état reçu, avec son heure (NL-RG-COM-06).
-            if (!depot.demonstration && recu != null)
-              Text(l.quotaAsOf(fmtDate(l, recu))),
+            if (recu != null) Text(l.quotaAsOf(fmtDate(l, recu))),
             const SizedBox(height: 24),
             Card(
               child: ListTile(
@@ -727,7 +587,7 @@ class QuotaScreen extends StatelessWidget {
             const SizedBox(height: 12),
             // Achat intégré Google Play ou App Store (NL-RG-ECO-11, NL-RG-IOS-07) ;
             // hors connexion, souscription impossible (NL-RG-COM-06).
-            if (!depot.demonstration && q?.abonnementActif != true) ...[
+            if (q?.abonnementActif != true) ...[
               const BoutonAbonnement(),
               const SizedBox(height: 12),
             ],

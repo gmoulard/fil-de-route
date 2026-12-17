@@ -227,8 +227,6 @@ class DepotReel extends Depot {
   Object? erreurAssociation;
 
   @override
-  bool get demonstration => false;
-  @override
   EtatSession get etatSession => _etat;
   @override
   bool get horsConnexion => _horsConnexion;
