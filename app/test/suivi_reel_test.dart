@@ -62,9 +62,9 @@ void main() {
         // sans filtre (NL-D-234, NL-D-249) ; seul le premier log (bateau du
         // navigateur) est ouvert (NL-D-246) ; titre avec le nom du navigateur
         // (NL-D-250).
-        expect(find.text('Mes amis en mer'), findsOneWidget);
+        expect(find.text('Sorties de mes amis'), findsOneWidget);
         expect(find.byType(ChoiceChip), findsNothing);
-        expect(find.text('Comme navigateur'), findsNothing);
+        expect(find.text('Comme voyageur'), findsNothing);
         // Serveur sans nom du navigateur : titre « Log de nav de <bateau> ».
         expect(find.text('Log de nav de Alizé'), findsOneWidget);
         expect(find.text('Mistral — Glénan'), findsNothing);
@@ -81,10 +81,10 @@ void main() {
         await tester.tap(find.text('Mistral — Glénan'));
         await attendre(tester);
         expect(find.byKey(const Key('follow-live')), findsOneWidget);
-        expect(find.text('Navigateur : Yann'), findsOneWidget);
+        expect(find.text('Voyageur : Yann'), findsOneWidget);
         expect(find.text('Lieu de départ : Concarneau'), findsOneWidget);
         expect(find.byKey(const Key('follow-map')), findsOneWidget);
-        expect(find.text('Alertes SOS de la navigation'), findsOneWidget);
+        expect(find.text('Alertes SOS de l\'aventure'), findsOneWidget);
         expect(find.textContaining('Voie d\'eau'), findsOneWidget);
         expect(find.text('Fiche du bateau'), findsOneWidget);
         // NL-D-176, NL-D-186 : une seule liste « Amis » ; NL-RG-NAV-29 : mention des

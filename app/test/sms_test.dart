@@ -161,12 +161,12 @@ void main() {
       heureAcquisition: DateTime(2026, 11, 26, 10),
     );
     final debut = sms.texte(navigation(), 'debut', position: p);
-    expect(debut, contains('début de navigation'));
+    expect(debut, contains('début de la sortie'));
     expect(debut, contains('Destination : Houat.'));
     expect(debut, contains('https://maps.google.com/?q=47.38000,-2.95000'));
     expect(
       debut,
-      contains('Suivre la navigation : https://essai.example/navigations/nav1'),
+      contains('Suivre l\'aventure : https://essai.example/navigations/nav1'),
     );
     expect(
       sms.texte(navigation(), 'position_manuelle'),
@@ -198,7 +198,7 @@ void main() {
     // SMS de début aussi (NL-D-247).
     expect(
       sms.texte(nav, 'debut'),
-      contains('Suivre la navigation : https://essai.example/public/jeton1'),
+      contains('Suivre l\'aventure : https://essai.example/public/jeton1'),
     );
     // Gardé avec la navigation du téléphone.
     expect(

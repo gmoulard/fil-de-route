@@ -56,6 +56,12 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 
 
 
+## <a id="q-16"></a>Q-16 — Nom de la liste des sorties dans l'application
+
+- Priorité : lancement.
+- Question : L'application hérite de NautiLink le titre « Log de nav » (« Log de nav de {voyageur} sur {bateau} ») pour la liste des sorties. Quel titre à terre ?
+- Proposition : « Book », le mot du glossaire pour l'ensemble des aventures, sans le nom du type de sortie.
+
 ## <a id="q-17"></a>Q-17 — Abonnement commun dans les stores
 
 - Priorité : bloquant (pour TODO-5.14).
