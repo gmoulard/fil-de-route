@@ -1,24 +1,9 @@
-import java.util.Base64
 
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
-
-// Mode choisi à la construction (NL-D-127, NL-D-129) : --dart-define=FILDEROUTE_MODE=reel
-// donne la vraie application (org.moulard.filderoute, « Fil de Route ») ; sinon la
-// démonstration (org.moulard.filderoute.demo, « Fil de Route démo »), installable à
-// côté de la vraie. Flutter passe les --dart-define à Gradle en base64.
-val dartDefines: Map<String, String> =
-    (project.findProperty("dart-defines") as String?)
-        ?.split(",")
-        ?.filter { it.isNotEmpty() }
-        ?.associate {
-            val d = String(Base64.getDecoder().decode(it))
-            d.substringBefore("=") to d.substringAfter("=")
-        } ?: emptyMap()
-val modeReel = dartDefines["FILDEROUTE_MODE"] == "reel"
 
 android {
     namespace = "org.moulard.filderoute"
@@ -33,8 +18,7 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "org.moulard.filderoute"
-        if (!modeReel) applicationIdSuffix = ".demo"
-        manifestPlaceholders["appLabel"] = if (modeReel) "Fil de Route" else "Fil de Route démo"
+        manifestPlaceholders["appLabel"] = "Fil de Route"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -70,7 +54,7 @@ android {
     buildTypes {
         release {
             signingConfig =
-                if (cleProduction != null && modeReel) signingConfigs.getByName("production")
+                if (cleProduction != null) signingConfigs.getByName("production")
                 else signingConfigs.getByName("debug")
         }
     }

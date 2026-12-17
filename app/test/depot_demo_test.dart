@@ -4,8 +4,7 @@ import 'package:fil_de_route/data.dart';
 import 'package:fil_de_route/depot/depot_demo.dart';
 
 void main() {
-  test('construction par défaut : mode démonstration (NL-D-127)', () {
-    expect(kMode, ModeApplication.demo);
+  test('adresse de l\'API par défaut (NL-D-127)', () {
     expect(kApiUrl, 'https://app.nautilink.org/nautilink/api');
   });
 

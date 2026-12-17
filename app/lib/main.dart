@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'config.dart';
 import 'data.dart';
 import 'depot/depot.dart';
 import 'depot/depot_demo.dart';
@@ -20,19 +19,16 @@ import 'screens/suivi_reel.dart';
 import 'screens/warning.dart';
 import 'theme.dart';
 
-/// Démonstration par défaut ; vraie application avec `--dart-define=FILDEROUTE_MODE=reel` (NL-D-127).
+/// Toujours la vraie application : pas de mode démonstration à terre
+/// (RG-APP-07). La démonstration héritée de NautiLink ne sert plus qu'aux essais.
 Future<void> main() async {
-  if (kMode == ModeApplication.reel) {
-    WidgetsFlutterBinding.ensureInitialized();
-    runApp(
-      FilDeRouteApp(
-        depot: await DepotReel.creer(),
-        langueDuTelephone: !bool.hasEnvironment('FILDEROUTE_LANG'),
-      ),
-    );
-  } else {
-    runApp(const FilDeRouteApp());
-  }
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    FilDeRouteApp(
+      depot: await DepotReel.creer(),
+      langueDuTelephone: !bool.hasEnvironment('FILDEROUTE_LANG'),
+    ),
+  );
 }
 
 /// Donne l'état du prototype à tous les écrans.

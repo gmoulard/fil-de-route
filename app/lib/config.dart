@@ -1,25 +1,10 @@
 /// Réglages choisis à la construction (NL-D-127).
 ///
-/// - `--dart-define=FILDEROUTE_MODE=demo|reel` : démonstration (données
-///   d'exemple, rien n'est envoyé ; par défaut, pour le site et le workflow
-///   « vitrine ») ou vraie application branchée sur le serveur.
 /// - `--dart-define=FILDEROUTE_API=<adresse>` : point d'entrée de l'API
 ///   (08-architecture.md §4), sans `/v1` final.
 /// - `--dart-define=FILDEROUTE_WEB=<adresse>` : adresse de l'Application web,
 ///   chemin compris, domaine des liens mis dans les SMS (NL-D-237).
 library;
-
-enum ModeApplication { demo, reel }
-
-const String _mode = String.fromEnvironment(
-  'FILDEROUTE_MODE',
-  defaultValue: 'demo',
-);
-
-/// Mode choisi à la construction ; toute valeur autre que `reel` donne la démonstration.
-const ModeApplication kMode = _mode == 'reel'
-    ? ModeApplication.reel
-    : ModeApplication.demo;
 
 /// Adresse de l'API du serveur central (NL-D-62, 08-architecture.md §4).
 const String kApiUrl = String.fromEnvironment(

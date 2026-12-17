@@ -20,7 +20,6 @@ Tous facultatifs, donnés par `--dart-define=…` :
 
 | Réglage | Rôle | Par défaut |
 |---------|------|------------|
-| `FILDEROUTE_MODE` | `reel` : vraie application ; sinon la démonstration héritée de NautiLink, retirée par TODO-5.2 | `demo` |
 | `FILDEROUTE_API` | Adresse de l'API commune | `https://app.nautilink.org/nautilink/api` |
 | `FILDEROUTE_WEB` | Adresse des pages Web, pour les liens des SMS | `https://app.nautilink.org/nautilink` |
 | `FILDEROUTE_GOOGLE_SERVEUR`, `FILDEROUTE_GOOGLE_IOS` | Connexion par Google | vide : bouton désactivé |
@@ -37,4 +36,4 @@ flutter analyze
 flutter test
 ```
 
-Essai contre un serveur local, jamais contre la production : `--dart-define=FILDEROUTE_MODE=reel --dart-define=FILDEROUTE_API=http://10.0.2.2:8080/nautilink/api`.
+Essai contre un serveur local, jamais contre la production : `--dart-define=FILDEROUTE_API=http://10.0.2.2:8080/nautilink/api`.
