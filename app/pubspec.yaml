@@ -97,25 +97,29 @@ flutter:
     # Logos officiels de Google et d'Apple, boutons de connexion (NL-RG-CPT-02, NL-RG-CPT-11).
     - assets/identites/google.png
     - assets/identites/apple.png
-  # Police de l'identité graphique du 2026-11-26 (NL-D-157, docs/05-identite-marque.md §15),
-  # sous licence OFL : assets/fonts/Inter-OFL.txt.
+  # Polices de la charte (docs/05-identite-marque.md §5), sous licence OFL :
+  # assets/fonts/Figtree-OFL.txt et assets/fonts/BricolageGrotesque-OFL.txt.
   fonts:
-    - family: Inter
+    - family: Figtree
       fonts:
         # Chiffres fins de « Vitesse & cap » en mode nuit (NL-D-368).
-        - asset: assets/fonts/Inter-Light.ttf
+        - asset: assets/fonts/Figtree-Light.ttf
           weight: 300
-        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Figtree-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Inter-SemiBold.ttf
+        - asset: assets/fonts/Figtree-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Inter-Bold.ttf
+        - asset: assets/fonts/Figtree-Bold.ttf
           weight: 700
-        - asset: assets/fonts/Inter-ExtraBold.ttf
+        - asset: assets/fonts/Figtree-ExtraBold.ttf
           weight: 800
-        - asset: assets/fonts/Inter-MediumItalic.ttf
+        - asset: assets/fonts/Figtree-MediumItalic.ttf
           weight: 500
           style: italic
+    - family: Bricolage Grotesque
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque-ExtraBold.ttf
+          weight: 800
 
   # To add assets to your application, add an assets section, like this:
   # assets:

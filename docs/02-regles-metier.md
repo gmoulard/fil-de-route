@@ -46,14 +46,14 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 - <a id="rg-sor-03"></a>**RG-SOR-03** — Pendant la sortie, un point précis part toutes les 5 minutes, quel que soit le type (NL-RG-NAV-05). Aucune zone floue ne l'arrondit ([D-08](07-decisions.md#d-08)).
 - <a id="rg-sor-04"></a>**RG-SOR-04** — L'écran de la sortie en cours montre l'heure du dernier point envoyé, la durée et la distance, puis « Tout va bien », les moments (« Note », « Photo », « Voix »), « Vitesse et cap », « Logbook », « Envoyer le lien », « Réglages », « SOS » et « Je suis rentré » ([D-15](07-decisions.md#d-15)).
 - <a id="rg-sor-05"></a>**RG-SOR-05** — « Tout va bien » s'envoie en un geste, sans confirmation, avec l'heure et le point. Il s'inscrit dans le logbook. Il part par SMS si le voyageur a activé ce message ([RG-PRM-01](#rg-prm-01)). Chaque ami qui suit l'aventure reçoit une notification, qu'il peut couper dans ses « Paramètres » ([D-04](07-decisions.md#d-04), [D-29](07-decisions.md#d-29)).
-- <a id="rg-sor-06"></a>**RG-SOR-06** — Les amis lisent deux phrases, chacune avec son heure : d'abord le dernier « Tout va bien » de la sortie, s'il y en a eu un, puis le signe de vie du téléphone. Un SOS passe avant tout ([D-04](07-decisions.md#d-04)).
+- <a id="rg-sor-06"></a>**RG-SOR-06** — Les amis lisent deux phrases, chacune avec son heure : d'abord le dernier « Tout va bien » de la sortie, s'il y en a eu un, puis le signe de vie du téléphone. Un SOS passe avant tout. « En pause » s'affiche quand les points restent au même endroit depuis 30 minutes, « Pas de réseau » quand aucun point n'est arrivé depuis 60 minutes ; chaque voyageur règle ces deux délais dans « Paramètres » ([RG-PRM-01](#rg-prm-01)) ([D-04](07-decisions.md#d-04), [D-34](07-decisions.md#d-34)).
 
 | Situation | Phrase |
 |-----------|--------|
 | Le voyageur a touché « Tout va bien » | « Tout va bien », « Envoyé par <voyageur> il y a 20 min, à 15:12 » |
 | Les points reçus avancent | « En mouvement, il y a 5 min » |
-| Les points reçus restent au même endroit ([Q-06](06-questions-ouvertes.md#q-06)) | « En pause depuis 40 min » |
-| Aucun point reçu à l'heure attendue | « Pas de réseau depuis 30 min », avec le dernier point connu |
+| Les points reçus restent au même endroit depuis le délai réglé | « En pause depuis 40 min » |
+| Aucun point reçu depuis le délai réglé | « Pas de réseau depuis 1 h », avec le dernier point connu |
 | SOS envoyé | « SOS », avec la position et l'heure |
 
 - <a id="rg-sor-07"></a>**RG-SOR-07** — Un moment (note, photo, message vocal) part seulement quand le voyageur le partage, à son point précis. Une photo ou un message vocal suit les limites de NL-RG-JRN-04 et NL-RG-JRN-08 ([D-02](07-decisions.md#d-02)).
@@ -139,7 +139,7 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 | Rubrique | Réglages | Par défaut |
 |----------|----------|------------|
 | Mon compte | Nom, téléphone, offre et abonnement | Version gratuite |
-| Mes sorties | Mes amis ; un lien pour chaque nouvelle aventure ; rappel d'arrêt ; prévenir mes amis si je ne réponds plus | Lien, rappel et veille activés |
+| Mes sorties | Mes amis ; un lien pour chaque nouvelle aventure ; rappel d'arrêt ; prévenir mes amis si je ne réponds plus ; délais de « En pause » et de « Pas de réseau » vus par mes amis | Lien, rappel et veille activés ; « En pause » après 30 min, « Pas de réseau » après 60 min |
 | Mes types de sortie | Retirer un type ajouté | Les quatre types toujours proposés |
 | Vitesse et cap | Unité de vitesse (sur le téléphone) | km/h |
 | SMS à mes amis | Interrupteur général ; départ, arrivée, « Tout va bien », notes, photos, messages vocaux | Départ et arrivée activés, le reste désactivé |

@@ -8,24 +8,31 @@ import 'depot/depot.dart';
 import 'data.dart';
 import 'l10n/app_localizations.dart';
 
-/// Couleurs de l'identité graphique du 2026-11-26 (docs/05-identite-marque.md
-/// §15, NL-D-157), qui remplace le design « Radar de pluie » (NL-D-69, NL-D-70) ; thème
-/// sombre de NL-D-97.
+/// Couleurs nommées de la charte de Fil de Route (docs/05-identite-marque.md
+/// §4, D-15). Les noms de champs restent ceux de NautiLink pour le reste du
+/// code ; le thème sombre garde pour l'instant celui de NL-D-235.
 class NlColors {
-  static const sky = Color(0xFFF4FAFE); // fond des écrans
-  static const skyTop = Color(0xFFDDEFFB); // haut du dégradé ciel
-  static const ink = Color(0xFF0B2A55); // bleu marine : titres, texte
-  static const ink2 = Color(0xFF4A6380); // texte secondaire
-  static const accent = Color(0xFF1565C0); // liens
-  static const turquoise = Color(0xFF17A2B0); // traits, décors
-  static const button = Color(0xFF0B7F86); // boutons : contraste AA (NL-D-161)
-  // Palette unique des boutons (NL-D-207, §15 « Boutons ») : action et choisi en
-  // [button], non choisi en [choice] ; le bleu [accent] reste aux liens.
-  static const choice = Color(0xFFD9F2F3); // bouton non choisi
+  static const neige = Color(0xFFF1F5F2);
+  static const lichen = Color(0xFFDCE7E0);
+  static const encre = Color(0xFF14231C);
+  static const encreDouce = Color(0xFF4B5F55);
+  static const vertSapin = Color(0xFF173B2D);
+  static const foret = Color(0xFF2E6049);
+  static const versant = Color(0xFF9DBFAE);
+  static const ciel = Color(0xFFC5DDD6);
+  static const filJaune = Color(0xFFFFC61A); // « Partir », « Tout va bien », tracés
+  static const sky = neige; // fond des écrans
+  static const skyTop = ciel; // haut du dégradé ciel
+  static const ink = encre; // titres, texte
+  static const ink2 = encreDouce; // texte secondaire
+  static const accent = foret; // liens
+  static const turquoise = versant; // traits, décors
+  static const button = vertSapin; // boutons
+  static const choice = lichen; // bouton non choisi
   static const onChoice = ink;
-  static const line = Color(0xFFD6E6F2);
+  static const line = lichen;
   // Bleu clair sous un fond d'écran personnel (NL-RG-PRM-08).
-  static const fondPerso = Color(0xFFCFE8F8);
+  static const fondPerso = ciel;
   // Thème sombre : version sombre de la palette bleue, textes en rouge
   // (NL-D-235, qui remplace les couleurs de NL-D-97).
   static const skyDark = Color(0xFF0B2E4F);
@@ -51,13 +58,14 @@ class NlColors {
   static const aqua = accentDark;
   static const white = Color(0xFFFFFFFF);
   static const lightGrey = sky;
-  static const alert = Color(0xFFD94343);
+  static const alert = Color(0xFFC22F2F); // Alerte : SOS
   static const beta = betaBg;
 }
 
-/// Inter partout (§15) ; les chiffres des chronomètres en chiffres tabulaires.
-const kFont = 'Inter';
-const kDisplayFont = kFont;
+/// Textes et boutons en Figtree, titres et chiffres de sortie en Bricolage
+/// Grotesque ExtraBold (docs/05-identite-marque.md §5).
+const kFont = 'Figtree';
+const kDisplayFont = 'Bricolage Grotesque';
 const kMonoFont = kFont;
 
 /// Taille de la police de tous les boutons de la vraie application, SOS et
@@ -144,7 +152,7 @@ class LibelleBouton extends StatelessWidget {
   }
 }
 
-/// Titres en Inter ExtraBold, resserrés (§15).
+/// Titres en Bricolage Grotesque ExtraBold (docs/05-identite-marque.md §5).
 TextStyle displayStyle(double size, {double weight = 800, Color? color}) =>
     TextStyle(
       fontFamily: kDisplayFont,
@@ -209,7 +217,7 @@ ThemeData nlTheme(Brightness brightness, {bool reel = false}) {
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 2,
-      shadowColor: const Color(0x220B2A55),
+      shadowColor: const Color(0x2214231C),
       centerTitle: false,
       titleTextStyle: displayStyle(20, color: fg),
       shape: Border(bottom: BorderSide(color: ligne)),
@@ -331,7 +339,7 @@ ThemeData nlTheme(Brightness brightness, {bool reel = false}) {
     ),
     cardTheme: CardThemeData(
       elevation: 2,
-      shadowColor: const Color(0x1F0B2A55),
+      shadowColor: const Color(0x1F14231C),
       color: scheme.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -668,7 +676,7 @@ class BandeauPhoto extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment(.5, .2),
-                colors: [Color(0xB3F4FAFE), Color(0x00F4FAFE)],
+                colors: [Color(0xB3F1F5F2), Color(0x00F1F5F2)],
               ),
             ),
           ),
@@ -973,7 +981,7 @@ class FondEau extends StatelessWidget {
       key: Key(perso == null ? 'fond-defaut' : 'fond-perso'),
       decoration: BoxDecoration(
         // Fond d'écran personnel (NL-RG-PRM-08) : bleu clair sous l'image.
-        color: perso == null ? const Color(0xFF2272B6) : NlColors.fondPerso,
+        color: perso == null ? NlColors.foret : NlColors.fondPerso,
         // À la largeur de l'écran, depuis le haut : le ciel et le voilier
         // derrière le bandeau, la mer derrière les pages.
         image: DecorationImage(

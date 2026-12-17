@@ -18,11 +18,11 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Faut-il un peu de publicité dans la version gratuite ?
 - Proposition : lancer sans publicité. Si elle vient un jour : dans le book seulement, sans utiliser la position, jamais pendant une sortie, sur le SOS ou sur la page de suivi, et aucune pour les abonnés.
 
-## <a id="q-06"></a>Q-06 — « En pause »
+## <a id="q-06"></a>Q-06 — « Tout va bien » ancien
 
 - Priorité : bloquant.
-- Question : À partir de quand les amis lisent-ils « En pause » ? Un « Tout va bien » ancien reste-t-il la première phrase ?
-- Proposition : trois points de suite à moins de 50 mètres, soit 10 minutes ; « Pas de réseau » après 15 minutes sans point ; « Tout va bien » reste en premier pendant 2 heures, puis passe sous le signe de vie.
+- Question : Un « Tout va bien » ancien reste-t-il la première phrase ? Les délais de « En pause » et de « Pas de réseau » sont tranchés ([D-34](07-decisions.md#d-34)).
+- Proposition (non validée) : « Tout va bien » reste en premier pendant 2 heures, puis passe sous le signe de vie.
 
 ## <a id="q-07"></a>Q-07 — Dénivelé
 
@@ -54,3 +54,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Les serveurs gratuits d'OpenStreetMap n'offrent aucune garantie de service.
 - Proposition : commencer avec eux, comme NautiLink, et prévoir un hébergeur payant si l'application grandit ([étude](etudes/cartes.md)).
 
+
+## <a id="q-14"></a>Q-14 — Thème sombre et fond des écrans
+
+- Priorité : lancement.
+- Question : La [charte](05-identite-marque.md) ne donne ni couleurs pour le thème sombre ni image de fond des écrans ; l'application garde le thème sombre bleu et rouge de NautiLink et la photo de mer en fond.
+- Proposition (non validée) : thème sombre en vert sapin et neige avec le fil jaune ; fond des écrans en aplat neige avec collines à courbes de niveau, comme les [maquettes](maquettes/).
