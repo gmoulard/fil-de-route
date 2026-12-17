@@ -12,7 +12,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 |-----|-------|---------|-----------|------|
 | LOT-1 | Dépôt, spécification et feuille de route | TODO-0.1, TODO-0.2, TODO-0.3, TODO-2.1 | aucun | [x] |
 | LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [~] |
-| LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3, TODO-2.7 | LOT-1 | [~] |
+| LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3, TODO-2.7, TODO-5.18 | LOT-1 | [~] |
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] TODO-4.3 en branche NautiLink ; TODO-4.4 attend TODO-1.3 |
 | LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7 | LOT-2, LOT-3, LOT-4 | [ ] |
 | LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [ ] |
@@ -126,6 +126,10 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 - [ ] **TODO-5.17**: Couverture dans l'application ([D-36](../07-decisions.md#d-36)) : « Réseau de mon téléphone » dans « Paramètres » (NL-RG-PRM-10, repris de NL-TODO-5.94), bouton « Couverture » sur la carte de la sortie en cours avec la couverture gardée autour du départ, affichée sans réseau sur le fond uni ([RG-CAR-02](../02-regles-metier.md#rg-car-02)), points arrivés en retard en pointillé dans le logbook (NL-RG-NAV-58, NL-RG-NAV-59), rappel du 112 dans « Que faire maintenant » ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)), réglage « Contribuer à la carte des trous de réseau » et cases « Réseau souvent absent » (NL-RG-PRM-11, NL-RG-NAV-60, repris de NL-TODO-5.96) ([étude § 2.3](../etudes/couverture-reseau.md#23-application)). Dépend de : TODO-5.5, NL-TODO-5.94, NL-TODO-5.95, NL-TODO-5.96. À demander pendant la réalisation : rappel du 112 quand l'opérateur est inconnu.
   - Critères d'acceptation : scénario TS-SOS-05 ; couche affichée en mode avion après un départ avec réseau ; mention « Source : Arcep, Mon réseau mobile, <trimestre> » visible ; essayé sur une vraie sortie dans une zone mal couverte.
+
+- [ ] **TODO-5.18**: Bouton « Log de nav » renommé « Liste des sorties », ainsi que le titre de l'écran et le titre « Log de nav de {voyageur} sur {bateau} » de la liste. Demande de l'utilisateur du 2026-12-17, qui répond à [Q-16](../06-questions-ouvertes.md#q-16) (proposition « Book » écartée). Dépend de : TODO-5.2.
+  - À faire dans le même commit : Q-16 tranchée en `D-nn` (« Liste des sorties »), mot ajouté au glossaire, « Log de nav » retiré de la liste d'attente de l'essai des mots marins (`app/test/mots_marins_test.dart`) ; même libellé sur le Web avec TODO-6.2.
+  - Critères d'acceptation : plus aucun « Log de nav » affiché dans l'application, dans les cinq langues ; essai des mots marins vert.
 
 ## 6. Web
 
