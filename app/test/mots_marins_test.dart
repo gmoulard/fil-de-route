@@ -65,10 +65,6 @@ const _enAttente = <String, List<String>>{
     'sosAfterStep4', 'sosAfterStep5', 'sosSmsProcedure',
     'sosSmsProcedureNoPhone', 'homeDistressHint', 'iosSosOffline',
   ],
-  // TODO-1.3 : avertissement de sécurité.
-  'TODO-1.3': [
-    'warningSection2Body', 'warningSection3Title', 'warningSection3Body',
-  ],
   // TODO-5.11 : kilomètres et km/h au lieu des milles et des nœuds.
   'TODO-5.11': [
     'distanceNm', 'distanceTravelled', 'logMile', 'logMiles',

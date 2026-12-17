@@ -143,7 +143,8 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [ ] **TODO-8.1**: Construction de l'APK et de l'IPA par GitHub, envoi à TestFlight. Dépend de : TODO-5.8.
   - Reste à faire par l'utilisateur : application « Roadlink » à créer dans App Store Connect et Google Play Console ; secrets à poser dans le dépôt (le guide sera écrit avec l'action).
 - [ ] **TODO-8.2**: Essais réels sur iPhone et Android : une marche, une sortie à vélo, un trajet en train ; batterie mesurée sur 4 heures. Dépend de : TODO-8.1.
-- [ ] **TODO-8.3**: Avertissement bêta de Roadlink, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
+- [~] **TODO-8.3**: Avertissement bêta de Roadlink, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
+  - Fait (2026-12-17) : sections 2 et 3 de l'avertissement réécrites à terre dans les cinq langues (plus de réglementation maritime, VHF ni chef de bord ; « pas un équipement de sécurité », 112, responsabilité du voyageur) ; essai des mots marins mis à jour. Texte proposé, non validé : à relire (TODO-1.3). `flutter analyze` et `flutter test` n'ont pas tourné ici (AppVerification les lance après envoi).
 - [ ] **TODO-8.4**: Conditions, confidentialité : deux applications, un compte ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)) ; carte des trous de réseau vécus, à laquelle les sorties contribuent (NL-D-382). Dépend de : TODO-6.3.
 - [ ] **TODO-8.5**: Fiches des stores, sans « gratuit » dans le titre ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : TODO-3.4.
 - [ ] **TODO-8.6**: Demande à Google Play pour les SMS automatiques ([Q-09](../06-questions-ouvertes.md#q-09)). Dépend de : TODO-8.5.
