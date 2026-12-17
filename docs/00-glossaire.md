@@ -6,7 +6,7 @@ Le serveur est commun à Roadlink et à NautiLink ([RG-APP-01](02-regles-metier.
 
 | Terme | Définition | Mot de l'API |
 |-------|------------|--------------|
-| **Roadlink** | Nom de l'application, appelée « Fil de Route » jusqu'au 2026-12-17 ([D-37](07-decisions.md#d-37)). Le dépôt et les identifiants techniques peuvent garder l'ancien nom. | — |
+| **Roadlink** | Nom de l'application, appelée « Fil de Route » jusqu'au 2026-12-17 ([D-37](07-decisions.md#d-37)). Dépôt `gmoulard/roadlink`, identifiant `org.moulard.roadlink` ; seule la valeur `fil_de_route` du champ `application` de l'API garde l'ancien nom ([D-40](07-decisions.md#d-40)). | — |
 | **Utilisateur** | Personne qui a un compte. Le même compte sert dans Roadlink et dans NautiLink ([RG-APP-02](02-regles-metier.md#rg-app-02)). | `utilisateur` |
 | **Compte par défaut** | Compte créé d'office au premier lancement, sans e-mail ni mot de passe, jusqu'à « Protéger mon compte » (NL-RG-CPT-18). | `par-defaut` |
 | **Voyageur** | Rôle d'un utilisateur pendant ses propres sorties. | `navigateur` |

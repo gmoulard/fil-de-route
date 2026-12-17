@@ -8,7 +8,7 @@ import 'depot/depot.dart';
 import 'data.dart';
 import 'l10n/app_localizations.dart';
 
-/// Couleurs nommées de la charte de Fil de Route (docs/05-identite-marque.md
+/// Couleurs nommées de la charte de Roadlink (docs/05-identite-marque.md
 /// §4, D-15). Les noms de champs restent ceux de NautiLink pour le reste du
 /// code ; le thème sombre garde pour l'instant celui de NL-D-235.
 class NlColors {
@@ -628,7 +628,7 @@ class RadarBackground extends StatelessWidget {
 }
 
 /// Bandeau photo du bateau, en haut de l'accueil et de la connexion (NL-D-178,
-/// étude du dépôt NautiLink) : la photo, le logo, « Fil de Route » et la
+/// étude du dépôt NautiLink) : la photo, le logo, « Roadlink » et la
 /// signature, puis une vague turquoise et la vague blanche (couleur des
 /// pages). [actions] : boutons posés en haut à droite (menu ⋮ de l'accueil).
 class BandeauPhoto extends StatelessWidget {
@@ -690,7 +690,7 @@ class BandeauPhoto extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(14),
                   child: Image.asset(
-                    'assets/logo-fil-de-route.png',
+                    'assets/logo-roadlink.png',
                     key: const Key('brand-logo'),
                     width: 56,
                     height: 56,
@@ -704,7 +704,7 @@ class BandeauPhoto extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Fil de Route',
+                        'Roadlink',
                         style: displayStyle(26, color: NlColors.ink),
                       ),
                       Text(
@@ -902,14 +902,14 @@ class CarteErreur extends StatelessWidget {
 }
 
 /// Version, build et commit de l'application (NL-D-128, docs/09-versions.md),
-/// fournis par le workflows « AppAndroidAPK » et « AppIphoneIPA » (`--dart-define=FILDEROUTE_VERSION=…`,
-/// `FILDEROUTE_BUILD`, `FILDEROUTE_COMMIT`) ; vides en construction locale.
-const String buildVersion = String.fromEnvironment('FILDEROUTE_VERSION');
-const String buildNumber = String.fromEnvironment('FILDEROUTE_BUILD');
-const String buildCommit = String.fromEnvironment('FILDEROUTE_COMMIT');
+/// fournis par le workflows « AppAndroidAPK » et « AppIphoneIPA » (`--dart-define=ROADLINK_VERSION=…`,
+/// `ROADLINK_BUILD`, `ROADLINK_COMMIT`) ; vides en construction locale.
+const String buildVersion = String.fromEnvironment('ROADLINK_VERSION');
+const String buildNumber = String.fromEnvironment('ROADLINK_BUILD');
+const String buildCommit = String.fromEnvironment('ROADLINK_COMMIT');
 
 /// Dépôt affiché dans le pied de page.
-const String repositoryUrl = 'https://github.com/gmoulard/fil-de-route';
+const String repositoryUrl = 'https://github.com/gmoulard/roadlink';
 
 /// Bandeau rappelant que tout est simulé.
 class DemoBanner extends StatelessWidget {
@@ -1048,8 +1048,8 @@ class AppFrame extends StatelessWidget {
   }
 }
 
-/// « Tous droits réservés · Fil de Route · Version bêta · V0.0.1 · build 12 ·
-/// commit 93b0f97 » ; « Fil de Route » ouvre le site vitrine (NL-D-149, NL-D-178). La démonstration,
+/// « Tous droits réservés · Roadlink · Version bêta · V0.0.1 · build 12 ·
+/// commit 93b0f97 » ; « Roadlink » ouvre le site vitrine (NL-D-149, NL-D-178). La démonstration,
 /// figée (NL-D-144), garde l'adresse du dépôt (NL-D-128).
 class BuildFooterLine extends StatelessWidget {
   const BuildFooterLine({super.key, this.style, this.beta});

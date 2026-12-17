@@ -3,7 +3,7 @@
 <!-- Droits de l'application iPhone (version de l'App Store, NL-D-194, NL-TODO-10.9).
      Ignorés par l'IPA non signée (signée ensuite par Sideloadly ou AltStore,
      qui ne permettent ni les notifications push ni la connexion Apple).
-     Capacités de l'identifiant org.moulard.filderoute : docs/etudes/app-store.md. -->
+     Capacités de l'identifiant org.moulard.roadlink : docs/etudes/app-store.md. -->
 <plist version="1.0">
 <dict>
 	<!-- Notifications push de l'ami (NL-RG-IOS-06) ; « development » est remplacé

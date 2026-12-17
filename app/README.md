@@ -1,8 +1,8 @@
-# Fil de Route — Application mobile
+# Roadlink — Application mobile
 
 Application Flutter, un seul code pour Android et iPhone. Elle part d'une copie de l'application NautiLink 0.6.23 (commit `2ce98aa` de son dépôt) et parle au même serveur ([architecture](../docs/08-architecture.md)).
 
-**État : pas encore à installer.** Le nom et l'identifiant sont ceux de Fil de Route, mais les écrans sont encore ceux de la mer : leur remplacement est le sujet de TODO-5.2 à TODO-5.15 ([feuille de route](../docs/todo/TODO.md)).
+**État : pas encore à installer.** Le nom et l'identifiant sont ceux de Roadlink, mais les écrans sont encore ceux de la mer : leur remplacement est le sujet de TODO-5.2 à TODO-5.15 ([feuille de route](../docs/todo/TODO.md)).
 
 ## Organisation du code
 
@@ -20,12 +20,12 @@ Tous facultatifs, donnés par `--dart-define=…` :
 
 | Réglage | Rôle | Par défaut |
 |---------|------|------------|
-| `FILDEROUTE_API` | Adresse de l'API commune | `https://app.nautilink.org/nautilink/api` |
-| `FILDEROUTE_WEB` | Adresse des pages Web, pour les liens des SMS | `https://app.nautilink.org/nautilink` |
-| `FILDEROUTE_GOOGLE_SERVEUR`, `FILDEROUTE_GOOGLE_IOS` | Connexion par Google | vide : bouton désactivé |
-| `FILDEROUTE_APPLE`, `FILDEROUTE_APPLE_SERVICE` | Connexion par Apple | désactivée |
-| `FILDEROUTE_FCM_…` | Notifications | vide : aucune |
-| `FILDEROUTE_PRODUIT` | Achat de l'abonnement | `fil_de_route_abonnement_10_ans` |
+| `ROADLINK_API` | Adresse de l'API commune | `https://app.nautilink.org/nautilink/api` |
+| `ROADLINK_WEB` | Adresse des pages Web, pour les liens des SMS | `https://app.nautilink.org/nautilink` |
+| `ROADLINK_GOOGLE_SERVEUR`, `ROADLINK_GOOGLE_IOS` | Connexion par Google | vide : bouton désactivé |
+| `ROADLINK_APPLE`, `ROADLINK_APPLE_SERVICE` | Connexion par Apple | désactivée |
+| `ROADLINK_FCM_…` | Notifications | vide : aucune |
+| `ROADLINK_PRODUIT` | Achat de l'abonnement | `roadlink_abonnement_10_ans` |
 
 ## Commandes
 
@@ -36,4 +36,4 @@ flutter analyze
 flutter test
 ```
 
-Essai contre un serveur local, jamais contre la production : `--dart-define=FILDEROUTE_API=http://10.0.2.2:8080/nautilink/api`.
+Essai contre un serveur local, jamais contre la production : `--dart-define=ROADLINK_API=http://10.0.2.2:8080/nautilink/api`.

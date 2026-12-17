@@ -77,7 +77,7 @@ bool peutRenvoyerInvitation(ContactNl c) =>
 
 /// Texte du SMS d'invitation (NL-RG-PAR-11).
 String texteSmsInvitation(String nom, String lien) =>
-    '$nom vous invite à suivre ses navigations sur Fil de Route : $lien';
+    '$nom vous invite à suivre ses navigations sur Roadlink : $lien';
 
 /// Renvoie l'invitation de l'ami : par e-mail, le serveur l'envoie ; par
 /// téléphone, SMS (automatique sur Android avec la permission, sinon
@@ -1225,7 +1225,7 @@ const assistanceUrl = 'mailto:contact@nautilink.org';
 Future<bool> Function(Uri adresse) ouvrirAssistance = (adresse) =>
     launchUrl(adresse, mode: LaunchMode.externalApplication);
 
-/// Assistance : contact de l'équipe Fil de Route (NL-D-230), avertissement bêta
+/// Assistance : contact de l'équipe Roadlink (NL-D-230), avertissement bêta
 /// consultable à tout moment, texte inclus dans l'application (NL-RG-CPT-07),
 /// mémo sécurité en mer (NL-RG-SOS-22) ; hors connexion, contact impossible
 /// (NL-RG-COM-06).

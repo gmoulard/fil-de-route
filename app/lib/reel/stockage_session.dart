@@ -74,7 +74,7 @@ class StockageSession {
 
   /// Compte par défaut à créer au retour du réseau : l'avertissement a été
   /// accepté au premier lancement sans Internet (NL-RG-CPT-18, NL-D-266).
-  static const _parDefautAttendu = 'fil-de-route.compteParDefautAttendu';
+  static const _parDefautAttendu = 'roadlink.compteParDefautAttendu';
   bool get compteParDefautAttendu => _p.getBool(_parDefautAttendu) ?? false;
   Future<void> attendreCompteParDefaut(bool v) async {
     if (v) {
@@ -87,7 +87,7 @@ class StockageSession {
 
   /// Identifiant du bateau « Mon bateau » tiré par le téléphone au premier
   /// lancement, repris par le serveur à la création du compte (NL-D-267).
-  static const _bateauParDefaut = 'fil-de-route.bateauParDefautId';
+  static const _bateauParDefaut = 'roadlink.bateauParDefautId';
   String? get bateauParDefautId => _p.getString(_bateauParDefaut);
   Future<String> tirerBateauParDefaut() async {
     final id = bateauParDefautId;
@@ -97,11 +97,11 @@ class StockageSession {
     return nouveau;
   }
 
-  static const _acces = 'fil-de-route.jetonAcces';
-  static const _renouvellement = 'fil-de-route.jetonRenouvellement';
-  static const _expire = 'fil-de-route.sessionExpireLe';
-  static const _appareil = 'fil-de-route.appareilId';
-  static const _compte = 'fil-de-route.compteEmail';
+  static const _acces = 'roadlink.jetonAcces';
+  static const _renouvellement = 'roadlink.jetonRenouvellement';
+  static const _expire = 'roadlink.sessionExpireLe';
+  static const _appareil = 'roadlink.appareilId';
+  static const _compte = 'roadlink.compteEmail';
 
   String? get jetonAcces => _p.getString(_acces);
   String? get jetonRenouvellement => _p.getString(_renouvellement);
@@ -144,9 +144,9 @@ class StockageSession {
 
   // Compte par défaut gardé de côté (NL-RG-CPT-23, NL-D-289) : un seul par
   // téléphone, repris à la déconnexion de l'autre compte.
-  static const _pdAcces = 'fil-de-route.parDefaut.jetonAcces';
-  static const _pdRenouvellement = 'fil-de-route.parDefaut.jetonRenouvellement';
-  static const _pdCompte = 'fil-de-route.parDefaut.compte';
+  static const _pdAcces = 'roadlink.parDefaut.jetonAcces';
+  static const _pdRenouvellement = 'roadlink.parDefaut.jetonRenouvellement';
+  static const _pdCompte = 'roadlink.parDefaut.compte';
 
   /// Vrai quand un compte par défaut est gardé de côté sur ce téléphone.
   bool get parDefautGarde =>
@@ -193,8 +193,8 @@ class StockageSession {
     }
   }
 
-  static const _rappel = 'fil-de-route.rappelPremiereNavigationVu';
-  static const _personnes = 'fil-de-route.personnesABord';
+  static const _rappel = 'roadlink.rappelPremiereNavigationVu';
+  static const _personnes = 'roadlink.personnesABord';
 
   /// Rappel affiché avant la première navigation sur ce téléphone (NL-RG-NAV-23).
   bool get rappelPremiereNavigationVu => _p.getBool(_rappel) ?? false;
@@ -215,19 +215,19 @@ class StockageSession {
 
   /// Exclusion de l'optimisation de la batterie déjà proposée, au premier
   /// démarrage d'une navigation (NL-RG-GPS-05).
-  static const _batterie = 'fil-de-route.batterieProposee';
+  static const _batterie = 'roadlink.batterieProposee';
   bool get batterieProposee => _p.getBool(_batterie) ?? false;
   Future<void> proposerBatterie() => _p.setBool(_batterie, true);
 
   /// Langue choisie dans les paramètres ; vide : langue du téléphone (NL-RG-PRM-03).
-  static const _langue = 'fil-de-route.langue';
+  static const _langue = 'roadlink.langue';
   String? get langue => _p.getString(_langue);
   Future<void> choisirLangue(String? l) =>
       l == null ? _p.remove(_langue) : _p.setString(_langue, l);
 
   /// Unité de la vitesse dans « Vitesse & cap » (NL-RG-NAV-47), gardée sur le
   /// téléphone seulement ; vide : les nœuds.
-  static const _uniteVitesse = 'fil-de-route.uniteVitesse';
+  static const _uniteVitesse = 'roadlink.uniteVitesse';
   String? get uniteVitesse => _p.getString(_uniteVitesse);
   Future<void> choisirUniteVitesse(String code) =>
       _p.setString(_uniteVitesse, code);

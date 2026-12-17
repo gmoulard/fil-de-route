@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/l10n/app_localizations.dart';
+import 'package:roadlink/l10n/app_localizations.dart';
 
 /// Espagnol, italien et allemand (NL-D-356, NL-TODO-5.86) : chaque fichier de
 /// textes a toutes les clés de l'anglais, avec les mêmes paramètres.

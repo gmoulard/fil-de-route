@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/main.dart';
-import 'package:fil_de_route/reel/base_locale.dart';
-import 'package:fil_de_route/reel/stockage_session.dart';
-import 'package:fil_de_route/screens/compte.dart' show SettingsScreen;
-import 'package:fil_de_route/screens/langue.dart';
+import 'package:roadlink/main.dart';
+import 'package:roadlink/reel/base_locale.dart';
+import 'package:roadlink/reel/stockage_session.dart';
+import 'package:roadlink/screens/compte.dart' show SettingsScreen;
+import 'package:roadlink/screens/langue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'faux_serveur.dart';
@@ -19,7 +19,7 @@ void main() {
     (tester) async {
       SharedPreferences.setMockInitialValues({
         // Téléphone qui a déjà porté un compte : écran de connexion (NL-RG-CPT-18).
-        'fil-de-route.compteEmail': 'ancien@exemple.fr',
+        'roadlink.compteEmail': 'ancien@exemple.fr',
       });
       tester.platformDispatcher.localeTestValue = const Locale('en', 'US');
       tester.platformDispatcher.localesTestValue = const [Locale('en', 'US')];
@@ -28,7 +28,7 @@ void main() {
       setPhone(tester);
       final session = await tester.runAsync(StockageSession.ouvrir);
       await tester.pumpWidget(
-        FilDeRouteApp(
+        RoadlinkApp(
           depot: serveur.depot(session!, BaseMemoire()),
           langueDuTelephone: true,
         ),
@@ -79,7 +79,7 @@ void main() {
     (tester) async {
       SharedPreferences.setMockInitialValues({
         // Téléphone qui a déjà porté un compte : écran de connexion (NL-RG-CPT-18).
-        'fil-de-route.compteEmail': 'ancien@exemple.fr',
+        'roadlink.compteEmail': 'ancien@exemple.fr',
       });
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       tester.platformDispatcher.localesTestValue = const [Locale('fr', 'FR')];
@@ -88,7 +88,7 @@ void main() {
       setPhone(tester);
       final session = await tester.runAsync(StockageSession.ouvrir);
       await tester.pumpWidget(
-        FilDeRouteApp(
+        RoadlinkApp(
           depot: serveur.depot(session!, BaseMemoire()),
           langueDuTelephone: true,
         ),
@@ -141,7 +141,7 @@ void main() {
     ) async {
       SharedPreferences.setMockInitialValues({
         // Téléphone qui a déjà porté un compte : écran de connexion (NL-RG-CPT-18).
-        'fil-de-route.compteEmail': 'ancien@exemple.fr',
+        'roadlink.compteEmail': 'ancien@exemple.fr',
       });
       tester.platformDispatcher.localeTestValue = locale;
       tester.platformDispatcher.localesTestValue = [locale];
@@ -150,7 +150,7 @@ void main() {
       setPhone(tester);
       final session = await tester.runAsync(StockageSession.ouvrir);
       await tester.pumpWidget(
-        FilDeRouteApp(
+        RoadlinkApp(
           depot: serveur.depot(session!, BaseMemoire()),
           langueDuTelephone: true,
         ),

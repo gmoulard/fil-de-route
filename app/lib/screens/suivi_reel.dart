@@ -268,7 +268,7 @@ class CarteSuivi extends StatelessWidget {
           if (SeaMap.tilesEnabled) ...[
             TileLayer(
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'org.moulard.filderoute',
+              userAgentPackageName: 'org.moulard.roadlink',
             ),
           ],
           PolylineLayer(
@@ -444,7 +444,7 @@ class _EvenementSuiviTileState extends State<EvenementSuiviTile> {
                             onTap: () => PhotoPleinEcran.ouvrir(
                               context,
                               snap.data,
-                              'fil-de-route-${e.id}.jpg',
+                              'roadlink-${e.id}.jpg',
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),

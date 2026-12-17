@@ -216,10 +216,10 @@ String smsTypeLabel(AppLocalizations l, SmsType t) => switch (t) {
 
 /// Page qui explique l'abonnement ; document du dépôt en attendant le site (TODO-6.3).
 const subscriptionInfoUrl =
-    'https://github.com/gmoulard/fil-de-route/blob/main/docs/04-modele-economique.md';
+    'https://github.com/gmoulard/roadlink/blob/main/docs/04-modele-economique.md';
 
 /// Site de présentation, cité en pied de page ; le dépôt en attendant le site (TODO-6.3).
-const siteUrl = 'https://github.com/gmoulard/fil-de-route';
+const siteUrl = 'https://github.com/gmoulard/roadlink';
 
 /// Politique de confidentialité, section du site (NL-D-195).
 const privacyUrl = '$siteUrl#confidentialite';

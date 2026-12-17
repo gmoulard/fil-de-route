@@ -4,15 +4,15 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:fil_de_route/depot/depot.dart';
-import 'package:fil_de_route/reel/achats.dart';
-import 'package:fil_de_route/reel/api.dart';
-import 'package:fil_de_route/reel/base_locale.dart';
-import 'package:fil_de_route/reel/depot_reel.dart';
-import 'package:fil_de_route/reel/file_attente.dart';
-import 'package:fil_de_route/reel/medias.dart';
-import 'package:fil_de_route/reel/sms.dart';
-import 'package:fil_de_route/reel/stockage_session.dart';
+import 'package:roadlink/depot/depot.dart';
+import 'package:roadlink/reel/achats.dart';
+import 'package:roadlink/reel/api.dart';
+import 'package:roadlink/reel/base_locale.dart';
+import 'package:roadlink/reel/depot_reel.dart';
+import 'package:roadlink/reel/file_attente.dart';
+import 'package:roadlink/reel/medias.dart';
+import 'package:roadlink/reel/sms.dart';
+import 'package:roadlink/reel/stockage_session.dart';
 
 http.Response reponse(int statut, [Object? corps]) => http.Response.bytes(
   corps == null ? const [] : utf8.encode(jsonEncode(corps)),
@@ -22,7 +22,7 @@ http.Response reponse(int statut, [Object? corps]) => http.Response.bytes(
 http.Response erreur(int statut, String code, String message) =>
     reponse(statut, {'code': code, 'message': message});
 
-/// Faux serveur Fil de Route pour les essais de la vraie application : un compte,
+/// Faux serveur Roadlink pour les essais de la vraie application : un compte,
 /// deux bateaux (le second déjà associé à un autre téléphone), une navigation
 /// en cours et une terminée.
 class FauxServeur {

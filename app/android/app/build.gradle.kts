@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "org.moulard.filderoute"
+    namespace = "org.moulard.roadlink"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,8 +17,8 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "org.moulard.filderoute"
-        manifestPlaceholders["appLabel"] = "Fil de Route"
+        applicationId = "org.moulard.roadlink"
+        manifestPlaceholders["appLabel"] = "Roadlink"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -36,17 +36,17 @@ android {
     // ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS et
     // ANDROID_KEY_PASSWORD. Sans eux (poste de développement, démonstration),
     // clé de débogage comme avant.
-    val cleProduction = System.getenv("FILDEROUTE_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+    val cleProduction = System.getenv("ROADLINK_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
     signingConfigs {
         if (cleProduction != null) {
             create("production") {
                 storeFile = cleProduction
-                storePassword = System.getenv("FILDEROUTE_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("FILDEROUTE_KEY_ALIAS")
+                storePassword = System.getenv("ROADLINK_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ROADLINK_KEY_ALIAS")
                 // Clé PKCS12 de keytool : même mot de passe que le fichier ;
                 // ANDROID_KEY_PASSWORD absent ou vide : celui du fichier.
-                keyPassword = System.getenv("FILDEROUTE_KEY_PASSWORD")?.takeIf { it.isNotEmpty() }
-                    ?: System.getenv("FILDEROUTE_KEYSTORE_PASSWORD")
+                keyPassword = System.getenv("ROADLINK_KEY_PASSWORD")?.takeIf { it.isNotEmpty() }
+                    ?: System.getenv("ROADLINK_KEYSTORE_PASSWORD")
             }
         }
     }

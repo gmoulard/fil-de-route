@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/main.dart';
-import 'package:fil_de_route/reel/base_locale.dart';
-import 'package:fil_de_route/reel/stockage_session.dart';
+import 'package:roadlink/main.dart';
+import 'package:roadlink/reel/base_locale.dart';
+import 'package:roadlink/reel/stockage_session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'faux_serveur.dart';
@@ -33,7 +33,7 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({
       // Téléphone qui a déjà porté un compte : écran de connexion (NL-RG-CPT-18).
-      'fil-de-route.compteEmail': 'ancien@exemple.fr',
+      'roadlink.compteEmail': 'ancien@exemple.fr',
     });
     serveur = FauxServeur();
   });
@@ -42,7 +42,7 @@ void main() {
     setPhone(tester);
     final session = await tester.runAsync(StockageSession.ouvrir);
     await tester.pumpWidget(
-      FilDeRouteApp(depot: serveur.depot(session!, BaseMemoire())),
+      RoadlinkApp(depot: serveur.depot(session!, BaseMemoire())),
     );
     await tester.pumpAndSettle();
   }

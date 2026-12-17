@@ -24,9 +24,9 @@ import 'theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    FilDeRouteApp(
+    RoadlinkApp(
       depot: await DepotReel.creer(),
-      langueDuTelephone: !bool.hasEnvironment('FILDEROUTE_LANG'),
+      langueDuTelephone: !bool.hasEnvironment('ROADLINK_LANG'),
     ),
   );
 }
@@ -41,9 +41,9 @@ class AppScope extends InheritedNotifier<AppState> {
 }
 
 /// Langue de l'interface : français par défaut (langue de référence, NL-TODO-9.2).
-/// Essai d'une autre langue : `--dart-define=FILDEROUTE_LANG=en`.
+/// Essai d'une autre langue : `--dart-define=ROADLINK_LANG=en`.
 const kDefaultLanguage = String.fromEnvironment(
-  'FILDEROUTE_LANG',
+  'ROADLINK_LANG',
   defaultValue: 'fr',
 );
 
@@ -51,8 +51,8 @@ const kDefaultLanguage = String.fromEnvironment(
 /// notification push (NL-RG-AND-09).
 final navigateurApp = GlobalKey<NavigatorState>();
 
-class FilDeRouteApp extends StatefulWidget {
-  const FilDeRouteApp({
+class RoadlinkApp extends StatefulWidget {
+  const RoadlinkApp({
     super.key,
     this.locale = const Locale(kDefaultLanguage),
     this.depot,
@@ -69,10 +69,10 @@ class FilDeRouteApp extends StatefulWidget {
   final Depot? depot;
 
   @override
-  State<FilDeRouteApp> createState() => _FilDeRouteAppState();
+  State<RoadlinkApp> createState() => _RoadlinkAppState();
 }
 
-class _FilDeRouteAppState extends State<FilDeRouteApp>
+class _RoadlinkAppState extends State<RoadlinkApp>
     with WidgetsBindingObserver {
   final state = AppState();
   late final Depot depot = widget.depot ?? DepotDemo(state);

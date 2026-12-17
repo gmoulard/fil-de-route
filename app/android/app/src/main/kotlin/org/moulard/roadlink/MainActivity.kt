@@ -1,4 +1,4 @@
-package org.moulard.filderoute
+package org.moulard.roadlink
 
 import android.Manifest
 import android.app.Activity
@@ -23,12 +23,12 @@ import java.io.File
 
 /**
  * Canaux natifs de la vraie application :
- * - `org.moulard.filderoute/sms` : SMS envoyés automatiquement par la carte SIM (SMS SOS
+ * - `org.moulard.roadlink/sms` : SMS envoyés automatiquement par la carte SIM (SMS SOS
  *   et SMS de positions automatiques, NL-RG-SOS-16, NL-RG-SMS-03), avec l'accusé
  *   d'envoi et l'accusé de réception (NL-RG-SOS-12) ; MMS prérempli (NL-RG-SMS-05).
  *   Les SMS partent par la SIM choisie pour les SMS dans les réglages du
  *   téléphone (NL-RG-AND-07).
- * - `org.moulard.filderoute/telephone` : exclusion de l'optimisation de la batterie et
+ * - `org.moulard.roadlink/telephone` : exclusion de l'optimisation de la batterie et
  *   marque du téléphone (NL-RG-GPS-05), autorisation des notifications
  *   (Android 13 et plus), navigation en cours pour la notification après un
  *   redémarrage (NL-RG-NAV-12, NL-D-51).
@@ -39,8 +39,8 @@ class MainActivity : FlutterActivity() {
     private var permissionDemandee: String? = null
 
     companion object {
-        private const val ENVOYE = "org.moulard.filderoute.SMS_ENVOYE"
-        private const val RECU = "org.moulard.filderoute.SMS_RECU"
+        private const val ENVOYE = "org.moulard.roadlink.SMS_ENVOYE"
+        private const val RECU = "org.moulard.roadlink.SMS_RECU"
         private const val DEMANDE = 7301
     }
 
@@ -93,7 +93,7 @@ class MainActivity : FlutterActivity() {
         ContextCompat.registerReceiver(this, recepteur, filtre, ContextCompat.RECEIVER_NOT_EXPORTED)
 
         val messager = flutterEngine.dartExecutor.binaryMessenger
-        sms = MethodChannel(messager, "org.moulard.filderoute/sms").apply {
+        sms = MethodChannel(messager, "org.moulard.roadlink/sms").apply {
             setMethodCallHandler { appel, resultat ->
                 when (appel.method) {
                     "autorise" -> resultat.success(accordee(Manifest.permission.SEND_SMS))
@@ -120,7 +120,7 @@ class MainActivity : FlutterActivity() {
             }
         }
 
-        MethodChannel(messager, "org.moulard.filderoute/telephone").setMethodCallHandler { appel, resultat ->
+        MethodChannel(messager, "org.moulard.roadlink/telephone").setMethodCallHandler { appel, resultat ->
             when (appel.method) {
                 "batterieExclue" -> resultat.success(batterieExclue())
                 "demanderExclusionBatterie" -> resultat.success(demanderExclusionBatterie())

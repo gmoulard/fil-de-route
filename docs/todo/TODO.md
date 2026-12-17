@@ -40,7 +40,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 ## 2. Études
 
 - [ ] **TODO-2.2**: Nom « Roadlink » : INPI, EUIPO, domaines, réseaux sociaux, stores ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots.
-  - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-fil-de-route.md` ; nom confirmé ou changé.
+  - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-roadlink.md` ; nom confirmé ou changé.
 - [ ] **TODO-2.3**: Dénivelé : comparer l'altitude du GPS, lissée, et celle d'un service d'altitude, sur de vraies sorties ([Q-07](../06-questions-ouvertes.md#q-07)). Dépend de : TODO-4.7.
   - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
 - [~] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
@@ -54,7 +54,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Critères d'acceptation : les trois points du [§ 4 de l'étude](../etudes/couverture-reseau.md#4-à-vérifier-à-terre-todo-26) constatés et notés.
   - Fait (2026-12-17) : étude écrite, sans code, à la demande de l'utilisateur ; décisions prises le 2026-12-17 ([D-36](../07-decisions.md#d-36), TODO-1.6). Reste : les trois points à vérifier.
 
-- [ ] **TODO-2.7**: Renommer l'application en « Roadlink » ([D-37](../07-decisions.md#d-37)), demande du 2026-12-17. Fait : spécification, README et `CLAUDE.md`. Reste : textes de `app/` dans les cinq langues, nom affiché et identifiant `org.moulard.roadlink` (Android, iPhone), logo et images des stores (`outils/icones.py`, `outils/stores.py`, `docs/marque/`), marque côté serveur (TODO-4.5) ; renommage du dépôt GitHub, à faire par l'utilisateur. Dépend de : aucune.
+- [~] **TODO-2.7**: Renommer l'application en « Roadlink » ([D-37](../07-decisions.md#d-37), [D-40](../07-decisions.md#d-40)), demande du 2026-12-17. Fait : spécification, README et `CLAUDE.md` ; textes de `app/` dans les cinq langues, nom affiché, identifiant `org.moulard.roadlink` (Android, iPhone), paquet `roadlink`, variables `ROADLINK_*`, logo, maquettes et aperçu du README refaits, images des stores refaites (`outils/stores.py`) ; dépôt GitHub renommé `gmoulard/roadlink`. Reste : marque côté serveur (TODO-4.5), installation sous le nouvel identifiant sur un téléphone. Dépend de : aucune.
   - Critères d'acceptation : plus aucun « Fil de Route » affiché dans l'application, les messages et les images ; l'application s'installe sous le nouvel identifiant.
 
 ## 3. Préparation et maquettes

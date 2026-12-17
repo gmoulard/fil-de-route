@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/data.dart';
-import 'package:fil_de_route/l10n/app_localizations.dart';
-import 'package:fil_de_route/main.dart';
-import 'package:fil_de_route/screens/dashboard.dart';
+import 'package:roadlink/data.dart';
+import 'package:roadlink/l10n/app_localizations.dart';
+import 'package:roadlink/main.dart';
+import 'package:roadlink/screens/dashboard.dart';
 
 Future<void> reveal(WidgetTester tester, Finder finder) async {
   // La liste de l'écran du dessus : les écrans précédents restent dans l'arbre.
@@ -27,7 +27,7 @@ void setPhone(WidgetTester tester) {
 
 /// Accepte l'avertissement (NL-RG-CPT-06) et arrive sur l'accueil.
 Future<void> openHome(WidgetTester tester) async {
-  await tester.pumpWidget(const FilDeRouteApp());
+  await tester.pumpWidget(const RoadlinkApp());
   expect(find.text('Version bêta et responsabilité'), findsOneWidget);
   await reveal(tester, find.text('J\'ai lu et j\'accepte cet avertissement'));
   await tester.tap(find.text('J\'ai lu et j\'accepte cet avertissement'));
@@ -147,7 +147,7 @@ void main() {
 
   testWidgets('deuxième langue : essai en anglais (NL-TODO-9.2)', (tester) async {
     setPhone(tester);
-    await tester.pumpWidget(const FilDeRouteApp(locale: Locale('en')));
+    await tester.pumpWidget(const RoadlinkApp(locale: Locale('en')));
     expect(find.text('Beta version and liability'), findsOneWidget);
     await reveal(tester, find.text('I have read and accept this warning'));
     await tester.tap(find.text('I have read and accept this warning'));
@@ -166,7 +166,7 @@ void main() {
       // Pied de page de tous les écrans (NL-D-128) : licence, dépôt, version.
       expect(find.text('Tous droits réservés · '), findsOneWidget);
       expect(
-        find.text('https://github.com/gmoulard/fil-de-route'),
+        find.text('https://github.com/gmoulard/roadlink'),
         findsOneWidget,
       );
       expect(find.text(' · version locale'), findsOneWidget);
@@ -181,13 +181,13 @@ void main() {
   );
 
   testWidgets(
-    'pied de page : lien « Site de Fil de Route » (NL-TODO-3.13)',
+    'pied de page : lien « Site de Roadlink » (NL-TODO-3.13)',
     (tester) async {
       setPhone(tester);
       await openHome(tester);
-      await reveal(tester, find.text('Site de Fil de Route'));
-      expect(find.text('Site de Fil de Route'), findsOneWidget);
-      expect(siteUrl, 'https://github.com/gmoulard/fil-de-route');
+      await reveal(tester, find.text('Site de Roadlink'));
+      expect(find.text('Site de Roadlink'), findsOneWidget);
+      expect(siteUrl, 'https://github.com/gmoulard/roadlink');
     },
   );
 

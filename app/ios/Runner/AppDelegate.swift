@@ -19,14 +19,14 @@ import UIKit
   }
 }
 
-/// SMS préremplis de l'iPhone (NL-RG-IOS-02, NL-D-303), canal `org.moulard.filderoute/sms` :
+/// SMS préremplis de l'iPhone (NL-RG-IOS-02, NL-D-303), canal `org.moulard.roadlink/sms` :
 /// la fenêtre de message d'iOS s'ouvre avec les destinataires et le texte, et
 /// le navigateur appuie lui-même sur « Envoyer ».
 final class SmsPrerempli: NSObject, MFMessageComposeViewControllerDelegate {
   private var canal: FlutterMethodChannel?
 
   func brancher(_ messager: FlutterBinaryMessenger) {
-    let c = FlutterMethodChannel(name: "org.moulard.filderoute/sms", binaryMessenger: messager)
+    let c = FlutterMethodChannel(name: "org.moulard.roadlink/sms", binaryMessenger: messager)
     c.setMethodCallHandler { [weak self] appel, resultat in
       guard appel.method == "ouvrirPrerempli" else {
         resultat(FlutterMethodNotImplemented)

@@ -102,7 +102,7 @@ class SmsIndisponible implements CanalSms {
   Future<bool> envoiTouche() async => false;
 }
 
-/// SMS du téléphone Android, par le canal natif `org.moulard.filderoute/sms`
+/// SMS du téléphone Android, par le canal natif `org.moulard.roadlink/sms`
 /// (`MainActivity.kt` : `SmsManager`, accusés d'envoi et de réception).
 class SmsAndroid implements CanalSms {
   SmsAndroid() {
@@ -121,7 +121,7 @@ class SmsAndroid implements CanalSms {
     });
   }
 
-  static const _canal = MethodChannel('org.moulard.filderoute/sms');
+  static const _canal = MethodChannel('org.moulard.roadlink/sms');
   final _flux = StreamController<StatutRecu>.broadcast();
 
   @override
@@ -180,7 +180,7 @@ class SmsAndroid implements CanalSms {
 }
 
 /// SMS de l'iPhone (NL-RG-IOS-02, NL-D-303) : iOS n'envoie rien sans un geste du
-/// navigateur. Le canal natif `org.moulard.filderoute/sms` (`AppDelegate.swift`) ouvre
+/// navigateur. Le canal natif `org.moulard.roadlink/sms` (`AppDelegate.swift`) ouvre
 /// la fenêtre de message préremplie.
 class SmsIPhone implements CanalSms {
   SmsIPhone() {
@@ -195,7 +195,7 @@ class SmsIPhone implements CanalSms {
     });
   }
 
-  static const _canal = MethodChannel('org.moulard.filderoute/sms');
+  static const _canal = MethodChannel('org.moulard.roadlink/sms');
   Completer<bool>? _fin;
 
   /// Types de SMS de navigation de l'iPhone ; l'invitation et le SOS sont

@@ -1,26 +1,26 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/depot/depot.dart';
-import 'package:fil_de_route/reel/api.dart';
-import 'package:fil_de_route/reel/base_locale.dart';
-import 'package:fil_de_route/reel/depot_reel.dart';
-import 'package:fil_de_route/reel/stockage_session.dart';
+import 'package:roadlink/depot/depot.dart';
+import 'package:roadlink/reel/api.dart';
+import 'package:roadlink/reel/base_locale.dart';
+import 'package:roadlink/reel/depot_reel.dart';
+import 'package:roadlink/reel/stockage_session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Essai de bout en bout contre un vrai serveur Fil de Route lancé à part
-/// (`server/`, base PostgreSQL jetable), sauté sans `FILDEROUTE_API_ESSAI` :
+/// Essai de bout en bout contre un vrai serveur Roadlink lancé à part
+/// (`server/`, base PostgreSQL jetable), sauté sans `ROADLINK_API_ESSAI` :
 ///
 /// ```bash
-/// FILDEROUTE_API_ESSAI=http://127.0.0.1:8091/nautilink/api \
-/// FILDEROUTE_BASE_ESSAI='postgres://nautilink@127.0.0.1:5451/nautilink' \
+/// ROADLINK_API_ESSAI=http://127.0.0.1:8091/nautilink/api \
+/// ROADLINK_BASE_ESSAI='postgres://nautilink@127.0.0.1:5451/nautilink' \
 ///   flutter test test/essai_serveur_test.dart
 /// ```
 ///
-/// `FILDEROUTE_BASE_ESSAI` (facultatif, `psql` requis) confirme l'adresse du
+/// `ROADLINK_BASE_ESSAI` (facultatif, `psql` requis) confirme l'adresse du
 /// compte créé, pour essayer aussi le démarrage par la file d'attente.
-final adresse = Platform.environment['FILDEROUTE_API_ESSAI'];
-final baseEssai = Platform.environment['FILDEROUTE_BASE_ESSAI'];
+final adresse = Platform.environment['ROADLINK_API_ESSAI'];
+final baseEssai = Platform.environment['ROADLINK_BASE_ESSAI'];
 
 void main() {
   test(
@@ -170,7 +170,7 @@ void main() {
       );
     },
     skip: adresse == null
-        ? 'FILDEROUTE_API_ESSAI non défini : pas de serveur à essayer'
+        ? 'ROADLINK_API_ESSAI non défini : pas de serveur à essayer'
         : false,
     timeout: const Timeout(Duration(minutes: 2)),
   );

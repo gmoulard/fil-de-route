@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/reel/sms.dart';
+import 'package:roadlink/reel/sms.dart';
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
@@ -28,7 +28,7 @@ void main() {
   test('iPhone : la fenêtre de message reçoit les numéros et le texte', () async {
     MethodCall? recu;
     binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('org.moulard.filderoute/sms'),
+      const MethodChannel('org.moulard.roadlink/sms'),
       (appel) async {
         recu = appel;
         return true;

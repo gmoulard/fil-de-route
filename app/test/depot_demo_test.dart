@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/config.dart';
-import 'package:fil_de_route/data.dart';
-import 'package:fil_de_route/depot/depot_demo.dart';
+import 'package:roadlink/config.dart';
+import 'package:roadlink/data.dart';
+import 'package:roadlink/depot/depot_demo.dart';
 
 void main() {
   test('adresse de l\'API par défaut (NL-D-127)', () {

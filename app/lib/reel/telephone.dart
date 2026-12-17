@@ -1,13 +1,13 @@
 import 'package:flutter/services.dart';
 
-/// Réglages du téléphone Android, par le canal natif `org.moulard.filderoute/telephone`
+/// Réglages du téléphone Android, par le canal natif `org.moulard.roadlink/telephone`
 /// (`MainActivity.kt`) : exclusion de l'optimisation de la batterie et marque
 /// du téléphone (NL-RG-GPS-05), autorisation des notifications (Android 13 et
 /// plus : notification du service de localisation et de la navigation).
 class TelephoneAndroid {
   const TelephoneAndroid();
 
-  static const _canal = MethodChannel('org.moulard.filderoute/telephone');
+  static const _canal = MethodChannel('org.moulard.roadlink/telephone');
 
   Future<bool> batterieExclue() async =>
       await _canal.invokeMethod<bool>('batterieExclue') ?? false;

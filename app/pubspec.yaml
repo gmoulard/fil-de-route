@@ -1,5 +1,5 @@
-name: fil_de_route
-description: "Fil de Route, le road book gratuit de vos aventures"
+name: roadlink
+description: "Roadlink, le road book gratuit de vos aventures"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -90,7 +90,7 @@ flutter:
   generate: true
   assets:
     # Logo provisoire (TODO-3.4), en-tête de l'écran de connexion.
-    - assets/logo-fil-de-route.png
+    - assets/logo-roadlink.png
     # Fond des écrans, clair et sombre (D-35), fabriqué par outils/fond.py.
     - assets/paysage.png
     - assets/paysage-sombre.png

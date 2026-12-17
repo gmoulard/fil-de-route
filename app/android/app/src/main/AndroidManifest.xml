@@ -126,7 +126,7 @@
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
         </intent>
-        <!-- « Écrire à l'équipe Fil de Route » : application e-mail (NL-RG-COM-09). -->
+        <!-- « Écrire à l'équipe Roadlink » : application e-mail (NL-RG-COM-09). -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="mailto"/>

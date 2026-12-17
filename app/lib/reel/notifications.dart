@@ -34,7 +34,7 @@ abstract class NotificationsPush {
 }
 
 /// Notifications par Firebase Cloud Messaging, avec l'application Firebase
-/// donnée à la construction (`FILDEROUTE_FCM_*`, `lib/config.dart`).
+/// donnée à la construction (`ROADLINK_FCM_*`, `lib/config.dart`).
 class PushFirebase implements NotificationsPush {
   PushFirebase._(this.ios);
   final bool ios;

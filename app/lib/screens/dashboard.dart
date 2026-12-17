@@ -370,7 +370,7 @@ class SeaMap extends StatelessWidget {
           if (tilesEnabled) ...[
             TileLayer(
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'org.moulard.filderoute',
+              userAgentPackageName: 'org.moulard.roadlink',
             ),
           ],
           PolylineLayer(

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/depot/depot.dart';
-import 'package:fil_de_route/l10n/app_localizations.dart';
-import 'package:fil_de_route/main.dart';
-import 'package:fil_de_route/reel/base_locale.dart';
-import 'package:fil_de_route/reel/stockage_session.dart';
-import 'package:fil_de_route/screens/compte.dart' show SettingsScreen;
-import 'package:fil_de_route/screens/connexion.dart' show ConnexionScreen;
-import 'package:fil_de_route/screens/navigation.dart' show SosDialog;
+import 'package:roadlink/depot/depot.dart';
+import 'package:roadlink/l10n/app_localizations.dart';
+import 'package:roadlink/main.dart';
+import 'package:roadlink/reel/base_locale.dart';
+import 'package:roadlink/reel/stockage_session.dart';
+import 'package:roadlink/screens/compte.dart' show SettingsScreen;
+import 'package:roadlink/screens/connexion.dart' show ConnexionScreen;
+import 'package:roadlink/screens/navigation.dart' show SosDialog;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'faux_serveur.dart';
@@ -221,7 +221,7 @@ void main() {
     setPhone(tester);
     final s = await tester.runAsync(StockageSession.ouvrir);
     await tester.pumpWidget(
-      FilDeRouteApp(depot: serveur.depot(s!, BaseMemoire())),
+      RoadlinkApp(depot: serveur.depot(s!, BaseMemoire())),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('first-sign-in')), findsOneWidget);
@@ -295,7 +295,7 @@ void main() {
     final s = await tester.runAsync(StockageSession.ouvrir);
     await tester.runAsync(() => s!.retenirCompte('par-defaut:anonyme_042917'));
     await tester.pumpWidget(
-      FilDeRouteApp(depot: serveur.depot(s!, BaseMemoire())),
+      RoadlinkApp(depot: serveur.depot(s!, BaseMemoire())),
     );
     await tester.pumpAndSettle();
     // Écran du premier lancement (case d'acceptation plus bas, hors écran).
@@ -309,7 +309,7 @@ void main() {
     final s = await tester.runAsync(StockageSession.ouvrir);
     await tester.runAsync(() => s!.retenirCompte('marin@example.org'));
     await tester.pumpWidget(
-      FilDeRouteApp(depot: serveur.depot(s!, BaseMemoire())),
+      RoadlinkApp(depot: serveur.depot(s!, BaseMemoire())),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('login-email')), findsOneWidget);
@@ -347,7 +347,7 @@ void main() {
       await d.ouvrir();
       await d.creerCompteParDefaut();
     });
-    await tester.pumpWidget(FilDeRouteApp(depot: d));
+    await tester.pumpWidget(RoadlinkApp(depot: d));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(PopupMenuButton<String>));
     await tester.pumpAndSettle();

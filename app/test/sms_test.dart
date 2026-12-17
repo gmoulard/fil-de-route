@@ -2,12 +2,12 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:fil_de_route/data.dart';
-import 'package:fil_de_route/depot/depot.dart';
-import 'package:fil_de_route/l10n/app_localizations.dart';
-import 'package:fil_de_route/reel/conduite.dart';
-import 'package:fil_de_route/reel/sms.dart';
-import 'package:fil_de_route/reel/sms_navigation.dart';
+import 'package:roadlink/data.dart';
+import 'package:roadlink/depot/depot.dart';
+import 'package:roadlink/l10n/app_localizations.dart';
+import 'package:roadlink/reel/conduite.dart';
+import 'package:roadlink/reel/sms.dart';
+import 'package:roadlink/reel/sms_navigation.dart';
 
 import 'faux_serveur.dart';
 
@@ -149,7 +149,7 @@ void main() {
     expect(
       sms.texte(navigation(), 'position_manuelle', heure: ici),
       startsWith(
-        'Fil de Route Alizé — position à 09:15 (${fmtTime(ici.toUtc())} UTC).',
+        'Roadlink Alizé — position à 09:15 (${fmtTime(ici.toUtc())} UTC).',
       ),
     );
   });

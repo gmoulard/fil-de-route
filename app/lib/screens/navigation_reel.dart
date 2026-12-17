@@ -1915,7 +1915,7 @@ class _SosReelScreenState extends State<SosReelScreen> {
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            // Les secours d'abord : Fil de Route n'est pas un équipement de sécurité.
+            // Les secours d'abord : Roadlink n'est pas un équipement de sécurité.
             Text(
               l.homeDistressHint,
               key: const Key('sos-distress'),

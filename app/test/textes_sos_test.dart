@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/l10n/app_localizations.dart';
+import 'package:roadlink/l10n/app_localizations.dart';
 
 /// Textes sur les amis prévenus du SOS (NL-RG-SOS-05, NL-RG-NAV-25, NL-D-298) : le
 /// SOS part à tous les amis, cochés ou non, en français et en anglais.

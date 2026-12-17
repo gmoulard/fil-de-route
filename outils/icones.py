@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fabrique les icônes de Fil de Route (TODO-3.4) dans toutes les tailles de
+"""Fabrique les icônes de Roadlink (TODO-3.4) dans toutes les tailles de
 l'application, à partir du logo de docs/05-identite-marque.md (docs/marque/).
 Demande cairosvg et Pillow. Sans argument."""
 import io
@@ -74,4 +74,4 @@ for p in sorted(APP.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png")):
         image(ROSE + FILJ, t, boite=ADAPTATIF).save(p)
     else:
         image(dessin(t), t, arrondi=27).save(p)
-image(COMPLET, 256, arrondi=27).save(APP / "assets/logo-fil-de-route.png")
+image(COMPLET, 256, arrondi=27).save(APP / "assets/logo-roadlink.png")

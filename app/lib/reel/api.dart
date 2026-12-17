@@ -200,7 +200,7 @@ class ClientApi {
         try {
           corps = jsonDecode(utf8.decode(rep.bodyBytes));
         } on FormatException {
-          corps = null; // page d'erreur d'un relais, pas du serveur Fil de Route
+          corps = null; // page d'erreur d'un relais, pas du serveur Roadlink
         }
       }
       return ReponseApi(rep.statusCode, corps, rep.bodyBytes);

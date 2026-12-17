@@ -3,5 +3,5 @@
     <!-- Notification après un redémarrage pendant une navigation (NL-RG-NAV-12, NL-D-51). -->
     <string name="canal_navigation">Navigation en cours</string>
     <string name="redemarrage_titre">Navigation en cours</string>
-    <string name="redemarrage_texte">Le téléphone a redémarré pendant votre navigation : ouvrez Fil de Route pour reprendre les positions automatiques.</string>
+    <string name="redemarrage_texte">Le téléphone a redémarré pendant votre navigation : ouvrez Roadlink pour reprendre les positions automatiques.</string>
 </resources>

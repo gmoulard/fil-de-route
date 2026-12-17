@@ -41,7 +41,7 @@ class PositionsIndisponibles implements SourcePosition {
 class GpsTelephone implements SourcePosition {
   GpsTelephone({
     this.delaiAcquisition = const Duration(seconds: 45),
-    this.titreNotification = 'Fil de Route : navigation en cours',
+    this.titreNotification = 'Roadlink : navigation en cours',
     this.texteNotification =
         'Positions enregistrées à la fréquence de la navigation.',
   });

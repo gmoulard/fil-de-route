@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/l10n/app_localizations.dart';
-import 'package:fil_de_route/screens/photo_plein_ecran.dart';
+import 'package:roadlink/l10n/app_localizations.dart';
+import 'package:roadlink/screens/photo_plein_ecran.dart';
 
 /// Image PNG de 1 × 1 pixel.
 final png = Uint8List.fromList(const [
@@ -28,7 +28,7 @@ void main() {
           onPressed: () => PhotoPleinEcran.ouvrir(
             context,
             png,
-            'fil-de-route-e1.jpg',
+            'roadlink-e1.jpg',
             partager: partager,
           ),
           child: const Text('ouvrir'),
@@ -60,7 +60,7 @@ void main() {
     await tester.tap(find.byKey(const Key('photo-partager')));
     await tester.pumpAndSettle();
     expect(envoye, png);
-    expect(nom, 'fil-de-route-e1.jpg');
+    expect(nom, 'roadlink-e1.jpg');
 
     await tester.tap(find.byKey(const Key('photo-fermer')));
     await tester.pumpAndSettle();

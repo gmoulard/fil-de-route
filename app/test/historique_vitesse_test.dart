@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/reel/historique_vitesse.dart';
-import 'package:fil_de_route/screens/vitesse_cap_dessins.dart';
+import 'package:roadlink/reel/historique_vitesse.dart';
+import 'package:roadlink/screens/vitesse_cap_dessins.dart';
 
 /// Graphe de la vitesse de « Vitesse & cap » (NL-RG-NAV-44, NL-D-333).
 void main() {

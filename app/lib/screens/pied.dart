@@ -9,7 +9,7 @@ import 'warning.dart';
 
 /// Pied de page de la vraie application (NL-D-166) : intégré à la fin de la
 /// page, après les boutons, et non plus fixé en bas de l'écran ; il porte la
-/// ligne « Tous droits réservés · Fil de Route · version » (NL-D-128, NL-D-149).
+/// ligne « Tous droits réservés · Roadlink · version » (NL-D-128, NL-D-149).
 class PiedDePage extends StatelessWidget {
   const PiedDePage({super.key});
 

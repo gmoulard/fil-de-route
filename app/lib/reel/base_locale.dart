@@ -110,7 +110,7 @@ class BaseSqlite implements BaseLocale {
     String? chemin,
   }) async {
     final f = fabrique ?? databaseFactory;
-    final p = chemin ?? '${await f.getDatabasesPath()}/fil-de-route.db';
+    final p = chemin ?? '${await f.getDatabasesPath()}/roadlink.db';
     final db = await f.openDatabase(
       p,
       options: OpenDatabaseOptions(

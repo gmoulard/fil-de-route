@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/config.dart';
-import 'package:fil_de_route/screens/home.dart';
+import 'package:roadlink/config.dart';
+import 'package:roadlink/screens/home.dart';
 
 void main() {
   test('les liens des SMS mènent à app.nautilink.org (NL-D-237)', () {

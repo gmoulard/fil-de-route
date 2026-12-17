@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fabrique les images des stores de Fil de Route (TODO-3.4) dans docs/stores/ :
+"""Fabrique les images des stores de Roadlink (TODO-3.4) dans docs/stores/ :
 icône, bannière Google Play et captures légendées à partir des maquettes.
 Demande Playwright (Chromium) et l'accès à Google Fonts. Sans argument."""
 import base64
@@ -58,7 +58,7 @@ def banniere():
     return (TETE + '<div style="position:relative;width:1024px;height:500px;overflow:hidden">' + paysage(1024, 500, 250)
             + '<div style="position:absolute;left:72px;top:96px;display:flex;align-items:center;gap:36px">'
             + LOGO.replace('viewBox', 'width="170" height="170" viewBox', 1)
-            + '<div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:\'Bricolage Grotesque\';font-weight:800;font-size:84px;line-height:1;color:#14231C">Fil de Route</div>'
+            + '<div style="display:flex;flex-direction:column;gap:8px"><div style="font-family:\'Bricolage Grotesque\';font-weight:800;font-size:84px;line-height:1;color:#14231C">Roadlink</div>'
             '<div style="font-family:Figtree;font-weight:500;font-size:30px;color:#14231C">Le road book de vos aventures.</div></div></div></div></body></html>')
 
 

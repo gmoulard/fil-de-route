@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:fil_de_route/depot/depot.dart';
-import 'package:fil_de_route/main.dart';
-import 'package:fil_de_route/reel/api.dart';
-import 'package:fil_de_route/reel/base_locale.dart';
-import 'package:fil_de_route/reel/depot_reel.dart';
-import 'package:fil_de_route/reel/notifications.dart';
-import 'package:fil_de_route/reel/file_attente.dart';
-import 'package:fil_de_route/reel/stockage_session.dart';
-import 'package:fil_de_route/screens/compte.dart';
+import 'package:roadlink/depot/depot.dart';
+import 'package:roadlink/main.dart';
+import 'package:roadlink/reel/api.dart';
+import 'package:roadlink/reel/base_locale.dart';
+import 'package:roadlink/reel/depot_reel.dart';
+import 'package:roadlink/reel/notifications.dart';
+import 'package:roadlink/reel/file_attente.dart';
+import 'package:roadlink/reel/stockage_session.dart';
+import 'package:roadlink/screens/compte.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'faux_serveur.dart';
@@ -109,7 +109,7 @@ class FauxServeurCompte extends FauxServeur {
       final id = chemin.split('/')[3];
       final k = contacts[id]!;
       if (k['utilisateurId'] != null) {
-        return erreur(409, 'ami_avec_compte', 'Cet ami a un compte Fil de Route.');
+        return erreur(409, 'ami_avec_compte', 'Cet ami a un compte Roadlink.');
       }
       final derniere = invitations.lastWhere((i) => i['contactId'] == id);
       derniere['etat'] = 'annulee';
@@ -531,7 +531,7 @@ void main() {
       await tester.runAsync(
         () => d.connexion('marin@example.org', 'secret123'),
       );
-      await tester.pumpWidget(FilDeRouteApp(depot: d));
+      await tester.pumpWidget(RoadlinkApp(depot: d));
       await tester.pumpAndSettle();
       return d;
     }
@@ -837,7 +837,7 @@ void main() {
     );
 
     testWidgets(
-      '« Écrire à l\'équipe Fil de Route » : e-mail à contact@nautilink.org, refusé hors connexion (NL-RG-COM-09)',
+      '« Écrire à l\'équipe Roadlink » : e-mail à contact@nautilink.org, refusé hors connexion (NL-RG-COM-09)',
       (tester) async {
         final ouvertes = <Uri>[];
         final avant = ouvrirAssistance;
@@ -900,7 +900,7 @@ void main() {
         await tester.pumpAndSettle();
 
         await menu(tester, 'Assistance');
-        expect(find.text('Écrire à l\'équipe Fil de Route'), findsOneWidget);
+        expect(find.text('Écrire à l\'équipe Roadlink'), findsOneWidget);
         await tapKey(tester, 'assistance-warning');
         expect(find.textContaining('équipement de sécurité'), findsWidgets);
         await tester.tap(find.byType(BackButton).hitTestable().first);

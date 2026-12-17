@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fil_de_route/l10n/app_localizations.dart';
-import 'package:fil_de_route/theme.dart';
+import 'package:roadlink/l10n/app_localizations.dart';
+import 'package:roadlink/theme.dart';
 
 /// Palette unique des boutons (NL-D-207, docs/05-identite-marque.md §15
 /// « Boutons ») : thème clair en turquoise (action et choisi en turquoise
