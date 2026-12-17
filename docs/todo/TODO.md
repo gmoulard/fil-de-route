@@ -33,7 +33,7 @@ Tout est réalisé : voir [Actions réalisées](Todo-done.md).
 Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règle écrite dans les règles métier, question retirée des questions ouvertes.
 
 - [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
-  - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)), refusé le 2026-12-17 : à réécrire et à faire relire par un secouriste.
+  - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)), refusé le 2026-12-17, réécrit le même jour d'après Ma Sécurité ([D-42](../07-decisions.md#d-42)) : à valider et à faire relire par un secouriste.
 
 ## 2. Études
 
