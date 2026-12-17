@@ -1,0 +1,13 @@
+# Actions réalisées
+
+Actions de la [feuille de route](TODO.md) réalisées et validées (`[x]`), retirées du TODO pour le garder lisible. Mêmes numéros et mêmes sections.
+
+## 0. Dépôt
+
+- [x] **TODO-0.1**: Dépôt `fil-de-route`, licence de NautiLink, README en français et en anglais, `CLAUDE.md` (2026-12-17, [D-19](../07-decisions.md#d-19), [D-25](../07-decisions.md#d-25)).
+- [x] **TODO-0.2**: Cahier des charges reporté dans le dépôt : glossaire, règles métier, parcours, modèle économique, charte, questions, décisions, architecture, versions, maquettes (2026-12-17, [D-01](../07-decisions.md#d-01) à [D-25](../07-decisions.md#d-25)).
+- [x] **TODO-0.3**: Feuille de route en lots, selon la méthode de NautiLink (2026-12-17, [D-25](../07-decisions.md#d-25)).
+
+## 2. Études
+
+- [x] **TODO-2.1**: Ce que l'API de NautiLink fait déjà et les dix ajouts nécessaires : [étude](../etudes/api-commune.md) (2026-12-17, [D-21](../07-decisions.md#d-21) à [D-24](../07-decisions.md#d-24)).

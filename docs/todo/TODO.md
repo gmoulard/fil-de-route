@@ -1,0 +1,128 @@
+# TODO
+
+Feuille de route de Fil de Route, dans l'ordre de construction. Les identifiants `RG-…` renvoient aux [règles métier](../02-regles-metier.md), les `Q-nn` aux [questions ouvertes](../06-questions-ouvertes.md), les `D-nn` au [journal des décisions](../07-decisions.md).
+
+États : `[ ]` à faire ; `[~]` en cours ou à vérifier (fait, mais pas encore validé) ; `[!]` bloqué (attend une décision, un accès ou un matériel : la raison est dite) ; `[x]` réalisé et validé. Une action ouverte dit de quoi elle dépend et ses critères d'acceptation ; elle n'est cochée `[x]` qu'une fois ses critères constatés, puis déplacée dans [Actions réalisées](Todo-done.md).
+
+## Lots
+
+Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un commit poussé. Un lot de décisions rend les questions à poser : il ne tranche rien.
+
+| Lot | Titre | Actions | Dépend de | État |
+|-----|-------|---------|-----------|------|
+| LOT-1 | Dépôt, spécification et feuille de route | TODO-0.1, TODO-0.2, TODO-0.3, TODO-2.1 | aucun | [x] |
+| LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [ ] |
+| LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3 | LOT-1 | [ ] |
+| LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [ ] |
+| LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7 | LOT-2, LOT-3, LOT-4 | [ ] |
+| LOT-6 | SOS à terre | TODO-3.2, TODO-5.8 | LOT-2, LOT-4 | [ ] |
+| LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [ ] |
+| LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [ ] |
+| LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [ ] |
+| LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 ; [Q-08](../06-questions-ouvertes.md#q-08) | [ ] |
+| LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [ ] |
+| LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [ ] |
+
+## 0. Dépôt
+
+Tout est réalisé : voir [Actions réalisées](Todo-done.md).
+
+## 1. Décisions
+
+Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règle écrite dans les règles métier, question retirée des questions ouvertes.
+
+- [ ] **TODO-1.1**: Ce que montre chaque application ([Q-04](../06-questions-ouvertes.md#q-04)). Dépend de : aucune. Bloque TODO-4.1.
+- [ ] **TODO-1.2**: Détails de la sortie : rappel d'arrêt ([Q-05](../06-questions-ouvertes.md#q-05)), « En pause » ([Q-06](../06-questions-ouvertes.md#q-06)), aventure sans nom ([Q-14](../06-questions-ouvertes.md#q-14)), notification « Tout va bien » ([Q-15](../06-questions-ouvertes.md#q-15)). Dépend de : aucune. Bloque TODO-5.4 à TODO-5.7.
+- [ ] **TODO-1.3**: Sécurité : SOS impossible à presser ([Q-02](../06-questions-ouvertes.md#q-02)), texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)). Dépend de : aucune. Bloque TODO-5.8.
+- [ ] **TODO-1.4**: Identifiant de l'application, domaine et adresse de la page de suivi ([Q-10](../06-questions-ouvertes.md#q-10)). Dépend de : aucune. Bloque TODO-5.1 pour l'identifiant.
+- [ ] **TODO-1.5**: Aventure à plusieurs ([Q-08](../06-questions-ouvertes.md#q-08)). Dépend de : aucune. Bloque LOT-10.
+
+## 2. Études
+
+- [ ] **TODO-2.2**: Nom « Fil de Route » : INPI, EUIPO, domaines, réseaux sociaux, stores ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots.
+  - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-fil-de-route.md` ; nom confirmé ou changé.
+- [ ] **TODO-2.3**: Dénivelé : comparer l'altitude du GPS, lissée, et celle d'un service d'altitude, sur de vraies sorties ([Q-07](../06-questions-ouvertes.md#q-07)). Dépend de : TODO-4.7.
+  - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
+- [ ] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
+  - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.
+
+## 3. Préparation et maquettes
+
+- [ ] **TODO-3.1**: Vérification automatique de l'application : workflow « AppVerification », analyse et essais à chaque envoi qui touche `app/`. Dépend de : TODO-5.1.
+  - Critères d'acceptation : le workflow passe sur `main` et échoue quand un essai échoue.
+- [ ] **TODO-3.2**: Maquettes de la confirmation du SOS et de « Que faire maintenant ». Dépend de : TODO-1.3.
+  - Critères d'acceptation : écrans ajoutés au dossier `maquettes/`, regardés par l'utilisateur.
+- [ ] **TODO-3.3**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.
+- [ ] **TODO-3.4**: Logo et icône de l'application, images des stores. Dépend de : TODO-2.2.
+  - Critères d'acceptation : icône lisible en petit, sur fond clair et sombre ; validée par l'utilisateur.
+- [ ] **TODO-3.5**: Scénarios de tests : un au moins par règle propre à Fil de Route. Dépend de : LOT-2.
+  - Critères d'acceptation : chaque règle `RG-` en vigueur a un scénario, ou la raison de son absence.
+  - Fait (2026-12-17) : scénarios des règles déjà décidées.
+
+## 4. Serveur commun (dépôt NautiLink)
+
+Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ; essais existants du serveur verts sans être modifiés ; un essai qui vérifie que NautiLink n'a pas changé ; `openapi.yaml` à jour ; mise en service seulement avec l'accord de l'utilisateur ([D-25](../07-decisions.md#d-25)). Constats : [étude](../etudes/api-commune.md).
+
+- [ ] **TODO-4.1**: Champ `application` sur la navigation, le bateau et l'appareil, et filtre sur les listes (ajout A1, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-APP-05](../02-regles-metier.md#rg-app-05)). Dépend de : TODO-1.1 pour le contenu des listes.
+  - Critères d'acceptation : sans le champ, réponses identiques à celles d'avant ; une sortie créée par Fil de Route n'apparaît pas dans une application NautiLink déjà installée.
+- [ ] **TODO-4.2**: Types de sortie (ajout A2, [RG-TYP-01](../02-regles-metier.md#rg-typ-01) à [RG-TYP-06](../02-regles-metier.md#rg-typ-06)) : création, ordre du dernier utilisé, retrait sans perte des sorties. Dépend de : TODO-4.1.
+  - Critères d'acceptation : « moto » ajouté sur un téléphone apparaît en premier sur un autre ; « Moto » et « moto » ne font qu'un type ; un type retiré garde ses sorties.
+- [ ] **TODO-4.3**: Événement « Tout va bien » (ajout A3, [RG-SOR-05](../02-regles-metier.md#rg-sor-05)) et phrase du signe de vie (RG-SOR-06). Dépend de : TODO-4.1, TODO-1.2.
+  - Critères d'acceptation : chaque situation du tableau de [RG-SOR-06](../02-regles-metier.md#rg-sor-06) donne sa phrase, avec la bonne heure.
+- [ ] **TODO-4.4**: Pour une sortie : pas d'alerte de retard, pas de météo en mer, SOS à terre (ajouts A4 à A6, [RG-SOR-14](../02-regles-metier.md#rg-sor-14), [RG-SOS-03](../02-regles-metier.md#rg-sos-03)). Dépend de : TODO-4.1, TODO-1.3 pour le texte du SOS.
+  - Critères d'acceptation : une heure sans point ne prévient personne pour une sortie, et prévient toujours pour une navigation ; aucun mot marin dans le SOS d'une sortie.
+- [ ] **TODO-4.5**: Marque par application : e-mails, notifications, SMS et pages Web aux couleurs et au vocabulaire de Fil de Route, en cinq langues (ajout A7, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-WEB-02](../02-regles-metier.md#rg-web-02)). Dépend de : TODO-4.1.
+  - Critères d'acceptation : aucun message d'une sortie ne contient « NautiLink », « navigation » ou « bateau » ; ceux d'une navigation sont inchangés.
+- [ ] **TODO-4.6**: Réglages par application : paquet Android, identifiant iPhone, produit payant, notifications (ajout A8, [RG-ECO-02](../02-regles-metier.md#rg-eco-02)). Dépend de : TODO-4.1, TODO-1.4.
+  - Critères d'acceptation : un achat d'essai fait dans une application ouvre l'abonnement dans l'autre.
+- [ ] **TODO-4.7**: Altitude des points et dénivelé (ajout A9, [RG-BOK-04](../02-regles-metier.md#rg-bok-04)). Dépend de : TODO-4.1.
+- [ ] **TODO-4.8**: Participants de comptes différents, auteur de chaque ligne (ajout A10, [RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-1.5, TODO-4.3.
+
+## 5. Application mobile
+
+Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
+
+- [ ] **TODO-5.1**: Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Fil de Route, branchée sur l'API commune. Dépend de : TODO-1.4 (en attendant : identifiant proposé par [Q-10](../06-questions-ouvertes.md#q-10)).
+  - Critères d'acceptation : elle s'installe à côté de NautiLink sur le même téléphone ; aucun secret ni identifiant de NautiLink n'est repris ; les cartes s'identifient comme Fil de Route.
+- [ ] **TODO-5.2**: Retrait de ce qui ne vaut pas à terre ([RG-APP-07](../02-regles-metier.md#rg-app-07)) : météo, Windy, balisage, mémo, « PAN - Incident », chef de bord, personnes à bord, fiche bateau, destination, mode démonstration. Dépend de : TODO-5.1.
+  - Critères d'acceptation : aucun mot marin dans les textes affichés, dans les cinq langues ; un essai le vérifie.
+- [ ] **TODO-5.3**: Thème nature : couleurs, polices, paysage, boutons ([D-15](../07-decisions.md#d-15)). Dépend de : TODO-5.1.
+  - Critères d'acceptation : couleurs de la [charte](../05-identite-marque.md) ; contrastes AA vérifiés par un essai.
+- [ ] **TODO-5.4**: Accueil et écran de départ : types de sortie, nom, amis alertés ([RG-SOR-02](../02-regles-metier.md#rg-sor-02), [RG-TYP-01](../02-regles-metier.md#rg-typ-01) à [RG-TYP-05](../02-regles-metier.md#rg-typ-05)). Dépend de : TODO-5.2, TODO-5.3, TODO-4.2, TODO-1.2.
+- [ ] **TODO-5.5**: Sortie en cours : carte, dernier point, durée, distance, moments, réglages de la sortie, « Envoyer le lien » ([RG-SOR-04](../02-regles-metier.md#rg-sor-04), [RG-SOR-07](../02-regles-metier.md#rg-sor-07), [RG-SOR-11](../02-regles-metier.md#rg-sor-11), [RG-PAR-06](../02-regles-metier.md#rg-par-06)). Dépend de : TODO-5.4.
+- [ ] **TODO-5.6**: « Tout va bien » ([RG-SOR-05](../02-regles-metier.md#rg-sor-05)). Dépend de : TODO-5.5, TODO-4.3.
+- [ ] **TODO-5.7**: « Je suis rentré », rappel d'arrêt et heure de retour corrigée ([RG-SOR-08](../02-regles-metier.md#rg-sor-08) à [RG-SOR-10](../02-regles-metier.md#rg-sor-10)). Dépend de : TODO-5.5, TODO-1.2.
+- [ ] **TODO-5.8**: SOS à terre ([RG-SOS-01](../02-regles-metier.md#rg-sos-01) à [RG-SOS-04](../02-regles-metier.md#rg-sos-04)). Dépend de : TODO-3.2, TODO-4.4.
+  - Critères d'acceptation : SOS essayé sans Internet, sans réseau et sans GPS.
+- [ ] **TODO-5.9**: Logbook et page de l'aventure, ajout et correction après la sortie ([RG-LOG-01](../02-regles-metier.md#rg-log-01) à [RG-LOG-04](../02-regles-metier.md#rg-log-04), [RG-BOK-01](../02-regles-metier.md#rg-bok-01)). Dépend de : TODO-5.7.
+- [ ] **TODO-5.10**: Book : liste, filtres, carte générale, statistiques ([RG-BOK-01](../02-regles-metier.md#rg-bok-01) à [RG-BOK-05](../02-regles-metier.md#rg-bok-05)). Dépend de : TODO-5.9, TODO-4.7.
+- [ ] **TODO-5.11**: « Vitesse et cap » en km/h, filtre pour la marche, le vélo et la moto, boussole à l'arrêt ([RG-VIT-01](../02-regles-metier.md#rg-vit-01) à [RG-VIT-08](../02-regles-metier.md#rg-vit-08)). Dépend de : TODO-5.5.
+  - Critères d'acceptation : essayé à pied, à vélo et en voiture ; passage de la boussole au GPS sans saut gênant.
+- [ ] **TODO-5.12**: « Mes amis » ([RG-PAR-01](../02-regles-metier.md#rg-par-01)). Dépend de : TODO-5.3.
+- [ ] **TODO-5.13**: « Paramètres » ([RG-PRM-01](../02-regles-metier.md#rg-prm-01), [RG-PRM-02](../02-regles-metier.md#rg-prm-02), [RG-TYP-06](../02-regles-metier.md#rg-typ-06)). Dépend de : TODO-5.12.
+- [ ] **TODO-5.14**: « Offre et abonnement » commun ([RG-ECO-02](../02-regles-metier.md#rg-eco-02), [RG-ECO-03](../02-regles-metier.md#rg-eco-03)). Dépend de : TODO-4.6, TODO-2.4.
+- [ ] **TODO-5.15**: Partir à plusieurs ([RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-3.3, TODO-4.8.
+
+## 6. Web
+
+- [ ] **TODO-6.1**: Page de suivi ([RG-WEB-01](../02-regles-metier.md#rg-web-01) à [RG-WEB-03](../02-regles-metier.md#rg-web-03)). Dépend de : TODO-4.5.
+  - Critères d'acceptation : lisible sur un petit téléphone, mise à jour seule, absente des moteurs de recherche.
+- [ ] **TODO-6.2**: Book, amis et paramètres sur le Web, aux couleurs de Fil de Route. Dépend de : TODO-6.1 ; périmètre : [Q-12](../06-questions-ouvertes.md#q-12).
+- [ ] **TODO-6.3**: Site de présentation, en français et en anglais, avec conditions, confidentialité et avertissement. Dépend de : TODO-1.4, TODO-3.4.
+
+## 8. Essais et publication
+
+- [ ] **TODO-8.1**: Construction de l'APK et de l'IPA par GitHub, envoi à TestFlight. Dépend de : TODO-5.8.
+  - Reste à faire par l'utilisateur : application « Fil de Route » à créer dans App Store Connect et Google Play Console ; secrets à poser dans le dépôt (le guide sera écrit avec l'action).
+- [ ] **TODO-8.2**: Essais réels sur iPhone et Android : une marche, une sortie à vélo, un trajet en train ; batterie mesurée sur 4 heures. Dépend de : TODO-8.1.
+- [ ] **TODO-8.3**: Avertissement bêta de Fil de Route, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
+- [ ] **TODO-8.4**: Conditions, confidentialité : deux applications, un compte ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)). Dépend de : TODO-6.3.
+- [ ] **TODO-8.5**: Fiches des stores, sans « gratuit » dans le titre ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : TODO-3.4.
+- [ ] **TODO-8.6**: Demande à Google Play pour les SMS automatiques ([Q-09](../06-questions-ouvertes.md#q-09)). Dépend de : TODO-8.5.
+- [ ] **TODO-8.7**: Soumission à l'App Store et à Google Play. Dépend de : TODO-8.2, TODO-8.4, TODO-8.5 ; accord de l'utilisateur.
+
+## 9. Évolutions futures
+
+- [ ] **TODO-9.1**: Plan IGN comme second fond de carte en France. Dépend de : LOT-11.
+- [ ] **TODO-9.2**: Cartes hors ligne et hébergeur de cartes ([Q-13](../06-questions-ouvertes.md#q-13)). Dépend de : LOT-11.
+- [ ] **TODO-9.3**: Publicité ([Q-03](../06-questions-ouvertes.md#q-03)). Dépend de : LOT-11.
