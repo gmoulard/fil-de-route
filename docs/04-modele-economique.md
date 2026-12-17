@@ -21,4 +21,4 @@ Partir à l'aventure est gratuit, sans limite de temps. Seul ce qui coûte à la
 
 ## 3. À vérifier avant le lancement
 
-Apple et Google acceptent-ils qu'un achat fait dans une application ouvre des fonctions dans une autre ? C'est l'action TODO-2.4.
+Apple et Google acceptent-ils qu'un achat fait dans une application ouvre des fonctions dans une autre ? C'est l'action TODO-2.4 : voir l'[étude](etudes/abonnement-commun.md) et [Q-17](06-questions-ouvertes.md#q-17).

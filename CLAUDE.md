@@ -23,6 +23,7 @@ Dépôt de Fil de Route : spécification fonctionnelle, application mobile (Flut
 | Textes de sécurité | `docs/textes/` |
 | API commune : existant et ajouts | `docs/etudes/api-commune.md` |
 | Fonds de carte | `docs/etudes/cartes.md` |
+| Abonnement commun dans les stores | `docs/etudes/abonnement-commun.md` |
 | Maquettes des écrans | `docs/maquettes/` |
 | Application mobile (Flutter 3.47.9) | `app/`, voir `app/README.md` |
 | Icônes de l'application, images des stores | `outils/icones.py`, `outils/stores.py` (`docs/stores/`) |

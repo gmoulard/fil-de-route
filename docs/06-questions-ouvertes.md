@@ -55,3 +55,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Proposition : commencer avec eux, comme NautiLink, et prévoir un hébergeur payant si l'application grandit ([étude](etudes/cartes.md)).
 
 
+
+## <a id="q-17"></a>Q-17 — Abonnement commun dans les stores
+
+- Priorité : bloquant (pour TODO-5.14).
+- Question : Les règles lues ([étude](etudes/abonnement-commun.md)) permettent d'honorer dans une application un abonnement acheté dans l'autre, si chacune le vend aussi par l'achat intégré de son store. Restent à vérifier : les conditions du partage d'abonnement entre applications chez Apple (même compte développeur, achat sans renouvellement accepté ?) et la vente croisée de Google ; et quel type d'achat créer pour « 15 € pour 10 ans » (abonnement sans renouvellement ou achat définitif).
+- Proposition : vendre dans chaque application le même produit, vérifier l'achat sur le serveur et le rattacher au compte ; texte de l'écran d'achat de l'étude, non validé.

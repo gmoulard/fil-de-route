@@ -42,8 +42,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-fil-de-route.md` ; nom confirmé ou changé.
 - [ ] **TODO-2.3**: Dénivelé : comparer l'altitude du GPS, lissée, et celle d'un service d'altitude, sur de vraies sorties ([Q-07](../06-questions-ouvertes.md#q-07)). Dépend de : TODO-4.7.
   - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
-- [ ] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
+- [~] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
   - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.
+  - Fait (2026-12-17) : [étude](../etudes/abonnement-commun.md) des règles d'Apple (3.1.1, 3.1.2(a), 3.1.3(b)) et du règlement sur les paiements de Google ; texte de l'écran d'achat proposé, non validé. Reste : conditions du partage chez Apple, vente croisée de Google, type d'achat ([Q-17](../06-questions-ouvertes.md#q-17)), puis validation du texte.
 
 - [ ] **TODO-2.5**: Veille : faire sonner un téléphone en silencieux ou en veille, sur Android et sur iPhone (où Apple réserve ce droit à certaines applications), et détecter l'immobilité sans vider la batterie ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)). Dépend de : aucune.
   - Critères d'acceptation : règles d'Apple et de Google lues et citées ; ce qui sonne vraiment, et dans quel cas rien ne sonne, écrit dans une étude.
