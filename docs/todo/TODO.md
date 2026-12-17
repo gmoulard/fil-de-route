@@ -20,7 +20,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [ ] |
 | LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [ ] |
 | LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [ ] |
-| LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [ ] |
+| LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-6.5, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [ ] |
 | LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [ ] |
 | LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
 
@@ -137,6 +137,11 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 - [ ] **TODO-6.4**: Page de suivi : ligne de couverture sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-36](../07-decisions.md#d-36)), couche « Couverture » de l'opérateur du voyageur sur la carte, légende, source, lien vers « Mon réseau mobile ». Dépend de : TODO-6.1, NL-TODO-6.61. À demander pendant la réalisation : ligne quand l'opérateur est inconnu.
   - Critères d'acceptation : scénario TS-SOR-09 ; lisible sur un petit téléphone ; aux couleurs de Roadlink ; textes dans les cinq langues.
+
+- [ ] **TODO-6.5**: Site de présentation transformé en site de promotion, dont le seul but est de faire installer et utiliser l'application. Demande de l'utilisateur du 2026-12-17. Dépend de : TODO-6.3, TODO-3.4 ; liens des stores : TODO-8.5.
+  - Contenu : accroche courte qui dit le bénéfice (partir l'esprit tranquille, les proches rassurés) plutôt que la description technique tirée des documents ; boutons de téléchargement (App Store, Google Play, et APK des releases GitHub en attendant les stores) en haut de la page et répétés plus bas ; cas d'usage concrets (marche, vélo, moto, voyage seul) ; captures de l'application réelle ; « comment ça marche » en trois étapes ; prix et abonnement commun avec NautiLink ; questions fréquentes. Le ton suit [05-identite-marque.md](../05-identite-marque.md).
+  - Garde-fous : aucun témoignage, chiffre ou promesse de sécurité inventés ; l'avertissement (pas un moyen de secours, 112) reste visible (TODO-8.3).
+  - Critères d'acceptation : le bouton de téléchargement est visible sans faire défiler, sur ordinateur et sur un petit téléphone ; chaque lien de téléchargement mène au bon fichier ou à la bonne fiche ; pages en français et en anglais ; page validée par l'utilisateur.
 
 ## 8. Essais et publication
 
