@@ -33,19 +33,20 @@ class NlColors {
   static const line = lichen;
   // Bleu clair sous un fond d'écran personnel (NL-RG-PRM-08).
   static const fondPerso = ciel;
-  // Thème sombre : version sombre de la palette bleue, textes en rouge
-  // (NL-D-235, qui remplace les couleurs de NL-D-97).
-  static const skyDark = Color(0xFF0B2E4F);
-  static const skyTopDark = Color(0xFF0F3A60);
-  static const accentDark = Color(0xFF8FC8FF); // liens
-  static const buttonDark = Color(0xFF7B83FF); // boutons d'action
-  static const choiceDark = Color(0xFF3B428F); // bouton non choisi
-  static const onChoiceDark = Color(0xFFFFFFFF);
-  static const inkDark = Color(0xFFFFB3B3); // titres, texte : rouge
-  static const ink2Dark = Color(0xFFFF9A9A); // texte secondaire : rouge
-  static const surfaceDark = Color(0xFF124A6E);
-  static const lineDark = Color(0xFF24577F);
-  static const onAccentDark = Color(0xFF08172A);
+  // Thème sombre (D-35) : vert sapin presque noir, texte neige, fil jaune
+  // pour l'action principale ; le rouge reste au SOS.
+  static const sapinNuit = Color(0xFF0E1F18);
+  static const skyDark = sapinNuit;
+  static const skyTopDark = Color(0xFF10261D);
+  static const accentDark = versant; // liens
+  static const buttonDark = filJaune; // boutons d'action
+  static const choiceDark = Color(0xFF1D4234); // bouton non choisi
+  static const onChoiceDark = neige;
+  static const inkDark = neige; // titres, texte
+  static const ink2Dark = versant; // texte secondaire
+  static const surfaceDark = vertSapin;
+  static const lineDark = foret;
+  static const onAccentDark = encre;
   static const alertDark = Color(0xFFE35D5D);
   // Avertissement bêta : rouge sur rose (§15).
   static const betaBg = Color(0xFFFDE8E8);
@@ -202,7 +203,7 @@ ThemeData nlTheme(Brightness brightness, {bool reel = false}) {
   const pilule = StadiumBorder();
   final theme = base.copyWith(
     // Vraie application : fond des pages presque opaque sur le fond d'eau
-    // ([FondEau], docs/assets/canetteMer.png, 2026-11-30) : l'image ne se
+    // ([FondEau], paysage de D-35) : l'image ne se
     // devine plus que de loin et ses reflets ne passent plus sous le texte
     // (NL-D-240, au lieu de 82 % de NL-D-178).
     scaffoldBackgroundColor: reel ? bg.withValues(alpha: kVoilePages) : bg,
@@ -315,7 +316,7 @@ ThemeData nlTheme(Brightness brightness, {bool reel = false}) {
       filled: true,
       fillColor: scheme.surface,
       // Étiquette flottante (« Personnes à bord »…) : posée sur le bord du
-      // champ, hors de son fond, donc sur l'image de fond (canette-mer.jpg ou
+      // champ, hors de son fond, donc sur l'image de fond (paysage.png ou
       // fond personnel, NL-RG-PRM-08) ; en texte foncé et gras sur la couleur des
       // champs, lisible sur n'importe quel fond (AA, NL-TODO-5.21).
       floatingLabelStyle: WidgetStateTextStyle.resolveWith(
@@ -939,8 +940,7 @@ class DemoBanner extends StatelessWidget {
 /// chaque page, après les boutons, avec le lien vers le mémo sécurité en mer
 /// (`PiedDePage`, NL-D-166).
 /// Fond d'eau derrière tous les écrans de la vraie application
-/// (`assets/canette-mer.jpg`, copie réduite de docs/assets/canetteMer.png,
-/// choisi par l'utilisateur le 2026-11-30) ; les pages le laissent voir par
+/// (`assets/paysage.png`, D-35) ; les pages le laissent voir par
 /// leur fond translucide ([nlTheme]).
 /// Opacité du fond des pages de la vraie application sur l'image de fond
 /// (NL-D-240).
@@ -981,11 +981,16 @@ class FondEau extends StatelessWidget {
       key: Key(perso == null ? 'fond-defaut' : 'fond-perso'),
       decoration: BoxDecoration(
         // Fond d'écran personnel (NL-RG-PRM-08) : bleu clair sous l'image.
-        color: perso == null ? NlColors.foret : NlColors.fondPerso,
+        color: perso == null
+            ? Theme.of(context).scaffoldBackgroundColor
+            : NlColors.fondPerso,
         // À la largeur de l'écran, depuis le haut : le ciel et le voilier
         // derrière le bandeau, la mer derrière les pages.
         image: DecorationImage(
-          image: imageDeFond(perso),
+          image: imageDeFond(
+            perso,
+            sombre: Theme.of(context).brightness == Brightness.dark,
+          ),
           fit: BoxFit.fitWidth,
           alignment: Alignment.topCenter,
         ),
@@ -1000,9 +1005,11 @@ class FondEau extends StatelessWidget {
   }
 }
 
-/// Image de fond : celle du compte (NL-RG-PRM-08), sinon l'image par défaut.
-ImageProvider imageDeFond(Uint8List? perso) => perso == null
-    ? const AssetImage('assets/canette-mer.jpg')
+/// Image de fond : celle du compte (NL-RG-PRM-08), sinon le paysage à
+/// courbes de niveau de la charte (D-35, fabriqué par `outils/fond.py`).
+ImageProvider imageDeFond(Uint8List? perso, {bool sombre = false}) =>
+    perso == null
+    ? AssetImage(sombre ? 'assets/paysage-sombre.png' : 'assets/paysage.png')
     : MemoryImage(perso);
 
 class AppFrame extends StatelessWidget {

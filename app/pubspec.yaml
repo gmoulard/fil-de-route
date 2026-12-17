@@ -91,9 +91,9 @@ flutter:
   assets:
     # Logo provisoire (TODO-3.4), en-tête de l'écran de connexion.
     - assets/logo-fil-de-route.png
-    # Fond de tous les écrans de la vraie application et bandeau de l'accueil et de la connexion
-    # (copie réduite de docs/assets/canetteMer.png, 2026-11-30).
-    - assets/canette-mer.jpg
+    # Fond des écrans, clair et sombre (D-35), fabriqué par outils/fond.py.
+    - assets/paysage.png
+    - assets/paysage-sombre.png
     # Logos officiels de Google et d'Apple, boutons de connexion (NL-RG-CPT-02, NL-RG-CPT-11).
     - assets/identites/google.png
     - assets/identites/apple.png

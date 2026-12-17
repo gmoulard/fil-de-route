@@ -30,6 +30,15 @@ void main() {
       (NlColors.white, NlColors.vertSapin),
       (NlColors.encre, NlColors.filJaune),
       (NlColors.white, NlColors.alert),
+      // Thème sombre (D-35).
+      (NlColors.inkDark, NlColors.skyDark),
+      (NlColors.inkDark, NlColors.surfaceDark),
+      (NlColors.ink2Dark, NlColors.skyDark),
+      (NlColors.ink2Dark, NlColors.surfaceDark),
+      (NlColors.accentDark, NlColors.skyDark),
+      (NlColors.onAccentDark, NlColors.buttonDark),
+      (NlColors.onChoiceDark, NlColors.choiceDark),
+      (NlColors.alertDark, NlColors.skyDark),
     ]) {
       expect(contraste(texte, fond), greaterThanOrEqualTo(4.5),
           reason: '$texte sur $fond');
@@ -49,10 +58,10 @@ void main() {
     ),
     (
       Brightness.dark,
-      const Color(0xFF7B83FF),
-      const Color(0xFF08172A),
-      const Color(0xFF3B428F),
-      const Color(0xFFFFFFFF),
+      const Color(0xFFFFC61A),
+      const Color(0xFF14231C),
+      const Color(0xFF1D4234),
+      const Color(0xFFF1F5F2),
     ),
   ]) {
     test('boutons de la vraie application, thème $luminosite', () {

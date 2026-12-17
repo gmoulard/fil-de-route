@@ -153,7 +153,7 @@ abstract class Depot extends ChangeNotifier {
   bool get demonstration;
 
   /// Fond d'écran personnel du compte (NL-RG-PRM-08) ; vide : image par défaut
-  /// (`assets/canette-mer.jpg`). Toujours vide dans la démonstration.
+  /// (`assets/paysage.png`). Toujours vide dans la démonstration.
   final ValueNotifier<Uint8List?> fondEcran = ValueNotifier(null);
 
   EtatSession get etatSession;
