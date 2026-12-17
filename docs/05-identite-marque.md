@@ -41,6 +41,10 @@ Une affiche de parc naturel : montagnes, collines à courbes de niveau et lacs e
 
 Proportions : environ 60 % neige et ciel, 25 % verts, 10 % encre, 5 % jaune. Le jaune signale ce qui avance. Le rouge est réservé au SOS et au mode nuit de « Vitesse et cap ».
 
+### Thème sombre
+
+Fond vert sapin presque noir, texte clair (neige), fil jaune pour les tracés et l'action principale ; le rouge reste réservé au SOS ([D-35](07-decisions.md#d-35)). Fond des écrans : aplats et collines à courbes de niveau, jamais de photo.
+
 ## 5. Typographie
 
 Titres et chiffres de sortie en Bricolage Grotesque (ExtraBold), textes et boutons en Figtree (15 à 18 px), toutes deux sous licence OFL et incluses dans l'application.
