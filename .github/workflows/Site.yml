@@ -1,11 +1,13 @@
 name: Site
 
-# Publie le site de présentation (site/) sur GitHub Pages à chaque envoi sur main
-# qui touche le site, le logo ou l'aperçu des maquettes.
+# Publie le site de présentation (site/) sur GitHub Pages, comme le workflow
+# « vitrine » de NautiLink. Les pages sont fabriquées par outils/site.py ; le
+# logo et l'aperçu des maquettes sont copiés de docs/ (une image, un seul
+# endroit) ; @VERSION@ prend la valeur de site/VERSION.
 on:
   push:
     branches: [main]
-    paths: ["site/**", "docs/marque/**", "docs/maquettes/apercu.png", ".github/workflows/Site.yml"]
+    paths: ["site/**", "outils/site.py", "docs/marque/**", "docs/maquettes/apercu.png", ".github/workflows/Site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -15,21 +17,30 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  publier:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pages, logo, aperçu et version
+        run: |
+          python3 outils/site.py site
+          cp docs/marque/logo.svg docs/marque/logo-petit.svg docs/maquettes/apercu.png site/
+          v=$(cat site/VERSION)
+          sed -i "s/@VERSION@/$v/g" site/index.html site/en/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Logo et aperçu, pris dans docs/ (une image, un seul endroit)
-        run: cp docs/marque/logo.svg docs/marque/logo-petit.svg docs/maquettes/apercu.png site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deploiement
         uses: actions/deploy-pages@v4
