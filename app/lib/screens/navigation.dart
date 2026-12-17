@@ -20,7 +20,6 @@ class StartScreen extends StatefulWidget {
 class _StartScreenState extends State<StartScreen> {
   int boat = 0;
   int? frequency;
-  int? persons;
   Set<String>? alerted;
   final destination = TextEditingController();
 
@@ -35,7 +34,6 @@ class _StartScreenState extends State<StartScreen> {
     final state = AppScope.of(context);
     final l = AppLocalizations.of(context);
     frequency ??= state.defaultFrequency;
-    persons ??= state.lastPersonsOnBoard;
     alerted ??= state.alertable.map((c) => c.name).toSet();
     final sosChecked = state.contacts.any(
       (c) => c.sos && alerted!.contains(c.name),
@@ -72,42 +70,6 @@ class _StartScreenState extends State<StartScreen> {
               labelText: l.destinationOptional,
               hintText: l.destinationHint,
               border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 16),
-          // NL-RG-NAV-27 : nombre de personnes à bord, repris dans le SOS.
-          InputDecorator(
-            decoration: InputDecoration(
-              labelText: l.personsOnBoard,
-              border: const OutlineInputBorder(),
-            ),
-            child: Row(
-              children: [
-                IconButton(
-                  tooltip: l.onePersonLess,
-                  icon: const Icon(Icons.remove_circle_outline),
-                  onPressed: persons! > 1
-                      ? () => setState(() => persons = persons! - 1)
-                      : null,
-                ),
-                Expanded(
-                  child: Text(
-                    '${persons!}',
-                    key: const Key('persons'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: kMonoFont,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l.onePersonMore,
-                  icon: const Icon(Icons.add_circle_outline),
-                  onPressed: () => setState(() => persons = persons! + 1),
-                ),
-              ],
             ),
           ),
           const SizedBox(height: 16),
@@ -190,7 +152,6 @@ class _StartScreenState extends State<StartScreen> {
                 boat: state.boats[boat],
                 destination: destination.text.trim(),
                 frequency: frequency!,
-                persons: persons!,
                 alerted: {...alerted!},
               );
               Navigator.of(context).pushReplacement(
@@ -953,12 +914,10 @@ class SosResultScreen extends StatelessWidget {
     final sosContacts = state.sosContactsNow;
     final v = state.current;
     final boat = v?.boat ?? state.boats.first;
-    final persons = v?.personsOnBoard ?? state.lastPersonsOnBoard;
     final pos = v?.track.last ?? state.nextPosition();
     // SMS dans la langue du navigateur, celle de l'interface (NL-RG-PRM-04).
     final sms = [
       l.sosSmsBoat(boat.name, boat.type, boat.length, boat.registration),
-      l.sosSmsPersons(persons),
       if (problem.isNotEmpty) l.sosSmsProblem(problem),
       l.sosSmsPosition(pos.text, fmtTime(pos.time)),
       'https://maps.google.com/?q=${pos.lat.toStringAsFixed(5)},${pos.lon.toStringAsFixed(5)}',

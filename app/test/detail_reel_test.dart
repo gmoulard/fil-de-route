@@ -133,7 +133,7 @@ void main() {
       expect(find.text('En direct'), findsOneWidget);
       await toucher(tester, const Key('detail-edit'));
       expect(find.byKey(const Key('detail-name')), findsOneWidget);
-      expect(find.byKey(const Key('detail-skipper')), findsOneWidget);
+      expect(find.byKey(const Key('detail-skipper')), findsNothing); // RG-APP-07
       expect(find.byKey(const Key('detail-later')), findsOneWidget);
       for (final k in [
         'detail-boat',

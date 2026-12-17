@@ -155,9 +155,6 @@ class _DetailNavigationScreenState extends State<DetailNavigationScreen> {
                   ),
                 if (r.numero != null) InfoGras(l.detailNumber, '${r.numero}'),
                 InfoGras(l.boat, r.bateauNom),
-                if (d.personnesABord != null)
-                  InfoGras(l.personsOnBoard, '${d.personnesABord}'),
-                InfoGras(l.recapSkipper, d.chefDeBord ?? d.navigateur?.nom),
                 InfoGras(l.infoDeparture, fmtDate(l, r.debut.toLocal())),
                 InfoGras(l.infoDeparturePlace, d.lieuDepart),
                 if (d.destination != null)
@@ -278,8 +275,8 @@ class InfoGras extends StatelessWidget {
   );
 }
 
-/// Écran « Modification » d'une navigation (NL-RG-NAV-41, NL-D-200) : nom et chef
-/// de bord ; une fois la navigation terminée, destination, bateau et heures
+/// Écran « Modification » d'une navigation (NL-RG-NAV-41, NL-D-200) : nom ;
+/// une fois la navigation terminée, destination, bateau et heures
 /// (NL-RG-NAV-22 ; pas de bateau pendant la navigation, NL-D-199) ; textes et
 /// suppression des éléments du journal (NL-RG-JRN-06, NL-RG-JRN-07) ; ajout de
 /// notes et de photos (NL-RG-JRN-05) et suppression de la navigation
@@ -297,7 +294,6 @@ class ModificationNavigationScreen extends StatefulWidget {
 class _ModificationNavigationScreenState
     extends State<ModificationNavigationScreen> {
   late final TextEditingController nom;
-  late final TextEditingController chef;
   late final TextEditingController destination;
   final ajout = TextEditingController();
   String? bateauId;
@@ -314,7 +310,6 @@ class _ModificationNavigationScreenState
   void initState() {
     super.initState();
     nom = TextEditingController(text: d.resume.nom);
-    chef = TextEditingController(text: d.chefDeBord ?? '');
     destination = TextEditingController(text: d.destination ?? '');
     bateauId = d.resume.bateauId;
     debut = d.resume.debut.toLocal();
@@ -324,7 +319,6 @@ class _ModificationNavigationScreenState
   @override
   void dispose() {
     nom.dispose();
-    chef.dispose();
     destination.dispose();
     ajout.dispose();
     super.dispose();
@@ -369,8 +363,6 @@ class _ModificationNavigationScreenState
     final champs = <String, Object?>{};
     final n = nom.text.trim();
     if (n.isNotEmpty && n != d.resume.nom) champs['nom'] = n;
-    final c = chef.text.trim();
-    if (c != (d.chefDeBord ?? '')) champs['chefDeBord'] = c;
     if (terminee) {
       final dest = destination.text.trim();
       if (dest != (d.destination ?? '')) {
@@ -582,15 +574,6 @@ class _ModificationNavigationScreenState
                 controller: nom,
                 maxLength: 200,
                 decoration: InputDecoration(labelText: l.name),
-              ),
-              TextField(
-                key: const Key('detail-skipper'),
-                controller: chef,
-                maxLength: 200,
-                decoration: InputDecoration(
-                  labelText: l.recapSkipper,
-                  helperText: l.detailSkipperHint,
-                ),
               ),
               if (terminee) ...[
                 TextField(

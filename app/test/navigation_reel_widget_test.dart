@@ -123,21 +123,8 @@ void main() {
         find.byKey(const Key('start-destination')),
         'Houat',
       );
-      // NL-RG-NAV-27, NL-D-217 : menu déroulant de 1 à 100.
-      await tester.tap(find.byKey(const Key('persons')));
-      await attendre(tester);
-      expect(find.text('100'), findsNothing); // menu long : à faire défiler
-      await tester.tap(find.text('2').last);
-      await attendre(tester);
-      final menu = tester.widget<DropdownButton<int>>(
-        find.descendant(
-          of: find.byKey(const Key('persons')),
-          matching: find.byType(DropdownButton<int>),
-        ),
-      );
-      expect(menu.items!.map((i) => i.value), [
-        for (var i = 1; i <= 100; i++) i,
-      ]);
+      // RG-APP-07 : pas de personnes à bord.
+      expect(find.byKey(const Key('persons')), findsNothing);
       expect(menu.value, 2);
 
       await demarrer(tester);
@@ -149,7 +136,7 @@ void main() {
       expect(find.text('Depuis le début'), findsOneWidget);
       expect(find.textContaining('Début de la sortie'), findsWidgets);
       final c = serveur.elements.single.$3 as Map;
-      expect(c['personnesABord'], 2);
+      expect(c['personnesABord'], 1); // valeur fixe pour l'API (RG-APP-07)
       expect(c['destination'], {'texte': 'Houat'});
       // NL-RG-NAV-25 : cases de chaque ami envoyées avec le démarrage ;
       // « alerteSeulement » toujours vraie (NL-D-298).
@@ -627,8 +614,9 @@ void main() {
     final texte = sms.preremplis.last.$2;
     expect(texte, isNot(contains('Problème')));
     expect(texte, isNot(contains('Détresse sur')));
-    // NL-RG-SOS-07, NL-D-221 : chef de bord connu du téléphone (relu du serveur).
-    expect(texte, contains('Chef de bord : Marin.'));
+    // RG-APP-07 : ni chef de bord ni personnes à bord.
+    expect(texte, isNot(contains('Chef de bord')));
+    expect(texte, isNot(contains('à bord')));
     // NL-RG-SOS-07, NL-D-217 : procédure, sans numéro connu du navigateur.
     expect(
       texte,
@@ -703,8 +691,9 @@ void main() {
       expect(find.byKey(const Key('recap')), findsOneWidget);
       expect(find.text('Alizé — Houat'), findsOneWidget);
       expect(find.text('Bateau : Alizé'), findsOneWidget);
-      expect(find.text('Personnes à bord : 1'), findsOneWidget);
-      expect(find.text('Chef de bord : Marin'), findsOneWidget);
+      // RG-APP-07 : ni personnes à bord ni chef de bord.
+      expect(find.textContaining('à bord'), findsNothing);
+      expect(find.textContaining('Chef de bord'), findsNothing);
       expect(find.text('Lieu de départ : Port-Haliguen'), findsOneWidget);
       // Météo relevée par le serveur : jamais affichée (RG-APP-07).
       expect(find.textContaining('Météo'), findsNothing);
@@ -744,7 +733,7 @@ void main() {
       expect(find.byKey(const Key('recap')), findsOneWidget);
       expect(find.byKey(const Key('recap-offline')), findsOneWidget);
       expect(find.text('Alizé — Houat'), findsOneWidget);
-      expect(find.text('Personnes à bord : 1'), findsOneWidget);
+      expect(find.textContaining('à bord'), findsNothing);
       expect(find.text('Distance : 0,0 milles'), findsOneWidget);
       // Positions du téléphone : la carte reste affichée.
       expect(find.byKey(const Key('follow-map')), findsOneWidget);

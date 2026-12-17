@@ -101,7 +101,7 @@ void main() {
             body: TextField(
               controller: TextEditingController(text: '2'),
               decoration: const InputDecoration(
-                labelText: 'Personnes à bord',
+                labelText: 'Nom de la sortie',
                 border: OutlineInputBorder(),
               ),
             ),
@@ -110,7 +110,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final style = DefaultTextStyle.of(
-        tester.element(find.text('Personnes à bord')),
+        tester.element(find.text('Nom de la sortie')),
       ).style;
       expect(style.backgroundColor, t.colorScheme.surface);
       expect(style.color, t.colorScheme.onSurface);

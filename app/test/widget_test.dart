@@ -192,16 +192,12 @@ void main() {
   );
 
   testWidgets(
-    'démarrage : personnes à bord, personnes alertées, ajout d\'un contact (NL-RG-NAV-25 à 27)',
+    'démarrage : personnes alertées, ajout d\'un contact, sans personnes à bord (NL-RG-NAV-25, NL-RG-NAV-26, RG-APP-07)',
     (tester) async {
       setPhone(tester);
       await openHome(tester);
       await openStart(tester);
-      expect(tester.widget<Text>(find.byKey(const Key('persons'))).data, '1');
-      await tester.tap(find.byTooltip('Une personne de plus'));
-      await tester.tap(find.byTooltip('Une personne de plus'));
-      await tester.pump();
-      expect(tester.widget<Text>(find.byKey(const Key('persons'))).data, '3');
+      expect(find.byKey(const Key('persons')), findsNothing);
 
       await reveal(tester, find.text('Personnes alertées'));
       expect(find.text('Claire (sœur)'), findsOneWidget);
@@ -227,7 +223,7 @@ void main() {
       await tester.tap(find.text('Confirmer le SOS'));
       await tester.pumpAndSettle();
       final sms = tester.widget<Text>(find.byKey(const Key('sos-sms'))).data!;
-      expect(sms, contains('3 personnes à bord'));
+      expect(sms, isNot(contains('à bord')));
       expect(sms, contains('Problème : Avarie de safran'));
       expect(find.text('Yann'), findsOneWidget);
     },
@@ -304,7 +300,7 @@ void main() {
       await tapText(tester, 'Je suis rentré');
       await tester.tap(find.text('Terminer'));
       await tester.pumpAndSettle();
-      expect(find.text('Personnes à bord'), findsOneWidget);
+      expect(find.text('Personnes à bord'), findsNothing);
       expect(find.text('Météo au départ'), findsOneWidget);
       expect(find.text('Lieu de départ'), findsOneWidget);
       expect(find.text('Port-Haliguen'), findsWidgets);

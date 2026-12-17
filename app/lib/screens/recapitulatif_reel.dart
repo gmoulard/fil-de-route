@@ -148,10 +148,6 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
           ],
           Text(info(l.boat, bateau)),
           Text(
-            info(l.personsOnBoard, '${d?.personnesABord ?? n.personnesABord}'),
-          ),
-          if (d?.chefDeBord != null) Text(info(l.recapSkipper, d!.chefDeBord)),
-          Text(
             info(
               l.infoDeparture,
               fmtDate(l, (d?.resume.debut ?? n.debut).toLocal()),

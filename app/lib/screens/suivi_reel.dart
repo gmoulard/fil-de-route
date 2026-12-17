@@ -147,8 +147,6 @@ class _NavigationSuivieScreenState extends State<NavigationSuivieScreen> {
                       l.distanceNm(fmtMilles(l, r.distanceMetres!)),
                     ),
                   ),
-                if (d.personnesABord != null)
-                  Text(info(l.personsOnBoard, '${d.personnesABord}')),
                 const SizedBox(height: 12),
                 SizedBox(
                   height: 260,

@@ -171,9 +171,6 @@ Color _fondAlerte(BuildContext context) =>
     ? NlColors.betaBgDark
     : const Color(0xFFFBE9E9);
 
-/// Plafond du nombre de personnes à bord (NL-RG-NAV-27, NL-D-217).
-const maxPersonnesABord = 100;
-
 class StartReelScreen extends StatefulWidget {
   const StartReelScreen({super.key, required this.bateaux});
   final List<BateauNl> bateaux;
@@ -184,7 +181,6 @@ class StartReelScreen extends StatefulWidget {
 
 class _StartReelScreenState extends State<StartReelScreen> {
   int bateau = 0;
-  int? personnes;
 
   /// Personnes cochées « E-mail » (alertes du serveur : e-mails et
   /// notifications) et « SMS » (SMS du téléphone), toutes cochées au départ
@@ -409,7 +405,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
       await depot.autoriserAvisDeCloture();
       final n = await depot.demarrer(
         bateau: await _bateauRenomme(depot),
-        personnesABord: personnes!,
+        personnesABord: 1, // RG-APP-07 : pas de personnes à bord
         personnesAlertees: alertees!.toList(),
         personnesSms: depot.canalSms.disponible ? alerteesSms!.toList() : null,
         casesAmis: NavigationLocale.cases(
@@ -497,9 +493,6 @@ class _StartReelScreenState extends State<StartReelScreen> {
     final depot = _depot(context);
     final l = AppLocalizations.of(context);
     final alertables = _alertables(depot);
-    personnes ??= depot.session.dernierNombrePersonnes
-        .clamp(1, maxPersonnesABord)
-        .toInt();
     final smsCircuit = depot.canalSms.disponible;
     alertees ??= {
       for (final c in alertables)
@@ -612,24 +605,6 @@ class _StartReelScreenState extends State<StartReelScreen> {
                   labelText: l.destinationOptional,
                   hintText: l.destinationHint,
                   initiale: () => depot.positions.derniereConnue,
-                ),
-                const SizedBox(height: 16),
-                // NL-RG-NAV-27 : nombre de personnes à bord, repris dans le SOS,
-                // dans un menu déroulant de 1 à 100 (NL-D-215, NL-D-217).
-                DropdownButtonFormField<int>(
-                  key: const Key('persons'),
-                  isExpanded: true,
-                  initialValue: personnes,
-                  menuMaxHeight: 320,
-                  decoration: InputDecoration(
-                    labelText: l.personsOnBoard,
-                    border: const OutlineInputBorder(),
-                  ),
-                  items: [
-                    for (var i = 1; i <= maxPersonnesABord; i++)
-                      DropdownMenuItem(value: i, child: Text('$i')),
-                  ],
-                  onChanged: (v) => setState(() => personnes = v ?? personnes),
                 ),
                 const SizedBox(height: 20),
                 // NL-TODO-5.13, NL-TODO-5.14 : « Début de navigation » au-dessus des
@@ -1796,16 +1771,12 @@ class _SosReelScreenState extends State<SosReelScreen> {
         : '${x.toStringAsFixed(x == x.roundToDouble() ? 0 : 1)} $u';
     final longueur = mesure(b?.longueurPieds, l.unitFeet);
     final largeur = mesure(b?.largeurMetres, 'm');
-    final personnes = n?.personnesABord ?? d.session.dernierNombrePersonnes;
     final p = position?.$1;
     final coord = p == null
         ? ''
         : '${p.latitude.toStringAsFixed(5)}, ${p.longitude.toStringAsFixed(5)}';
     return [
       l.sosSmsBoatSize(nom, type, longueur, largeur, b?.immatriculation ?? '—'),
-      l.sosSmsPersons(personnes),
-      // NL-RG-SOS-07, NL-D-221 : chef de bord s'il est connu du téléphone.
-      if (n?.chefDeBord?.isNotEmpty ?? false) l.sosSmsChief(n!.chefDeBord!),
       if (widget.probleme.isNotEmpty) l.sosSmsProblem(widget.probleme),
       switch (position?.$2) {
         NaturePosition.actuelle => l.sosSmsPosition(
@@ -1872,7 +1843,7 @@ class _SosReelScreenState extends State<SosReelScreen> {
       nature: pos.$2,
       bateauId: widget.bateau?.id,
       probleme: widget.probleme,
-      personnesABord: d.session.dernierNombrePersonnes,
+      personnesABord: 1, // RG-APP-07
       nomNavigateur: widget.nomNavigateur,
     );
     if (d.canalSms.disponible) {
@@ -2478,7 +2449,7 @@ class _DestinationCarteScreenState extends State<DestinationCarteScreen> {
 // ------------------------------------------------- paramètres navigation
 
 /// « Paramètres navigation » (NL-RG-NAV-42, NL-D-216) : bateau, destination,
-/// personnes à bord et personnes alertées avec leurs cases de la
+/// et personnes alertées avec leurs cases de la
 /// navigation en cours, changés par le serveur ; hors connexion, gardés sur
 /// le téléphone et envoyés au retour (NL-RG-COM-05).
 class ParametresNavigationScreen extends StatefulWidget {
@@ -2492,7 +2463,6 @@ class ParametresNavigationScreen extends StatefulWidget {
 class _ParametresNavigationScreenState
     extends State<ParametresNavigationScreen> {
   String? bateauId;
-  int personnes = 1;
   final destination = TextEditingController();
 
   /// Destination choisie sur une carte (NL-RG-NAV-04, NL-D-221).
@@ -2509,7 +2479,6 @@ class _ParametresNavigationScreenState
     final n = depot.conduite.enCours;
     if (n == null) return;
     bateauId = n.bateauId;
-    personnes = n.personnesABord.clamp(1, maxPersonnesABord).toInt();
     destination.text = n.destination ?? '';
     point = n.destinationPosition;
     for (final c in depot.contacts) {
@@ -2533,7 +2502,6 @@ class _ParametresNavigationScreenState
       bateau: depot.bateaux.where((b) => b.id == bateauId).firstOrNull,
       destination: destination.text,
       destinationPosition: point,
-      personnesABord: personnes,
       casesAmis: NavigationLocale.cases(
         [for (final c in depot.contacts) c.id],
         email: email,
@@ -2600,22 +2568,6 @@ class _ParametresNavigationScreenState
             initiale: () => depot.positions.derniereConnue,
             // Un nom choisi sur la carte remplace l'ancien point.
             onNomChoisi: () => setState(() => point = null),
-          ),
-          const SizedBox(height: 16),
-          DropdownButtonFormField<int>(
-            key: const Key('params-persons'),
-            isExpanded: true,
-            initialValue: personnes,
-            menuMaxHeight: 320,
-            decoration: InputDecoration(
-              labelText: l.personsOnBoard,
-              border: const OutlineInputBorder(),
-            ),
-            items: [
-              for (var i = 1; i <= maxPersonnesABord; i++)
-                DropdownMenuItem(value: i, child: Text('$i')),
-            ],
-            onChanged: (v) => setState(() => personnes = v ?? personnes),
           ),
           const SizedBox(height: 20),
           Text(

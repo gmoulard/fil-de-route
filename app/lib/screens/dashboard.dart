@@ -146,7 +146,6 @@ class VoyageScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final info = [
       (l.boat, '${v.boat.name} · ${v.boat.type} · ${v.boat.length}'),
-      (l.personsOnBoard, '${v.personsOnBoard}'),
       (l.infoDeparture, fmtDate(l, v.start)),
       if (v.track.isNotEmpty)
         (l.infoDeparturePlace, placeName(l, v.track.first)),
