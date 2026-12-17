@@ -18,4 +18,5 @@ La plus récente en haut.
 
 | Date | Application | Site | Serveur commun nécessaire | Contenu |
 |------|-------------|------|---------------------------|---------|
+| 2026-12-17 | 0.0.1 | aucun | 0.2.114 | Copie de l'application NautiLink 0.6.23 sous le nom Fil de Route ; pas encore à installer : le serveur ne sait pas encore distinguer les deux applications (TODO-4.1) |
 | 2026-12-17 | aucune | aucun | aucun | Spécification seule |

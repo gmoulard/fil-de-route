@@ -1,0 +1,1796 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
+
+import 'package:flutter/foundation.dart';
+
+import '../config.dart';
+import '../depot/depot.dart';
+import 'api.dart';
+import 'achats.dart';
+import 'base_locale.dart';
+import 'compte.dart';
+import 'conduite.dart';
+import 'file_attente.dart';
+import 'gps.dart';
+import 'identites.dart';
+import 'lecture_fichier.dart';
+import 'medias.dart';
+import 'notifications.dart';
+import 'sms.dart';
+import 'sms_meteo.dart';
+import 'sms_navigation.dart';
+import 'stockage_session.dart';
+import 'unite_vitesse.dart';
+import 'telephone.dart';
+
+/// Dépôt de la vraie application (NL-D-127) : données relues sur le serveur,
+/// gardées dans la base locale pour l'usage hors connexion (NL-RG-COM-06),
+/// envois par la file d'attente (NL-RG-COM-05).
+class DepotReel extends Depot {
+  DepotReel({
+    required this.api,
+    required this.session,
+    required this.base,
+    FileAttente? file,
+    this.plateforme,
+    this.nomAppareil,
+    this.versionApplication = '1.0.0',
+    SourcePosition? positions,
+    DateTime Function()? horloge,
+    Duration? pasVerification = const Duration(minutes: 1),
+    this.medias,
+    CanalSms? canalSms,
+    this.telephone,
+    this.achats,
+    this.notifications,
+    this.pageNavigation = _pageParDefaut,
+    Stream<bool>? reseau,
+    this.choisirImage = choisirImageDansGalerie,
+  }) : positions = positions ?? const PositionsIndisponibles(),
+       canalSms = canalSms ?? const SmsIndisponible() {
+    this.file =
+        file ??
+        FileAttente(base: base, api: api, appareilId: session.appareilId);
+    // Premier lancement sans Internet : la file attend le compte (NL-D-266).
+    this.file.pret ??= () => session.ouverte;
+    api.surSessionPerdue = _sessionPerdue;
+    conduite = ConduiteNavigation(
+      file: this.file,
+      base: base,
+      positions: this.positions,
+      appareilId: session.appareilId,
+      origine: plateforme ?? 'android',
+      maintenant: horloge,
+      pasVerification: pasVerification,
+    )..addListener(_notifier);
+    envoisSms = EnvoisSms(canal: this.canalSms, nouvelId: this.file.nouvelId)
+      ..addListener(_notifier);
+    sms = SmsNavigation(
+      canal: this.canalSms,
+      envois: envoisSms,
+      profil: () => profil,
+      contacts: () => contacts,
+      bateaux: () => bateaux,
+      langue: () => profil?.langue ?? 'fr',
+      pageNavigation: pageNavigation,
+      statutsSos: this.file.statutsSms,
+    )..declarerSms = this.file.smsNavigation;
+    // SMS météo du début (NL-RG-SMS-10) : météo du départ lue sur le serveur.
+    smsMeteo = SmsMeteoDebut(
+      base: base,
+      sms: sms,
+      lire: (id) => api.appelObjet('GET', '/v1/navigations/$id'),
+      demarrageEnFile: (id) async {
+        final e = await this.file.etat('demarrage:$id');
+        return !e.recu && !e.refuse;
+      },
+      pas: pasVerification == null ? null : const Duration(minutes: 2),
+    );
+    // Navigation en cours retenue pour la notification après un redémarrage
+    // (NL-RG-NAV-12).
+    conduite.surEnCours = (v) => unawaited(session.marquerNavigationEnCours(v));
+    achats?.surOuvert = () => unawaited(actualiser());
+    // Jeton push renouvelé : remis au serveur.
+    _jetons = notifications?.jetonsRenouveles.listen((_) {
+      if (_etat == EtatSession.connecte) unawaited(associerTelephone());
+    });
+    // Avis de clôture reçu, application ouverte : message à l'écran tout de
+    // suite (NL-RG-ECO-05).
+    _avis = notifications?.avisDeCloture.listen(
+      (_) => unawaited(relireQuota(toutDeSuite: true)),
+    );
+    // Retour du réseau : relance de la file et relecture (NL-D-135, NL-RG-COM-07).
+    _reseau = reseau?.listen((connecte) {
+      if (!connecte || _etat != EtatSession.connecte) return;
+      unawaited(this.file.relancer());
+      unawaited(actualiser());
+    });
+    // Photo ou note vocale déposée : sa copie locale n'est plus utile.
+    _fichiersDeposes = this.file.reussis
+        .where((e) => e.operation == 'fichier')
+        .listen((e) => medias?.oublier(e.id));
+  }
+
+  /// Dépôt du téléphone : préférences, base SQLite (en mémoire sur le Web,
+  /// où sqflite n'existe pas) et serveur de [kApiUrl].
+  static Future<DepotReel> creer() async {
+    final session = await StockageSession.ouvrir();
+    BaseLocale base;
+    try {
+      base = kIsWeb ? BaseMemoire() : await BaseSqlite.ouvrir();
+    } catch (_) {
+      base = BaseMemoire();
+    }
+    final api = ClientApi(base: kApiUrl, session: session);
+    final p = plateformeDuTelephone();
+    final push = p == null ? null : await PushFirebase.creer(ios: p == 'ios');
+    return DepotReel(
+      api: api,
+      session: session,
+      base: base,
+      plateforme: plateformeDuTelephone(),
+      positions: kIsWeb ? null : GpsTelephone(),
+      medias: kIsWeb ? null : MediasTelephone(),
+      canalSms: switch (p) {
+        'android' => SmsAndroid(),
+        'ios' => SmsIPhone(),
+        _ => null,
+      },
+      telephone: plateformeDuTelephone() == 'android'
+          ? const TelephoneAndroid()
+          : null,
+      notifications: push,
+      achats: plateformeDuTelephone() == null
+          ? null
+          : AchatsMagasin(
+              api: api,
+              produit: kProduit,
+              ios: plateformeDuTelephone() == 'ios',
+            ),
+      reseau: kIsWeb
+          ? null
+          : Connectivity().onConnectivityChanged.map(
+              (r) => r.any((x) => x != ConnectivityResult.none),
+            ),
+    );
+  }
+
+  /// Page d'une navigation sur l'Application web, domaine des liens des SMS
+  /// (NL-D-237).
+  static String _pageParDefaut(String id) => '$kWebUrl/navigations/$id';
+
+  /// `android` ou `ios` (schéma `Appareil`) ; vide sur le Web, qui n'est pas un téléphone.
+  static String? plateformeDuTelephone() {
+    if (kIsWeb) return null;
+    return switch (defaultTargetPlatform) {
+      TargetPlatform.android => 'android',
+      TargetPlatform.iOS => 'ios',
+      _ => null,
+    };
+  }
+
+  final ClientApi api;
+  final StockageSession session;
+  final BaseLocale base;
+  late final FileAttente file;
+
+  /// Appareil photo et micro (NL-TODO-5.4) ; vide sur le Web.
+  final Medias? medias;
+
+  /// Image choisie pour le fond d'écran (NL-RG-PRM-08) : octets et type
+  /// (`image/jpeg` ou `image/png`) ; vide si l'utilisateur annule.
+  final Future<(Uint8List, String)?> Function() choisirImage;
+
+  /// Version du fond d'écran reçue (`fondEcranVersion` des paramètres).
+  String? _versionFond;
+
+  /// SMS par la carte SIM (Android) ; indisponibles sur iPhone (NL-RG-IOS-02).
+  final CanalSms canalSms;
+  late final EnvoisSms envoisSms;
+  late final SmsNavigation sms;
+
+  /// SMS météo du début attendus (NL-RG-SMS-10).
+  late final SmsMeteoDebut smsMeteo;
+
+  /// Notifications push de l'ami (NL-RG-IOS-06, NL-RG-AND-08) ; vides sans
+  /// configuration Firebase.
+  final NotificationsPush? notifications;
+  StreamSubscription<String>? _jetons;
+  StreamSubscription<void>? _avis;
+
+  /// Achat intégré de l'abonnement (NL-TODO-5.8, NL-TODO-10.6) ; vide sur le Web.
+  final AchatsAbonnement? achats;
+
+  /// Réglages du téléphone Android (batterie, notifications) ; vide ailleurs.
+  final TelephoneAndroid? telephone;
+
+  /// Adresse de la page d'une navigation sur la plateforme Web.
+  final String Function(String navigationId) pageNavigation;
+  StreamSubscription<EnvoiReussi>? _fichiersDeposes;
+  StreamSubscription<bool>? _reseau;
+
+  /// Annonces de l'administrateur, en bandeau de l'accueil (NL-RG-ADM-06).
+  List<({String id, String texte})> annonces = const [];
+
+  /// Navigation en cours sur ce téléphone : démarrage, journal, envois (NL-TODO-5.2 à NL-TODO-5.6).
+  late final ConduiteNavigation conduite;
+  final String? plateforme;
+  final String? nomAppareil;
+  final String versionApplication;
+
+  @override
+  final SourcePosition positions;
+
+  EtatSession _etat = EtatSession.chargement;
+  bool _horsConnexion = false;
+  DateTime? _actualiseLe;
+  ProfilNl? _profil;
+  List<ResumeNavigation> _navigations = const [];
+  DateTime? _navigationsRecuesLe;
+  List<BateauNl> _bateaux = const [];
+  List<ContactNl> _contacts = const [];
+  ParametresGeneraux? _parametres;
+  EtatQuota? _quota;
+  List<AlerteSosResume> _alertes = const [];
+
+  /// Vrai quand la session a été fermée par le serveur (expirée, mot de passe changé).
+  bool sessionExpiree = false;
+
+  /// Dernière erreur de l'association du téléphone, s'il y en a une.
+  Object? erreurAssociation;
+
+  @override
+  bool get demonstration => false;
+  @override
+  EtatSession get etatSession => _etat;
+  @override
+  bool get horsConnexion => _horsConnexion;
+  @override
+  DateTime? get actualiseLe => _actualiseLe;
+  @override
+  ProfilNl? get profil => _profil;
+  @override
+  List<ResumeNavigation> get navigations => _navigations;
+
+  /// Navigation en cours du téléphone : celle gardée sur le téléphone, même
+  /// si son démarrage attend encore dans la file (NL-RG-NAV-12, NL-RG-COM-06) ;
+  /// sinon celle que le serveur dit en cours.
+  @override
+  ResumeNavigation? get navigationEnCours =>
+      conduite.enCours?.resume ?? super.navigationEnCours;
+
+  /// Heure de la dernière liste de navigations reçue (« hors connexion », NL-RG-COM-06).
+  DateTime? get navigationsRecuesLe => _navigationsRecuesLe;
+  @override
+  List<BateauNl> get bateaux {
+    // Premier lancement sans Internet : « Mon bateau » du téléphone, pour
+    // démarrer une navigation ou envoyer un SOS avant le compte (NL-D-267).
+    final id = session.bateauParDefautId;
+    if (_bateaux.isEmpty && compteEnAttente && id != null) {
+      return [BateauNl(id: id, nom: 'Mon bateau', type: 'voilier')];
+    }
+    return _bateaux;
+  }
+
+  /// Contacts reçus, avec les modifications du téléphone pas encore reçues
+  /// par le serveur (NL-RG-COM-06, NL-D-136) : utilisables hors connexion pour le SOS.
+  @override
+  List<ContactNl> get contacts => compte.appliquerContacts(_contacts);
+  @override
+  ParametresGeneraux? get parametres => compte.appliquerParametres(_parametres);
+  @override
+  EtatQuota? get quota => _quota;
+  @override
+  List<AlerteSosResume> get alertes => _alertes;
+  @override
+  Envois get envois => file;
+
+  bool _ferme = false;
+
+  /// Contacts, invitations, accès et paramètres généraux (NL-TODO-5.7).
+  late final GestionCompte compte = GestionCompte(
+    api: api,
+    base: base,
+    changement: () async {
+      await _chargerCopies();
+      _notifier();
+    },
+  );
+
+  @override
+  Future<void> modifierContact(String id, Map<String, Object?> champs) =>
+      compte.modifierContact(id, champs);
+
+  @override
+  Future<void> modifierParametres(Map<String, Object?> champs) =>
+      compte.modifierParametres(champs);
+
+  void _notifier() {
+    if (!_ferme) notifyListeners();
+  }
+
+  void _sessionPerdue() {
+    // Compte par défaut gardé de côté : repris à la place (NL-D-289).
+    if (session.parDefautGarde) {
+      unawaited(_reprendreParDefaut());
+      return;
+    }
+    _etat = EtatSession.deconnecte;
+    sessionExpiree = true;
+    _notifier();
+  }
+
+  // ------------------------------------------------------------ données locales
+
+  static List<T> _liste<T>(Object? v, T? Function(Object?) lire) =>
+      v is List ? [for (final e in v) ?lire(e)] : <T>[];
+
+  /// Adresse confirmée par le lien depuis la dernière lecture du profil :
+  /// l'accueil l'annonce jusqu'à sa fermeture (NL-D-285).
+  bool adresseConfirmee = false;
+
+  void oublierAdresseConfirmee() {
+    adresseConfirmee = false;
+    _notifier();
+  }
+
+  Future<void> _chargerCopies() async {
+    final p = await base.lireCopie('profil');
+    final avant = _profil;
+    _profil = ProfilNl.depuisJson(p?.valeur);
+    final apres = _profil;
+    if (avant != null &&
+        !avant.emailVerifie &&
+        apres != null &&
+        apres.emailVerifie &&
+        apres.email.isNotEmpty) {
+      adresseConfirmee = true;
+    }
+    final n = await base.lireCopie('navigations');
+    _navigations = _liste(n?.valeur, ResumeNavigation.depuisJson);
+    _navigationsRecuesLe = n?.recueLe;
+    _bateaux = _liste(
+      (await base.lireCopie('bateaux'))?.valeur,
+      BateauNl.depuisJson,
+    );
+    _contacts = _liste(
+      (await base.lireCopie('contacts'))?.valeur,
+      ContactNl.depuisJson,
+    );
+    _parametres = ParametresGeneraux.depuisJson(
+      (await base.lireCopie('parametres'))?.valeur,
+    );
+    final q = await base.lireCopie('quota');
+    _quota = EtatQuota.depuisJson(q?.valeur, recuLe: q?.recueLe);
+    _alertes = _liste(
+      (await base.lireCopie('alertes'))?.valeur,
+      AlerteSosResume.depuisJson,
+    );
+    final c = (await base.lireCopie(_cleCloture))?.valeur;
+    final le = c is Map ? DateTime.tryParse('${c['le']}') : null;
+    navigationCloturee = c is Map && le != null
+        ? (nom: '${c['nom'] ?? ''}', le: le.toLocal())
+        : null;
+    _actualiseLe = (await base.lireCopie('actualise'))?.recueLe;
+    final a = (await base.lireCopie('annonces'))?.valeur;
+    annonces = [
+      for (final x in a is List ? a : const [])
+        if (x is Map && x['id'] is String && x['texte'] is String)
+          (id: x['id'] as String, texte: x['texte'] as String),
+    ];
+  }
+
+  @override
+  Future<void> ouvrir() async {
+    await compte.charger();
+    await _chargerCopies();
+    await conduite.charger();
+    _etat = session.ouverte || session.compteParDefautAttendu
+        ? EtatSession.connecte
+        : EtatSession.deconnecte;
+    _notifier();
+    if (_etat == EtatSession.connecte) {
+      // À l'ouverture : relecture du serveur et relance de la file (08-architecture.md §4 et §5).
+      unawaited(actualiser());
+      unawaited(file.relancer());
+    }
+  }
+
+  // ------------------------------------------------------------ serveur → téléphone
+
+  @override
+  Future<void> actualiser() async {
+    if (_etat != EtatSession.connecte) return;
+    if (!session.ouverte && session.compteParDefautAttendu) {
+      // Premier lancement sans Internet : le compte est créé au retour du
+      // réseau, puis la file part (NL-RG-CPT-18, NL-D-266).
+      try {
+        await _creerCompteParDefautAttendu();
+      } on HorsConnexion {
+        _horsConnexion = true;
+        _notifier();
+      } catch (e) {
+        debugPrint('Compte par défaut : $e');
+      }
+      return;
+    }
+    final maintenant = DateTime.now();
+    try {
+      // Modifications des contacts et des paramètres gardées sur le téléphone
+      // d'abord, puis relecture (NL-RG-CTC-03, NL-RG-PRM-02, NL-D-136).
+      await compte.envoyer();
+      await envoyerParametres();
+      final profil = await api.appelObjet('GET', '/v1/compte');
+      await base.ecrireCopie('profil', profil, maintenant);
+
+      final nav = await api.appelObjet(
+        'GET',
+        '/v1/navigations',
+        parametres: {'role': 'navigateur'},
+      );
+      await base.ecrireCopie(
+        'navigations',
+        nav['navigations'] ?? const [],
+        maintenant,
+      );
+
+      await base.ecrireCopie(
+        'quota',
+        await api.appel('GET', '/v1/quota'),
+        maintenant,
+      );
+      _quotaReluLe = conduite.maintenant;
+
+      final bateaux = await api.appel('GET', '/v1/bateaux');
+      await base.ecrireCopie('bateaux', bateaux, maintenant);
+
+      await _actualiserContacts(maintenant);
+      final parametres = await api.appel('GET', '/v1/parametres');
+      await base.ecrireCopie('parametres', parametres, maintenant);
+      await _actualiserFond(parametres);
+
+      // Historique des alertes SOS de chaque bateau (NL-RG-SOS-13).
+      final alertes = <Object?>[];
+      for (final b in _liste(bateaux, BateauNl.depuisJson)) {
+        final l = await api.appel(
+          'GET',
+          '/v1/alertes-sos',
+          parametres: {'bateauId': b.id},
+        );
+        if (l is List) alertes.addAll(l);
+      }
+      await base.ecrireCopie('alertes', alertes, maintenant);
+      try {
+        await base.ecrireCopie(
+          'annonces',
+          await api.appel('GET', '/v1/annonces'),
+          maintenant,
+        );
+      } on ErreurApi catch (e) {
+        debugPrint('Annonces : $e');
+      }
+      await base.ecrireCopie('actualise', null, maintenant);
+      _horsConnexion = false;
+      unawaited(smsMeteo.verifier());
+    } on HorsConnexion {
+      _horsConnexion = true;
+    } on ErreurApi catch (e) {
+      // 401 : la session perdue est déjà signalée ; autre refus : données locales gardées.
+      debugPrint('Actualisation : $e');
+    }
+    if (_ferme) return;
+    await _chargerCopies();
+    await _rapprocherNavigation();
+    _notifier();
+  }
+
+  /// « Paramètres navigation » (NL-RG-NAV-42) : changements appliqués sur le
+  /// téléphone, puis envoyés au serveur ; hors connexion, gardés et envoyés
+  /// à la relecture suivante (NL-RG-COM-05). Sur Android, SMS de début, avec la
+  /// position actuelle, aux amis qui entrent dans les destinataires des SMS
+  /// (NL-D-216, NL-D-217). Rend le refus du serveur, s'il y en a un.
+  Future<ErreurApi?> changerParametres({
+    BateauNl? bateau,
+    String? destination,
+    PositionGps? destinationPosition,
+    int? personnesABord,
+    List<Map<String, Object?>>? casesAmis,
+  }) async {
+    final ajoutes = await conduite.changerParametres(
+      bateau: bateau,
+      destination: destination,
+      destinationPosition: destinationPosition,
+      personnesABord: personnesABord,
+      casesAmis: casesAmis,
+    );
+    final n = conduite.enCours;
+    if (n != null && ajoutes.isNotEmpty && canalSms.disponible) {
+      final p = await positions.positionActuelle();
+      await sms.ordinaire(
+        n,
+        'debut',
+        defaut: parametres,
+        position: p,
+        evenementId: file.nouvelId(),
+        pour: ajoutes.toSet(),
+      );
+    }
+    final refus = await envoyerParametres();
+    _notifier();
+    return refus;
+  }
+
+  /// Envoie les changements de « Paramètres navigation » qui attendent ;
+  /// refus du serveur : abandonnés, rendus pour être affichés.
+  Future<ErreurApi?> envoyerParametres() async {
+    final n = conduite.enCours;
+    final corps = n?.parametresEnAttente;
+    if (n == null || corps == null) return null;
+    try {
+      final r = await api.appelObjet(
+        'PATCH',
+        '/v1/navigations/${n.id}/parametres',
+        json: corps,
+      );
+      await conduite.parametresRecus(corps);
+      await conduite.reprendreParametres(r);
+      return null;
+    } on HorsConnexion {
+      return null;
+    } on ErreurApi catch (e) {
+      if (e.statut == 401 || e.statut >= 500) return null;
+      await conduite.parametresRecus(corps);
+      return e;
+    }
+  }
+
+  /// Lien public de la navigation en cours, relu du serveur juste après le
+  /// démarrage pour le SMS de début (NL-RG-SMS-09, NL-D-247) ; sans lien ou hors
+  /// connexion, le SMS garde la page avec connexion.
+  Future<void> relireLienPublic() async {
+    final n = conduite.enCours;
+    if (n == null || n.lienPublic != null || _horsConnexion) return;
+    try {
+      await conduite.reprendreParametres(
+        await api
+            .appelObjet('GET', '/v1/navigations/${n.id}')
+            .timeout(const Duration(seconds: 5)),
+      );
+    } catch (e) {
+      debugPrint('Lien public de la navigation : $e');
+    }
+  }
+
+  /// Navigation du téléphone d'après la liste reçue : nom donné par le serveur
+  /// (NL-RG-NAV-17) ; paramètres changés ailleurs (NL-RG-NAV-42).
+  Future<void> _rapprocherNavigation() async {
+    final n = conduite.enCours;
+    if (n == null) return;
+    await conduite.verifierRefus();
+    if (_horsConnexion) return;
+    for (final r in _navigations) {
+      if (r.id != n.id) continue;
+      if (r.enCours) {
+        await conduite.nommer(r.nom);
+        if (n.parametresEnAttente == null) {
+          try {
+            await conduite.reprendreParametres(
+              await api.appelObjet('GET', '/v1/navigations/${n.id}'),
+            );
+          } catch (e) {
+            debugPrint('Paramètres de la navigation : $e');
+          }
+        }
+        // Événements « paramètres » du journal, écrits par le serveur (NL-D-221).
+        try {
+          final c = conduite.enCours?.curseurJournal;
+          await conduite.journalServeur(
+            n.id,
+            await api.appelObjet(
+              'GET',
+              '/v1/navigations/${n.id}/evenements',
+              parametres: {'depuis': ?c},
+            ),
+          );
+        } catch (e) {
+          debugPrint('Journal de la navigation : $e');
+        }
+      } else {
+        // Terminée sur un autre support ou clôturée par le serveur (NL-D-140).
+        if (await _retenirCloture(n)) await conduite.oublierTerminee();
+      }
+    }
+  }
+
+  // ------------------------------------------------ clôture automatique
+
+  static const _cleCloture = 'navigation_cloturee';
+
+  /// Navigation de ce téléphone clôturée automatiquement par le serveur :
+  /// l'application le dit au navigateur (NL-RG-ECO-12) jusqu'à ce qu'il ferme
+  /// le message.
+  ({String nom, DateTime le})? navigationCloturee;
+
+  /// Heure de la dernière lecture du quota, réussie ou non.
+  DateTime? _quotaReluLe;
+
+  /// Heure de la clôture automatique annoncée pour la navigation en cours de
+  /// ce téléphone (NL-RG-ECO-05), d'après le dernier état du quota reçu, donc
+  /// connue aussi hors connexion ; vide sans clôture prévue ou avec un
+  /// abonnement actif, qui l'annule.
+  DateTime? get cloturePrevue {
+    final n = conduite.enCours;
+    final q = _quota;
+    final c = q?.clotureAutomatiqueLe;
+    if (n == null || q == null || c == null) return null;
+    if (n.refus != null || q.abonnementActif || !c.isAfter(n.debut)) {
+      return null;
+    }
+    return c;
+  }
+
+  /// Relit l'état du quota pendant la navigation, à la fréquence des
+  /// positions automatiques au plus (écran de navigation ouvert), ou
+  /// [toutDeSuite] ; à l'heure de la clôture annoncée, relit tout pour
+  /// apprendre la clôture (NL-RG-ECO-05, NL-RG-ECO-12).
+  Future<void> relireQuota({bool toutDeSuite = false}) async {
+    if (_etat != EtatSession.connecte || !session.ouverte) return;
+    if (conduite.enCours == null) return;
+    final maintenant = conduite.maintenant;
+    final avant = _quotaReluLe;
+    if (!toutDeSuite &&
+        avant != null &&
+        maintenant.difference(avant).abs() < ConduiteNavigation.frequence) {
+      return;
+    }
+    _quotaReluLe = maintenant;
+    final prevue = cloturePrevue;
+    if (prevue != null && !maintenant.isBefore(prevue)) {
+      await actualiser();
+      return;
+    }
+    try {
+      final recu = DateTime.now();
+      final q = await api.appel('GET', '/v1/quota');
+      await base.ecrireCopie('quota', q, recu);
+      if (_ferme) return;
+      _quota = EtatQuota.depuisJson(q, recuLe: recu);
+      _notifier();
+    } catch (e) {
+      debugPrint('Quota : $e');
+    }
+  }
+
+  /// Navigation dite terminée par le serveur : s'il l'a clôturée
+  /// automatiquement, le message est gardé. Faux hors connexion : à refaire
+  /// à la relecture suivante.
+  Future<bool> _retenirCloture(NavigationLocale n) async {
+    DateTime? le;
+    try {
+      final d = await api.appelObjet('GET', '/v1/navigations/${n.id}');
+      le = DateTime.tryParse('${d['clotureAutomatiqueLe']}')?.toLocal();
+    } on HorsConnexion {
+      return false;
+    } catch (e) {
+      debugPrint('Clôture de la navigation : $e');
+    }
+    if (le == null) return true;
+    navigationCloturee = (nom: n.nom, le: le);
+    await base.ecrireCopie(_cleCloture, {
+      'nom': n.nom,
+      'le': heureRfc3339(le),
+    }, DateTime.now());
+    return true;
+  }
+
+  /// Message de la clôture automatique fermé par le navigateur.
+  Future<void> oublierCloture() async {
+    navigationCloturee = null;
+    _notifier();
+    await base.ecrireCopie(_cleCloture, null, DateTime.now());
+  }
+
+  /// Navigation en cours d'un bateau du compte que ce téléphone ne connaît
+  /// pas (réinstallation, autre téléphone du compte), à reprendre ou à
+  /// rejoindre (NL-RG-NAV-33, NL-RG-NAV-39, NL-D-184) ; vide sinon.
+  ResumeNavigation? get navigationInconnue =>
+      conduite.enCours == null ? super.navigationEnCours : null;
+
+  /// Lien de ce téléphone avec [navigationInconnue], d'après le serveur
+  /// (NL-D-184) : vrai s'il l'a démarrée (même identifiant), faux s'il l'a
+  /// déjà rejointe, vide s'il ne le sait pas (identifiant changé par une
+  /// réinstallation, autre téléphone) : l'application demande alors.
+  Future<bool?> envoieLesPositionsAutomatiques() async {
+    final r = navigationInconnue;
+    if (r == null) return null;
+    try {
+      final d = await api.appelObjet('GET', '/v1/navigations/${r.id}');
+      final moi = await session.appareilId();
+      if (d['appareilId'] == moi) return true;
+      final rejoints = d['telephonesRejoints'];
+      if (rejoints is List && rejoints.contains(moi)) return false;
+    } catch (e) {
+      debugPrint('Lien du téléphone : $e');
+    }
+    return null;
+  }
+
+  /// « Reprendre la dernière navigation » (NL-RG-NAV-12) : la navigation gardée
+  /// sur le téléphone ; sinon celle que le serveur dit en cours, relue sur le
+  /// serveur (personnes à bord) ou, hors connexion, d'après la
+  /// dernière liste reçue (NL-D-140). Vide s'il n'y en a pas.
+  /// [automatiques] faux : le téléphone la rejoint seulement, sans en
+  /// envoyer les positions automatiques ni la fin (NL-RG-NAV-39, NL-D-184).
+  Future<NavigationLocale?> reprendre({bool automatiques = true}) async {
+    final locale = conduite.enCours;
+    if (locale != null) return locale;
+    final r = super.navigationEnCours;
+    if (r == null) return null;
+    Map<String, Object?> detail = const {};
+    try {
+      detail = await api.appelObjet('GET', '/v1/navigations/${r.id}');
+    } catch (e) {
+      debugPrint('Reprise : $e');
+    }
+    // Rejoindre, par la file d'attente : avant les événements de ce téléphone.
+    if (!automatiques) await file.rejoindre(r.id);
+    final dest = detail['destination'];
+    final cases = lireCasesAmis(detail['casesAmis']);
+    await conduite.adopter(
+      NavigationLocale(
+        id: r.id,
+        nom: r.nom,
+        bateauId: r.bateauId ?? '',
+        bateauNom: r.bateauNom ?? '',
+        debut: r.debut,
+        personnesABord:
+            (detail['personnesABord'] as num?)?.toInt() ??
+            session.dernierNombrePersonnes,
+        destination: dest is Map ? dest['texte'] as String? : null,
+        destinationPosition: dest is Map
+            ? PositionGps.depuisJson(dest['position'])
+            : null,
+        chefDeBord: (detail['chefDeBord'] as String?)?.trim(),
+        lienPublic: detail['lienPublic'] as String?,
+        smsParServeur: detail['smsParServeur'] == true,
+        // Cases relues du serveur (NL-RG-NAV-25) ; sans elles, tous les amis
+        // (NL-RG-NAV-33, NL-D-176).
+        personnesAlertees: cases?.email ?? [for (final c in _contacts) c.id],
+        personnesSms: cases?.sms,
+        derniereAutomatique: conduite.maintenant,
+        rejointe: !automatiques,
+      ),
+    );
+    return conduite.enCours;
+  }
+
+  /// « Terminer la navigation » (NL-RG-NAV-13, NL-RG-NAV-14), puis relecture.
+  Future<(String, EtatEnvoi)?> terminer() async {
+    final r = await conduite.terminer();
+    unawaited(actualiser());
+    return r;
+  }
+
+  /// Unité de la vitesse dans « Vitesse & cap » (NL-RG-NAV-47).
+  UniteVitesse get uniteVitesse =>
+      UniteVitesse.depuisCode(session.uniteVitesse);
+
+  Future<void> choisirUniteVitesse(UniteVitesse unite) async {
+    await session.choisirUniteVitesse(unite.code);
+    _notifier();
+  }
+
+  /// Langue choisie dans les paramètres ; vide : langue du téléphone (NL-RG-PRM-03).
+  String? get langueChoisie => session.langue;
+
+  /// Change la langue de l'application ; le compte la garde pour les SMS,
+  /// les e-mails et le journal envoyés (NL-RG-PRM-04).
+  Future<void> choisirLangue(
+    String? langue, {
+    required String effective,
+  }) async {
+    await session.choisirLangue(langue);
+    _notifier();
+    // Sur l'écran de connexion : gardée sur le téléphone, envoyée au compte
+    // à l'ouverture de la session (NL-D-238).
+    if (_etat != EtatSession.connecte) return;
+    try {
+      await api.appel('PATCH', '/v1/compte', json: {'langue': effective});
+      await actualiser();
+    } catch (e) {
+      debugPrint('Langue du compte : $e');
+    }
+  }
+
+  /// Modifie le texte d'une note, d'une photo ou d'une note vocale de la
+  /// navigation en cours, ou le supprime (NL-RG-JRN-06), directement sur le
+  /// serveur : l'élément doit y être arrivé. Lève [HorsConnexion] sans
+  /// Internet, [ErreurApi] sur un refus.
+  Future<void> changerEvenement(
+    String evenementId, {
+    String? texte,
+    bool supprimer = false,
+  }) async {
+    final n = conduite.enCours;
+    if (n == null) return;
+    await file.relancer();
+    final chemin = '/v1/navigations/${n.id}/evenements/$evenementId';
+    if (supprimer) {
+      await api.appel('DELETE', chemin);
+    } else {
+      await api.appel('PATCH', chemin, json: {'texte': texte});
+    }
+    await conduite.remplacerEvenement(
+      evenementId,
+      texte: texte,
+      supprime: supprimer,
+    );
+  }
+
+  /// Écran « Modification » d'une navigation (NL-RG-NAV-41, NL-D-200) : nom, chef
+  /// de bord, et une fois la navigation terminée destination, bateau et
+  /// heures (`PATCH /v1/navigations/{id}`, NL-RG-NAV-22 ; le bateau d'une
+  /// navigation en cours est refusé, NL-D-199). Lève [HorsConnexion] sans
+  /// Internet, [ErreurApi] sur un refus.
+  Future<void> modifierNavigation(
+    String navigationId,
+    Map<String, Object?> champs,
+  ) async {
+    if (champs.isEmpty) return;
+    await api.appel('PATCH', '/v1/navigations/$navigationId', json: champs);
+    await actualiser();
+  }
+
+  /// Élément du journal d'une navigation modifié (texte) ou supprimé depuis
+  /// l'écran « Modification » (NL-RG-JRN-06, NL-RG-NAV-41) ; si c'est la
+  /// navigation en cours sur ce téléphone, son journal suit.
+  Future<void> changerEvenementDe(
+    String navigationId,
+    String evenementId, {
+    String? texte,
+    bool supprimer = false,
+  }) async {
+    final chemin = '/v1/navigations/$navigationId/evenements/$evenementId';
+    if (supprimer) {
+      await api.appel('DELETE', chemin);
+    } else {
+      await api.appel('PATCH', chemin, json: {'texte': texte});
+    }
+    if (conduite.enCours?.id == navigationId) {
+      await conduite.remplacerEvenement(
+        evenementId,
+        texte: texte,
+        supprime: supprimer,
+      );
+    }
+  }
+
+  /// Ajout au journal d'une navigation terminée depuis l'écran
+  /// « Modification » (NL-RG-JRN-05, NL-RG-NAV-41) : texte, photo ou les deux ;
+  /// il prend l'heure à laquelle il est fait. La photo est prise par
+  /// [Medias.photo] avec l'identifiant [evenementId].
+  Future<void> ajouterAuJournal(
+    String navigationId, {
+    required String evenementId,
+    String? texte,
+    FichierMedia? photo,
+  }) async {
+    final t = texte?.trim();
+    await api.appel(
+      'PUT',
+      '/v1/navigations/$navigationId/evenements/$evenementId',
+      json: {
+        'id': evenementId,
+        'type': 'ajout',
+        'heureAcquisition': heureRfc3339(DateTime.now()),
+        'origine': conduite.origine,
+        if (t != null && t.isNotEmpty) 'texte': t,
+        if (photo != null)
+          'fichier': {
+            'typeMedia': 'image/jpeg',
+            'tailleOctets': photo.tailleOctets,
+          },
+      },
+    );
+    if (photo != null) {
+      final r = await api.requete(
+        'PUT',
+        '/v1/fichiers/$evenementId',
+        octets: await lireFichier(photo.chemin),
+        typeContenu: 'image/jpeg',
+      );
+      if (!r.reussie) throw ErreurApi.depuis(r);
+      await medias?.oublier(evenementId);
+    }
+  }
+
+  /// Suppression d'une navigation terminée depuis l'écran « Modification »
+  /// (NL-RG-NAV-20, NL-RG-NAV-41) : elle passe dans la corbeille, restaurable
+  /// 30 jours depuis l'Application web.
+  Future<void> supprimerNavigation(String navigationId) async {
+    await api.appel('DELETE', '/v1/navigations/$navigationId');
+    await actualiser();
+  }
+
+  /// Préférences des notifications push par type, sauf le SOS (NL-RG-IOS-06) :
+  /// `debut`, `fin`, `photo` (plus de « Position en retard », NL-D-219).
+  Future<void> modifierPush(Map<String, bool> champs) async {
+    await api.appel('PATCH', '/v1/compte', json: {'push': champs});
+    await actualiser();
+  }
+
+  /// « Lien public pour mes nouvelles navigations » (NL-RG-PAR-15, NL-D-233).
+  Future<void> modifierLienPublic(bool actif) async {
+    await api.appel('PATCH', '/v1/compte', json: {'lienPublic': actif});
+    await actualiser();
+  }
+
+  /// Champs du profil changés depuis « Mon compte » (NL-D-239, NL-D-241) : `nom`,
+  /// `telephone`, `recevoirSms`, `emailsDebut` ; l'adresse e-mail n'est pas
+  /// modifiable par l'API.
+  Future<void> modifierCompte(Map<String, Object?> champs) async {
+    await api.appel('PATCH', '/v1/compte', json: champs);
+    await actualiser();
+  }
+
+  /// Autorisation des notifications demandée à l'ouverture des navigations
+  /// suivies, puis jeton remis au serveur (NL-RG-AND-02).
+  Future<void> preparerNotifications() async {
+    final n = notifications;
+    if (n == null) return;
+    if (await n.demander()) await associerTelephone();
+  }
+
+  /// Au démarrage d'une navigation sur iPhone : autorisation des
+  /// notifications, pour les avis de clôture automatique (NL-RG-ECO-05) ; sur
+  /// Android, elle est demandée avec celle de la batterie. Un refus ou une
+  /// erreur n'empêche pas de démarrer.
+  Future<void> autoriserAvisDeCloture() async {
+    final n = notifications;
+    if (n == null || plateforme != 'ios') return;
+    try {
+      if (await n.demander()) unawaited(associerTelephone());
+    } catch (e) {
+      debugPrint('Notifications : $e');
+    }
+  }
+
+  /// Fermeture d'une annonce par l'utilisateur (NL-RG-ADM-06).
+  Future<void> fermerAnnonce(String id) async {
+    annonces = [
+      for (final a in annonces)
+        if (a.id != id) a,
+    ];
+    _notifier();
+    try {
+      await api.appel('POST', '/v1/annonces/$id/fermeture');
+      await base.ecrireCopie('annonces', [
+        for (final a in annonces) {'id': a.id, 'texte': a.texte},
+      ], DateTime.now());
+    } catch (e) {
+      debugPrint('Fermeture de l\'annonce : $e');
+    }
+  }
+
+  // ------------------------------------------------------------ navigation
+
+  /// Bateaux proposés au démarrage et au SOS depuis l'accueil : ceux du
+  /// téléphone (NL-RG-NAV-02, NL-RG-SOS-15) ; si le téléphone n'en a aucun, tous
+  /// ceux du compte (NL-D-141).
+  Future<List<BateauNl>> bateauxDuTelephone() async {
+    final id = await session.appareilId();
+    final miens = bateaux.where((b) => b.appareilAssocieId == id).toList();
+    return miens.isNotEmpty ? miens : bateaux;
+  }
+
+  /// Bateaux proposés par « Démarrer navigation » (NL-RG-NAV-34, NL-D-254) : tous
+  /// ceux du compte, ceux de ce téléphone en premier (le premier est choisi
+  /// d'office) ; un bateau d'un autre téléphone passe à celui-ci au
+  /// démarrage ([demarrer]).
+  Future<List<BateauNl>> bateauxPourDemarrer() async {
+    final id = await session.appareilId();
+    return [
+      ...bateaux.where((b) => b.appareilAssocieId == id),
+      ...bateaux.where((b) => b.appareilAssocieId != id),
+    ];
+  }
+
+  /// « Envoi message – Début de navigation » (NL-RG-NAV-08). Un bateau associé à
+  /// un autre téléphone passe d'abord à celui-ci (NL-D-132) ; sans Internet, le
+  /// serveur le refusera, et le refus sera affiché (NL-D-140).
+  Future<NavigationLocale> demarrer({
+    required BateauNl bateau,
+    required int personnesABord,
+    required List<String> personnesAlertees,
+    List<String>? personnesSms,
+    List<Map<String, Object?>>? casesAmis,
+    String? destination,
+    PositionGps? destinationPosition,
+    ParametresGeneraux? parametres,
+  }) async {
+    final appareil = await session.appareilId();
+    final q = quota;
+    final refuse = q != null && q.epuise && !q.abonnementActif;
+    if (bateau.appareilAssocieId != appareil &&
+        !refuse &&
+        plateforme != null &&
+        !compteEnAttente) {
+      try {
+        await api.appel(
+          'PUT',
+          '/v1/bateaux/${bateau.id}/telephone',
+          json: {'appareilId': appareil},
+        );
+      } on HorsConnexion {
+        // Démarrage en file : le serveur dira si le téléphone n'est pas associé.
+      }
+    }
+    final n = await conduite.demarrer(
+      bateau: bateau,
+      personnesABord: personnesABord,
+      personnesAlertees: personnesAlertees,
+      personnesSms: personnesSms,
+      casesAmis: casesAmis,
+      destination: destination,
+      destinationPosition: destinationPosition,
+      parametres: parametres,
+      quota: quota,
+    );
+    await session.retenirNombrePersonnes(personnesABord);
+    unawaited(actualiser());
+    return n;
+  }
+
+  /// Contacts relus avec le curseur `depuis`, qui ne rend que les changements (NL-RG-CTC-03).
+  Future<void> _actualiserContacts(DateTime maintenant) async {
+    final curseur =
+        (await base.lireCopie('contacts.curseur'))?.valeur as String?;
+    final r = await api.appelObjet(
+      'GET',
+      '/v1/contacts',
+      parametres: {'depuis': ?curseur},
+    );
+    final parId = <String, Object?>{
+      if (curseur != null)
+        for (final c
+            in ((await base.lireCopie('contacts'))?.valeur as List?) ??
+                const [])
+          if (c is Map && c['id'] is String) c['id'] as String: c,
+    };
+    for (final c in (r['contacts'] as List?) ?? const []) {
+      if (c is Map && c['id'] is String) parId[c['id'] as String] = c;
+    }
+    for (final id in (r['supprimes'] as List?) ?? const []) {
+      parId.remove(id);
+    }
+    await base.ecrireCopie('contacts', parId.values.toList(), maintenant);
+    if (r['curseur'] is String) {
+      await base.ecrireCopie('contacts.curseur', r['curseur'], maintenant);
+    }
+  }
+
+  // ------------------------------------------------------------ comptes et sessions
+
+  /// Nom de l'endroit choisi sur une carte pour la destination
+  /// (`GET /v1/lieu`, NL-RG-NAV-04, NL-D-331) : géocodage inverse fait par le
+  /// serveur ; vide quand le point n'a pas de nom (en mer). Lève
+  /// [HorsConnexion] ou [ErreurApi].
+  Future<String?> nomDuLieu(double latitude, double longitude) async {
+    final r = await api.appelObjet(
+      'GET',
+      '/v1/lieu',
+      parametres: {
+        'latitude': latitude.toStringAsFixed(5),
+        'longitude': longitude.toStringAsFixed(5),
+      },
+    );
+    final nom = (r['nom'] as String?)?.trim();
+    return nom == null || nom.isEmpty ? null : nom;
+  }
+
+  /// Sites météo communs à tous les navigateurs (`GET /v1/sites-meteo`,
+  /// NL-RG-NAV-45, NL-D-338), liens prêts à ouvrir à [p]. Lève [HorsConnexion] ou
+  /// [ErreurApi].
+  Future<List<SiteMeteo>> sitesMeteo(PositionGps? p) async {
+    final r = await api.appel(
+      'GET',
+      '/v1/sites-meteo',
+      parametres: p == null
+          ? null
+          : {
+              'latitude': p.latitude.toStringAsFixed(5),
+              'longitude': p.longitude.toStringAsFixed(5),
+            },
+    );
+    return [
+      for (final s in (r as List?) ?? const [])
+        if (s is Map) ?SiteMeteo.depuisJson(s),
+    ];
+  }
+
+  /// Nouveau site météo, enregistré si son adresse répond 200
+  /// (`POST /v1/sites-meteo`).
+  Future<void> ajouterSiteMeteo(String nom, String adresse) => api.appel(
+    'POST',
+    '/v1/sites-meteo',
+    json: {'nom': nom, 'adresse': adresse},
+  );
+
+  /// Site ouvert par « Météo », réglé dans « Paramètres » et gardé par le
+  /// serveur pour le compte (`PUT /v1/sites-meteo/{id}/choix`, NL-D-346).
+  Future<void> choisirSiteMeteo(String id) =>
+      api.appel('PUT', '/v1/sites-meteo/$id/choix');
+
+  /// Adresse ouverte par « Météo » à [p] : le site du compte, null si le
+  /// serveur n'en donne pas. Lève [HorsConnexion] ou [ErreurApi].
+  Future<String?> lienMeteo(PositionGps? p) async {
+    for (final s in await sitesMeteo(p)) {
+      if (s.choisi) return s.lien;
+    }
+    return null;
+  }
+
+  /// Version en vigueur de l'avertissement bêta (`GET /v1/avertissement`, NL-RG-CPT-06).
+  Future<String> versionAvertissement() async {
+    final a = await api.appelObjet(
+      'GET',
+      '/v1/avertissement',
+      authentifie: false,
+    );
+    return (a['version'] as String?) ?? '';
+  }
+
+  /// Connexion par e-mail (ou nom du compte, NL-RG-CPT-16) et mot de passe
+  /// (NL-RG-CPT-02, NL-RG-CPT-12). Lève
+  /// [ErreurApi] (`avertissement_a_accepter`, 428, quand le texte a changé :
+  /// rappeler avec [avertissementVersion]) ou [HorsConnexion].
+  Future<void> connexion(
+    String email,
+    String motDePasse, {
+    String? avertissementVersion,
+  }) async {
+    final s = await api.appelObjet(
+      'POST',
+      '/v1/sessions',
+      authentifie: false,
+      json: {
+        'email': email.trim(),
+        'motDePasse': motDePasse,
+        'avertissementVersion': ?avertissementVersion,
+      },
+    );
+    // Connexion par le nom (NL-RG-CPT-16) : le compte se reconnaît à l'adresse
+    // rendue par le serveur (NL-RG-CPT-13) ; ancien serveur : l'identifiant saisi.
+    final adresse = s['email'];
+    final parDefaut = await _garderParDefaut();
+    await _ouvrirSession(s, adresse is String ? adresse : email);
+    await _absorber(parDefaut);
+  }
+
+  /// Jeton du compte par défaut de ce téléphone, gardé avant une connexion
+  /// à un autre compte (NL-RG-CPT-23).
+  String? get _jetonParDefaut => session.ouverte && (profil?.parDefaut ?? false)
+      ? session.jetonAcces
+      : null;
+
+  /// Avant la connexion à un autre compte : la session du compte par défaut
+  /// est gardée de côté sur le téléphone, pour être reprise à la
+  /// déconnexion (NL-RG-CPT-23, NL-D-289) ; rend son jeton d'accès.
+  Future<String?> _garderParDefaut() async {
+    final jeton = _jetonParDefaut;
+    if (jeton != null) await session.garderParDefaut();
+    return jeton;
+  }
+
+  /// Reprend le compte par défaut gardé de côté, s'il y en a un : un seul
+  /// compte par défaut par téléphone (NL-RG-CPT-23, NL-D-289). Disparu du serveur
+  /// (session refusée), il fait repartir de l'avertissement et d'un nouveau
+  /// compte par défaut (NL-RG-CPT-18). Rend vrai si une session est rouverte.
+  Future<bool> _reprendreParDefaut() async {
+    final compte = await session.reprendreParDefaut();
+    if (compte == null) return false;
+    final a = session.jetonAcces, r = session.jetonRenouvellement;
+    if (a == null || r == null) return false;
+    await _ouvrirSession({'jetonAcces': a, 'jetonRenouvellement': r}, compte);
+    return true;
+  }
+
+  /// Connexion par Google ou par Apple (NL-RG-CPT-02, NL-RG-CPT-11) : la première
+  /// crée le compte, avec l'avertissement accepté (428 sinon, comme
+  /// [connexion]).
+  Future<void> connexionFournisseur(
+    String fournisseur,
+    String jetonIdentite, {
+    String? avertissementVersion,
+  }) async {
+    final s = await api.appelObjet(
+      'POST',
+      '/v1/sessions',
+      authentifie: false,
+      json: {
+        'fournisseur': fournisseur,
+        'jetonIdentite': jetonIdentite,
+        'avertissementVersion': ?avertissementVersion,
+      },
+    );
+    final parDefaut = await _garderParDefaut();
+    await _ouvrirSession(
+      s,
+      _emailDuJeton(jetonIdentite) ?? '$fournisseur:compte',
+    );
+    await _absorber(parDefaut);
+  }
+
+  /// Échec de Google ou d'Apple sur le téléphone, envoyé au journal du
+  /// serveur (`POST /v1/sessions/echecs-fournisseur`, NL-RG-CPT-27) ; une
+  /// erreur d'envoi est ignorée, sans faire attendre l'écran.
+  void signalerEchecFournisseur(EchecFournisseur e) =>
+      unawaited(_signalerEchecFournisseur(e));
+
+  Future<void> _signalerEchecFournisseur(EchecFournisseur e) async {
+    try {
+      await api.appel(
+        'POST',
+        '/v1/sessions/echecs-fournisseur',
+        authentifie: false,
+        json: {
+          'fournisseur': e.fournisseur,
+          'code': e.code,
+          'description': e.description,
+          'version': versionApplication,
+          'plateforme': defaultTargetPlatform.name,
+        },
+      );
+    } catch (_) {}
+  }
+
+  /// Adresse e-mail lue dans le jeton d'identité, pour reconnaître un
+  /// changement de compte sur le téléphone (NL-D-133) ; le serveur, lui,
+  /// vérifie le jeton.
+  static String? _emailDuJeton(String jwt) {
+    try {
+      final p = jwt.split('.')[1];
+      final j = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(p))),
+      );
+      return j is Map && j['email'] is String ? j['email'] as String : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // ------------------------------------------------------------ compte par défaut
+
+  /// Compte par défaut pas encore créé sur le serveur (premier lancement
+  /// sans Internet) : « Ajouter un ami » attend le retour du réseau (NL-D-266).
+  bool get compteEnAttente =>
+      !session.ouverte && session.compteParDefautAttendu;
+
+  /// Sans session, premier lancement (NL-RG-CPT-18, NL-D-279) : aucun compte
+  /// protégé n'a été ouvert sur ce téléphone. Un compte par défaut perdu
+  /// (session refusée, compte supprimé) ne se reconnecte pas : on repart
+  /// de l'avertissement et d'un nouveau compte par défaut.
+  bool get premierLancement {
+    if (session.ouverte) return false;
+    final c = session.compteEmail;
+    return c == null || c.startsWith('par-defaut:');
+  }
+
+  /// Compte par défaut, sans mot de passe (NL-RG-CPT-18) ; vrai aussi tant
+  /// qu'il attend sa création.
+  bool get compteParDefaut => compteEnAttente || (profil?.parDefaut ?? false);
+
+  /// Premier lancement, avertissement accepté : le serveur crée d'office un
+  /// compte sans e-mail ni mot de passe (`POST /v1/comptes/par-defaut`,
+  /// NL-RG-CPT-18). Sans Internet, l'application s'ouvre quand même et le
+  /// compte est créé au retour du réseau (NL-D-266). Lève [ErreurApi]
+  /// (`trop_de_comptes`, 429).
+  Future<void> creerCompteParDefaut() async {
+    // Un seul compte par défaut par téléphone : celui gardé de côté est
+    // repris (NL-D-289).
+    if (await _reprendreParDefaut()) return;
+    await session.attendreCompteParDefaut(true);
+    await session.tirerBateauParDefaut();
+    try {
+      await _creerCompteParDefautAttendu();
+    } on HorsConnexion {
+      sessionExpiree = false;
+      _horsConnexion = true;
+      _etat = EtatSession.connecte;
+      _notifier();
+    } on ErreurApi {
+      await session.attendreCompteParDefaut(false);
+      rethrow;
+    }
+  }
+
+  Future<void> _creerCompteParDefautAttendu() async {
+    final version = await versionAvertissement();
+    final s = await api.appelObjet(
+      'POST',
+      '/v1/comptes/par-defaut',
+      authentifie: false,
+      json: {
+        'avertissementVersion': version,
+        'langue': ?session.langue,
+        // « Mon bateau » du téléphone, déjà utilisé par la file (NL-D-267).
+        'bateauId': ?session.bateauParDefautId,
+      },
+    );
+    await session.attendreCompteParDefaut(false);
+    final libelle = s['libelle'];
+    await _ouvrirSession(
+      s,
+      'par-defaut:${libelle is String ? libelle : await session.appareilId()}',
+    );
+  }
+
+  /// « Protéger mon compte » (NL-RG-CPT-22) : e-mail et mot de passe, ou
+  /// identité Google ou Apple ; même compte, aucune donnée ne bouge. Lève
+  /// [ErreurApi] (409 `email_deja_utilise_lien_envoye` : un lien de fusion
+  /// est parti à cette adresse) ou [HorsConnexion].
+  Future<void> protegerCompte({
+    String? email,
+    String? motDePasse,
+    String? fournisseur,
+    String? jetonIdentite,
+  }) async {
+    await api.appel(
+      'POST',
+      '/v1/compte/protection',
+      json: {
+        'email': ?email?.trim(),
+        'motDePasse': ?motDePasse,
+        'fournisseur': ?fournisseur,
+        'jetonIdentite': ?jetonIdentite,
+      },
+    );
+    if (email != null) await session.retenirCompte(email.trim().toLowerCase());
+    await actualiser();
+  }
+
+  /// Nom (et téléphone, facultatif) demandés avant le premier envoi aux
+  /// amis d'un compte par défaut (NL-RG-CPT-20).
+  Future<void> nommerCompte(String nom, {String? telephone}) async {
+    await api.appel(
+      'PATCH',
+      '/v1/compte',
+      json: {
+        'nom': nom.trim(),
+        if (telephone != null && telephone.trim().isNotEmpty)
+          'telephone': telephone.trim(),
+      },
+    );
+    await actualiser();
+  }
+
+  /// Vrai si le nom doit être demandé avant un envoi aux amis (NL-RG-CPT-20).
+  /// Sans compte encore (premier lancement sans Internet), aucun ami ne
+  /// reçoit de message : rien à demander avant le retour du réseau (NL-D-266).
+  bool get nomADemander => !compteEnAttente && sansNom;
+
+  /// Compte par défaut sans nom : « Votre nom » dans la boîte du SOS (NL-RG-CPT-20).
+  bool get sansNom => compteParDefaut && (profil?.nom.trim().isEmpty ?? true);
+
+  /// Jeton du compte par défaut quitté par une connexion à un autre compte,
+  /// quand le navigateur doit choisir entre fusionner et le garder sur le
+  /// téléphone (NL-RG-CPT-23).
+  String? absorptionAChoisir;
+
+  /// Après la connexion à un autre compte sur un téléphone qui portait un
+  /// compte par défaut (NL-RG-CPT-23, NL-D-289) : vide, il reste gardé de côté
+  /// sans question ; sinon [absorptionAChoisir] attend le choix. Disparu du
+  /// serveur (404) : oublié.
+  Future<void> _absorber(String? jetonParDefaut) async {
+    if (jetonParDefaut == null) return;
+    try {
+      final r = await api.appelObjet(
+        'POST',
+        '/v1/compte/absorption',
+        json: {'jetonCompteParDefaut': jetonParDefaut, 'garder': true},
+      );
+      // Serveur qui ne garde pas (avant NL-D-289) : supprimé, donc oublié.
+      if (r['resultat'] == 'supprime') await session.oublierParDefaut();
+    } on ErreurApi catch (e) {
+      if (e.statut == 409) {
+        absorptionAChoisir = jetonParDefaut;
+        _notifier();
+      } else {
+        if (e.statut == 404) await session.oublierParDefaut();
+        debugPrint('Compte par défaut : $e');
+      }
+    } catch (e) {
+      debugPrint('Compte par défaut : $e');
+    }
+  }
+
+  /// Choix du navigateur : `fusionner` (NL-RG-CPT-24, le compte par défaut
+  /// disparaît) ou `garder` (gardé de côté, repris à la déconnexion, NL-D-289).
+  Future<void> choisirAbsorption(String choix) async {
+    final jeton = absorptionAChoisir;
+    if (jeton == null) return;
+    if (choix == 'fusionner') {
+      await api.appel(
+        'POST',
+        '/v1/compte/absorption',
+        json: {'jetonCompteParDefaut': jeton, 'choix': choix},
+      );
+      await session.oublierParDefaut();
+    }
+    // `garder` : rien à demander au serveur, il reste gardé de côté.
+    absorptionAChoisir = null;
+    await actualiser();
+  }
+
+  /// Création du compte, avec l'acceptation de l'avertissement bêta (NL-RG-CPT-06) ;
+  /// le serveur envoie le lien de confirmation de l'adresse (NL-RG-CPT-09).
+  Future<void> creerCompte({
+    required String nom,
+    required String email,
+    required String motDePasse,
+    required String avertissementVersion,
+    required String langue,
+  }) async {
+    final s = await api.appelObjet(
+      'POST',
+      '/v1/comptes',
+      authentifie: false,
+      json: {
+        'nom': nom.trim(),
+        'email': email.trim(),
+        'motDePasse': motDePasse,
+        'langue': langue,
+        'avertissementVersion': avertissementVersion,
+      },
+    );
+    final parDefaut = await _garderParDefaut();
+    await _ouvrirSession(s, email);
+    await _absorber(parDefaut);
+  }
+
+  /// « Mot de passe oublié ? » (NL-RG-CPT-10) : même réponse que l'adresse ait un compte ou non.
+  Future<void> motDePasseOublie(String email) => api.appel(
+    'POST',
+    '/v1/compte/mot-de-passe/oubli',
+    authentifie: false,
+    json: {'email': email.trim()},
+  );
+
+  /// « Recevoir un nouveau lien » de confirmation de l'adresse (NL-RG-CPT-09).
+  Future<void> renvoyerLienVerification() =>
+      api.appel('POST', '/v1/compte/verification/envoi');
+
+  Future<void> _ouvrirSession(Map<String, Object?> s, String email) async {
+    final compte = email.trim().toLowerCase();
+    if (session.compteEmail != null && session.compteEmail != compte) {
+      // Autre compte sur ce téléphone : ses copies locales s'effacent, la file reste (NL-D-133) ;
+      // ses modifications de contacts et de paramètres non envoyées aussi (NL-D-136).
+      await base.effacerCopies();
+      await this.compte.charger();
+      await _chargerCopies();
+    }
+    await session.enregistrer(s);
+    await session.retenirCompte(compte);
+    sessionExpiree = false;
+    _etat = EtatSession.connecte;
+    _notifier();
+    await associerTelephone();
+    await actualiser();
+    await _envoyerLangueChoisie();
+    unawaited(file.relancer());
+  }
+
+  /// Langue choisie sur l'écran de connexion, avant d'avoir une session :
+  /// le compte la reçoit pour les SMS, les e-mails et le journal (NL-RG-PRM-04,
+  /// NL-D-238).
+  Future<void> _envoyerLangueChoisie() async {
+    final langue = session.langue;
+    if (langue == null || profil?.langue == langue) return;
+    try {
+      await api.appel('PATCH', '/v1/compte', json: {'langue': langue});
+      await actualiser();
+    } catch (e) {
+      debugPrint('Langue du compte : $e');
+    }
+  }
+
+  /// Association du téléphone (cahier des charges §5.1, NL-RG-BAT-02) :
+  /// enregistrement du téléphone (`PUT /v1/appareils/{id}`, identifiant tiré
+  /// une fois et gardé), puis association aux bateaux du compte qui n'ont pas
+  /// encore de téléphone (NL-D-132).
+  Future<void> associerTelephone() async {
+    final p = plateforme;
+    if (p == null) return;
+    erreurAssociation = null;
+    try {
+      final id = await session.appareilId();
+      await api.appel(
+        'PUT',
+        '/v1/appareils/$id',
+        json: {
+          'plateforme': p,
+          'nom': ?nomAppareil,
+          'versionApplication': versionApplication,
+          'jetonPush': ?await notifications?.jeton(),
+        },
+      );
+      final bateaux = _liste(
+        await api.appel('GET', '/v1/bateaux'),
+        BateauNl.depuisJson,
+      );
+      for (final b in bateaux.where((b) => b.appareilAssocieId == null)) {
+        await api.appel(
+          'PUT',
+          '/v1/bateaux/${b.id}/telephone',
+          json: {'appareilId': id},
+        );
+      }
+    } catch (e) {
+      erreurAssociation = e;
+      debugPrint('Association du téléphone : $e');
+    }
+  }
+
+  // ------------------------------------------------------------ bateaux
+
+  /// Identifiant de ce téléphone, pour « Ce téléphone » des bateaux.
+  Future<String> appareilCourant() => session.appareilId();
+
+  /// « Bateaux » de « Paramètres » (NL-RG-BAT-01, NL-D-252) : création
+  /// (`POST /v1/bateaux`) ou modification des champs changés
+  /// (`PATCH /v1/bateaux/{id}`, `null` efface). Une fiche créée sur ce
+  /// téléphone lui est associée s'il est enregistré (NL-RG-BAT-05). Lève
+  /// [ErreurApi] ou [HorsConnexion].
+  Future<BateauNl> enregistrerBateau(
+    String? id,
+    Map<String, Object?> champs,
+  ) async {
+    final r = id == null
+        ? await api.appel('POST', '/v1/bateaux', json: champs)
+        : await api.appel('PATCH', '/v1/bateaux/$id', json: champs);
+    final lu = BateauNl.depuisJson(r);
+    if (lu == null) throw const ErreurApi(500, 'erreur_interne', '');
+    var b = lu;
+    if (id == null && plateforme != null) {
+      try {
+        b = await associerBateau(b.id, actualiserEnsuite: false);
+      } catch (e) {
+        debugPrint('Association du nouveau bateau : $e');
+      }
+    }
+    await actualiser();
+    return b;
+  }
+
+  /// « Associer ce téléphone » : remplace le téléphone associé du bateau
+  /// (`PUT /v1/bateaux/{id}/telephone`, NL-RG-BAT-02).
+  Future<BateauNl> associerBateau(
+    String id, {
+    bool actualiserEnsuite = true,
+  }) async {
+    final r = await api.appel(
+      'PUT',
+      '/v1/bateaux/$id/telephone',
+      json: {'appareilId': await session.appareilId()},
+    );
+    if (actualiserEnsuite) await actualiser();
+    return BateauNl.depuisJson(r) ?? _bateaux.firstWhere((b) => b.id == id);
+  }
+
+  /// « Supprimer le bateau » (`DELETE /v1/bateaux/{id}`, NL-RG-BAT-07) : sans
+  /// [avecNavigations], le serveur refuse un bateau qui a des navigations
+  /// (`confirmation_requise`, message à montrer) ; avec, elles sont
+  /// supprimées avec lui. Lève [ErreurApi] ou [HorsConnexion].
+  Future<void> supprimerBateau(
+    String id, {
+    bool avecNavigations = false,
+  }) async {
+    await api.appel(
+      'DELETE',
+      '/v1/bateaux/$id',
+      parametres: avecNavigations ? {'avecNavigations': 'true'} : null,
+    );
+    await actualiser();
+  }
+
+  /// Photo du bateau lue sur le serveur ; vide sans photo ou hors connexion.
+  Future<Uint8List?> photoBateau(String id) async {
+    try {
+      final r = await api.requete('GET', '/v1/bateaux/$id/photo');
+      return r.statut == 200 && r.octets.isNotEmpty
+          ? Uint8List.fromList(r.octets)
+          : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// « Choisir une photo » : image de la galerie envoyée au serveur
+  /// (`PUT /v1/bateaux/{id}/photo`, JPEG de 5 Mo au plus) ; vide si
+  /// l'utilisateur annule. Lève [ErreurApi] (format refusé) ou
+  /// [HorsConnexion].
+  Future<Uint8List?> poserPhotoBateau(String id) async {
+    final choix = await choisirImage();
+    if (choix == null) return null;
+    final (octets, type) = choix;
+    final r = await api.requete(
+      'PUT',
+      '/v1/bateaux/$id/photo',
+      octets: octets,
+      typeContenu: type,
+    );
+    if (!r.reussie) throw ErreurApi.depuis(r);
+    await actualiser();
+    return octets;
+  }
+
+  // ------------------------------------------------------------ fond d'écran
+  /// Fond d'écran du compte (NL-RG-PRM-08) : relu seulement quand sa version
+  /// change ; gardé en mémoire (image par défaut au lancement hors
+  /// connexion).
+  Future<void> _actualiserFond(Object? parametres) async {
+    final v = parametres is Map ? parametres['fondEcranVersion'] : null;
+    final version = v is String && v.isNotEmpty ? v : null;
+    if (version == _versionFond) return;
+    if (version == null) {
+      fondEcran.value = null;
+      _versionFond = null;
+      return;
+    }
+    final r = await api.requete('GET', '/v1/fond-ecran');
+    if (r.statut == 200 && r.octets.isNotEmpty) {
+      fondEcran.value = Uint8List.fromList(r.octets);
+      _versionFond = version;
+    } else if (r.statut == 404) {
+      fondEcran.value = null;
+      _versionFond = null;
+    }
+  }
+
+  /// « Choisir une image » de « Paramètres » : l'image choisie est envoyée
+  /// au serveur, puis montrée ; faux si l'utilisateur annule. Lève
+  /// [ErreurApi] (format refusé) ou [HorsConnexion].
+  Future<bool> poserFondEcran() async {
+    final choix = await choisirImage();
+    if (choix == null) return false;
+    final (octets, type) = choix;
+    final r = await api.requete(
+      'PUT',
+      '/v1/fond-ecran',
+      octets: octets,
+      typeContenu: type,
+    );
+    if (!r.reussie) throw ErreurApi.depuis(r);
+    fondEcran.value = octets;
+    final p = await api.appelObjet('GET', '/v1/parametres');
+    final v = p['fondEcranVersion'];
+    _versionFond = v is String ? v : null;
+    return true;
+  }
+
+  /// « Revenir à l'image par défaut ».
+  Future<void> retirerFondEcran() async {
+    await api.appel('DELETE', '/v1/fond-ecran');
+    fondEcran.value = null;
+    _versionFond = null;
+  }
+
+  @override
+  Future<void> deconnecter() async {
+    try {
+      await api.requete('DELETE', '/v1/sessions/courante');
+    } catch (_) {
+      // Hors connexion : la session est oubliée sur le téléphone quand même.
+    }
+    await session.effacer(); // la file d'attente reste (NL-RG-CPT-08)
+    fondEcran.value = null;
+    _versionFond = null;
+    sessionExpiree = false;
+    // Compte par défaut gardé de côté : repris aussitôt (NL-D-289).
+    if (await _reprendreParDefaut()) return;
+    _etat = EtatSession.deconnecte;
+    _notifier();
+  }
+
+  /// « Supprimer mon compte » (NL-RG-CPT-14) : le serveur supprime le compte
+  /// après le mot de passe, ou le jeton d'identité d'une nouvelle connexion
+  /// par Google ou par Apple pour un compte sans mot de passe ; lève
+  /// [ErreurApi] (403 : confirmation refusée) ou [HorsConnexion], et rien
+  /// n'est effacé. Supprimé : retour à l'écran de connexion et effacement
+  /// des données du compte sur le téléphone, file d'attente et fichiers en
+  /// attente compris.
+  Future<void> supprimerCompte({
+    String? motDePasse,
+    String? fournisseur,
+    String? jetonIdentite,
+  }) async {
+    await api.appel(
+      'POST',
+      '/v1/compte/suppression',
+      json: {
+        'motDePasse': ?motDePasse,
+        'fournisseur': ?fournisseur,
+        'jetonIdentite': ?jetonIdentite,
+      },
+    );
+    await conduite.oublierTerminee();
+    for (final e in [
+      ...await base.elementsAEnvoyer(),
+      ...await base.elementsMisDeCote(),
+    ]) {
+      final c = e.chemin;
+      if (c != null) {
+        try {
+          await effacerFichier(c);
+        } catch (_) {}
+      }
+    }
+    await base.effacerTout();
+    smsMeteo.fermer();
+    await compte.charger();
+    await _chargerCopies();
+    await session.effacer();
+    await session.oublierCompte();
+    sessionExpiree = false;
+    if (await _reprendreParDefaut()) return; // NL-D-289
+    _etat = EtatSession.deconnecte;
+    _notifier();
+  }
+
+  @override
+  void dispose() {
+    _ferme = true;
+    smsMeteo.fermer();
+    conduite.dispose();
+    envoisSms.dispose();
+    _fichiersDeposes?.cancel();
+    _reseau?.cancel();
+    _jetons?.cancel();
+    _avis?.cancel();
+    file.fermer();
+    super.dispose();
+  }
+}
+
+/// Un site de la liste commune « Météo » (NL-RG-NAV-45).
+class SiteMeteo {
+  const SiteMeteo({
+    required this.id,
+    required this.nom,
+    required this.lien,
+    required this.choix,
+    this.choisi = false,
+  });
+
+  /// Vide si l'adresse n'est pas celle d'un site Web.
+  static SiteMeteo? depuisJson(Map<Object?, Object?> j) {
+    final id = j['id'], nom = j['nom'], lien = j['lien'], choix = j['choix'];
+    if (id is! String || nom is! String || lien is! String) return null;
+    final u = Uri.tryParse(lien);
+    if (u == null || (u.scheme != 'https' && u.scheme != 'http')) return null;
+    return SiteMeteo(
+      id: id,
+      nom: nom,
+      lien: lien,
+      choix: choix is num ? choix.toInt() : 0,
+      choisi: j['choisi'] == true,
+    );
+  }
+
+  final String id;
+  final String nom;
+
+  /// Adresse à ouvrir, variables remplacées par le serveur.
+  final String lien;
+
+  /// Nombre de navigateurs qui l'ont choisi.
+  final int choix;
+
+  /// Ouvert par « Météo » pour ce compte (NL-D-346).
+  final bool choisi;
+
+  /// Nom du site Web, affiché sous [nom].
+  String get hote => Uri.parse(lien).host.replaceFirst(RegExp(r'^www\.'), '');
+}

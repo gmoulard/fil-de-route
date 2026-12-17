@@ -18,7 +18,7 @@ Fil de Route uses the same server as [NautiLink](https://github.com/gmoulard/nau
 
 | Component | Version | Latest change |
 |-----------|---------|---------------|
-| Mobile app (Android, iPhone) | no version yet | Specification and mock-ups |
+| Mobile app (Android, iPhone) | 0.0.1, not to be installed yet | Copy of the NautiLink app under the name Fil de Route |
 | Website | no version yet | |
 | Shared server | see [NautiLink](https://github.com/gmoulard/nautilink/blob/main/README.en.md) | |
 

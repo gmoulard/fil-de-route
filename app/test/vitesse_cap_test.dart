@@ -1,0 +1,384 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fil_de_route/depot/depot.dart';
+import 'package:fil_de_route/l10n/app_localizations.dart';
+import 'package:fil_de_route/reel/filtre_vitesse.dart';
+import 'package:fil_de_route/reel/unite_vitesse.dart';
+import 'package:fil_de_route/screens/vitesse_cap.dart';
+import 'package:fil_de_route/screens/vitesse_cap_dessins.dart';
+import 'package:fil_de_route/theme.dart' show rougeNuit;
+
+import 'faux_serveur.dart';
+
+/// Écran « Vitesse & cap » (NL-RG-NAV-44, NL-D-319) et son filtre (NL-D-320, NL-D-326).
+void main() {
+  final t0 = DateTime(2026, 12, 13, 10);
+  MesureVitesse m(
+    int seconde,
+    double v,
+    double cap, {
+    double? precision,
+    double? precisionVitesse,
+    double? latitude,
+    double? longitude,
+  }) => MesureVitesse(
+    heure: t0.add(Duration(seconds: seconde)),
+    metresParSeconde: v,
+    degres: cap,
+    precisionMetres: precision,
+    precisionVitesse: precisionVitesse,
+    latitude: latitude,
+    longitude: longitude,
+  );
+
+  group('filtre de la vitesse et de la route (NL-D-320)', () {
+    test('vitesse du GPS convertie en nœuds, route gardée', () {
+      final v = FiltreVitesseRoute().ajouter(m(0, 3, 45));
+      expect(v.vitesseNoeuds, closeTo(5.83, 0.01));
+      expect(v.routeDegres, closeTo(45, 0.001));
+    });
+
+    test('route juste en passant par le nord (359° et 1°)', () {
+      final f = FiltreVitesseRoute();
+      for (var i = 0; i < 20; i++) {
+        f.ajouter(m(i, 3, i.isEven ? 359 : 1));
+      }
+      final r = f.valeur.routeDegres!;
+      expect(r < 1.5 || r > 358.5, isTrue, reason: 'route $r');
+      expect(f.valeur.vitesseNoeuds, closeTo(5.83, 0.01));
+    });
+
+    test('à l\'arrêt, le bruit s\'annule : vitesse vers 0, sans route', () {
+      final f = FiltreVitesseRoute();
+      for (var i = 0; i < 30; i++) {
+        f.ajouter(m(i, 0.4, (i * 97) % 360));
+      }
+      expect(f.valeur.vitesseNoeuds!, lessThan(0.3));
+      expect(f.valeur.routeDegres, isNull);
+    });
+
+    test('mesure déjà vue ou imprécise écartée', () {
+      final f = FiltreVitesseRoute()..ajouter(m(0, 3, 90));
+      f.ajouter(m(0, 8, 90));
+      f.ajouter(m(1, 8, 90, precision: 50));
+      f.ajouter(m(2, 8, 90, precisionVitesse: 3));
+      expect(f.valeur.vitesseNoeuds, closeTo(5.83, 0.01));
+      expect(f.heure, t0);
+    });
+
+    test('accélération de plus de 1 m/s² écartée, reprise après trois '
+        'rejets (NL-D-326)', () {
+      final f = FiltreVitesseRoute(tau: 0.001)..ajouter(m(0, 3, 90));
+      for (var i = 1; i <= 3; i++) {
+        f.ajouter(m(i, 9, 90));
+        expect(f.valeur.vitesseNoeuds, closeTo(5.83, 0.01));
+      }
+      f.ajouter(m(4, 9, 90));
+      expect(f.valeur.vitesseNoeuds, closeTo(17.49, 0.01));
+    });
+
+    test('pas de vitesse maximale : plus de 25 nœuds affichés (NL-D-340)', () {
+      final f = FiltreVitesseRoute(tau: 0.001)..ajouter(m(0, 12, 90));
+      for (var i = 1; i <= 8; i++) {
+        f.ajouter(m(i, 12.0 + i, 90));
+      }
+      expect(f.valeur.vitesseNoeuds, closeTo(38.88, 0.01)); // 20 m/s
+      expect(f.valeur.routeDegres, closeTo(90, 0.001));
+    });
+
+    test('secours sans vitesse du GPS : pas de vitesse maximale (NL-D-340)', () {
+      final f = FiltreVitesseRoute();
+      f.ajouter(m(0, -1, -1, latitude: 47, longitude: -3));
+      // 0,002° de latitude ≈ 222 m en 10 s : environ 43,2 nœuds.
+      f.ajouter(m(10, -1, -1, latitude: 47.002, longitude: -3));
+      expect(f.valeur.vitesseNoeuds, closeTo(43.2, 0.2));
+    });
+
+    test('route qui oscille dans la houle : vitesse pas sous-estimée '
+        '(NL-D-326)', () {
+      final f = FiltreVitesseRoute();
+      for (var i = 0; i < 30; i++) {
+        f.ajouter(m(i, 3, i.isEven ? 60 : 120));
+      }
+      // Le vecteur lissé seul donnerait 3 × cos 30° ≈ 5,05 nœuds.
+      expect(f.valeur.vitesseNoeuds, closeTo(5.83, 0.01));
+      expect(f.valeur.routeDegres, closeTo(90, 8));
+    });
+
+    test('mesure peu précise : elle compte moins (NL-D-326)', () {
+      final precis = FiltreVitesseRoute()..ajouter(m(0, 3, 90));
+      final flou = FiltreVitesseRoute()..ajouter(m(0, 3, 90));
+      precis.ajouter(m(1, 3.8, 90, precisionVitesse: 0.2));
+      flou.ajouter(m(1, 3.8, 90, precisionVitesse: 0.45));
+      final ecartPrecis = precis.valeur.vitesseNoeuds! - 5.83;
+      final ecartFlou = flou.valeur.vitesseNoeuds! - 5.83;
+      expect(ecartFlou, greaterThan(0));
+      expect(ecartFlou, lessThan(ecartPrecis / 2));
+    });
+
+    test('lissage « Stable » plus lent que « Réactif » (NL-D-326)', () {
+      final reactif = FiltreVitesseRoute()..ajouter(m(0, 3, 90));
+      final stable = FiltreVitesseRoute(tau: FiltreVitesseRoute.tauStable)
+        ..ajouter(m(0, 3, 90));
+      reactif.ajouter(m(1, 3.8, 90));
+      stable.ajouter(m(1, 3.8, 90));
+      expect(
+        stable.valeur.vitesseNoeuds!,
+        lessThan(reactif.valeur.vitesseNoeuds!),
+      );
+      expect(stable.valeur.vitesseNoeuds!, greaterThan(5.83));
+    });
+
+    test('hystérésis : route gardée à 0,4 nœud, masquée sous 0,3', () {
+      final f = FiltreVitesseRoute()..ajouter(m(0, 1, 200));
+      expect(f.valeur.routeDegres, isNotNull);
+      f.ajouter(m(100, 0.4 * 1852 / 3600, 200));
+      expect(f.valeur.routeDegres, isNotNull);
+      f.ajouter(m(200, 0.2 * 1852 / 3600, 200));
+      expect(f.valeur.routeDegres, isNull);
+      f.ajouter(m(300, 0.4 * 1852 / 3600, 200));
+      expect(f.valeur.routeDegres, isNull);
+    });
+
+    test('secours sans vitesse du GPS : deux positions à 10 s d\'écart', () {
+      final f = FiltreVitesseRoute();
+      f.ajouter(m(0, -1, -1, latitude: 47, longitude: -3));
+      f.ajouter(m(5, -1, -1, latitude: 47.0005, longitude: -3));
+      expect(f.valeur.vitesseNoeuds, isNull);
+      // 0,001° de latitude ≈ 111 m en 10 s, plein nord : environ 21,6 nœuds.
+      f.ajouter(m(10, -1, -1, latitude: 47.001, longitude: -3));
+      expect(f.valeur.vitesseNoeuds, closeTo(21.6, 0.1));
+      final r = f.valeur.routeDegres!;
+      expect(r < 0.5 || r > 359.5, isTrue, reason: 'route $r');
+    });
+
+    test('sans mesure depuis 15 s, plus rien n\'est affiché', () {
+      final f = FiltreVitesseRoute()..ajouter(m(0, 3, 45));
+      VitesseRoute a(int s) => f.valeurA(t0.add(Duration(seconds: s)));
+      expect(a(10).vitesseNoeuds, isNotNull);
+      expect(a(20).vitesseNoeuds, isNull);
+    });
+  });
+
+  testWidgets('valeurs en direct, mode nuit et retour aux messages', (
+    tester,
+  ) async {
+    final gps = FauxGps();
+    final allume = <bool>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('fr'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => VitesseCapScreen(
+                      positions: gps,
+                      ecranAllume: (a) async => allume.add(a),
+                    ),
+                  ),
+                ),
+                child: const Text('messages'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('messages'));
+    await tester.pumpAndSettle();
+
+    // Écran gardé allumé à l'ouverture.
+    expect(allume, [true]);
+
+    // Sans valeur du GPS : tirets.
+    expect(find.text('—'), findsNWidgets(2));
+    expect(find.text('Vitesse'), findsOneWidget);
+    expect(find.text('Route'), findsOneWidget);
+    expect(find.text('nœuds'), findsOneWidget);
+    // Graphe derrière la vitesse, boussole autour de la route (NL-D-333).
+    expect(find.byType(GrapheVitesse), findsOneWidget);
+    expect(find.byType(Boussole), findsOneWidget);
+
+    // 3,21 m/s ≈ 6,24 nœuds.
+    gps.vitesses.add(
+      MesureVitesse(heure: DateTime.now(), metresParSeconde: 3.21, degres: 7),
+    );
+    // Une image pour recevoir la mesure du flux, une pour l'afficher.
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('6,2'), findsOneWidget);
+    expect(find.text('007'), findsOneWidget);
+    final routes = tester.widget<Boussole>(find.byType(Boussole)).routes;
+    expect(routes, hasLength(1));
+    expect(routes.single.$1, closeTo(7, 0.001));
+
+    // Petites barres du GPS et de la vitesse pondérée, et leur légende
+    // (NL-D-368).
+    final barres = tester
+        .widget<GrapheVitesse>(find.byType(GrapheVitesse))
+        .barres;
+    expect(barres, hasLength(2));
+    final barreGps = barres.singleWhere((b) => b.gps);
+    final barreVitesse = barres.singleWhere((b) => !b.gps);
+    expect(barreGps.noeuds, closeTo(6.24, 0.01));
+    expect(barreVitesse.longueur, barreGps.longueur * 2);
+    expect(find.text('GPS 6,2'), findsOneWidget);
+    expect(find.text('Vitesse 6,2'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.text('6,2')).style?.fontWeight,
+      FontWeight.bold,
+    );
+
+    // Pleine page au toucher, retour aux deux en touchant de nouveau
+    // (NL-D-368).
+    await tester.tap(find.byKey(const Key('moitie-vitesse')));
+    await tester.pump();
+    expect(find.byType(GrapheVitesse), findsOneWidget);
+    expect(find.byType(Boussole), findsNothing);
+    await tester.tap(find.byKey(const Key('moitie-vitesse')));
+    await tester.pump();
+    expect(find.byType(GrapheRoute), findsNothing);
+    await tester.tap(find.byKey(const Key('moitie-route')));
+    await tester.pump();
+    expect(find.byType(GrapheVitesse), findsNothing);
+    expect(find.byType(GrapheRoute), findsOneWidget);
+    expect(find.text('Cap des 10 dernières minutes'), findsOneWidget);
+    expect(
+      tester.widget<Boussole>(find.byType(Boussole)).transparente,
+      isTrue,
+    );
+    await tester.tap(find.byKey(const Key('moitie-route')));
+    await tester.pump();
+    expect(find.byType(GrapheVitesse), findsOneWidget);
+    expect(find.byType(Boussole), findsOneWidget);
+
+    // Mode nuit : fond noir, chiffres rouges ; puis retour au mode jour.
+    await tester.tap(find.byKey(const Key('mode-nuit')));
+    await tester.pump();
+    expect(
+      tester.widget<Scaffold>(find.byType(Scaffold).last).backgroundColor,
+      Colors.black,
+    );
+    expect(tester.widget<Text>(find.text('6,2')).style?.color, rougeNuit);
+    expect(tester.widget<Text>(find.text('007')).style?.color, rougeNuit);
+    // Chiffres fins, moins de lumière (NL-D-368).
+    for (final t in ['6,2', '007']) {
+      expect(
+        tester.widget<Text>(find.text(t)).style?.fontWeight,
+        FontWeight.w300,
+      );
+    }
+    // Aucun blanc ni fond clair en mode nuit (NL-D-328) : boutons noirs ou
+    // rouges.
+    for (final cle in ['lissage', 'retour-messages']) {
+      final bouton = find.descendant(
+        of: find.byKey(Key(cle)),
+        matching: find.byType(Material),
+      );
+      expect(tester.widget<Material>(bouton.first).color, Colors.black);
+    }
+    await tester.tap(find.byKey(const Key('mode-nuit')));
+    await tester.pump();
+    expect(
+      tester.widget<Scaffold>(find.byType(Scaffold).last).backgroundColor,
+      isNot(Colors.black),
+    );
+
+    // Lissage : « Réactif » par défaut, « Stable » au toucher, et retour.
+    expect(find.text('Réactif'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lissage')));
+    await tester.pump();
+    expect(find.text('Stable'), findsOneWidget);
+    // « Mixte » (NL-D-329) : vitesse et route des deux lissages ensemble.
+    await tester.tap(find.byKey(const Key('lissage')));
+    await tester.pump();
+    expect(find.text('Mixte'), findsOneWidget);
+    for (final cle in [
+      'vitesse-valeur-reactif',
+      'vitesse-valeur-stable',
+      'route-valeur-reactif',
+      'route-valeur-stable',
+    ]) {
+      expect(find.byKey(Key(cle)), findsOneWidget);
+    }
+    expect(find.text('6,2'), findsNWidgets(2));
+    expect(find.text('007'), findsNWidgets(2));
+    expect(find.text('Réactif'), findsNWidgets(2));
+    expect(find.text('Stable'), findsNWidgets(2));
+    // Deux courbes (« Stable » en pointillé) et deux pointes (NL-D-333).
+    expect(
+      tester.widget<GrapheVitesse>(find.byType(GrapheVitesse)).historiques,
+      hasLength(2),
+    );
+    expect(
+      tester
+          .widget<Boussole>(find.byType(Boussole))
+          .routes
+          .map((r) => r.$2),
+      [false, true],
+    );
+    await tester.tap(find.byKey(const Key('lissage')));
+    await tester.pump();
+    expect(find.text('Réactif'), findsOneWidget);
+    expect(find.byKey(const Key('vitesse-valeur')), findsOneWidget);
+
+    await tester.tap(find.text('Retour aux messages'));
+    await tester.pumpAndSettle();
+    expect(find.text('messages'), findsOneWidget);
+    expect(find.byType(VitesseCapScreen), findsNothing);
+    // Mise en veille rendue au système en quittant l'écran.
+    expect(allume, [true, false]);
+  });
+
+  testWidgets('unité choisie : chiffre, légende et graphe (NL-RG-NAV-47)', (
+    tester,
+  ) async {
+    final gps = FauxGps();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('fr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: VitesseCapScreen(
+          positions: gps,
+          unite: UniteVitesse.kmh,
+          ecranAllume: (_) async {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    gps.vitesses.add(
+      MesureVitesse(heure: DateTime.now(), metresParSeconde: 3, degres: 90),
+    );
+    await tester.pump();
+    await tester.pump();
+    // 3 m/s = 10,8 km/h.
+    expect(find.text('10,8'), findsOneWidget);
+    expect(find.text('GPS 10,8'), findsOneWidget);
+    expect(find.text('km/h'), findsOneWidget);
+    expect(find.text('nœuds'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('unités de vitesse : conversions et valeur gardée (NL-RG-NAV-47)', () {
+    expect(UniteVitesse.kmh.depuisNoeuds(10), closeTo(18.52, 0.001));
+    expect(UniteVitesse.ms.depuisNoeuds(10), closeTo(5.144, 0.001));
+    expect(UniteVitesse.mph.depuisNoeuds(10), closeTo(11.508, 0.001));
+    for (final u in UniteVitesse.values) {
+      expect(UniteVitesse.depuisCode(u.code), u);
+    }
+    expect(UniteVitesse.depuisCode(null), UniteVitesse.noeuds);
+    expect(UniteVitesse.depuisCode('inconnu'), UniteVitesse.noeuds);
+  });
+}

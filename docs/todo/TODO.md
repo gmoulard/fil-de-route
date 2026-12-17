@@ -12,7 +12,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 |-----|-------|---------|-----------|------|
 | LOT-1 | Dépôt, spécification et feuille de route | TODO-0.1, TODO-0.2, TODO-0.3, TODO-2.1 | aucun | [x] |
 | LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [ ] |
-| LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3 | LOT-1 | [ ] |
+| LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3 | LOT-1 | [~] |
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [ ] |
 | LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7 | LOT-2, LOT-3, LOT-4 | [ ] |
 | LOT-6 | SOS à terre | TODO-3.2, TODO-5.8 | LOT-2, LOT-4 | [ ] |
@@ -48,8 +48,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 ## 3. Préparation et maquettes
 
-- [ ] **TODO-3.1**: Vérification automatique de l'application : workflow « AppVerification », analyse et essais à chaque envoi qui touche `app/`. Dépend de : TODO-5.1.
+- [~] **TODO-3.1**: Vérification automatique de l'application : workflow « AppVerification », analyse et essais à chaque envoi qui touche `app/`. Dépend de : TODO-5.1.
   - Critères d'acceptation : le workflow passe sur `main` et échoue quand un essai échoue.
+  - Fait (2026-12-17) : `.github/workflows/AppVerification.yml`.
 - [ ] **TODO-3.2**: Maquettes de la confirmation du SOS et de « Que faire maintenant ». Dépend de : TODO-1.3.
   - Critères d'acceptation : écrans ajoutés au dossier `maquettes/`, regardés par l'utilisateur.
 - [ ] **TODO-3.3**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.
@@ -82,9 +83,10 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 
 Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
 
-- [ ] **TODO-5.1**: Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Fil de Route, branchée sur l'API commune. Dépend de : TODO-1.4 (en attendant : identifiant proposé par [Q-10](../06-questions-ouvertes.md#q-10)).
+- [~] **TODO-5.1**: Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Fil de Route, branchée sur l'API commune. Dépend de : TODO-1.4 (en attendant : identifiant proposé par [Q-10](../06-questions-ouvertes.md#q-10)).
   - Critères d'acceptation : elle s'installe à côté de NautiLink sur le même téléphone ; aucun secret ni identifiant de NautiLink n'est repris ; les cartes s'identifient comme Fil de Route.
-- [ ] **TODO-5.2**: Retrait de ce qui ne vaut pas à terre ([RG-APP-07](../02-regles-metier.md#rg-app-07)) : météo, Windy, balisage, mémo, « PAN - Incident », chef de bord, personnes à bord, fiche bateau, destination, mode démonstration. Dépend de : TODO-5.1.
+  - Fait (2026-12-17) : copie de NautiLink 0.6.23 (commit `2ce98aa`), version 0.0.1 ; identifiant provisoire `org.moulard.filderoute` ([Q-10](../06-questions-ouvertes.md#q-10)), icône provisoire (`outils/icones.py`), règles citées dans le code préfixées `NL-`. Reste : installation à côté de NautiLink à constater sur un téléphone ; adresse de contact et pages de NautiLink encore citées, faute de site et d'adresse propres (TODO-1.4, TODO-6.3).
+- [ ] **TODO-5.2**: Retrait de ce qui ne vaut pas à terre ([RG-APP-07](../02-regles-metier.md#rg-app-07)) : météo, Windy, balisage, mémo, « PAN - Incident », chef de bord, personnes à bord, fiche bateau, destination, sponsor, mode démonstration. Dépend de : TODO-5.1.
   - Critères d'acceptation : aucun mot marin dans les textes affichés, dans les cinq langues ; un essai le vérifie.
 - [ ] **TODO-5.3**: Thème nature : couleurs, polices, paysage, boutons ([D-15](../07-decisions.md#d-15)). Dépend de : TODO-5.1.
   - Critères d'acceptation : couleurs de la [charte](../05-identite-marque.md) ; contrastes AA vérifiés par un essai.

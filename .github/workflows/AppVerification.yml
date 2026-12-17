@@ -1,0 +1,39 @@
+name: AppVerification
+
+# Vérifie les documents (outils/verifier-docs.py) et l'application Flutter
+# (app/ : analyse et essais), TODO-3.1. Ne construit, ne publie et n'envoie rien.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/verifier-docs.py
+
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: stable
+          cache: true
+      - name: Analyse et essais
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test

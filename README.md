@@ -16,7 +16,7 @@ Fil de Route utilise le même serveur que [NautiLink](https://github.com/gmoular
 
 | Composant | Version | Modifications majeures |
 |-----------|---------|------------------------|
-| Application mobile (Android, iPhone) | pas encore de version | Spécification et maquettes |
+| Application mobile (Android, iPhone) | 0.0.1, pas encore à installer | Copie de l'application NautiLink sous le nom Fil de Route |
 | Site de présentation | pas encore de version | |
 | Serveur commun | voir [NautiLink](https://github.com/gmoulard/nautilink#versions) | |
 
@@ -43,6 +43,8 @@ Compatibilité : [docs/09-versions.md](docs/09-versions.md).
 | [`docs/maquettes/`](docs/maquettes/README.md) | Maquettes des écrans. |
 | [`docs/todo/TODO.md`](docs/todo/TODO.md) | Feuille de route : actions, lots, critères d'acceptation. |
 | [`docs/todo/Todo-done.md`](docs/todo/Todo-done.md) | Actions réalisées. |
+| [`app/`](app/README.md) | Application mobile Flutter. |
+| `outils/` | Vérification des documents, fabrication de l'icône. |
 
 ## Licence
 

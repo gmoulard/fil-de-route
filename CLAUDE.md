@@ -24,6 +24,8 @@ Dépôt de Fil de Route : spécification fonctionnelle, application mobile (Flut
 | API commune : existant et ajouts | `docs/etudes/api-commune.md` |
 | Fonds de carte | `docs/etudes/cartes.md` |
 | Maquettes des écrans | `docs/maquettes/` |
+| Application mobile (Flutter 3.47.9) | `app/`, voir `app/README.md` |
+| Icône provisoire de l'application | `outils/icones.py` |
 
 ## Ordre de priorité en cas d'écart
 
@@ -37,7 +39,7 @@ Un écart entre documents est un défaut : le signaler et le corriger, ne pas ch
 
 ## Règles de rédaction
 
-- **Une information, un seul endroit.** Une règle est écrite dans `02-regles-metier.md` ; les autres documents la citent par son identifiant. Une règle commune reste dans NautiLink et se cite avec le préfixe `NL-` : `NL-RG-PAR-15`, `NL-D-367`.
+- **Une information, un seul endroit.** Une règle est écrite dans `02-regles-metier.md` ; les autres documents la citent par son identifiant. Une règle commune reste dans NautiLink et se cite avec le préfixe `NL-` : `NL-RG-PAR-15`, `NL-D-367`. Le code copié de NautiLink suit la même convention ; ce qui est écrit pour Fil de Route cite les règles de ce dépôt.
 - **Ne rien inventer.** Un comportement non décidé va dans `06-questions-ouvertes.md`, avec une proposition marquée non validée, jamais directement dans les règles. Pour trancher, demander à l'utilisateur.
 - **Identifiants stables.** `RG-…`, `Q-nn`, `D-nn`, `TODO-x.y` ne sont jamais renumérotés ni réutilisés. Règle abandonnée : la barrer avec un renvoi vers la décision.
 - **Ancres** : chaque identifiant porte une ancre HTML minuscule (`<a id="rg-sor-05"></a>`).

@@ -1,0 +1,802 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fil_de_route/depot/depot.dart';
+import 'package:fil_de_route/reel/base_locale.dart';
+import 'package:fil_de_route/reel/conduite.dart';
+import 'package:fil_de_route/reel/depot_reel.dart';
+import 'package:fil_de_route/reel/stockage_session.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'faux_serveur.dart';
+
+/// Vraie application, navigation (NL-TODO-5.2 à NL-TODO-5.6), contre le faux serveur.
+void main() {
+  late FauxServeur serveur;
+  late BaseLocale base;
+  late StockageSession session;
+  late FauxGps gps;
+  late DateTime heure;
+
+  setUp(() async {
+    heure = DateTime(2026, 11, 25, 10);
+    SharedPreferences.setMockInitialValues({});
+    session = await StockageSession.ouvrir();
+    base = BaseMemoire();
+    serveur = FauxServeur()..navigationEnCours = false;
+    gps = FauxGps(positionEssai());
+  });
+
+  Future<DepotReel> connecte() async {
+    final d = serveur.depot(
+      session,
+      base,
+      positions: gps,
+      horloge: () => heure,
+    );
+    await d.ouvrir();
+    await d.connexion('marin@example.org', 'secret123');
+    return d;
+  }
+
+  /// Éléments `evenement` reçus par le serveur, dans l'ordre.
+  List<Map> evenements() => [
+    for (final (op, _, c) in serveur.elements)
+      if (op == 'evenement') c as Map,
+  ];
+
+  Future<NavigationLocale> demarrer(
+    DepotReel d, {
+    String? destination,
+  }) async => d.demarrer(
+    bateau: (await d.bateauxDuTelephone()).first,
+    personnesABord: 3,
+    personnesAlertees: ['c1'],
+    destination: destination,
+    parametres: d.parametres,
+  );
+
+  group('démarrage (NL-TODO-5.2)', () {
+    test('démarrage envoyé au serveur avec bateau, destination, fréquence, personnes et position (NL-RG-NAV-08)', () async {
+      final d = await connecte();
+      expect(d.navigationEnCours, isNull);
+      // Le téléphone n'est associé qu'à Alizé : pas de choix (NL-RG-NAV-02).
+      expect((await d.bateauxDuTelephone()).map((b) => b.id), ['b1']);
+
+      final n = await demarrer(d, destination: ' Houat ');
+      final (op, id, c) = serveur.elements.single;
+      expect((op, id), ('demarrage', n.id));
+      final contenu = c as Map;
+      expect(contenu['bateauId'], 'b1');
+      expect(contenu['appareilId'], await session.appareilId());
+      expect(contenu['destination'], {'texte': 'Houat'});
+      expect(contenu['frequenceMinutes'], 5); // NL-RG-NAV-05, NL-D-342
+      expect(contenu['personnesABord'], 3);
+      expect(contenu['personnesAlertees'], ['c1']);
+      expect((contenu['parametres'] as Map)['frequenceParDefaut'], 60);
+      final debut = contenu['debut'] as Map;
+      expect(debut['type'], 'debut');
+      expect(debut['numeroOrdre'], 1);
+      expect(debut['gpsDisponible'], isTrue);
+      expect(debut['origine'], 'android');
+      expect((debut['position'] as Map)['latitude'], 47.38);
+      expect(gps.demandes, 1); // autorisation demandée à l'écran (NL-RG-AND-02)
+
+      // Avant la première position, le début compte comme dernier envoi
+      // (NL-RG-NAV-10, NL-D-229).
+      expect(n.dernierePosition, isNull);
+      expect(n.dernierEnvoi, n.debut);
+      expect(d.navigationEnCours?.id, n.id);
+      await Future<void>.delayed(Duration.zero);
+      await d.actualiser();
+      expect(d.navigationEnCours?.nom, 'Alizé — Houat'); // nom du serveur
+      expect(session.dernierNombrePersonnes, 3); // NL-RG-NAV-27
+    });
+
+    test('quota épuisé d\'après le dernier état reçu : refus sans envoi (NL-RG-ECO-04, NL-RG-NAV-07)', () async {
+      serveur.quotaEpuise = true;
+      final d = await connecte();
+      await expectLater(
+        demarrer(d),
+        throwsA(
+          isA<RefusDemarrage>()
+              .having((r) => r.quotaEpuise, 'quota', isTrue)
+              .having((r) => r.disponibleLe, 'disponibleLe', isNotNull),
+        ),
+      );
+      expect(serveur.elements, isEmpty);
+      expect(d.navigationEnCours, isNull);
+    });
+
+    test('refus du serveur (adresse non confirmée) : message du serveur, rien ne démarre', () async {
+      final d = await connecte();
+      serveur.refusDemarrage = (
+        403,
+        'email_non_verifie',
+        'Vérifiez d\'abord votre adresse e-mail.',
+      );
+      await expectLater(
+        demarrer(d),
+        throwsA(
+          isA<RefusDemarrage>().having(
+            (r) => r.erreur?.message,
+            'message',
+            'Vérifiez d\'abord votre adresse e-mail.',
+          ),
+        ),
+      );
+      expect(d.navigationEnCours, isNull);
+      expect(await base.elementsMisDeCote(), isEmpty); // refus lu, retiré
+    });
+
+    test('refus du serveur (quota épuisé) : heure du retour des minutes (NL-RG-ECO-04)', () async {
+      final d = await connecte();
+      serveur.refusDemarrage = (403, 'quota_epuise', 'Quota épuisé.');
+      await expectLater(
+        demarrer(d),
+        throwsA(
+          isA<RefusDemarrage>()
+              .having((r) => r.quotaEpuise, 'quota', isTrue)
+              .having((r) => r.disponibleLe?.toUtc().hour, 'heure', 12),
+        ),
+      );
+    });
+
+    test('hors connexion : la navigation démarre sur le téléphone, le démarrage part au retour (NL-RG-COM-06)', () async {
+      final d = await connecte();
+      serveur.coupe = true;
+      final n = await demarrer(d);
+      expect(d.navigationEnCours?.id, n.id);
+      expect(n.dernierEnvoi, n.debut);
+      expect(await d.envois.enAttente(), 1);
+
+      // Fermeture forcée : la navigation reste en cours (NL-RG-NAV-12).
+      final d2 = serveur.depot(session, base, positions: gps);
+      await d2.ouvrir();
+      expect(d2.navigationEnCours?.id, n.id);
+      expect(d2.conduite.enCours?.personnesABord, 3);
+
+      serveur.coupe = false;
+      await d2.file.relancer();
+      expect(serveur.elements.single.$1, 'demarrage');
+      expect(await d2.envois.enAttente(), 0);
+      expect(d2.conduite.enCours?.dernierEnvoi, n.debut);
+    });
+
+    test('démarrage hors connexion refusé à sa réception : message gardé sur l\'écran de navigation (NL-D-140)', () async {
+      final d = await connecte();
+      serveur.coupe = true;
+      final n = await demarrer(d);
+      serveur
+        ..coupe = false
+        ..refusDemarrage = (
+          403,
+          'email_non_verifie',
+          'Vérifiez d\'abord votre adresse e-mail.',
+        );
+      await d.file.relancer();
+      await d.actualiser();
+      expect(d.conduite.enCours?.id, n.id);
+      expect(
+        d.conduite.enCours?.refus,
+        'Vérifiez d\'abord votre adresse e-mail.',
+      );
+    });
+
+    test('GPS indisponible : démarrage sans position (NL-RG-AND-03)', () async {
+      gps.position = null;
+      final d = await connecte();
+      await demarrer(d);
+      final debut = (serveur.elements.single.$3 as Map)['debut'] as Map;
+      expect(debut['gpsDisponible'], isFalse);
+      expect(debut.containsKey('position'), isFalse);
+    });
+
+    test('bateau associé à un autre téléphone : il passe à celui-ci au démarrage (NL-D-132)', () async {
+      final d = await connecte();
+      final b2 = d.bateaux.firstWhere((b) => b.id == 'b2');
+      await d.demarrer(
+        bateau: b2,
+        personnesABord: 1,
+        personnesAlertees: const [],
+      );
+      expect(serveur.appels, contains('PUT /v1/bateaux/b2/telephone'));
+      expect((serveur.elements.single.$3 as Map)['bateauId'], 'b2');
+    });
+  });
+
+  group('positions automatiques (NL-TODO-5.3)', () {
+    test('2 heures sans éloignement de plus de 20 m : proposition de fin, puis 2 nouvelles heures après « Continuer » (NL-RG-NAV-24)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      final c = d.conduite;
+      Future<void> position(double dLat) async {
+        heure = heure.add(const Duration(hours: 1));
+        gps.position = PositionGps(
+          latitude: 47.38 + dLat,
+          longitude: -2.95,
+          heureAcquisition: heure,
+        );
+        await c.verifierPositionAutomatique();
+      }
+
+      await position(0.0001); // 11 m
+      expect(c.propositionFin, isFalse); // 1 heure seulement
+      await position(0.00005);
+      expect(c.propositionFin, isTrue); // 2 heures à moins de 20 m
+      await c.continuer();
+      expect(c.propositionFin, isFalse);
+      await position(0.00005);
+      expect(c.propositionFin, isFalse);
+      await position(0.00008);
+      expect(c.propositionFin, isTrue); // 2 nouvelles heures (NL-D-85)
+      // Un éloignement de plus de 20 m (environ 55 m) : pas de proposition.
+      await c.continuer();
+      await position(0.0001);
+      await position(0.0006);
+      await position(0.0006);
+      expect(c.propositionFin, isFalse);
+      // Jamais de fin automatique.
+      expect(c.enCours, isNotNull);
+    });
+
+    test('une position toutes les 5 minutes, pas plus, envoyées dans l\'ordre (NL-RG-NAV-05, NL-D-342)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      expect(gps.frequenceSuivie, const Duration(minutes: 5));
+      final c = d.conduite;
+      // Vérifications chaque minute pendant 25 minutes : 5 positions.
+      for (var i = 0; i < 25; i++) {
+        heure = heure.add(const Duration(minutes: 1));
+        gps.position = positionEssai(heure);
+        await c.verifierPositionAutomatique();
+      }
+      await d.file.attendrePasse();
+      final positions = [
+        for (final e in evenements())
+          if (e['type'] == 'position_automatique') e,
+      ];
+      expect(positions.length, 5);
+      expect([for (final e in positions) e['numeroOrdre']], [2, 3, 4, 5, 6]);
+    });
+
+    test('position enregistrée à la fréquence de la navigation et envoyée au serveur (NL-RG-GPS-02, NL-RG-GPS-03)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      expect(gps.frequenceSuivie, const Duration(minutes: 5)); // suivi lancé
+      final c = d.conduite;
+
+      heure = heure.add(const Duration(minutes: 4));
+      await c.verifierPositionAutomatique();
+      expect(evenements(), isEmpty); // pas encore due
+
+      // Tolérance de 15 secondes.
+      heure = heure.add(const Duration(seconds: 50));
+      gps.position = positionEssai(heure);
+      await c.verifierPositionAutomatique();
+      await d.file.attendrePasse();
+      final e = evenements().single;
+      expect(e['type'], 'position_automatique');
+      expect(e['numeroOrdre'], 2);
+      expect(e['gpsDisponible'], isTrue);
+      expect(e['origine'], 'android');
+      expect((e['position'] as Map)['heureAcquisition'], heureRfc3339(heure));
+      expect(c.enCours!.journal.last.type, 'position_automatique');
+      expect(c.prochaineAutomatique, heure.add(const Duration(minutes: 5)));
+      expect(c.enCours!.dernierEnvoi, heure); // NL-RG-NAV-10, NL-D-229
+    });
+
+    test(
+      'position remise par le suivi du téléphone : pas de nouvelle acquisition',
+      () async {
+        final d = await connecte();
+        await demarrer(d);
+        final avant = gps.acquisitions;
+        heure = heure.add(const Duration(hours: 1));
+        gps.suivi.add(positionEssai(heure));
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await d.file.attendrePasse();
+        expect(evenements().single['type'], 'position_automatique');
+        expect(gps.acquisitions, avant);
+      },
+    );
+
+    test(
+      'GPS sans réponse : position automatique « GPS non disponible » (NL-D-139)',
+      () async {
+        final d = await connecte();
+        await demarrer(d);
+        gps.position = null;
+        heure = heure.add(const Duration(hours: 1));
+        await d.conduite.verifierPositionAutomatique();
+        await d.file.attendrePasse();
+        final e = evenements().single;
+        expect(e['gpsDisponible'], isFalse);
+        expect(e.containsKey('position'), isFalse);
+      },
+    );
+
+    test('« Paramètres navigation » : hors connexion gardés et envoyés au retour, repris du serveur (NL-RG-NAV-42, NL-RG-COM-05)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      await Future<void>.delayed(Duration.zero);
+      serveur.coupe = true;
+      final refus = await d.changerParametres(
+        personnesABord: 4,
+        destination: 'Houat',
+      );
+      expect(refus, isNull);
+      expect(serveur.parametresRecus, isEmpty);
+      expect(n.parametresEnAttente, {
+        'personnesABord': 4,
+        'destination': {'texte': 'Houat'},
+      });
+      // Gardés après une fermeture forcée, envoyés au retour de la connexion.
+      final d2 = serveur.depot(
+        session,
+        base,
+        positions: gps,
+        horloge: () => heure,
+      );
+      await d2.ouvrir();
+      expect(d2.conduite.enCours!.parametresEnAttente, isNotNull);
+      serveur.coupe = false;
+      await d2.actualiser();
+      expect(serveur.parametresRecus.last['personnesABord'], 4);
+      expect(d2.conduite.enCours!.parametresEnAttente, isNull);
+
+      // Changés sur l'Application web : repris à la relecture.
+      serveur.demarrees[n.id]!['personnesABord'] = 6;
+      serveur.demarrees[n.id]!['frequenceMinutes'] = 120;
+      serveur.demarrees[n.id]!['casesAmis'] = [
+        {
+          'contactId': 'c1',
+          'alerteSeulement': false,
+          'email': true,
+          'sms': true,
+        },
+      ];
+      await d2.actualiser();
+      final m = d2.conduite.enCours!;
+      expect(m.personnesABord, 6);
+      expect(m.recoitSms('c1'), isTrue);
+      // Fréquence d'une ancienne version : sans effet (NL-D-342).
+      expect(gps.frequenceSuivie, const Duration(minutes: 5));
+    });
+
+    test('destination choisie sur une carte dans « Paramètres navigation », puis retirée (NL-RG-NAV-04, NL-D-221)', () async {
+      final d = await connecte();
+      final n = await demarrer(d, destination: 'Houat');
+      final p = PositionGps(
+        latitude: 47.39,
+        longitude: -2.96,
+        heureAcquisition: DateTime.utc(2026, 11, 25, 9),
+      );
+      await d.changerParametres(destination: 'Houat', destinationPosition: p);
+      final c = serveur.parametresRecus.last['destination'] as Map;
+      expect(c['texte'], 'Houat');
+      expect((c['position'] as Map)['latitude'], 47.39);
+      expect(n.destinationPosition?.longitude, -2.96);
+      // Même destination : rien n'est renvoyé.
+      await d.actualiser();
+      final avant = serveur.parametresRecus.length;
+      await d.changerParametres(destination: 'Houat', destinationPosition: p);
+      expect(serveur.parametresRecus, hasLength(avant));
+      // Point retiré : le texte seul.
+      await d.changerParametres(destination: 'Houat');
+      expect(serveur.parametresRecus.last['destination'], {'texte': 'Houat'});
+      expect(n.destinationPosition, isNull);
+    });
+
+    test('événements « paramètres » du serveur dans le journal du téléphone, à leur heure (NL-RG-NAV-42, NL-D-221)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      serveur.journaux[n.id]!.add({
+        'id': 'p1',
+        'type': 'parametres',
+        'heureAcquisition': heureRfc3339(n.debut),
+        'texte': 'Personnes à bord : 3 ; fréquence : 1 heure',
+      });
+      await d.actualiser();
+      final j = d.conduite.enCours!.journal;
+      expect(j.map((e) => e.type), ['debut', 'parametres']);
+      expect(j.last.texte, 'Personnes à bord : 3 ; fréquence : 1 heure');
+      // Relu une deuxième fois : pas de doublon.
+      await d.actualiser();
+      expect(
+        d.conduite.enCours!.journal.where((e) => e.type == 'parametres'),
+        hasLength(1),
+      );
+    });
+
+    test('hors connexion : positions gardées sur le téléphone, envoyées au retour dans l\'ordre d\'acquisition (NL-RG-GPS-04)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      serveur.coupe = true;
+      for (var i = 1; i <= 3; i++) {
+        heure = heure.add(const Duration(hours: 1));
+        gps.position = positionEssai(heure);
+        await d.conduite.verifierPositionAutomatique();
+      }
+      expect(await d.envois.enAttente(), 3);
+      expect(d.conduite.enCours!.journal.length, 4);
+
+      // Fermeture forcée puis réouverture : rien n'est perdu (NL-RG-NAV-12).
+      final d2 = serveur.depot(
+        session,
+        base,
+        positions: gps,
+        horloge: () => heure,
+      );
+      gps.frequenceSuivie = null;
+      await d2.ouvrir();
+      expect(gps.frequenceSuivie, const Duration(minutes: 5)); // suivi repris
+      expect(
+        d2.conduite.prochaineAutomatique,
+        heure.add(const Duration(minutes: 5)),
+      );
+
+      serveur.coupe = false;
+      await d2.file.relancer();
+      expect(evenements().map((e) => e['numeroOrdre']), [2, 3, 4]);
+      expect(await d2.envois.enAttente(), 0);
+    });
+
+    test('clôture automatique : envois refusés, positions automatiques arrêtées, navigateur prévenu (NL-RG-ECO-12)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      serveur.refusEvenements = (
+        409,
+        'navigation_cloturee',
+        'Navigation clôturée : quota épuisé depuis 24 heures.',
+      );
+      heure = heure.add(const Duration(hours: 1));
+      await d.conduite.verifierPositionAutomatique();
+      await d.file.attendrePasse();
+      await d.actualiser();
+      expect(
+        d.conduite.enCours?.refus,
+        'Navigation clôturée : quota épuisé depuis 24 heures.',
+      );
+      expect(d.conduite.suiviActif, isFalse);
+      heure = heure.add(const Duration(hours: 1));
+      await d.conduite.verifierPositionAutomatique();
+      expect(d.conduite.enCours!.journal.length, 2);
+    });
+
+    test('quota épuisé en mer : clôture annoncée, connue hors connexion et après une réouverture, annulée par un abonnement (NL-RG-ECO-05)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      await d.actualiser();
+      expect(d.cloturePrevue, isNull);
+
+      final cloture = heure.add(const Duration(hours: 30));
+      serveur
+        ..quotaEpuise = true
+        ..clotureAnnoncee = cloture;
+      // Pas plus d'une lecture par intervalle de positions automatiques.
+      heure = heure.add(const Duration(minutes: 1));
+      await d.relireQuota();
+      expect(d.cloturePrevue, isNull);
+      heure = heure.add(ConduiteNavigation.frequence);
+      await d.relireQuota();
+      expect(d.cloturePrevue, cloture);
+
+      serveur.coupe = true;
+      final d2 = serveur.depot(
+        session,
+        base,
+        positions: gps,
+        horloge: () => heure,
+      );
+      await d2.ouvrir();
+      expect(d2.cloturePrevue, cloture);
+
+      serveur
+        ..coupe = false
+        ..abonnementActif = true;
+      await d2.relireQuota(toutDeSuite: true);
+      expect(d2.cloturePrevue, isNull);
+    });
+
+    test('clôture automatique apprise à son heure : navigation arrêtée, message gardé jusqu\'à sa fermeture (NL-RG-ECO-12)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      final cloture = heure.add(const Duration(hours: 30));
+      serveur
+        ..quotaEpuise = true
+        ..clotureAnnoncee = cloture;
+      await d.relireQuota(toutDeSuite: true);
+      serveur.clotureAnnoncee = null;
+      serveur.demarrees[n.id]!
+        ..['etat'] = 'terminee'
+        ..['clotureAutomatiqueLe'] = heureRfc3339(cloture);
+      heure = cloture.add(const Duration(minutes: 1));
+      await d.relireQuota();
+      expect(d.conduite.enCours, isNull);
+      expect(d.conduite.suiviActif, isFalse);
+      expect(d.navigationCloturee?.le, cloture);
+      expect(d.cloturePrevue, isNull);
+      // Gardé après une autre relecture ; fermé par le navigateur.
+      await d.actualiser();
+      expect(d.navigationCloturee?.le, cloture);
+      await d.oublierCloture();
+      await d.actualiser();
+      expect(d.navigationCloturee, isNull);
+    });
+
+    test('navigation terminée sur un autre support : pas de message de clôture (NL-D-140)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      serveur.demarrees[n.id]!['etat'] = 'terminee';
+      await d.actualiser();
+      expect(d.conduite.enCours, isNull);
+      expect(d.navigationCloturee, isNull);
+    });
+  });
+
+  group('position manuelle, NOTE, Photo, Vocal (NL-TODO-5.4)', () {
+    late FauxMedias medias;
+
+    Future<DepotReel> enNavigation() async {
+      medias = FauxMedias();
+      final d = serveur.depot(
+        session,
+        base,
+        positions: gps,
+        horloge: () => heure,
+        medias: medias,
+      );
+      await d.ouvrir();
+      await d.connexion('marin@example.org', 'secret123');
+      await demarrer(d);
+      serveur.elements.clear();
+      return d;
+    }
+
+    test('position manuelle : autorisation redemandée, envoyée au serveur (NL-RG-NAV-11, NL-RG-AND-03)', () async {
+      final d = await enNavigation();
+      final demandes = gps.demandes;
+      final etat = await d.conduite.positionManuelle();
+      expect(etat.recu, isTrue);
+      expect(gps.demandes, demandes + 1);
+      final e = evenements().single;
+      expect(e['type'], 'position_manuelle');
+      expect(e['gpsDisponible'], isTrue);
+      expect((e['position'] as Map)['longitude'], -2.95);
+    });
+
+    test('« Dernier envoi » : dernière position reçue par le serveur, manuelle comprise ; ni note ni position en file (NL-RG-NAV-10, NL-D-229)', () async {
+      final d = await enNavigation();
+      final n = d.conduite.enCours!;
+      expect(n.dernierEnvoi, n.debut);
+
+      heure = heure.add(const Duration(minutes: 10));
+      expect((await d.conduite.positionManuelle()).recu, isTrue);
+      await Future<void>.delayed(Duration.zero);
+      final manuelle = heure;
+      expect(d.conduite.enCours!.dernierEnvoi, manuelle);
+
+      heure = heure.add(const Duration(minutes: 5));
+      expect((await d.conduite.note('Grain')).recu, isTrue);
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        d.conduite.enCours!.dernierEnvoi,
+        manuelle,
+      ); // la note ne compte pas
+
+      // Hors connexion : la position gardée en file ne compte pas.
+      serveur.coupe = true;
+      heure = heure.add(const Duration(minutes: 5));
+      expect((await d.conduite.positionManuelle()).recu, isFalse);
+      expect(d.conduite.enCours!.dernierEnvoi, manuelle);
+
+      serveur.coupe = false;
+      await d.file.relancer();
+      await Future<void>.delayed(Duration.zero);
+      expect(d.conduite.enCours!.dernierEnvoi, heure);
+      expect(d.conduite.enCours!.versJson()['dernierePosition'], isNotNull);
+    });
+
+    test(
+      'NOTE : texte envoyé au journal ; hors connexion, en attente',
+      () async {
+        final d = await enNavigation();
+        expect((await d.conduite.note('  Mouillage à Houat ')).recu, isTrue);
+        expect(evenements().single['texte'], 'Mouillage à Houat');
+        serveur.coupe = true;
+        final etat = await d.conduite.note('Grain');
+        expect(etat.recu, isFalse);
+        expect(etat.refuse, isFalse);
+        expect(d.conduite.enCours!.journal.last.texte, 'Grain');
+      },
+    );
+
+    test('Photo : événement puis fichier JPEG, copie locale effacée après dépôt (NL-RG-COM-05)', () async {
+      final d = await enNavigation();
+      final id = d.file.nouvelId();
+      final f = await medias.photo(id);
+      final etat = await d.conduite.photo(id, f!.chemin, f.tailleOctets);
+      expect(etat.recu, isTrue);
+      await d.file.attendrePasse();
+      final e = evenements().single;
+      expect(e['id'], id);
+      expect(e['type'], 'photo');
+      expect(e['fichier'], {'typeMedia': 'image/jpeg', 'tailleOctets': 950000});
+      expect(serveur.fichiers[id], ('image/jpeg', 1000));
+      // Le fichier part après son événement.
+      final i = serveur.appels.indexOf('PUT /v1/fichiers/$id');
+      expect(
+        i,
+        greaterThan(serveur.appels.lastIndexOf('POST /v1/synchronisation')),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(medias.oublies, [id]);
+    });
+
+    test(
+      'Photo refusée au-delà de 20 (NL-RG-JRN-08) : message du serveur',
+      () async {
+        final d = await enNavigation();
+        serveur.refusEvenements = (
+          409,
+          'limite_photos',
+          'Une navigation compte au plus 20 photos.',
+        );
+        final id = d.file.nouvelId();
+        final etat = await d.conduite.photo(id, '/essai/$id.jpg', 900000);
+        expect(etat.refuse, isTrue);
+        expect(etat.refus!.message, 'Une navigation compte au plus 20 photos.');
+      },
+    );
+
+    test(
+      'Vocal : note vocale AAC, durée, fichier audio/mp4 (NL-RG-JRN-04)',
+      () async {
+        final d = await enNavigation();
+        final id = d.file.nouvelId();
+        final etat = await d.conduite.noteVocale(
+          id,
+          '/essai/$id.m4a',
+          120000,
+          75,
+        );
+        expect(etat.recu, isTrue);
+        await d.file.attendrePasse();
+        final e = evenements().single;
+        expect(e['type'], 'note_vocale');
+        expect((e['fichier'] as Map)['typeMedia'], 'audio/mp4');
+        expect((e['fichier'] as Map)['dureeSecondes'], 60); // 1 minute au plus
+        expect(serveur.fichiers[id]?.$1, 'audio/mp4');
+      },
+    );
+  });
+
+  group('alerte SOS (NL-TODO-5.5)', () {
+    test('SOS pendant la navigation : rattaché à elle, position actuelle, personnes à bord, problème (NL-RG-SOS-04, NL-RG-SOS-09)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      final (p, nature) = await d.conduite.positionSos();
+      expect(nature, NaturePosition.actuelle);
+      final a = await d.conduite.envoyerSos(
+        position: p,
+        nature: nature,
+        probleme: ' Voie d\'eau ',
+      );
+      expect(a.etat.recu, isTrue);
+      final c = serveur.alertesRecues[a.id] as Map;
+      expect(c['navigationId'], n.id);
+      expect(c['bateauId'], 'b1');
+      expect(c['naturePosition'], 'actuelle');
+      expect(c['personnesABord'], 3);
+      expect(c['problemeRencontre'], 'Voie d\'eau');
+      expect((c['position'] as Map)['latitude'], 47.38);
+      expect(d.conduite.enCours!.journal.last.type, 'sos');
+    });
+
+    test('GPS indisponible : dernière position connue (NL-RG-SOS-10), sinon aucune (NL-RG-SOS-11)', () async {
+      final d = await connecte();
+      await demarrer(d); // début avec une position
+      gps.position = null;
+      final (p, nature) = await d.conduite.positionSos();
+      expect(nature, NaturePosition.derniereConnue);
+      expect(p?.latitude, 47.38);
+
+      final g2 = FauxGps();
+      final d3 = serveur.depot(session, BaseMemoire(), positions: g2);
+      await d3.ouvrir();
+      expect((await d3.conduite.positionSos()).$2, NaturePosition.aucune);
+    });
+
+    test('SOS depuis l\'accueil, hors connexion : alerte gardée puis partie avant tout le reste (NL-RG-SOS-15, NL-RG-COM-05)', () async {
+      final d = await connecte();
+      serveur.coupe = true;
+      final a = await d.conduite.envoyerSos(
+        position: null,
+        nature: NaturePosition.aucune,
+        bateauId: 'b1',
+        personnesABord: 2,
+      );
+      expect(a.etat.recu, isFalse);
+      expect(await d.envois.enAttente(), 1);
+      serveur.coupe = false;
+      await d.file.relancer();
+      final c = serveur.alertesRecues[a.id] as Map;
+      expect(c.containsKey('navigationId'), isFalse);
+      expect(c['bateauId'], 'b1');
+      expect(c['naturePosition'], 'aucune');
+      expect(await d.envois.enAttente(), 0);
+    });
+
+    test('quota épuisé : le SOS part quand même (NL-RG-SOS-03)', () async {
+      serveur.quotaEpuise = true;
+      final d = await connecte();
+      final a = await d.conduite.envoyerSos(
+        position: positionEssai(),
+        nature: NaturePosition.actuelle,
+        bateauId: 'b1',
+      );
+      expect(a.etat.recu, isTrue);
+    });
+  });
+
+  group('fin et reprise (NL-TODO-5.6)', () {
+    test('fin : heure réelle envoyée, navigation close sur le téléphone, positions arrêtées (NL-RG-NAV-13)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      heure = heure.add(const Duration(hours: 3));
+      final r = await d.terminer();
+      expect(r?.$1, n.id);
+      expect(r?.$2.recu, isTrue);
+      final (op, id, c) = serveur.elements.last;
+      expect((op, id), ('fin', n.id));
+      expect((c as Map)['type'], 'fin');
+      expect(c['heureAcquisition'], heureRfc3339(heure));
+      expect(c['numeroOrdre'], 2);
+      expect(d.conduite.enCours, isNull);
+      expect(d.conduite.suiviActif, isFalse);
+      await d.actualiser();
+      expect(d.navigationEnCours, isNull);
+    });
+
+    test('fin hors connexion : gardée avec son heure réelle, transmise plus tard (NL-RG-NAV-14)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      serveur.coupe = true;
+      heure = heure.add(const Duration(hours: 2));
+      final fin = heureRfc3339(heure);
+      final r = await d.terminer();
+      expect(r?.$2.recu, isFalse);
+      expect(d.navigationEnCours, isNull);
+      heure = heure.add(const Duration(hours: 5));
+      serveur.coupe = false;
+      await d.file.relancer();
+      final (op, id, c) = serveur.elements.last;
+      expect((op, id), ('fin', n.id));
+      expect((c as Map)['heureAcquisition'], fin);
+    });
+
+    test('reprise d\'une navigation en cours inconnue du téléphone, relue sur le serveur (NL-RG-NAV-12, NL-D-140)', () async {
+      serveur.navigationEnCours = true;
+      final d = await connecte();
+      expect(d.conduite.enCours, isNull);
+      expect(d.navigationEnCours?.id, 'n1');
+      final n = await d.reprendre();
+      expect(n?.id, 'n1');
+      expect(n?.personnesABord, 3);
+      expect(serveur.appels, contains('GET /v1/navigations/n1'));
+      expect(gps.frequenceSuivie, const Duration(minutes: 5));
+      // La fin part pour cette navigation.
+      await d.terminer();
+      expect(serveur.elements.last.$1, 'fin');
+      expect(serveur.navigationEnCours, isFalse);
+    });
+
+    test('navigation terminée sur un autre support : elle n\'est plus en cours sur le téléphone (NL-D-140)', () async {
+      final d = await connecte();
+      final n = await demarrer(d);
+      serveur.demarrees[n.id]!['etat'] = 'terminee';
+      await d.actualiser();
+      expect(d.conduite.enCours, isNull);
+      expect(d.conduite.suiviActif, isFalse);
+    });
+  });
+}

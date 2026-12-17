@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Fil de Route</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Fil de Route</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<!-- Chiffrement : seulement celui du système (HTTPS), aucun chiffrement
+	     propre dans app/lib : réponse « non » à la question d'Apple sur
+	     l'exportation, posée sinon à chaque envoi (NL-D-194, NL-TODO-10.9). -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<!-- Langues de l'application (app/lib/l10n) : boîtes du système dans la
+	     langue du téléphone. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>fr</string>
+		<string>en</string>
+	</array>
+	<!-- Positions de la navigation et du SOS : autorisation « Pendant
+	     l'utilisation » seulement (NL-RG-IOS-08, NL-D-54). -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Fil de Route enregistre votre position pendant la sortie, même écran éteint, pour vos amis et pour le SOS.</string>
+	<!-- Exigée par l'App Store (ITMS-90683, NL-TODO-10.11) parce qu'un paquet
+	     cite l'API « Toujours » ; l'application ne la demande jamais. -->
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Fil de Route enregistre votre position pendant la sortie, même écran éteint, pour vos amis et pour le SOS.</string>
+	<!-- Photo du journal de bord (image_picker, appareil photo). -->
+	<key>NSCameraUsageDescription</key>
+	<string>Fil de Route ajoute vos photos au logbook de la sortie.</string>
+	<!-- Exigée par image_picker pour la photothèque (l'application ne
+	     prend que l'appareil photo ; clé attendue par l'App Store). -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Fil de Route ajoute vos photos au logbook de la sortie.</string>
+	<!-- Notes vocales du journal de bord (record). -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Fil de Route enregistre vos messages vocaux pour le logbook de la sortie.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<!-- Positions automatiques en arrière-plan pendant une navigation
+		     démarrée à l'écran (NL-RG-IOS-08, NL-D-54). -->
+		<string>location</string>
+		<!-- Notifications push de l'ami (NL-RG-IOS-06). -->
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

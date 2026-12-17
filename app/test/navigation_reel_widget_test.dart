@@ -1,0 +1,1238 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fil_de_route/data.dart' show fmtTime;
+import 'package:fil_de_route/depot/depot.dart' show heureRfc3339;
+import 'package:fil_de_route/l10n/app_localizations.dart';
+import 'package:fil_de_route/main.dart';
+import 'package:fil_de_route/screens/dashboard.dart' show SeaMap;
+import 'package:fil_de_route/screens/mode_nuit.dart';
+import 'package:fil_de_route/screens/navigation_reel.dart';
+import 'package:fil_de_route/theme.dart' show SosButton, rougeNuit;
+import 'package:fil_de_route/reel/base_locale.dart';
+import 'package:fil_de_route/reel/depot_reel.dart';
+import 'package:fil_de_route/reel/stockage_session.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'faux_serveur.dart';
+import 'reel_widget_test.dart' show reveal, setPhone;
+
+/// Écrans de navigation de la vraie application (NL-TODO-5.2 à NL-TODO-5.6).
+void main() {
+  late FauxServeur serveur;
+  late FauxGps gps;
+  late FauxMedias medias;
+  late FauxSms sms;
+
+  setUp(() {
+    sms = FauxSms();
+    SharedPreferences.setMockInitialValues({
+      // Téléphone qui a déjà porté un compte : écran de connexion (NL-RG-CPT-18).
+      'fil-de-route.compteEmail': 'ancien@exemple.fr',
+    });
+    serveur = FauxServeur()..navigationEnCours = false;
+    gps = FauxGps(positionEssai());
+    medias = FauxMedias();
+  });
+
+  /// Quelques images, sans attendre la fin : l'écran de navigation a des chronomètres.
+  Future<void> attendre(WidgetTester tester) async {
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+  }
+
+  Future<void> toucher(WidgetTester tester, String texte) async {
+    final f = find.text(texte).hitTestable();
+    if (f.evaluate().isEmpty) await reveal(tester, find.text(texte));
+    await tester.tap(find.text(texte).hitTestable().first);
+    await attendre(tester);
+  }
+
+  /// « Début de navigation », avec l'explication de
+  /// l'autorisation d'envoi de SMS, redemandée tant qu'elle manque (NL-RG-AND-02),
+  /// laissée pour plus tard.
+  Future<void> demarrer(WidgetTester tester) async {
+    await toucher(tester, 'Début de navigation');
+    if (find.text('Envoi de SMS').evaluate().isNotEmpty) {
+      await toucher(tester, 'Plus tard');
+    }
+  }
+
+  Future<void> connecter(
+    WidgetTester tester, {
+    String plateforme = 'android',
+  }) async {
+    setPhone(tester);
+    final session = await tester.runAsync(StockageSession.ouvrir);
+    await tester.pumpWidget(
+      FilDeRouteApp(
+        depot: serveur.depot(
+          session!,
+          BaseMemoire(),
+          positions: gps,
+          medias: medias,
+          // Pas de SMS sur iPhone (NL-RG-IOS-02).
+          sms: plateforme == 'ios' ? null : sms,
+          plateforme: plateforme,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('login-email')),
+      'marin@example.org',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login-password')),
+      'secret123',
+    );
+    await tester.tap(find.text('Se connecter'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    '« Démarrer navigation » : écran de démarrage, envoi, écran de navigation (NL-TODO-5.2)',
+    (tester) async {
+      await connecter(tester);
+      await toucher(tester, 'Démarrer navigation');
+      // Plus de rappel avant la première navigation (NL-D-280).
+      expect(find.text('Avant votre première navigation'), findsNothing);
+
+      // Deux bateaux dans le compte : menu déroulant, celui du téléphone
+      // choisi d'office (NL-D-254).
+      expect(find.byKey(const Key('start-boat')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('start-boat')),
+          matching: find.text('Alizé'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Claire'), findsOneWidget); // personne alertée, cochée
+      // NL-TODO-5.13, NL-TODO-5.14 : « Début de navigation » au-dessus des
+      // personnes alertées et de leur titre.
+      final bouton = tester.getTopLeft(find.byKey(const Key('start-send'))).dy;
+      expect(bouton, lessThan(tester.getTopLeft(find.text('Amis alertés')).dy));
+      expect(bouton, lessThan(tester.getTopLeft(find.text('Claire')).dy));
+      // Plus de fréquence à choisir (NL-RG-NAV-05, NL-D-342).
+      expect(find.text('Fréquence d\'envoi automatique'), findsNothing);
+      await tester.enterText(
+        find.byKey(const Key('start-destination')),
+        'Houat',
+      );
+      // NL-RG-NAV-27, NL-D-217 : menu déroulant de 1 à 100.
+      await tester.tap(find.byKey(const Key('persons')));
+      await attendre(tester);
+      expect(find.text('100'), findsNothing); // menu long : à faire défiler
+      await tester.tap(find.text('2').last);
+      await attendre(tester);
+      final menu = tester.widget<DropdownButton<int>>(
+        find.descendant(
+          of: find.byKey(const Key('persons')),
+          matching: find.byType(DropdownButton<int>),
+        ),
+      );
+      expect(menu.items!.map((i) => i.value), [
+        for (var i = 1; i <= 100; i++) i,
+      ]);
+      expect(menu.value, 2);
+
+      await demarrer(tester);
+      // NL-RG-COM-03 : résultat de chaque circuit.
+      expect(find.text('Navigation démarrée'), findsOneWidget);
+      expect(find.text('Serveur : envoyé'), findsOneWidget);
+      await toucher(tester, 'OK');
+      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.text('Depuis le début'), findsOneWidget);
+      expect(find.textContaining('Début de navigation'), findsWidgets);
+      final c = serveur.elements.single.$3 as Map;
+      expect(c['personnesABord'], 2);
+      expect(c['destination'], {'texte': 'Houat'});
+      // NL-RG-NAV-25 : cases de chaque ami envoyées avec le démarrage ;
+      // « alerteSeulement » toujours vraie (NL-D-298).
+      final cases = (c['casesAmis'] as List).cast<Map>();
+      expect(cases.first['contactId'], 'c1');
+      expect(cases.first['alerteSeulement'], isTrue);
+      expect(cases.first['sms'], isTrue);
+    },
+  );
+
+  testWidgets('sans aucun ami : avertissement sur « Démarrer navigation » (NL-D-359)', (
+    tester,
+  ) async {
+    serveur.sansAmi = true;
+    await connecter(tester);
+    await toucher(tester, 'Démarrer navigation');
+    expect(find.byKey(const Key('start-no-friend')), findsOneWidget);
+    expect(
+      find.text(
+        'Aucun ami dans votre liste : personne ne recevra votre alerte SOS. Ajoutez un ami ci-dessous.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('start-add-person')), findsOneWidget);
+  });
+
+  testWidgets(
+    'autorisation d\'envoi de SMS : paramètres d\'Android ouverts (NL-D-286)',
+    (tester) async {
+      await connecter(tester);
+      await toucher(tester, 'Démarrer navigation');
+      await toucher(tester, 'Début de navigation');
+      expect(find.text('Envoi de SMS'), findsOneWidget);
+      expect(
+        find.textContaining('Autoriser les paramètres restreints'),
+        findsOneWidget,
+      );
+      await toucher(tester, 'Ouvrir les paramètres');
+      expect(
+        sms.demandes,
+        1,
+      ); // page de l'application, pas de demande à l'écran
+    },
+  );
+
+  testWidgets(
+    'remarques du 2026-11-26 : E-mail et SMS par personne, chronomètres, météo, « Envoyer position », mémo en pied de page (Q-102)',
+    (tester) async {
+      await connecter(tester);
+      // Mémo sécurité en mer sous le SOS et en pied de page de l'accueil.
+      expect(find.byKey(const Key('home-memo')), findsOneWidget);
+      await reveal(tester, find.byKey(const Key('footer-memo')));
+      expect(find.byKey(const Key('footer-memo')), findsOneWidget);
+      // Nom du navigateur dans le pied de page (NL-D-287).
+      expect(find.text('Navigateur : Marin'), findsOneWidget);
+      await tester.drag(find.byType(ListView).first, const Offset(0, 2000));
+      await attendre(tester);
+      await toucher(tester, 'Démarrer navigation');
+      // Claire : numéro sans adresse : « SMS » coché, « E-mail » impossible.
+      // NL-TODO-5.14 : tableau sans bordure, cases « E-mail » et « SMS ».
+      expect(find.byKey(const Key('alerted-table')), findsOneWidget);
+      final email = tester.widget<Checkbox>(
+        find.byKey(const Key('alert-email-c1')),
+      );
+      final smsChoix = tester.widget<Checkbox>(
+        find.byKey(const Key('alert-sms-c1')),
+      );
+      expect(email.value, isFalse);
+      expect(email.onChanged, isNull);
+      // NL-D-298 : plus de case « Alerte seulement ».
+      expect(find.byKey(const Key('alert-only-c1')), findsNothing);
+      expect(find.text('Alerte seulement'), findsNothing);
+      expect(find.text('Amis alertés'), findsOneWidget);
+      expect(smsChoix.value, isTrue);
+      // « Début de navigation », puis « Paramètres de cette navigation »,
+      // au-dessus de la liste.
+      final yDebut = tester.getTopLeft(find.text('Début de navigation')).dy;
+      final yParam = tester
+          .getTopLeft(find.byKey(const Key('start-settings')))
+          .dy;
+      final yListe = tester
+          .getTopLeft(find.byKey(const Key('alerted-table')))
+          .dy;
+      expect(yDebut < yParam && yParam < yListe, isTrue);
+      // Décochée pour les SMS : pas de SMS de début pour elle.
+      await reveal(tester, find.byKey(const Key('alert-sms-c1')));
+      await tester.tap(find.byKey(const Key('alert-sms-c1')));
+      await attendre(tester);
+      await demarrer(tester);
+      await toucher(tester, 'OK');
+      expect(
+        sms.preremplis.where((p) => p.$1.contains('+33612345678')),
+        isEmpty,
+      );
+      // Écran de navigation : un seul chronomètre (NL-D-229), dernier envoi et
+      // prochain prévu, météo, « Envoyer position ».
+      expect(find.text('Depuis le début'), findsOneWidget);
+      expect(find.text('Depuis le dernier envoi position'), findsNothing);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Text &&
+              RegExp(r'^Dernier envoi \d\d:\d\d, prochain prévu \d\d:\d\d$')
+                  .hasMatch(w.data ?? ''),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('weather-link')), findsOneWidget);
+      // NL-D-232 : distance parcourue et « Prévision AROME » (NL-RG-NAV-10, NL-RG-NAV-37).
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Text &&
+              RegExp(r'^Distance parcourue : \d+,\d milles$')
+                  .hasMatch(w.data ?? ''),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('arome-link')), findsOneWidget);
+      // NL-D-248, NL-D-338 : « Météo » et « Windy » côte à côte.
+      expect(find.text('Météo'), findsOneWidget);
+      expect(find.text('Météo-France'), findsNothing);
+      expect(find.text('Windy'), findsOneWidget);
+      expect(find.text('Envoyer position'), findsOneWidget);
+      // NL-D-241 : « SOS - Mayday » sans l'icône qui répétait « SOS » ; « Note »
+      // écrit comme « Photo » et « Vocal ».
+      expect(
+        find.descendant(
+          of: find.byType(SosButton),
+          matching: find.byIcon(Icons.sos),
+        ),
+        findsNothing,
+      );
+      expect(find.text('NOTE'), findsNothing);
+      for (final b in ['Note', 'Photo', 'Vocal']) {
+        expect(
+          find.ancestor(
+            of: find.text(b),
+            matching: find.byWidgetPredicate((w) => w is FilledButton),
+          ),
+          findsOneWidget,
+        );
+      }
+      await reveal(tester, find.byKey(const Key('footer-memo')));
+      expect(find.byKey(const Key('footer-memo')), findsOneWidget);
+    },
+  );
+
+  testWidgets('compte sans bateau : « Mon bateau » créé d\'office au démarrage '
+      '(NL-RG-NAV-34, NL-D-294)', (tester) async {
+    serveur.aucunBateau = true;
+    await connecter(tester);
+    await toucher(tester, 'Démarrer navigation');
+    expect(serveur.bateauxAjoutes, hasLength(1));
+    expect(serveur.bateauxAjoutes.single['nom'], 'Mon bateau');
+    expect(serveur.bateauxAjoutes.single['type'], 'voilier');
+    expect(find.text('Nouveau bateau'), findsNothing);
+    final nom = find.byKey(const Key('start-boat-name'));
+    expect(
+      find.descendant(of: nom, matching: find.text('Mon bateau')),
+      findsOneWidget,
+    );
+    expect(find.text('Début de navigation'), findsWidgets);
+  });
+
+  testWidgets(
+    'un seul bateau : nom modifiable sur « Démarrer navigation », sans '
+    "encadré d'avertissement (NL-D-280)",
+    (tester) async {
+      serveur.unSeulBateau = true;
+      await connecter(tester);
+      await toucher(tester, 'Démarrer navigation');
+      expect(find.byKey(const Key('start-boat')), findsNothing);
+      final nom = find.byKey(const Key('start-boat-name'));
+      expect(nom, findsOneWidget);
+      expect(
+        find.descendant(of: nom, matching: find.text('Alizé')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Sans autorisation'), findsNothing);
+      expect(find.textContaining('aucun ami'), findsNothing);
+      await tester.enterText(nom, 'Alizé II');
+      await demarrer(tester);
+      expect(serveur.modifsBateaux['b1'], {'nom': 'Alizé II'});
+    },
+  );
+
+  testWidgets(
+    'quota épuisé : démarrage refusé, heure du retour des minutes et abonnement (NL-RG-ECO-04)',
+    (tester) async {
+      serveur.quotaEpuise = true;
+      await connecter(tester);
+      await toucher(tester, 'Démarrer navigation');
+      await demarrer(tester);
+      expect(find.text('Démarrage refusé'), findsOneWidget);
+      expect(
+        find.textContaining('Quota de navigation gratuite épuisé'),
+        findsOneWidget,
+      );
+      await toucher(tester, 'Offre et abonnement');
+      expect(find.text('En savoir plus sur l\'abonnement'), findsOneWidget);
+      // NL-D-179 : plus de prochaines minutes récupérables sur l'écran.
+      expect(find.textContaining('récupérables'), findsNothing);
+      expect(serveur.elements, isEmpty);
+    },
+  );
+
+  testWidgets('adresse non confirmée : message du serveur', (tester) async {
+    serveur.refusDemarrage = (
+      403,
+      'email_non_verifie',
+      'Vérifiez d\'abord votre adresse e-mail.',
+    );
+    await connecter(tester);
+    await toucher(tester, 'Démarrer navigation');
+    await demarrer(tester);
+    expect(
+      find.text('Vérifiez d\'abord votre adresse e-mail.'),
+      findsOneWidget,
+    );
+  });
+
+  Future<void> naviguer(WidgetTester tester, {String? destination}) async {
+    await connecter(tester);
+    await toucher(tester, 'Démarrer navigation');
+    if (destination != null) {
+      await tester.enterText(
+        find.byKey(const Key('start-destination')),
+        destination,
+      );
+    }
+    await demarrer(tester);
+    await toucher(tester, 'OK');
+    serveur.elements.clear();
+  }
+
+  testWidgets(
+    'quota épuisé en mer : message à l\'écran de navigation, puis 1 heure avant la clôture, puis navigation clôturée (NL-RG-ECO-05, NL-RG-ECO-12)',
+    (tester) async {
+      await naviguer(tester);
+      final depot =
+          tester.widget<FilDeRouteApp>(find.byType(FilDeRouteApp)).depot!
+              as DepotReel;
+      Future<void> relire() async {
+        unawaited(depot.relireQuota(toutDeSuite: true));
+        await attendre(tester);
+      }
+
+      await relire();
+      expect(find.byKey(const Key('closure-planned')), findsNothing);
+      expect(find.byKey(const Key('closure-soon')), findsNothing);
+
+      serveur
+        ..quotaEpuise = true
+        ..clotureAnnoncee = DateTime.now().add(const Duration(hours: 10));
+      await relire();
+      expect(find.byKey(const Key('closure-planned')), findsOneWidget);
+      expect(
+        find.textContaining('Quota de navigation gratuite épuisé'),
+        findsOneWidget,
+      );
+
+      serveur.clotureAnnoncee = DateTime.now().add(const Duration(minutes: 50));
+      await relire();
+      expect(find.byKey(const Key('closure-planned')), findsNothing);
+      expect(find.byKey(const Key('closure-soon')), findsOneWidget);
+      expect(
+        find.textContaining(
+          'Clôture automatique à ${fmtTime(serveur.clotureAnnoncee!)}',
+        ),
+        findsOneWidget,
+      );
+
+      serveur.demarrees.values.single
+        ..['etat'] = 'terminee'
+        ..['clotureAutomatiqueLe'] = heureRfc3339(DateTime.now());
+      unawaited(depot.actualiser());
+      await attendre(tester);
+      expect(find.text('Aucune navigation en cours.'), findsOneWidget);
+      expect(find.byKey(const Key('voyage-closed')), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.close).hitTestable());
+      await attendre(tester);
+      expect(find.byKey(const Key('voyage-closed')), findsNothing);
+    },
+  );
+
+  List<Map> evenements() => [
+    for (final (op, _, c) in serveur.elements)
+      if (op == 'evenement') c as Map,
+  ];
+
+  testWidgets(
+    '« Paramètres navigation » sous le journal : changements envoyés au serveur, gardés hors connexion, repris d\'ailleurs (NL-RG-NAV-42, NL-D-216)',
+    (tester) async {
+      sms.autorisee = true;
+      await naviguer(tester);
+      await reveal(tester, find.byKey(const Key('voyage-params')));
+      final y = tester.getTopLeft(find.text('Journal de bord')).dy;
+      expect(
+        tester.getTopLeft(find.byKey(const Key('voyage-params'))).dy,
+        greaterThan(y),
+      );
+      await tester.tap(find.byKey(const Key('voyage-params')));
+      await attendre(tester);
+      expect(find.text('Paramètres navigation'), findsWidgets);
+      // Plus de case « Alerte seulement » (NL-D-298) ni de fréquence (NL-D-342).
+      expect(find.byKey(const Key('params-only-c1')), findsNothing);
+      expect(find.text('Fréquence d\'envoi automatique'), findsNothing);
+      await reveal(tester, find.byKey(const Key('params-save')));
+      await tester.tap(find.byKey(const Key('params-save')));
+      await attendre(tester);
+      expect(
+        find.text(
+          'Paramètres de la navigation enregistrés et inscrits au journal de bord.',
+        ),
+        findsOneWidget,
+      );
+      final c = serveur.parametresRecus.single;
+      expect(c.containsKey('frequenceMinutes'), isFalse);
+      expect(c.containsKey('personnesABord'), isFalse); // inchangé
+      final cases = (c['casesAmis'] as List).cast<Map>();
+      expect(cases.single['alerteSeulement'], isTrue);
+    },
+  );
+
+  testWidgets(
+    'position, NOTE, Photo, Vocal : envoi et résultat de chaque circuit (NL-TODO-5.4, NL-RG-COM-03)',
+    (tester) async {
+      // Types activés par le navigateur, désactivés par défaut (NL-D-304).
+      serveur.smsParType = {
+        'debut': true,
+        'positionsManuelles': true,
+        'notes': true,
+        'photos': true,
+        'notesVocales': true,
+      };
+      await naviguer(tester);
+      await toucher(tester, 'Envoyer position');
+      expect(find.text('Position envoyée'), findsWidgets);
+      expect(find.text('Serveur : envoyé'), findsOneWidget);
+      // NL-RG-SMS-03 : SMS ordinaire prérempli, aux amis de la navigation.
+      expect(
+        find.text(
+          'SMS : prérempli dans l\'application SMS, appuyez sur « Envoyer »',
+        ),
+        findsOneWidget,
+      );
+      expect(sms.preremplis.last.$1, ['+33612345678']);
+      expect(sms.preremplis.last.$2, contains('Position 47.38000, -2.95000'));
+      await toucher(tester, 'OK');
+
+      await toucher(tester, 'Note');
+      await tester.enterText(find.byKey(const Key('note-text')), 'Cap au 270');
+      await toucher(tester, 'Valider l\'envoi');
+      expect(find.text('Note envoyée'), findsOneWidget);
+      await toucher(tester, 'OK');
+      expect(find.text('Cap au 270'), findsOneWidget); // journal
+      expect(sms.preremplis.last.$2, contains('Note : Cap au 270'));
+
+      await toucher(tester, 'Photo');
+      expect(find.text('Photo envoyée'), findsOneWidget);
+      await toucher(tester, 'OK');
+
+      await toucher(tester, 'Vocal');
+      expect(find.text('Enregistrement en cours'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+      await toucher(tester, 'Arrêter et envoyer');
+      expect(find.text('Note vocale envoyée'), findsOneWidget);
+      await toucher(tester, 'OK');
+      // NL-RG-SMS-06 : « Note vocale » et lien vers la page de la navigation.
+      expect(sms.preremplis.last.$2, contains('Note vocale : https://'));
+
+      expect(evenements().map((e) => e['type']), [
+        'position_manuelle',
+        'note',
+        'photo',
+        'note_vocale',
+      ]);
+      expect(serveur.fichiers.length, 2);
+    },
+  );
+
+  testWidgets(
+    '« PAN - Incident » à côté de « SOS - Mayday » : texte et photo facultatifs, SMS (NL-TODO-5.11, NL-TODO-5.32, NL-RG-JRN-11, NL-D-165, NL-D-225)',
+    (tester) async {
+      await naviguer(tester);
+      // NL-D-225 : plus de choix « Incident - avarie » dans la fenêtre de NOTE.
+      await toucher(tester, 'Note');
+      expect(find.text('Incident - avarie'), findsNothing);
+      expect(find.byKey(const Key('incident-piece-photo')), findsNothing);
+      await toucher(tester, 'Annuler');
+      await toucher(tester, 'PAN - Incident');
+      // NL-RG-JRN-11, NL-D-211 : texte modèle, curseur à la fin ; laissé seul, il
+      // compte comme vide, et le texte est facultatif : l'incident part sans
+      // texte (NL-RG-JRN-11).
+      final note = tester.widget<TextField>(find.byKey(const Key('note-text')));
+      expect(note.controller!.text, 'Avarie sur Alizé : ');
+      expect(
+        note.controller!.selection.baseOffset,
+        'Avarie sur Alizé : '.length,
+      );
+      await toucher(tester, 'Valider l\'envoi');
+      expect(find.text('Incident - avarie envoyé'), findsOneWidget);
+      await toucher(tester, 'OK');
+      expect(evenements().single['texte'], isNull);
+      await toucher(tester, 'PAN - Incident');
+      await tester.enterText(
+        find.byKey(const Key('note-text')),
+        'Voie d\'eau au presse-étoupe',
+      );
+      await tester.pump();
+      await toucher(tester, 'Valider l\'envoi');
+      expect(find.text('Incident - avarie envoyé'), findsOneWidget);
+      await toucher(tester, 'OK');
+      // NL-RG-SMS-02 : SMS du type « Incidents - avaries », avec le lien de l'événement.
+      expect(sms.preremplis.last.$2, contains('incident - avarie'));
+      expect(
+        sms.preremplis.last.$2,
+        contains('Note : Voie d\'eau au presse-étoupe'),
+      );
+      expect(sms.preremplis.last.$2, contains('Détails : https://'));
+      expect(find.text('Voie d\'eau au presse-étoupe'), findsOneWidget);
+
+      // une seule pièce jointe : photo
+      await toucher(tester, 'PAN - Incident');
+      await tester.enterText(find.byKey(const Key('note-text')), 'Safran');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('incident-piece-photo')));
+      await tester.pump();
+      await toucher(tester, 'Valider l\'envoi');
+      expect(find.text('Incident - avarie envoyé'), findsOneWidget);
+      await toucher(tester, 'OK');
+
+      final evts = evenements();
+      expect(evts.map((e) => e['type']), ['incident', 'incident', 'incident']);
+      expect(evts[0]['texte'], isNull);
+      expect(evts[1]['texte'], 'Voie d\'eau au presse-étoupe');
+      expect(evts[1]['fichier'], isNull);
+      expect((evts[2]['fichier'] as Map)['typeMedia'], 'image/jpeg');
+      expect(serveur.fichiers.length, 1);
+    },
+  );
+
+  testWidgets('Vocal : micro refusé, message', (tester) async {
+    await naviguer(tester);
+    medias.micro = false;
+    await toucher(tester, 'Vocal');
+    expect(
+      find.text(
+        'Accès au micro refusé : la note vocale ne peut pas être enregistrée.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'SOS depuis l\'accueil : confirmation, SMS SOS prérempli, alerte au serveur (NL-TODO-5.5, NL-RG-SOS-15, NL-RG-AND-04)',
+    (tester) async {
+      await connecter(tester);
+      await toucher(tester, 'SOS - Mayday');
+      expect(find.text('Envoyer un SOS - Mayday ?'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('sos-problem')),
+        'Avarie moteur',
+      );
+      await toucher(tester, 'Confirmer le SOS');
+      await attendre(tester);
+      expect(find.byKey(const Key('sos-distress')), findsOneWidget);
+      expect(
+        find.textContaining('Position 47.38000, -2.95000'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'SMS SOS prérempli ouvert dans l\'application SMS : appuyez sur « Envoyer ».',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Serveur : alerte reçue, e-mails envoyés à vos amis'),
+        findsOneWidget,
+      );
+      final (numeros, texte, _) = sms.preremplis.single;
+      expect(numeros, ['+33612345678']);
+      expect(texte, contains('SOS Alizé'));
+      // NL-D-245 : longueur en pieds, largeur en mètres.
+      expect(texte, contains('longueur 31 pieds, largeur 3.2 m'));
+      expect(texte, contains('(suite)')); // second SMS (NL-RG-SOS-08)
+      expect(texte, contains('Largeur : 3.2 m.'));
+      expect(texte, contains('Problème : Avarie moteur.'));
+      expect(texte, contains('Appelez d\'abord Marin'));
+      // SOS depuis l'accueil, sans navigation : chef de bord inconnu.
+      expect(texte, isNot(contains('Chef de bord')));
+      expect(texte, contains('https://maps.google.com/?q=47.38000,-2.95000'));
+      final alerte = serveur.alertesRecues.values.single as Map;
+      expect(alerte['bateauId'], 'b1');
+      expect(alerte['problemeRencontre'], 'Avarie moteur');
+      // NL-RG-SOS-24, NL-D-226 : après le résultat, « Que faire maintenant »,
+      // avec le nom du bateau de l'alerte ; « J'ai compris » ramène à l'accueil.
+      await toucher(tester, 'Que faire maintenant');
+      expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
+      expect(
+        find.text(
+          'Votre SOS est parti vers vos amis. Il ne remplace pas les secours.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('ici Alizé (3 fois)'), findsOneWidget);
+      // Il ne se ferme pas seul.
+      await tester.pump(const Duration(minutes: 2));
+      expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
+      await toucher(tester, "J'ai compris");
+      expect(find.byKey(const Key('sos-after-screen')), findsNothing);
+      expect(find.text('Démarrer navigation'), findsOneWidget);
+    },
+  );
+
+  testWidgets('SOS pendant la navigation, annulé puis confirmé (NL-RG-SOS-02)', (
+    tester,
+  ) async {
+    ouvrirLien = (_) async => true;
+    addTearDown(() => ouvrirLien = (_) async => false);
+    await naviguer(tester);
+    await toucher(tester, 'SOS - Mayday');
+    await toucher(tester, 'Annuler');
+    expect(serveur.alertesRecues, isEmpty);
+    await toucher(tester, 'SOS - Mayday');
+    // NL-RG-SOS-02, NL-D-211 : texte modèle, curseur à la fin.
+    final champ = tester.widget<TextField>(
+      find.byKey(const Key('sos-problem')),
+    );
+    expect(champ.controller!.text, 'Détresse sur Alizé : ');
+    expect(
+      champ.controller!.selection.baseOffset,
+      champ.controller!.text.length,
+    );
+    // Modèle laissé tel quel : SOS sans problème rencontré.
+    await toucher(tester, 'Confirmer le SOS');
+    await attendre(tester);
+    final alerte = serveur.alertesRecues.values.single as Map;
+    expect(alerte['navigationId'], isNotNull);
+    expect(alerte['personnesABord'], 1);
+    expect(alerte.containsKey('problemeRencontre'), isFalse);
+    final texte = sms.preremplis.last.$2;
+    expect(texte, isNot(contains('Problème')));
+    expect(texte, isNot(contains('Détresse sur')));
+    // NL-RG-SOS-07, NL-D-221 : chef de bord connu du téléphone (relu du serveur).
+    expect(texte, contains('Chef de bord : Marin.'));
+    // NL-RG-SOS-07, NL-D-217 : procédure, sans numéro connu du navigateur.
+    expect(
+      texte,
+      contains(
+        'Appelez d\'abord Marin, puis, sans réponse, prévenez les secours : canal 16 de la VHF ou 196 (CROSS).',
+      ),
+    );
+    // NL-RG-SOS-24 : le retour du téléphone mène aussi à « Que faire
+    // maintenant » ; « J'ai compris » ramène à l'écran de navigation.
+    await tester.binding.handlePopRoute();
+    await attendre(tester);
+    expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
+    await toucher(tester, "J'ai compris");
+    expect(find.text('PAN - Incident'), findsOneWidget);
+  });
+
+  testWidgets(
+    '« Que faire maintenant » sans bateau connu, et en anglais (NL-RG-SOS-24, NL-D-226)',
+    (tester) async {
+      Future<void> afficher(Locale locale) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const ConduiteApresSosScreen(),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await afficher(const Locale('fr'));
+      expect(find.text('Que faire maintenant'), findsOneWidget);
+      expect(
+        find.textContaining('ici le nom de votre bateau (3 fois)'),
+        findsOneWidget,
+      );
+      expect(find.text("J'ai compris"), findsOneWidget);
+      await afficher(const Locale('en'));
+      expect(find.text('What to do now'), findsOneWidget);
+      expect(
+        find.textContaining('this is the name of your boat (3 times)'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    '« Terminer la navigation » : confirmation, résultat, récapitulatif dans l\'application, retour à l\'accueil (NL-TODO-5.16, NL-RG-NAV-13, NL-D-190)',
+    (tester) async {
+      final liens = <Uri>[];
+      ouvrirLien = (u) async {
+        liens.add(u);
+        return true;
+      };
+      addTearDown(() => ouvrirLien = (_) async => false);
+      await naviguer(tester, destination: 'Houat');
+      await toucher(tester, 'Note');
+      await tester.enterText(find.byKey(const Key('note-text')), 'Bouée verte');
+      await toucher(tester, 'Valider l\'envoi');
+      await toucher(tester, 'OK');
+      await toucher(tester, 'Terminer la navigation');
+      expect(find.text('Terminer la navigation ?'), findsOneWidget);
+      await toucher(tester, 'Terminer');
+      expect(find.text('Navigation terminée'), findsOneWidget);
+      expect(find.text('Serveur : envoyé'), findsOneWidget);
+      await toucher(tester, 'OK');
+      await attendre(tester);
+      expect(serveur.elements.where((e) => e.$1 == 'fin'), hasLength(1));
+      // Aucun navigateur Internet : le récapitulatif reste dans l'application.
+      expect(liens, isEmpty);
+      expect(find.byKey(const Key('recap')), findsOneWidget);
+      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.text('Bateau : Alizé'), findsOneWidget);
+      expect(find.text('Personnes à bord : 1'), findsOneWidget);
+      expect(find.text('Chef de bord : Marin'), findsOneWidget);
+      expect(find.text('Lieu de départ : Port-Haliguen'), findsOneWidget);
+      expect(
+        find.text('Météo au départ : vent 12 nœuds (270°) · mer peu agitée'),
+        findsOneWidget,
+      );
+      expect(find.text('Durée : 1 h 35 min'), findsOneWidget);
+      expect(find.text('Distance : 6,0 milles'), findsOneWidget);
+      expect(find.byKey(const Key('follow-map')), findsOneWidget);
+      expect(find.byKey(const Key('map-attribution')), findsOneWidget);
+      expect(find.byKey(const Key('recap-offline')), findsNothing);
+      await reveal(tester, find.text('Bouée verte'));
+      expect(find.text('Bouée verte'), findsOneWidget);
+      await toucher(tester, 'Retour à l\'accueil');
+      expect(find.byKey(const Key('recap')), findsNothing);
+      expect(find.text('Démarrer navigation'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'fin sans Internet : récapitulatif avec les données du téléphone (NL-D-190, NL-RG-NAV-14)',
+    (tester) async {
+      final liens = <Uri>[];
+      ouvrirLien = (u) async {
+        liens.add(u);
+        return true;
+      };
+      addTearDown(() => ouvrirLien = (_) async => false);
+      await naviguer(tester, destination: 'Houat');
+      serveur.coupe = true;
+      await toucher(tester, 'Terminer la navigation');
+      await toucher(tester, 'Terminer');
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await attendre(tester);
+      await toucher(tester, 'OK');
+      await attendre(tester);
+      expect(liens, isEmpty);
+      expect(find.byKey(const Key('recap')), findsOneWidget);
+      expect(find.byKey(const Key('recap-offline')), findsOneWidget);
+      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.text('Personnes à bord : 1'), findsOneWidget);
+      expect(find.text('Distance : 0,0 milles'), findsOneWidget);
+      // Positions du téléphone : la carte reste affichée.
+      expect(find.byKey(const Key('follow-map')), findsOneWidget);
+      // Flèche retour de la barre de titre : retour à l'accueil.
+      await tester.tap(find.byKey(const Key('recap-back')));
+      await attendre(tester);
+      expect(find.byKey(const Key('recap')), findsNothing);
+      expect(find.text('Démarrer navigation'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    '« Reprendre la dernière navigation » depuis l\'accueil (NL-RG-NAV-12)',
+    (tester) async {
+      serveur.navigationEnCours = true;
+      await connecter(tester);
+      await toucher(tester, 'Reprendre la dernière navigation');
+      // NL-D-184 : navigation inconnue du téléphone : l'application demande.
+      expect(
+        find.text(
+          'Une navigation est en cours sur Alizé. Envoyer les positions '
+          'automatiques depuis ce téléphone ?',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const Key('join-yes')));
+      await attendre(tester);
+      expect(find.byKey(const Key('voyage-name')), findsOneWidget);
+      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.text('Envoyer position'), findsOneWidget);
+      expect(find.text('Terminer la navigation'), findsOneWidget);
+      expect(serveur.elements.where((e) => e.$1 == 'rejoindre'), isEmpty);
+    },
+  );
+
+  testWidgets(
+    'rejoindre depuis un autre téléphone du compte : ajouts sans positions automatiques ni fin (NL-D-177, NL-D-184, NL-RG-NAV-39)',
+    (tester) async {
+      serveur.navigationEnCours = true;
+      await connecter(tester);
+      await toucher(tester, 'Reprendre la dernière navigation');
+      await tester.tap(find.byKey(const Key('join-no')));
+      await attendre(tester);
+      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.byKey(const Key('joined-info')), findsOneWidget);
+      expect(find.text('Terminer la navigation'), findsNothing);
+      expect(find.byKey(const Key('next-auto-position')), findsNothing);
+      final rejoindre = serveur.elements.firstWhere((e) => e.$1 == 'rejoindre');
+      expect(rejoindre.$2, 'n1');
+      expect((rejoindre.$3 as Map)['appareilId'], isNotEmpty);
+      // Une position manuelle part pour la navigation rejointe.
+      await toucher(tester, 'Envoyer position');
+      await attendre(tester);
+      expect(
+        serveur.elements.where(
+          (e) =>
+              e.$1 == 'evenement' &&
+              (e.$3 as Map)['type'] == 'position_manuelle',
+        ),
+        isNotEmpty,
+      );
+      expect(
+        serveur.elements.where(
+          (e) =>
+              e.$1 == 'evenement' &&
+              (e.$3 as Map)['type'] == 'position_automatique',
+        ),
+        isEmpty,
+      );
+    },
+  );
+
+  testWidgets(
+    'iPhone : rejoindre une navigation d\'un autre téléphone du compte, sans SMS (NL-D-177, NL-D-184, NL-RG-IOS-02)',
+    (tester) async {
+      serveur.navigationEnCours = true;
+      await connecter(tester, plateforme: 'ios');
+      await toucher(tester, 'Reprendre la dernière navigation');
+      await tester.tap(find.byKey(const Key('join-no')));
+      await attendre(tester);
+      expect(find.byKey(const Key('joined-info')), findsOneWidget);
+      expect(find.text('Terminer la navigation'), findsNothing);
+      final rejoindre = serveur.elements.firstWhere((e) => e.$1 == 'rejoindre');
+      expect(rejoindre.$2, 'n1');
+      await toucher(tester, 'Envoyer position');
+      await attendre(tester);
+      expect(
+        serveur.elements.where(
+          (e) =>
+              e.$1 == 'evenement' &&
+              (e.$3 as Map)['type'] == 'position_manuelle',
+        ),
+        isNotEmpty,
+      );
+      expect(sms.preremplis, isEmpty);
+      expect(sms.envoyes, isEmpty);
+    },
+  );
+
+  testWidgets(
+    'iPhone : avertissement au démarrage, aucun SMS, SOS sans Internet (NL-RG-IOS-02 à NL-RG-IOS-04)',
+    (tester) async {
+      await connecter(tester, plateforme: 'ios');
+      await toucher(tester, 'Démarrer navigation');
+      await reveal(tester, find.byKey(const Key('ios-start-warning')));
+      expect(find.byKey(const Key('ios-start-warning')), findsOneWidget);
+      // Claire est ami sans e-mail : elle ne sera pas prévenue.
+      expect(
+        find.text('Amis sans e-mail, qui ne seront pas prévenus : Claire'),
+        findsOneWidget,
+      );
+      // Pas de colonne « SMS » parmi les personnes alertées (NL-RG-IOS-02).
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              (w.key as ValueKey<String>).value.startsWith('alert-sms-'),
+        ),
+        findsNothing,
+      );
+      await demarrer(tester);
+      expect(find.text('Envoi de SMS'), findsNothing);
+      expect(find.textContaining('SMS'), findsNothing);
+      await toucher(tester, 'OK');
+
+      serveur.coupe = true;
+      await toucher(tester, 'SOS - Mayday');
+      await toucher(tester, 'Confirmer le SOS');
+      await attendre(tester);
+      expect(
+        find.textContaining('Sans Internet, l\'alerte au serveur ne peut pas'),
+        findsOneWidget,
+      );
+      expect(sms.preremplis, isEmpty);
+      expect(sms.envoyes, isEmpty);
+    },
+  );
+
+  testWidgets(
+    '« Ajouter une personne » : nouveau contact coché, enregistré au démarrage avec le périmètre choisi (NL-RG-NAV-26, NL-RG-PAR-02)',
+    (tester) async {
+      await connecter(tester);
+      await toucher(tester, 'Démarrer navigation');
+      await reveal(tester, find.byKey(const Key('start-add-person')));
+      await tester.tap(find.byKey(const Key('start-add-person')));
+      await attendre(tester);
+      await tester.enterText(find.byKey(const Key('add-name')), 'Paul');
+      await tester.enterText(
+        find.byKey(const Key('add-phone')),
+        '+33622222222',
+      );
+      await attendre(tester);
+      await toucher(tester, 'Ajouter');
+      // NL-D-215 : deux boutons de portée.
+      expect(
+        tester.widget(find.byKey(const Key('add-scope-voyage'))),
+        isA<FilledButton>(),
+      );
+      expect(
+        tester.widget(find.byKey(const Key('add-scope-navigator'))),
+        isA<FilledButton>(),
+      );
+      await tester.tap(find.byKey(const Key('add-scope-voyage')));
+      await attendre(tester);
+      expect(find.text('Paul'), findsOneWidget);
+      expect(
+        find.text('Nouveau contact, enregistré au démarrage'),
+        findsOneWidget,
+      );
+      await demarrer(tester);
+      await attendre(tester);
+      final (_, navId, c) = serveur.elements.firstWhere(
+        (e) => e.$1 == 'demarrage',
+      );
+      final ajout = serveur.contactsAjoutes.single;
+      expect(ajout['nom'], 'Paul');
+      expect(ajout['perimetre'], 'navigation');
+      expect(ajout['navigationId'], navId);
+      // NL-D-186 : l'ami est invité ; « inviter » ne part pas.
+      expect(ajout.containsKey('inviter'), isFalse);
+      // Q-102 : sans adresse, « E-mail » est décoché (alertes du serveur) ;
+      // « SMS » est coché.
+      expect((c as Map)['personnesAlertees'], isNot(contains(ajout['id'])));
+      // SMS de début prérempli aussi pour la nouvelle personne.
+      expect(sms.preremplis.last.$1, contains('+33622222222'));
+    },
+  );
+
+  testWidgets('destination choisie sur une carte (NL-RG-NAV-04)', (tester) async {
+    SeaMap.tilesEnabled = false;
+    await connecter(tester);
+    await toucher(tester, 'Démarrer navigation');
+    await tester.tap(find.byKey(const Key('start-destination-map')));
+    await attendre(tester);
+    await tester.tap(find.byKey(const Key('destination-map')));
+    await attendre(tester);
+    // NL-D-331 : le serveur nomme le point touché.
+    expect(serveur.appels, contains('GET /v1/lieu'));
+    expect(find.text('Port-Tudy'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('destination-validate')));
+    await attendre(tester);
+    final champ = tester.widget<TextField>(
+      find.byKey(const Key('start-destination')),
+    );
+    expect(champ.controller!.text, 'Port-Tudy');
+    await demarrer(tester);
+    final c = serveur.elements.firstWhere((e) => e.$1 == 'demarrage').$3 as Map;
+    final d = c['destination'] as Map;
+    // Seul le nom du lieu part, jamais les coordonnées.
+    expect(d['texte'], 'Port-Tudy');
+    expect(d.containsKey('position'), isFalse);
+  });
+
+  testWidgets('point sans nom sur la carte : rien à valider (NL-D-331)', (
+    tester,
+  ) async {
+    SeaMap.tilesEnabled = false;
+    serveur.nomLieu = null;
+    await connecter(tester);
+    await toucher(tester, 'Démarrer navigation');
+    await tester.tap(find.byKey(const Key('start-destination-map')));
+    await attendre(tester);
+    await tester.tap(find.byKey(const Key('destination-map')));
+    await attendre(tester);
+    expect(find.textContaining('Aucun nom de lieu'), findsOneWidget);
+    final valider = tester.widget<TextButton>(
+      find.byKey(const Key('destination-validate')),
+    );
+    expect(valider.onPressed, isNull);
+  });
+
+  testWidgets('mode nuit de l\'écran de navigation, le même dans « Vitesse & '
+      'cap » et les boîtes de dialogue (NL-RG-NAV-46, NL-D-344)', (tester) async {
+    addTearDown(() => modeNuit.value = false);
+    await naviguer(tester);
+    Color? fondBouton() => tester
+        .widget<OutlinedButton>(find.byKey(const Key('mode-nuit')))
+        .style
+        ?.backgroundColor
+        ?.resolve(const {});
+    ThemeData theme(String texte) =>
+        Theme.of(tester.element(find.text(texte).first));
+    expect(fondBouton(), Colors.white);
+    expect(theme('Note').scaffoldBackgroundColor, isNot(Colors.black));
+
+    await tester.tap(find.byKey(const Key('mode-nuit')));
+    await attendre(tester);
+    expect(fondBouton(), Colors.black);
+    expect(theme('Note').scaffoldBackgroundColor, Colors.black);
+    expect(theme('Note').colorScheme.onSurface, rougeNuit);
+
+    // Boîte de dialogue de la note : noire aussi.
+    await toucher(tester, 'Note');
+    expect(
+      Theme.of(tester.element(find.byType(AlertDialog))).colorScheme.surface,
+      Colors.black,
+    );
+    Navigator.of(tester.element(find.byType(AlertDialog))).pop();
+    await attendre(tester);
+
+    // « Vitesse & cap » s'ouvre en mode nuit ; le retour au jour vaut pour
+    // les deux écrans.
+    await toucher(tester, 'Vitesse & cap');
+    expect(
+      tester.widget<Scaffold>(find.byType(Scaffold).last).backgroundColor,
+      Colors.black,
+    );
+    await tester.tap(find.byKey(const Key('mode-nuit')));
+    await attendre(tester);
+    await toucher(tester, 'Retour aux messages');
+    expect(fondBouton(), Colors.white);
+    expect(theme('Note').scaffoldBackgroundColor, isNot(Colors.black));
+  });
+
+  testWidgets('« Météo » : ouvre directement le site du compte, la météo '
+      'marine de Météo-France par défaut (NL-RG-NAV-45, NL-D-346)', (tester) async {
+    final ouverts = <Uri>[];
+    ouvrirLien = (u) async {
+      ouverts.add(u);
+      return true;
+    };
+    addTearDown(() => ouvrirLien = (_) async => false);
+    await naviguer(tester);
+    await toucher(tester, 'Météo');
+    expect(ouverts, [Uri.parse('https://meteofrance.com/meteo-marine')]);
+    expect(find.text('Envoyer position'), findsOneWidget);
+    expect(
+      serveur.adresses
+          .lastWhere((u) => u.path.endsWith('/v1/sites-meteo'))
+          .queryParameters
+          .keys,
+      containsAll(['latitude', 'longitude']),
+    );
+
+    // Site changé dans « Paramètres ».
+    for (final s in serveur.sitesMeteo) {
+      s['choisi'] = s['id'] == 'm1';
+    }
+    await toucher(tester, 'Météo');
+    expect(
+      ouverts.last,
+      Uri.parse('https://meteofrance.com/recherche/Lorient'),
+    );
+    expect(serveur.choixMeteo, isEmpty);
+  });
+
+  testWidgets('« Météo » sans serveur : Météo-France proposée (NL-RG-NAV-45)', (
+    tester,
+  ) async {
+    final ouverts = <Uri>[];
+    ouvrirLien = (u) async {
+      ouverts.add(u);
+      return true;
+    };
+    addTearDown(() => ouvrirLien = (_) async => false);
+    await naviguer(tester);
+    serveur.coupe = true;
+    await toucher(tester, 'Météo');
+    expect(find.byKey(const Key('weather-error')), findsOneWidget);
+    await toucher(tester, 'Météo-France');
+    expect(ouverts, [Uri.parse('https://meteofrance.com/meteo-marine')]);
+  });
+
+  testWidgets('même taille de police pour tous les boutons de la navigation, '
+      'texte du téléphone agrandi ou non (NL-D-339)', (tester) async {
+    await naviguer(tester);
+    for (final echelle in [1.0, 1.3]) {
+      tester.platformDispatcher.textScaleFactorTestValue = echelle;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.drag(
+        find.byType(Scrollable).hitTestable().first,
+        const Offset(0, 3000),
+      );
+      await attendre(tester);
+      final tailles = <String, double>{};
+      for (final b in [
+        'Météo',
+        'Windy',
+        'Envoyer position',
+        'Vitesse & cap',
+        'Note',
+        'Photo',
+        'Vocal',
+        'PAN - Incident',
+        'SOS - Mayday',
+        'Terminer la navigation',
+      ]) {
+        final f = find.descendant(
+          of: find.byWidgetPredicate((w) => w is FilledButton),
+          matching: find.text(b),
+        );
+        if (f.evaluate().isEmpty) await reveal(tester, f);
+        final p = tester.renderObject<RenderParagraph>(
+          find.descendant(of: f, matching: find.byType(RichText)),
+        );
+        // Taille vraiment affichée : celle du texte, réduction comprise.
+        final affichee = tester.getRect(f).height / p.size.height;
+        tailles[b] =
+            p.textScaler.scale(p.text.style!.fontSize!) * affichee;
+      }
+      final premiere = tailles.values.first;
+      for (final e in tailles.entries) {
+        expect(e.value, closeTo(premiere, .01), reason: '${e.key} à $echelle');
+      }
+    }
+  });
+
+  testWidgets(
+    'note du journal modifiée puis supprimée depuis le téléphone (NL-RG-JRN-06)',
+    (tester) async {
+      await naviguer(tester);
+      await toucher(tester, 'Note');
+      await tester.enterText(find.byKey(const Key('note-text')), 'Cap au 270');
+      await toucher(tester, 'Valider l\'envoi');
+      await toucher(tester, 'OK');
+      await toucher(tester, 'Cap au 270');
+      await toucher(tester, 'Modifier');
+      await tester.enterText(find.byKey(const Key('note-text')), 'Cap au 280');
+      await toucher(tester, 'Valider l\'envoi');
+      expect(find.text('Cap au 280'), findsOneWidget);
+      final patch = serveur.appels.lastWhere((a) => a.startsWith('PATCH'));
+      expect(patch, contains('/evenements/'));
+      expect(serveur.corps[patch], {'texte': 'Cap au 280'});
+      await toucher(tester, 'Cap au 280');
+      await toucher(tester, 'Supprimer');
+      await tester.tap(find.text('Supprimer').last);
+      await attendre(tester);
+      expect(find.text('Cap au 280'), findsNothing);
+      expect(serveur.appels.last, startsWith('DELETE'));
+    },
+  );
+
+  testWidgets(
+    'autorisation SMS accordée : SMS de début et de position envoyés automatiquement (NL-D-158)',
+    (tester) async {
+      sms.autorisee = true;
+      serveur.smsParType = {'debut': true, 'positionsManuelles': true};
+      await naviguer(tester);
+      // SMS de début parti tout seul, sans application SMS, puis le SMS
+      // météo dès la météo du départ lue sur le serveur (NL-RG-SMS-10).
+      expect(sms.preremplis, isEmpty);
+      expect(sms.envoyes.length, 2);
+      expect(sms.envoyes.first.$3, contains('début de navigation'));
+      expect(
+        sms.envoyes[1].$3,
+        allOf(
+          startsWith('Fil de Route Alizé — météo au départ à '),
+          contains("vent d'ouest 12 nœuds, mer peu agitée (Météo-France)"),
+        ),
+      );
+      await toucher(tester, 'Envoyer position');
+      expect(
+        find.text('SMS : envoyé automatiquement à 1 destinataire'),
+        findsOneWidget,
+      );
+      expect(sms.envoyes.length, 3);
+      expect(sms.preremplis, isEmpty);
+    },
+  );
+}
