@@ -17,7 +17,7 @@ void main() {
       'de navigation et sur le récapitulatif (NL-RG-NAV-42, NL-RG-JRN-06)', () {
     expect(iconeTitreEvenement(fr, 'parametres'), (
       Icons.tune,
-      'Paramètres navigation',
+      'Paramètres de la sortie',
     ));
     expect(iconeTitreEvenement(fr, 'incident'), (
       Icons.report_problem_outlined,

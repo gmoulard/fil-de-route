@@ -338,7 +338,7 @@ void main() {
       await demarrer(tester);
       expect(find.text('Démarrage refusé'), findsOneWidget);
       expect(
-        find.textContaining('Quota de navigation gratuite épuisé'),
+        find.textContaining('Quota de sorties gratuites épuisé'),
         findsOneWidget,
       );
       await toucher(tester, 'Offre et abonnement');
@@ -400,7 +400,7 @@ void main() {
       await relire();
       expect(find.byKey(const Key('closure-planned')), findsOneWidget);
       expect(
-        find.textContaining('Quota de navigation gratuite épuisé'),
+        find.textContaining('Quota de sorties gratuites épuisé'),
         findsOneWidget,
       );
 
@@ -446,7 +446,7 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('voyage-params')));
       await attendre(tester);
-      expect(find.text('Paramètres navigation'), findsWidgets);
+      expect(find.text('Paramètres de la sortie'), findsWidgets);
       // Plus de case « Alerte seulement » (NL-D-298) ni de fréquence (NL-D-342).
       expect(find.byKey(const Key('params-only-c1')), findsNothing);
       expect(find.text('Fréquence d\'envoi automatique'), findsNothing);
