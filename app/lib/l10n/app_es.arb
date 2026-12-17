@@ -510,5 +510,8 @@
   "deleteAccountDefault": "Cuenta sin contraseña: la eliminación se confirma sin contraseña.",
   "limitEmails": "Límite de {n} correos electrónicos al día alcanzado: sus amigos ya no reciben hoy correos de Roadlink de su parte.",
   "@limitEmails": {"placeholders": {"n": {"type": "int"}}},
-  "limitEmailsSms": "Los SMS siguen saliendo."
+  "limitEmailsSms": "Los SMS siguen saliendo.",
+  "outingType": "Tipo de salida",
+  "outingTypeOther": "Otro",
+  "outingTypeOtherName": "Nombre del tipo"
 }

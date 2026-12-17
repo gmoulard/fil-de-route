@@ -129,33 +129,32 @@ Future<void> proposerBatterie(BuildContext context, DepotReel depot) async {
   }
 }
 
+/// Clé de comparaison de deux types de sortie (RG-TYP-02) : sans
+/// majuscules, accents ni espaces en trop.
+String cleType(String s) {
+  const accents = {
+    'à': 'a', 'â': 'a', 'ä': 'a', 'á': 'a', 'ã': 'a', 'ç': 'c', 'é': 'e',
+    'è': 'e', 'ê': 'e', 'ë': 'e', 'í': 'i', 'î': 'i', 'ï': 'i', 'ì': 'i',
+    'ñ': 'n', 'ó': 'o', 'ô': 'o', 'ö': 'o', 'ò': 'o', 'õ': 'o', 'ú': 'u',
+    'û': 'u', 'ü': 'u', 'ù': 'u', 'ÿ': 'y', 'œ': 'oe', 'æ': 'ae', 'ß': 'ss',
+  };
+  final b = StringBuffer();
+  for (final c in s.trim().toLowerCase().split('')) {
+    b.write(accents[c] ?? c);
+  }
+  return b.toString().replaceAll(RegExp(r'\s+'), ' ');
+}
+
 // ---------------------------------------------------------------- démarrage
 
-/// « Démarrer navigation » de la vraie application : écran de démarrage,
-/// sans rappel avant la première navigation (NL-RG-NAV-23 abandonnée, NL-D-280).
+/// « Partir » : écran de départ, avec le choix du type de sortie
+/// (RG-TYP-01 à RG-TYP-04, D-44). Les types du compte sont les « bateaux »
+/// `fil_de_route` de l'API commune, du dernier utilisé au plus ancien ; un
+/// type est créé au départ s'il n'existe pas encore.
 Future<void> openStartReel(BuildContext context) async {
   final depot = _depot(context);
-  var bateaux = await depot.bateauxPourDemarrer();
+  final bateaux = depot.bateaux.toList();
   if (!context.mounted) return;
-  if (bateaux.isEmpty) {
-    // Compte sans bateau : « Mon bateau » (voilier) créé d'office, puis
-    // l'écran de démarrage (NL-RG-NAV-34, NL-D-294).
-    try {
-      await depot.enregistrerBateau(null, {
-        'nom': 'Mon bateau',
-        'type': 'voilier',
-      });
-    } catch (e) {
-      if (!context.mounted) return;
-      final l = AppLocalizations.of(context);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(messageErreur(l, e))));
-      return;
-    }
-    if (!context.mounted) return;
-    bateaux = await depot.bateauxPourDemarrer();
-    if (!context.mounted || bateaux.isEmpty) return;
-  }
   await Navigator.of(
     context,
   ).push(MaterialPageRoute(builder: (_) => StartReelScreen(bateaux: bateaux)));
@@ -177,7 +176,29 @@ class StartReelScreen extends StatefulWidget {
 }
 
 class _StartReelScreenState extends State<StartReelScreen> {
-  int bateau = 0;
+  /// Les quatre types de base (RG-TYP-01).
+  static const typesDeBase = ['Balade', 'Marche', 'Roller', 'Vélo'];
+
+  /// Types proposés : ceux du compte encore en service, du dernier utilisé
+  /// au plus ancien, puis les types de base absents (RG-TYP-03).
+  late final List<String> types = [
+    for (final n in [
+      ...widget.bateaux.where((b) => !b.masque).map((b) => b.nom.trim()),
+      ...typesDeBase,
+    ])
+      if (n.isNotEmpty) n,
+  ].fold<List<String>>([], (l, n) {
+    if (!l.any((x) => cleType(x) == cleType(n))) l.add(n);
+    return l;
+  });
+
+  /// Type choisi : celui de la dernière sortie, « Balade » à la première
+  /// (RG-TYP-04).
+  late String type = types.first;
+
+  /// « Autre » : champ de 20 caractères au plus (RG-TYP-02).
+  bool autreOuvert = false;
+  final autre = TextEditingController();
 
   /// Personnes cochées « E-mail » (alertes du serveur : e-mails et
   /// notifications) et « SMS » (SMS du téléphone), toutes cochées au départ
@@ -195,13 +216,9 @@ class _StartReelScreenState extends State<StartReelScreen> {
   /// démarre.
   final nouvelles = <({String id, Contact c, String perimetre})>[];
 
-  /// Nom du bateau, modifiable sur l'écran quand le compte n'a qu'un
-  /// bateau (NL-D-280).
-  late final nomBateau = TextEditingController(text: widget.bateaux.first.nom);
-
   @override
   void dispose() {
-    nomBateau.dispose();
+    autre.dispose();
     super.dispose();
   }
 
@@ -363,29 +380,30 @@ class _StartReelScreenState extends State<StartReelScreen> {
     }
   }
 
-  /// Bateau choisi, renommé d'abord si son nom a été changé sur l'écran
-  /// (NL-D-280) ; sans réponse du serveur, la navigation part avec le nouveau
-  /// nom et la fiche garde l'ancien.
-  Future<BateauNl> _bateauRenomme(DepotReel depot) async {
-    final b = widget.bateaux[bateau];
-    final nom = nomBateau.text.trim();
-    if (widget.bateaux.length > 1 || nom.isEmpty || nom == b.nom) return b;
-    try {
-      return await depot.enregistrerBateau(b.id, {'nom': nom});
-    } catch (e) {
-      debugPrint('Nom du bateau : $e');
-      return BateauNl(
-        id: b.id,
-        nom: nom,
-        type: b.type,
-        appareilAssocieId: b.appareilAssocieId,
-      );
+  /// « Bateau » de l'API commune pour le type choisi (D-44) : le type du
+  /// compte de même nom (sans majuscules, accents ni espaces en trop), sinon
+  /// créé ; le serveur rend l'existant s'il a été retiré (RG-TYP-02).
+  Future<BateauNl> _bateauDuType(DepotReel depot) async {
+    final nom = (autreOuvert ? autre.text : type).trim();
+    for (final b in widget.bateaux.where((b) => !b.masque)) {
+      if (cleType(b.nom) == cleType(nom)) return b;
     }
+    return depot.enregistrerBateau(null, {
+      'nom': nom,
+      'type': 'sortie',
+      'application': 'fil_de_route',
+    });
   }
 
   Future<void> _demarrer() async {
     final depot = _depot(context);
     final l = AppLocalizations.of(context);
+    // RG-TYP-02 : « Autre » demande un nom.
+    if (autreOuvert && autre.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.fieldRequired)));
+      return;
+    }
     // NL-RG-CPT-20 : compte par défaut sans nom, nom demandé avant le premier
     // envoi aux amis.
     if (!await demanderNomSiBesoin(context)) return;
@@ -399,7 +417,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
       await proposerBatterie(context, depot);
       await depot.autoriserAvisDeCloture();
       final n = await depot.demarrer(
-        bateau: await _bateauRenomme(depot),
+        bateau: await _bateauDuType(depot),
         personnesABord: 1, // RG-APP-07 : pas de personnes à bord
         personnesAlertees: alertees!.toList(),
         personnesSms: depot.canalSms.disponible ? alerteesSms!.toList() : null,
@@ -554,40 +572,51 @@ class _StartReelScreenState extends State<StartReelScreen> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                // NL-RG-NAV-02 : menu déroulant dès que le compte a plusieurs
-                // bateaux (NL-D-254) ; pas de choix avec un seul bateau.
-                if (widget.bateaux.length > 1) ...[
-                  DropdownButtonFormField<int>(
-                    key: const Key('start-boat'),
-                    isExpanded: true,
-                    initialValue: bateau,
-                    decoration: InputDecoration(
-                      labelText: l.boat,
-                      border: const OutlineInputBorder(),
+                // RG-TYP-01 à RG-TYP-04, D-44 : type de sortie à la place
+                // du bateau.
+                Text(
+                  l.outingType,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  key: const Key('start-types'),
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final t in types)
+                      ChoiceChip(
+                        key: Key('start-type-$t'),
+                        label: Text(t),
+                        selected: !autreOuvert && type == t,
+                        onSelected: (_) => setState(() {
+                          type = t;
+                          autreOuvert = false;
+                        }),
+                      ),
+                    ChoiceChip(
+                      key: const Key('start-type-other'),
+                      label: Text(l.outingTypeOther),
+                      selected: autreOuvert,
+                      onSelected: (_) => setState(() => autreOuvert = true),
                     ),
-                    items: [
-                      for (var i = 0; i < widget.bateaux.length; i++)
-                        DropdownMenuItem(
-                          value: i,
-                          child: Text(widget.bateaux[i].nom),
-                        ),
-                    ],
-                    onChanged: (v) => setState(() => bateau = v ?? 0),
-                  ),
-                  const SizedBox(height: 16),
-                ] else ...[
+                  ],
+                ),
+                if (autreOuvert) ...[
+                  const SizedBox(height: 12),
                   TextField(
-                    key: const Key('start-boat-name'),
-                    controller: nomBateau,
+                    key: const Key('start-type-other-name'),
+                    controller: autre,
+                    autofocus: true,
+                    maxLength: 20,
                     textCapitalization: TextCapitalization.sentences,
                     decoration: InputDecoration(
-                      labelText: l.boat,
-                      prefixIcon: const Icon(Icons.sailing),
+                      labelText: l.outingTypeOtherName,
                       border: const OutlineInputBorder(),
                     ),
                   ),
-                  const SizedBox(height: 16),
                 ],
+                const SizedBox(height: 16),
                 // RG-APP-07 : pas de destination.
                 const SizedBox(height: 20),
                 // NL-TODO-5.13, NL-TODO-5.14 : « Début de navigation » au-dessus des

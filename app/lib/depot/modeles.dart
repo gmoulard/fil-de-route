@@ -170,10 +170,14 @@ class BateauNl {
     this.vitesseNoeuds,
     this.tirantEauMetres,
     this.aUnePhoto = false,
+    this.masque = false,
   });
   final String id;
   final String nom;
-  final String type; // voilier ou moteur
+  final String type; // voilier ou moteur ; « sortie » pour un type de sortie
+
+  /// Type de sortie retiré dans « Paramètres » (RG-TYP-06) : plus proposé.
+  final bool masque;
   final String? appareilAssocieId; // NL-RG-BAT-02
 
   /// Repris dans le premier SMS SOS (NL-RG-SOS-07) ; longueur en pieds,
@@ -217,6 +221,7 @@ class BateauNl {
       vitesseNoeuds: (j['vitesseNoeuds'] as num?)?.toDouble(),
       tirantEauMetres: (j['tirantEauMetres'] as num?)?.toDouble(),
       aUnePhoto: j['aUnePhoto'] == true,
+      masque: j['masque'] == true,
     );
   }
 

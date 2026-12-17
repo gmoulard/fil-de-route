@@ -510,5 +510,8 @@
   "deleteAccountDefault": "Konto ohne Passwort: Das Löschen wird ohne Passwort bestätigt.",
   "limitEmails": "Grenze von {n} E-Mails pro Tag erreicht: Ihre Freunde erhalten heute keine Roadlink-E-Mails mehr für Sie.",
   "@limitEmails": {"placeholders": {"n": {"type": "int"}}},
-  "limitEmailsSms": "SMS werden weiterhin gesendet."
+  "limitEmailsSms": "SMS werden weiterhin gesendet.",
+  "outingType": "Art der Tour",
+  "outingTypeOther": "Andere",
+  "outingTypeOtherName": "Name der Art"
 }

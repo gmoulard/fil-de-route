@@ -100,15 +100,19 @@ void main() {
       // Plus de rappel avant la première navigation (NL-D-280).
       expect(find.text('Avant votre première sortie'), findsNothing);
 
-      // Deux bateaux dans le compte : menu déroulant, celui du téléphone
-      // choisi d'office (NL-D-254).
-      expect(find.byKey(const Key('start-boat')), findsOneWidget);
+      // Type de sortie à la place du bateau (RG-TYP-01, RG-TYP-03, D-44) :
+      // types du compte d'abord, le dernier choisi d'office, puis les types
+      // de base et « Autre ».
+      expect(find.byKey(const Key('start-boat')), findsNothing);
+      expect(find.byKey(const Key('start-boat-name')), findsNothing);
+      expect(find.byKey(const Key('start-types')), findsOneWidget);
+      for (final t in ['Alizé', 'Balade', 'Marche', 'Roller', 'Vélo']) {
+        expect(find.byKey(Key('start-type-$t')), findsOneWidget);
+      }
+      expect(find.byKey(const Key('start-type-other')), findsOneWidget);
       expect(
-        find.descendant(
-          of: find.byKey(const Key('start-boat')),
-          matching: find.text('Alizé'),
-        ),
-        findsOneWidget,
+        tester.widget<ChoiceChip>(find.byKey(const Key('start-type-Alizé'))).selected,
+        isTrue,
       );
       expect(find.text('Claire'), findsOneWidget); // personne alertée, cochée
       // NL-TODO-5.13, NL-TODO-5.14 : « Début de navigation » au-dessus des
@@ -272,44 +276,38 @@ void main() {
     },
   );
 
-  testWidgets('compte sans bateau : « Mon bateau » créé d\'office au démarrage '
-      '(NL-RG-NAV-34, NL-D-294)', (tester) async {
+  testWidgets('premier départ : « Balade » choisi, type créé au départ '
+      '(RG-TYP-04, D-44)', (tester) async {
     serveur.aucunBateau = true;
     await connecter(tester);
     await toucher(tester, 'Partir');
-    expect(serveur.bateauxAjoutes, hasLength(1));
-    expect(serveur.bateauxAjoutes.single['nom'], 'Mon bateau');
-    expect(serveur.bateauxAjoutes.single['type'], 'voilier');
-    expect(find.text('Nouveau bateau'), findsNothing);
-    final nom = find.byKey(const Key('start-boat-name'));
+    expect(serveur.bateauxAjoutes, isEmpty); // plus de « Mon bateau »
     expect(
-      find.descendant(of: nom, matching: find.text('Mon bateau')),
-      findsOneWidget,
+      tester.widget<ChoiceChip>(find.byKey(const Key('start-type-Balade'))).selected,
+      isTrue,
     );
-    expect(find.text('Début de la sortie'), findsWidgets);
+    await demarrer(tester);
+    expect(serveur.bateauxAjoutes.single['nom'], 'Balade');
+    expect(serveur.bateauxAjoutes.single['type'], 'sortie');
+    expect(serveur.bateauxAjoutes.single['application'], 'fil_de_route');
   });
 
-  testWidgets(
-    'un seul bateau : nom modifiable sur « Démarrer navigation », sans '
-    "encadré d'avertissement (NL-D-280)",
-    (tester) async {
-      serveur.unSeulBateau = true;
-      await connecter(tester);
-      await toucher(tester, 'Partir');
-      expect(find.byKey(const Key('start-boat')), findsNothing);
-      final nom = find.byKey(const Key('start-boat-name'));
-      expect(nom, findsOneWidget);
-      expect(
-        find.descendant(of: nom, matching: find.text('Alizé')),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Sans autorisation'), findsNothing);
-      expect(find.textContaining('aucun ami'), findsNothing);
-      await tester.enterText(nom, 'Alizé II');
-      await demarrer(tester);
-      expect(serveur.modifsBateaux['b1'], {'nom': 'Alizé II'});
-    },
-  );
+  testWidgets('« Vélo » choisi : type créé ; « Autre » demande un nom '
+      '(RG-TYP-02, D-44)', (tester) async {
+    serveur.unSeulBateau = true;
+    await connecter(tester);
+    await toucher(tester, 'Partir');
+    expect(find.textContaining('Sans autorisation'), findsNothing);
+    await tester.tap(find.byKey(const Key('start-type-other')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('start-type-other-name')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('start-type-Vélo')));
+    await tester.tap(find.byKey(const Key('start-type-Vélo')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('start-type-other-name')), findsNothing);
+    await demarrer(tester);
+    expect(serveur.bateauxAjoutes.single['nom'], 'Vélo');
+  });
 
   testWidgets(
     'quota épuisé : démarrage refusé, heure du retour des minutes et abonnement (NL-RG-ECO-04)',

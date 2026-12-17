@@ -426,7 +426,7 @@ class DepotReel extends Depot {
       );
       _quotaReluLe = conduite.maintenant;
 
-      final bateaux = await api.appel('GET', '/v1/bateaux');
+      final bateaux = await api.appel('GET', '/v1/bateaux?application=fil_de_route');
       await base.ecrireCopie('bateaux', bateaux, maintenant);
 
       await _actualiserContacts(maintenant);
@@ -1457,7 +1457,7 @@ class DepotReel extends Depot {
         },
       );
       final bateaux = _liste(
-        await api.appel('GET', '/v1/bateaux'),
+        await api.appel('GET', '/v1/bateaux?application=fil_de_route'),
         BateauNl.depuisJson,
       );
       for (final b in bateaux.where((b) => b.appareilAssocieId == null)) {
