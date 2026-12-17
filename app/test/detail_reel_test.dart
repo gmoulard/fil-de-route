@@ -71,7 +71,7 @@ void main() {
       expect(find.byType(TextField), findsNothing);
 
       await toucher(tester, const Key('detail-edit'));
-      expect(find.text('Modification de l\'aventure'), findsOneWidget);
+      expect(find.text('Modification de la navigation'), findsOneWidget);
       await tester.enterText(
         find.byKey(const Key('detail-name')),
         'Sortie à Belle-Île',
@@ -110,7 +110,7 @@ void main() {
       await toucher(tester, const Key('detail-add'));
       expect(serveur.ajoutsN0.single['type'], 'ajout');
       expect(serveur.ajoutsN0.single['texte'], 'Escale à Sauzon');
-      expect(find.text('Ajout enregistré dans le logbook.'), findsOneWidget);
+      expect(find.text('Ajout enregistré dans le journal.'), findsOneWidget);
 
       // Suppression de la navigation, après confirmation (NL-RG-NAV-20).
       await toucher(tester, const Key('detail-delete'));
