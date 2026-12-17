@@ -52,12 +52,18 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-VEI-04** ([RG-VEI-06](../02-regles-metier.md#rg-vei-06)) — Étant donné des amis prévenus après 1 heure sans réseau, quand un point arrive, alors ces amis, et eux seuls, reçoivent la fin de l'alerte avec cette position.
 - **TS-VEI-05** ([RG-VEI-01](../02-regles-metier.md#rg-vei-01)) — Étant donné la veille coupée dans « Paramètres », quand le téléphone reste immobile puis s'éteint, alors aucun ami n'est prévenu ; le bouton SOS marche toujours.
 - **TS-VEI-06** ([RG-VEI-05](../02-regles-metier.md#rg-vei-05), [D-36](../07-decisions.md#d-36)) — Étant donné une sortie sans point depuis 1 heure, quand l'alerte « Aucune position » part, alors elle dit que c'est fréquent dans une zone sans réseau, puis donne le paragraphe « Réseau mobile » de NautiLink avec « points » et « sortie », sans mot marin.
+- **TS-SOR-12** ([RG-SOR-01](../02-regles-metier.md#rg-sor-01), [RG-SOR-13](../02-regles-metier.md#rg-sor-13)) — Étant donné l'application fermée de force pendant une sortie, quand elle est rouverte, alors la sortie est toujours en cours et les points reprennent ; aucune sortie ne démarre sans appui sur « Partir ».
+- **TS-SOR-13** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04), [RG-SOR-07](../02-regles-metier.md#rg-sor-07), [RG-SOR-11](../02-regles-metier.md#rg-sor-11)) — Étant donné la sortie en cours, alors l'écran montre l'heure du dernier point, la durée, la distance et les boutons de RG-SOR-04 ; une note ne part qu'au partage, à son point ; « Réglages » ne change que cette sortie.
+- **TS-CAR-01** ([RG-CAR-01](../02-regles-metier.md#rg-car-01), [RG-CAR-02](../02-regles-metier.md#rg-car-02)) — Étant donné une carte affichée, alors la mention OpenStreetMap est visible, sans balisage marin ; en mode avion, le tracé s'affiche sur fond uni.
 
 ## 5. Vitesse et cap
 
 - **TS-VIT-01** ([RG-VIT-04](../02-regles-metier.md#rg-vit-04)) — Étant donné l'écran ouvert, quand le voyageur marche puis s'arrête et tourne sur lui-même, alors le cap suit d'abord la direction de marche (« GPS »), puis celle du téléphone (« Boussole »).
 - **TS-VIT-02** ([RG-VIT-07](../02-regles-metier.md#rg-vit-07)) — Étant donné l'unité « mph » choisie sur un téléphone, quand le même compte ouvre l'écran sur un autre téléphone, alors l'unité y est km/h.
 - **TS-VIT-03** ([RG-VIT-01](../02-regles-metier.md#rg-vit-01)) — Étant donné l'écran ouvert pendant 10 minutes, quand on lit le logbook, alors aucune ligne n'a été ajoutée à part les points habituels.
+- **TS-VIT-04** ([RG-VIT-02](../02-regles-metier.md#rg-vit-02), [RG-VIT-03](../02-regles-metier.md#rg-vit-03)) — Étant donné l'écran « Vitesse et cap » ouvert, quand le voyageur touche la vitesse, alors elle s'affiche en pleine page ; un nouvel appui rend la vitesse en haut et la boussole en bas ; la vitesse a une décimale et la barre « Vitesse » est deux fois plus longue que la barre « GPS ».
+- **TS-VIT-05** ([RG-VIT-05](../02-regles-metier.md#rg-vit-05), [RG-VIT-06](../02-regles-metier.md#rg-vit-06)) — Étant donné la boussole en pleine page, quand le voyageur change de direction pendant 10 minutes, alors la courbe de cap passe derrière la boussole ; le bouton passe de « Réactif » à « Stable » puis « Mixte ».
+- **TS-VIT-06** ([RG-VIT-08](../02-regles-metier.md#rg-vit-08)) — Étant donné le mode nuit, quand l'écran est ouvert plusieurs minutes, alors il est rouge sur fond noir et ne s'éteint pas.
 
 ## 6. Logbook et book
 
@@ -65,14 +71,24 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-LOG-02** ([RG-LOG-03](../02-regles-metier.md#rg-log-03)) — Étant donné une heure sans réseau avec deux notes et une photo, quand le réseau revient, alors tout arrive une seule fois, aux heures du téléphone.
 - **TS-LOG-03** ([RG-LOG-01](../02-regles-metier.md#rg-log-01), [RG-LOG-04](../02-regles-metier.md#rg-log-04)) — Étant donné une aventure terminée, quand le voyageur ouvre le logbook, alors il peut modifier ses notes et ses photos, et ne peut modifier ni un point, ni un « Tout va bien », ni un SOS.
 - **TS-BOK-01** ([RG-BOK-03](../02-regles-metier.md#rg-bok-03)) — Étant donné trois balades et deux sorties à vélo dans l'année, quand le voyageur choisit « Vélo », alors la liste et les chiffres ne comptent que les deux sorties à vélo.
+- **TS-BOK-02** ([RG-BOK-01](../02-regles-metier.md#rg-bok-01), [RG-BOK-02](../02-regles-metier.md#rg-bok-02)) — Étant donné trois aventures terminées, quand le voyageur ouvre le book, alors chaque aventure a une page (carte, chiffres, logbook) et la carte générale montre les trois tracés.
+- **TS-BOK-03** ([RG-BOK-05](../02-regles-metier.md#rg-bok-05)) — Étant donné une aventure terminée supprimée, quand 29 jours passent, alors elle se restaure depuis la corbeille ; après 30 jours, non.
+- **TS-BOK-04** ([RG-BOK-04](../02-regles-metier.md#rg-bok-04)) — À écrire quand la source du dénivelé est choisie ([Q-07](../06-questions-ouvertes.md#q-07)).
 
 ## 7. Partage
 
 - **TS-PAR-01** ([RG-PAR-02](../02-regles-metier.md#rg-par-02)) — Étant donné une aventure en cours, quand une personne sans lien ni accès essaie l'adresse de l'aventure, alors elle ne voit rien ; l'aventure n'apparaît dans aucune liste ni moteur de recherche.
 - **TS-PAR-02** ([RG-PAR-04](../02-regles-metier.md#rg-par-04)) — Étant donné un lien envoyé, quand le voyageur crée un nouveau lien, alors l'ancien ne s'ouvre plus et le nouveau s'ouvre.
 - **TS-PAR-03** ([RG-PAR-05](../02-regles-metier.md#rg-par-05)) — Étant donné un ami décoché pour les e-mails et les SMS, quand la sortie démarre, alors il ne reçoit rien mais peut ouvrir l'aventure.
+- **TS-PAR-04** ([RG-PAR-01](../02-regles-metier.md#rg-par-01), [RG-PAR-03](../02-regles-metier.md#rg-par-03)) — Étant donné un ami qui suit toutes les aventures, quand le voyageur part, alors l'ami voit la sortie ; il n'existe pas de sortie privée.
+- **TS-PAR-05** ([RG-PAR-06](../02-regles-metier.md#rg-par-06)) — Étant donné « Envoyer le lien » touché, alors l'application rappelle que celui qui reçoit le lien peut le transmettre.
+- **TS-GRP-01** ([RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)) — Étant donné deux comptes dans une même aventure, quand chacun écrit une note, alors le logbook est unique, chaque ligne porte le prénom de son auteur et chacun ne modifie que ses lignes.
+- **TS-GRP-02** ([RG-GRP-03](../02-regles-metier.md#rg-grp-03)) — Étant donné trois participants, quand l'un supprime son compte, alors ses lignes et son tracé sont retirés ; seul le créateur termine l'aventure pour tous.
+- **TS-WEB-01** ([RG-WEB-01](../02-regles-metier.md#rg-web-01), [RG-WEB-02](../02-regles-metier.md#rg-web-02), [RG-WEB-03](../02-regles-metier.md#rg-web-03)) — Étant donné un lien d'aventure ouvert sur un téléphone sans l'application, alors la page est en lecture seule, aux couleurs et au vocabulaire de Roadlink, et explique qu'un point arrive toutes les 5 minutes.
 
 ## 8. Abonnement et paramètres
 
 - **TS-ECO-01** ([RG-ECO-02](../02-regles-metier.md#rg-eco-02), [RG-ECO-03](../02-regles-metier.md#rg-eco-03)) — Étant donné un abonnement acheté dans NautiLink, quand le même compte ouvre « Offre et abonnement » dans Roadlink, alors l'abonnement est actif avec sa date de fin et aucun achat n'est proposé.
 - **TS-PRM-01** ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)) — Étant donné le nom changé dans Roadlink, quand le compte ouvre NautiLink, alors le nouveau nom y est affiché.
+- **TS-ECO-02** ([RG-ECO-01](../02-regles-metier.md#rg-eco-01)) — Étant donné un compte sans abonnement, quand il part, alors il n'est limité ni en durée ni en nombre de sorties ; seuls photos, messages vocaux et SMS du serveur le sont.
+
