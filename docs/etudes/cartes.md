@@ -9,4 +9,4 @@ Faite le 2026-12-17, pour [RG-CAR-01](../02-regles-metier.md#rg-car-01) et [D-16
 | Plan IGN | Gratuit | Licence ouverte, France seulement | Possible plus tard |
 | Hébergeur de cartes OpenStreetMap | Payant selon l'usage | Selon l'hébergeur ; certains permettent le hors ligne | À étudier si l'application grandit ([Q-13](../06-questions-ouvertes.md#q-13)) |
 
-Les requêtes de cartes de Fil de Route doivent porter le nom de Fil de Route, pas celui de NautiLink : la fondation peut bloquer une application qui ne s'identifie pas.
+Les requêtes de cartes de Roadlink doivent porter le nom de Roadlink, pas celui de NautiLink : la fondation peut bloquer une application qui ne s'identifie pas.

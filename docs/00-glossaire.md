@@ -1,12 +1,13 @@
-# Fil de Route — Glossaire
+# Roadlink — Glossaire
 
 Ces termes ont le même sens dans tous les documents du dépôt. Un document qui emploie un autre mot pour la même notion doit être corrigé.
 
-Le serveur est commun à Fil de Route et à NautiLink ([RG-APP-01](02-regles-metier.md#rg-app-01)). Son API garde ses mots d'origine ; la dernière colonne donne le mot de l'API quand il est différent.
+Le serveur est commun à Roadlink et à NautiLink ([RG-APP-01](02-regles-metier.md#rg-app-01)). Son API garde ses mots d'origine ; la dernière colonne donne le mot de l'API quand il est différent.
 
 | Terme | Définition | Mot de l'API |
 |-------|------------|--------------|
-| **Utilisateur** | Personne qui a un compte. Le même compte sert dans Fil de Route et dans NautiLink ([RG-APP-02](02-regles-metier.md#rg-app-02)). | `utilisateur` |
+| **Roadlink** | Nom de l'application, appelée « Fil de Route » jusqu'au 2026-12-17 ([D-37](07-decisions.md#d-37)). Le dépôt et les identifiants techniques peuvent garder l'ancien nom. | — |
+| **Utilisateur** | Personne qui a un compte. Le même compte sert dans Roadlink et dans NautiLink ([RG-APP-02](02-regles-metier.md#rg-app-02)). | `utilisateur` |
 | **Compte par défaut** | Compte créé d'office au premier lancement, sans e-mail ni mot de passe, jusqu'à « Protéger mon compte » (NL-RG-CPT-18). | `par-defaut` |
 | **Voyageur** | Rôle d'un utilisateur pendant ses propres sorties. | `navigateur` |
 | **Ami** | Personne de la liste unique du voyageur. Il suit ses aventures et reçoit ses messages et ses SOS ([RG-PAR-01](02-regles-metier.md#rg-par-01)). | `ami`, `contact` |

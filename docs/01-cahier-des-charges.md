@@ -1,10 +1,10 @@
-# Fil de Route — Cahier des charges
+# Roadlink — Cahier des charges
 
 Le comportement exact est dans les [règles métier](02-regles-metier.md), qui font foi. Ce document donne le périmètre et l'organisation.
 
 ## 1. But
 
-**Fil de Route, le road book gratuit de vos aventures.** Le voyageur part l'esprit tranquille : ses proches voient où il est et savent que tout va bien. Il partage un moment fort quand il en a envie, et chaque sortie rejoint son book ([D-02](07-decisions.md#d-02)).
+**Roadlink, le road book gratuit de vos aventures.** Le voyageur part l'esprit tranquille : ses proches voient où il est et savent que tout va bien. Il partage un moment fort quand il en a envie, et chaque sortie rejoint son book ([D-02](07-decisions.md#d-02)).
 
 Quatre principes guident tous les écrans :
 
@@ -35,7 +35,7 @@ Les deux applications partagent un seul serveur ([D-21](07-decisions.md#d-21)). 
 
 ```mermaid
 flowchart LR
-  F[Fil de Route<br>Android, iPhone] -->|API commune| S[Serveur commun<br>dépôt NautiLink]
+  F[Roadlink<br>Android, iPhone] -->|API commune| S[Serveur commun<br>dépôt NautiLink]
   N[NautiLink<br>Android, iPhone] -->|API commune| S
   S --> B[(Base PostgreSQL<br>comptes, amis, sorties,<br>navigations, abonnements)]
   S --> P[Page de suivi<br>aux couleurs de l'application]

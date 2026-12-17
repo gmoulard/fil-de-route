@@ -1,6 +1,6 @@
-# CLAUDE.md — Fil de Route
+# CLAUDE.md — Roadlink
 
-Dépôt de Fil de Route : spécification fonctionnelle, application mobile (Flutter, Android et iPhone) et site de présentation. Tout est rédigé en français. La spécification fait foi sur le code. Le serveur est celui de NautiLink ([D-21](docs/07-decisions.md#d-21)) : son code et son API sont dans le dépôt `gmoulard/nautilink`.
+Dépôt de Roadlink : spécification fonctionnelle, application mobile (Flutter, Android et iPhone) et site de présentation. Tout est rédigé en français. La spécification fait foi sur le code. Le serveur est celui de NautiLink ([D-21](docs/07-decisions.md#d-21)) : son code et son API sont dans le dépôt `gmoulard/nautilink`.
 
 ## Où trouver quoi
 
@@ -41,7 +41,7 @@ Un écart entre documents est un défaut : le signaler et le corriger, ne pas ch
 
 ## Règles de rédaction
 
-- **Une information, un seul endroit.** Une règle est écrite dans `02-regles-metier.md` ; les autres documents la citent par son identifiant. Une règle commune reste dans NautiLink et se cite avec le préfixe `NL-` : `NL-RG-PAR-15`, `NL-D-367`. Le code copié de NautiLink suit la même convention ; ce qui est écrit pour Fil de Route cite les règles de ce dépôt.
+- **Une information, un seul endroit.** Une règle est écrite dans `02-regles-metier.md` ; les autres documents la citent par son identifiant. Une règle commune reste dans NautiLink et se cite avec le préfixe `NL-` : `NL-RG-PAR-15`, `NL-D-367`. Le code copié de NautiLink suit la même convention ; ce qui est écrit pour Roadlink cite les règles de ce dépôt.
 - **Ne rien inventer.** Un comportement non décidé va dans `06-questions-ouvertes.md`, avec une proposition marquée non validée, jamais directement dans les règles. Pour trancher, demander à l'utilisateur.
 - **Identifiants stables.** `RG-…`, `Q-nn`, `D-nn`, `TODO-x.y` ne sont jamais renumérotés ni réutilisés. Règle abandonnée : la barrer avec un renvoi vers la décision.
 - **Ancres** : chaque identifiant porte une ancre HTML minuscule (`<a id="rg-sor-05"></a>`).

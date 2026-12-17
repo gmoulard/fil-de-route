@@ -1,4 +1,4 @@
-# Fil de Route — Modèle économique
+# Roadlink — Modèle économique
 
 Le modèle est celui de NautiLink ([D-05](07-decisions.md#d-05)), avec un seul abonnement pour les deux applications ([D-24](07-decisions.md#d-24)). Les règles qui font foi sont [RG-ECO-01](02-regles-metier.md#rg-eco-01) à [RG-ECO-03](02-regles-metier.md#rg-eco-03) et NL-RG-ECO-06 à NL-RG-ECO-15.
 

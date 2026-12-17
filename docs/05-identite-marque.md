@@ -1,11 +1,11 @@
-# Fil de Route — Identité de marque
+# Roadlink — Identité de marque
 
 Thème : l'aventure, dans le style d'une affiche de parc naturel en aplats.
 
 ## 1. Nom et accroche
 
-- Nom : **Fil de Route**, avec F et R majuscules ([D-06](07-decisions.md#d-06)). Vérification du nom : [Q-01](06-questions-ouvertes.md#q-01).
-- Accroche : « Fil de Route, le road book gratuit de vos aventures. »
+- Nom : **Roadlink**, en un mot, avec R majuscule ([D-37](07-decisions.md#d-37)). Vérification du nom : [Q-01](06-questions-ouvertes.md#q-01).
+- Accroche : « Roadlink, le road book gratuit de vos aventures. »
 - « Logbook » et « book » restent des mots de l'application, pas du nom ([D-07](07-decisions.md#d-07)).
 
 ## 2. Idée
@@ -21,7 +21,7 @@ Une affiche de parc naturel : montagnes, collines à courbes de niveau et lacs e
 
 - **Symbole** : un écusson aux coins arrondis. Dans le ciel, une rose des vents jaune ; deux sommets enneigés ; la forêt en bas. Le fil jaune, cerné d'encre, serpente du bas jusqu'à un point d'arrivée blanc près du sommet.
 - **Version simplifiée** : une seule montagne sans neige, une rose à 4 pointes plus grande, un fil deux fois plus épais, sans point d'arrivée.
-- **Nom** : « Fil de Route » en Bricolage Grotesque ExtraBold, souligné par le fil jaune qui ondule ; l'accroche dessous, en Figtree.
+- **Nom** : « Roadlink » en Bricolage Grotesque ExtraBold, souligné par le fil jaune qui ondule ; l'accroche dessous, en Figtree.
 - **Déclinaisons** : symbole seul (icône des applications), symbole et nom côte à côte, nom en blanc sur fond sombre. Sur fond jaune, version deux tons : ciel jaune, montagnes encre, fil et rose blancs, soulignement encre.
 
 ## 4. Couleurs

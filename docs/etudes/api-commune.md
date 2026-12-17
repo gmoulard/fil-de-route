@@ -4,7 +4,7 @@ Faite le 2026-12-17 en lisant le code du serveur de NautiLink (version 0.2.114, 
 
 ## 1. Conclusion
 
-L'essentiel de ce qu'il faut à Fil de Route existe déjà et s'utilise sans rien changer. Le reste demande onze ajouts, tous compatibles avec les applications NautiLink installées.
+L'essentiel de ce qu'il faut à Roadlink existe déjà et s'utilise sans rien changer. Le reste demande onze ajouts, tous compatibles avec les applications NautiLink installées.
 
 L'ajout central est un seul champ, **l'application**, porté par le bateau et par la navigation. Sans ce champ, une requête est une requête de NautiLink.
 

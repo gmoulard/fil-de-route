@@ -1,18 +1,18 @@
-# Fil de Route — Règles métier
+# Roadlink — Règles métier
 
 Chaque règle a un identifiant stable `RG-<DOMAINE>-<nn>`. On cite une règle par son identifiant dans les autres documents, le code, les essais et les tickets. Un identifiant n'est jamais réutilisé : une règle abandonnée est barrée et renvoie à la décision qui l'a remplacée.
 
-Ce fichier ne contient que les règles propres à Fil de Route. Les règles communes restent dans les règles métier de NautiLink et sont citées avec le préfixe `NL-` ([RG-APP-06](#rg-app-06)). Les sujets ouverts renvoient à une question `Q-nn` de [06-questions-ouvertes.md](06-questions-ouvertes.md), les arbitrages à [07-decisions.md](07-decisions.md). Vocabulaire : [00-glossaire.md](00-glossaire.md).
+Ce fichier ne contient que les règles propres à Roadlink. Les règles communes restent dans les règles métier de NautiLink et sont citées avec le préfixe `NL-` ([RG-APP-06](#rg-app-06)). Les sujets ouverts renvoient à une question `Q-nn` de [06-questions-ouvertes.md](06-questions-ouvertes.md), les arbitrages à [07-decisions.md](07-decisions.md). Vocabulaire : [00-glossaire.md](00-glossaire.md).
 
 ## 1. Deux applications, un serveur
 
-- <a id="rg-app-01"></a>**RG-APP-01** — Fil de Route et NautiLink utilisent le même serveur : même API, même base de données, même espace administrateur ([D-21](07-decisions.md#d-21)). Le code du serveur est dans le dépôt NautiLink et suit ses règles.
+- <a id="rg-app-01"></a>**RG-APP-01** — Roadlink et NautiLink utilisent le même serveur : même API, même base de données, même espace administrateur ([D-21](07-decisions.md#d-21)). Le code du serveur est dans le dépôt NautiLink et suit ses règles.
 - <a id="rg-app-02"></a>**RG-APP-02** — Un seul compte sert dans les deux applications, avec la même connexion : e-mail et mot de passe, Google, Apple, ou compte par défaut (NL-RG-CPT-01, NL-RG-CPT-02, NL-RG-CPT-18) ([D-22](07-decisions.md#d-22)).
 - <a id="rg-app-03"></a>**RG-APP-03** — La liste d'amis est commune. Un ami qui suit toutes les aventures d'une personne suit ses navigations en mer et ses sorties à terre, sans réglage à part ([D-23](07-decisions.md#d-23)). Un accès donné pour une seule navigation ou une seule sortie ne vaut que pour elle (NL-RG-PAR-02).
-- <a id="rg-app-04"></a>**RG-APP-04** — Chaque sortie porte l'application qui l'a créée. Le nom, les textes, les liens, les e-mails, les SMS et les notifications d'une sortie sont ceux de Fil de Route ; ceux d'une navigation restent ceux de NautiLink ([D-21](07-decisions.md#d-21)).
+- <a id="rg-app-04"></a>**RG-APP-04** — Chaque sortie porte l'application qui l'a créée. Le nom, les textes, les liens, les e-mails, les SMS et les notifications d'une sortie sont ceux de Roadlink ; ceux d'une navigation restent ceux de NautiLink ([D-21](07-decisions.md#d-21)).
 - <a id="rg-app-05"></a>**RG-APP-05** — Rien ne change pour NautiLink : une version de NautiLink déjà installée garde exactement le même comportement. Toute évolution de l'API est un ajout ([D-21](07-decisions.md#d-21)).
-- <a id="rg-app-08"></a>**RG-APP-08** — Chaque application n'affiche que ce qu'elle a créé : Fil de Route les sorties à terre, NautiLink les navigations en mer. Un ami reçoit toujours le message avec le lien, qui ouvre la page de suivi dans son navigateur Internet, sans installer l'autre application ([D-26](07-decisions.md#d-26)).
-- <a id="rg-app-06"></a>**RG-APP-06** — Règles de NautiLink qui valent aussi pour Fil de Route, avec les mots du [glossaire](00-glossaire.md) :
+- <a id="rg-app-08"></a>**RG-APP-08** — Chaque application n'affiche que ce qu'elle a créé : Roadlink les sorties à terre, NautiLink les navigations en mer. Un ami reçoit toujours le message avec le lien, qui ouvre la page de suivi dans son navigateur Internet, sans installer l'autre application ([D-26](07-decisions.md#d-26)).
+- <a id="rg-app-06"></a>**RG-APP-06** — Règles de NautiLink qui valent aussi pour Roadlink, avec les mots du [glossaire](00-glossaire.md) :
 
 | Sujet | Règles communes |
 |-------|-----------------|
@@ -27,7 +27,7 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 | Conservation des données | NL-RG-DON-01 à NL-RG-DON-03 |
 | iPhone, Android | NL-RG-IOS-01 à NL-RG-IOS-10, NL-RG-AND-01 à NL-RG-AND-09 |
 
-- <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Fil de Route : la météo relevée par le serveur, les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination et le forum ([D-20](07-decisions.md#d-20)).
+- <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Roadlink : la météo relevée par le serveur, les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination et le forum ([D-20](07-decisions.md#d-20)).
 
 ## 2. Types de sortie
 
@@ -61,7 +61,7 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 - <a id="rg-sor-09"></a>**RG-SOR-09** — Rappel d'arrêt : l'application propose d'arrêter quand le téléphone ne s'est pas éloigné de plus de 20 mètres pendant 2 heures, ou quand il est revenu à moins de 200 mètres du départ depuis 20 minutes. La notification va au voyageur seul, et revient toutes les 2 heures. L'application n'arrête jamais la sortie elle-même. Le rappel se désactive dans « Paramètres » ([D-03](07-decisions.md#d-03), [D-27](07-decisions.md#d-27)).
 - <a id="rg-sor-10"></a>**RG-SOR-10** — À l'arrêt, après un oubli, l'application propose l'heure réelle de retour. Le voyageur la confirme ou la corrige ; la durée et le tracé s'arrêtent à cette heure, et le logbook dit « Corrigée : arrêt oublié jusqu'à <heure> » ([D-03](07-decisions.md#d-03)).
 - <a id="rg-sor-11"></a>**RG-SOR-11** — « Réglages » change, pour cette sortie seulement, le nom de l'aventure, les amis alertés et le lien ([D-14](07-decisions.md#d-14)).
-- <a id="rg-sor-12"></a>**RG-SOR-12** — Un téléphone a au plus une sortie en cours dans Fil de Route. Une navigation NautiLink peut être en cours en même temps ([D-21](07-decisions.md#d-21)).
+- <a id="rg-sor-12"></a>**RG-SOR-12** — Un téléphone a au plus une sortie en cours dans Roadlink. Une navigation NautiLink peut être en cours en même temps ([D-21](07-decisions.md#d-21)).
 - <a id="rg-sor-13"></a>**RG-SOR-13** — Après une fermeture forcée ou un redémarrage du téléphone, la sortie reste en cours et les points reprennent à la réouverture de l'application (NL-RG-NAV-12).
 - <a id="rg-sor-14"></a>**RG-SOR-14** — ~~L'application ne prévient jamais un proche à la place du voyageur : ni alerte de retard, ni alerte d'immobilité.~~ Remplacée par la veille, [RG-VEI-01](#rg-vei-01) à [RG-VEI-06](#rg-vei-06) ([D-30](07-decisions.md#d-30)).
 
@@ -71,7 +71,7 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 - <a id="rg-vei-02"></a>**RG-VEI-02** — Quand le téléphone ne bouge plus, il sonne et demande au voyageur « Tout va bien ? ». Répondre suffit : personne n'est prévenu. La question vient après 1 heure à moins de 50 mètres ; elle sonne et vibre toutes les 2 minutes et laisse 10 minutes pour répondre, avec trois boutons : « Tout va bien », « Je suis rentré », « SOS ». Elle revient après chaque nouvelle heure sans bouger. À moins de 200 mètres du départ, aucune question : seul le rappel d'arrêt s'applique ([RG-SOR-09](#rg-sor-09)) ([D-30](07-decisions.md#d-30), [D-31](07-decisions.md#d-31)).
 - <a id="rg-vei-03"></a>**RG-VEI-03** — Sans réponse, tous les amis sont prévenus par tous les moyens connus, cochés au départ ou non, comme pour un SOS (NL-RG-SOS-05, NL-RG-SOS-06) ([D-30](07-decisions.md#d-30)).
 - <a id="rg-vei-04"></a>**RG-VEI-04** — Quand le serveur ne reçoit aucun point pendant 1 heure, il prévient tous les amis, une seule fois jusqu'au point suivant, comme dans NautiLink (NL-RG-NOT-09). Cela couvre un téléphone éteint, cassé ou sans réseau ([D-30](07-decisions.md#d-30)).
-- <a id="rg-vei-05"></a>**RG-VEI-05** — Ces messages ne s'appellent pas « SOS ». Ils disent ce que l'on sait : « <voyageur> ne répond pas depuis <heure> » ou « Aucune position de <voyageur> depuis <heure> », avec le dernier point connu, puis la conduite à tenir de [RG-SOS-03](#rg-sos-03). Le second ajoute que c'est fréquent dans une zone sans réseau ([D-30](07-decisions.md#d-30)). Le second porte ensuite le paragraphe « Réseau mobile » de NautiLink (NL-RG-NOT-11), avec les mots de Fil de Route ([D-36](07-decisions.md#d-36)).
+- <a id="rg-vei-05"></a>**RG-VEI-05** — Ces messages ne s'appellent pas « SOS ». Ils disent ce que l'on sait : « <voyageur> ne répond pas depuis <heure> » ou « Aucune position de <voyageur> depuis <heure> », avec le dernier point connu, puis la conduite à tenir de [RG-SOS-03](#rg-sos-03). Le second ajoute que c'est fréquent dans une zone sans réseau ([D-30](07-decisions.md#d-30)). Le second porte ensuite le paragraphe « Réseau mobile » de NautiLink (NL-RG-NOT-11), avec les mots de Roadlink ([D-36](07-decisions.md#d-36)).
 - <a id="rg-vei-06"></a>**RG-VEI-06** — Dès que le voyageur répond, qu'un point arrive ou que la sortie se termine, ceux qui ont été prévenus, et eux seuls, reçoivent la fin de l'alerte (NL-RG-NOT-09) ([D-30](07-decisions.md#d-30)).
 
 ## 4. Vitesse et cap
@@ -157,12 +157,12 @@ Ce fichier ne contient que les règles propres à Fil de Route. Les règles comm
 ## 12. Offre et abonnement
 
 - <a id="rg-eco-01"></a>**RG-ECO-01** — Le modèle économique est celui de NautiLink (NL-RG-ECO-13 à NL-RG-ECO-15, NL-D-367) : partir est gratuit, sans limite de temps ; seuls les photos, les messages vocaux et les SMS envoyés par le serveur sont limités sans abonnement ([D-05](07-decisions.md#d-05)).
-- <a id="rg-eco-02"></a>**RG-ECO-02** — Un seul abonnement vaut pour les deux applications : 15 € payés une fois, pour 10 ans. Un abonné NautiLink l'est d'office dans Fil de Route, et inversement ([D-24](07-decisions.md#d-24)).
+- <a id="rg-eco-02"></a>**RG-ECO-02** — Un seul abonnement vaut pour les deux applications : 15 € payés une fois, pour 10 ans. Un abonné NautiLink l'est d'office dans Roadlink, et inversement ([D-24](07-decisions.md#d-24)).
 - <a id="rg-eco-03"></a>**RG-ECO-03** — L'écran « Offre et abonnement » dit que l'abonnement vaut aussi dans NautiLink, avant l'achat, et n'en propose pas un second à un abonné ([D-24](07-decisions.md#d-24)).
 
 ## 13. Page de suivi
 
 - <a id="rg-web-01"></a>**RG-WEB-01** — Les amis et ceux qui ont le lien ouvrent l'aventure dans un navigateur Internet, sans installer l'application : les phrases de [RG-SOR-06](#rg-sor-06), la carte, les moments et le logbook, en lecture seule ([D-10](07-decisions.md#d-10)).
-- <a id="rg-web-02"></a>**RG-WEB-02** — La page porte le nom, les couleurs et les textes de Fil de Route, même si elle vient du serveur commun ([RG-APP-04](#rg-app-04)). En attendant le domaine de Fil de Route ([Q-01](06-questions-ouvertes.md#q-01)), elle est à l'adresse du serveur de NautiLink ([D-32](07-decisions.md#d-32)).
+- <a id="rg-web-02"></a>**RG-WEB-02** — La page porte le nom, les couleurs et les textes de Roadlink, même si elle vient du serveur commun ([RG-APP-04](#rg-app-04)). En attendant le domaine de Roadlink ([Q-01](06-questions-ouvertes.md#q-01)), elle est à l'adresse du serveur de NautiLink ([D-32](07-decisions.md#d-32)).
 - <a id="rg-web-03"></a>**RG-WEB-03** — La page explique qu'un point arrive toutes les 5 minutes et que, sans réseau, les points arrivent plus tard, tous ensemble ([D-04](07-decisions.md#d-04)).
 - <a id="rg-web-04"></a>**RG-WEB-04** — Partir depuis l'Application web, comme dans NautiLink (NL-RG-WEB-01) : [Q-12](06-questions-ouvertes.md#q-12).

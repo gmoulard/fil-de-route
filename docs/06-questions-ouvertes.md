@@ -1,4 +1,4 @@
-# Fil de Route — Questions ouvertes et études
+# Roadlink — Questions ouvertes et études
 
 Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question a un identifiant `Q-nn` stable, cité par les autres documents.
 
@@ -9,8 +9,8 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 ## <a id="q-01"></a>Q-01 — Nom et présence en ligne
 
 - Priorité : lancement.
-- Question : Vérifier « Fil de Route » à l'INPI (classes 9, 39 et 42), les noms de domaine, les réseaux sociaux et les deux stores. Une recherche rapide sur Internet n'a trouvé aucune application de ce nom ; les bases de marques et les domaines n'ont pas été consultés. Google Play refuse « gratuit » dans le titre d'une application.
-- Proposition : titre « Fil de Route : Logbook » dans les stores, accroche gardée pour le site et les affiches.
+- Question : Vérifier « Roadlink » à l'INPI (classes 9, 39 et 42), les noms de domaine, les réseaux sociaux et les deux stores. Une recherche rapide sur Internet n'a trouvé aucune application de ce nom ; les bases de marques et les domaines n'ont pas été consultés. Google Play refuse « gratuit » dans le titre d'une application.
+- Proposition : titre « Roadlink : Logbook » dans les stores, accroche gardée pour le site et les affiches.
 
 ## <a id="q-03"></a>Q-03 — Publicité
 

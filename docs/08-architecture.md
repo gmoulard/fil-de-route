@@ -1,4 +1,4 @@
-# Fil de Route — Architecture
+# Roadlink — Architecture
 
 ## 1. Vue d'ensemble
 
@@ -6,7 +6,7 @@
 |---------|----|-----------|
 | Application mobile | `app/` de ce dépôt | Flutter 3.47.9, un seul code pour Android et iPhone, parti d'une copie de l'application NautiLink |
 | Serveur commun | `server/` du [dépôt NautiLink](https://github.com/gmoulard/nautilink/tree/main/server) | Go, PostgreSQL |
-| Page de suivi et pages Web | servies par le serveur commun, aux couleurs de Fil de Route | Go, HTML |
+| Page de suivi et pages Web | servies par le serveur commun, aux couleurs de Roadlink | Go, HTML |
 | Site de présentation | `site/` de ce dépôt | Page statique |
 
 ## 2. Serveur commun
@@ -26,7 +26,7 @@
 
 L'application garde l'organisation de celle de NautiLink : base locale et file d'attente (`lib/reel/`), écrans (`lib/screens/`), textes en cinq langues (`lib/l10n/`). Les noms internes hérités de l'API (`navigation`, `bateau`) restent dans le code, pour que l'échange avec le serveur se lise sans traduction. Les textes affichés suivent le [glossaire](00-glossaire.md).
 
-Identifiants, clés et secrets sont propres à Fil de Route et ne sont jamais écrits dans le dépôt.
+Identifiants, clés et secrets sont propres à Roadlink et ne sont jamais écrits dans le dépôt.
 
 ## 4. Vérifications automatiques
 

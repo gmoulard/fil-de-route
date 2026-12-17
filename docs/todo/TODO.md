@@ -1,6 +1,6 @@
 # TODO
 
-Feuille de route de Fil de Route, dans l'ordre de construction. Les identifiants `RG-…` renvoient aux [règles métier](../02-regles-metier.md), les `Q-nn` aux [questions ouvertes](../06-questions-ouvertes.md), les `D-nn` au [journal des décisions](../07-decisions.md).
+Feuille de route de Roadlink, dans l'ordre de construction. Les identifiants `RG-…` renvoient aux [règles métier](../02-regles-metier.md), les `Q-nn` aux [questions ouvertes](../06-questions-ouvertes.md), les `D-nn` au [journal des décisions](../07-decisions.md).
 
 États : `[ ]` à faire ; `[~]` en cours ou à vérifier (fait, mais pas encore validé) ; `[!]` bloqué (attend une décision, un accès ou un matériel : la raison est dite) ; `[x]` réalisé et validé. Une action ouverte dit de quoi elle dépend et ses critères d'acceptation ; elle n'est cochée `[x]` qu'une fois ses critères constatés, puis déplacée dans [Actions réalisées](Todo-done.md).
 
@@ -12,7 +12,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 |-----|-------|---------|-----------|------|
 | LOT-1 | Dépôt, spécification et feuille de route | TODO-0.1, TODO-0.2, TODO-0.3, TODO-2.1 | aucun | [x] |
 | LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [~] |
-| LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3 | LOT-1 | [~] |
+| LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3, TODO-2.7 | LOT-1 | [~] |
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] |
 | LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7 | LOT-2, LOT-3, LOT-4 | [ ] |
 | LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [ ] |
@@ -39,7 +39,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 ## 2. Études
 
-- [ ] **TODO-2.2**: Nom « Fil de Route » : INPI, EUIPO, domaines, réseaux sociaux, stores ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots.
+- [ ] **TODO-2.2**: Nom « Roadlink » : INPI, EUIPO, domaines, réseaux sociaux, stores ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots.
   - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-fil-de-route.md` ; nom confirmé ou changé.
 - [ ] **TODO-2.3**: Dénivelé : comparer l'altitude du GPS, lissée, et celle d'un service d'altitude, sur de vraies sorties ([Q-07](../06-questions-ouvertes.md#q-07)). Dépend de : TODO-4.7.
   - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
@@ -54,6 +54,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Critères d'acceptation : les trois points du [§ 4 de l'étude](../etudes/couverture-reseau.md#4-à-vérifier-à-terre-todo-26) constatés et notés.
   - Fait (2026-12-17) : étude écrite, sans code, à la demande de l'utilisateur ; décisions prises le 2026-12-17 ([D-36](../07-decisions.md#d-36), TODO-1.6). Reste : les trois points à vérifier.
 
+- [ ] **TODO-2.7**: Renommer l'application en « Roadlink » ([D-37](../07-decisions.md#d-37)), demande du 2026-12-17. Fait : spécification, README et `CLAUDE.md`. Reste : textes de `app/` dans les cinq langues, nom affiché et identifiant `org.moulard.roadlink` (Android, iPhone), logo et images des stores (`outils/icones.py`, `outils/stores.py`, `docs/marque/`), marque côté serveur (TODO-4.5) ; renommage du dépôt GitHub, à faire par l'utilisateur. Dépend de : aucune.
+  - Critères d'acceptation : plus aucun « Fil de Route » affiché dans l'application, les messages et les images ; l'application s'installe sous le nouvel identifiant.
+
 ## 3. Préparation et maquettes
 
 - [ ] **TODO-3.2**: Maquettes de la confirmation du SOS, de « Que faire maintenant », de la question « Tout va bien ? » et du réglage de la veille dans « Paramètres ». Dépend de : TODO-1.3.
@@ -65,7 +68,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - [x] Icônes Android (classique, adaptative, monochrome) et iPhone, fabriquées par `outils/icones.py` ; version simplifiée à 64 px et moins.
   - [x] Images des stores dans `docs/stores/`, fabriquées par `outils/stores.py` : icône 512 px et bannière 1024 × 500 pour Google Play, 5 captures légendées (1080 × 1920 pour Google Play, 1290 × 2796 pour l'App Store) tirées des maquettes.
   - [ ] Validation par l'utilisateur ; captures à refaire depuis l'application réelle avant la soumission (TODO-8.5).
-- [ ] **TODO-3.5**: Scénarios de tests : un au moins par règle propre à Fil de Route. Dépend de : LOT-2.
+- [ ] **TODO-3.5**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2.
   - Critères d'acceptation : chaque règle `RG-` en vigueur a un scénario, ou la raison de son absence.
   - Fait (2026-12-17) : scénarios des règles déjà décidées.
 
@@ -74,7 +77,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ; essais existants du serveur verts sans être modifiés ; un essai qui vérifie que NautiLink n'a pas changé ; `openapi.yaml` à jour ; mise en service seulement avec l'accord de l'utilisateur ([D-25](../07-decisions.md#d-25)). Constats : [étude](../etudes/api-commune.md).
 
 - [~] **TODO-4.1**: Champ `application` sur la navigation, le bateau et l'appareil, et filtre sur les listes (ajout A1, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-APP-05](../02-regles-metier.md#rg-app-05)). Dépend de : aucune. Contenu des listes : [RG-APP-08](../02-regles-metier.md#rg-app-08).
-  - Critères d'acceptation : sans le champ, réponses identiques à celles d'avant ; une sortie créée par Fil de Route n'apparaît pas dans une application NautiLink déjà installée.
+  - Critères d'acceptation : sans le champ, réponses identiques à celles d'avant ; une sortie créée par Roadlink n'apparaît pas dans une application NautiLink déjà installée.
   - Fait dans NautiLink, branche `fil-de-route/lot-4` (commit 2e7b57c) : colonne `application` (migration 47), champ facultatif absent des réponses de NautiLink, filtre `?application=` sur `GET /v1/bateaux` et `GET /v1/navigations`, essai `TestApplicationFilDeRoute` passé. Repris avec main dans la [PR n° 2](https://github.com/gmoulard/nautilink/pull/2), branche `fil-de-route-lot-4` (conflits avec la polaire résolus, migrations renumérotées 53 et 54). Reste : fusion dans main de NautiLink après accord de l'utilisateur.
 - [~] **TODO-4.2**: Types de sortie (ajout A2, [RG-TYP-01](../02-regles-metier.md#rg-typ-01) à [RG-TYP-06](../02-regles-metier.md#rg-typ-06)) : création, ordre du dernier utilisé, retrait sans perte des sorties. Dépend de : TODO-4.1.
   - Critères d'acceptation : « moto » ajouté sur un téléphone apparaît en premier sur un autre ; « Moto » et « moto » ne font qu'un type ; un type retiré garde ses sorties.
@@ -83,7 +86,7 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
   - Critères d'acceptation : chaque situation du tableau de [RG-SOR-06](../02-regles-metier.md#rg-sor-06) donne sa phrase, avec la bonne heure.
 - [ ] **TODO-4.4**: Pour une sortie : alerte après 1 heure sans position et SOS avec un texte à terre, pas de météo en mer (ajouts A4 à A6, [RG-VEI-04](../02-regles-metier.md#rg-vei-04), [RG-VEI-05](../02-regles-metier.md#rg-vei-05), [RG-SOS-03](../02-regles-metier.md#rg-sos-03)). Dépend de : TODO-4.1, TODO-1.3 pour le texte.
   - Critères d'acceptation : une heure sans point prévient tous les amis, une seule fois, puis leur annonce la fin ; rien si la veille est coupée ; aucun mot marin dans les messages d'une sortie ; alerte de retard d'une navigation inchangée.
-- [ ] **TODO-4.5**: Marque par application : e-mails, notifications, SMS et pages Web aux couleurs et au vocabulaire de Fil de Route, en cinq langues (ajout A7, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-WEB-02](../02-regles-metier.md#rg-web-02)). Dépend de : TODO-4.1.
+- [ ] **TODO-4.5**: Marque par application : e-mails, notifications, SMS et pages Web aux couleurs et au vocabulaire de Roadlink, en cinq langues (ajout A7, [RG-APP-04](../02-regles-metier.md#rg-app-04), [RG-WEB-02](../02-regles-metier.md#rg-web-02)). Dépend de : TODO-4.1.
   - Critères d'acceptation : aucun message d'une sortie ne contient « NautiLink », « navigation » ou « bateau » ; ceux d'une navigation sont inchangés.
 - [ ] **TODO-4.6**: Réglages par application : paquet Android, identifiant iPhone, produit payant, notifications (ajout A8, [RG-ECO-02](../02-regles-metier.md#rg-eco-02)). Dépend de : TODO-4.1, TODO-1.4.
   - Critères d'acceptation : un achat d'essai fait dans une application ouvre l'abonnement dans l'autre.
@@ -92,15 +95,15 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 - [ ] **TODO-4.8**: Participants de comptes différents, auteur de chaque ligne (ajout A10, [RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-1.5, TODO-4.3.
 - [ ] **TODO-4.9**: Veille : alerte « ne répond pas » envoyée par le téléphone et sa fin, réglage de la veille, notification « Tout va bien » que l'ami peut couper (ajout A11, [RG-VEI-01](../02-regles-metier.md#rg-vei-01), [RG-VEI-03](../02-regles-metier.md#rg-vei-03), [RG-VEI-06](../02-regles-metier.md#rg-vei-06), [RG-SOR-05](../02-regles-metier.md#rg-sor-05)). Dépend de : TODO-4.3, TODO-4.4.
 
-- [ ] **TODO-4.10**: Alerte d'une sortie renseignée ([RG-VEI-05](../02-regles-metier.md#rg-vei-05), NL-RG-NOT-11) : paragraphe « Réseau mobile » avec les mots de Fil de Route, après la phrase générale, phrase de la notification, ligne de l'e-mail SOS, en cinq langues ; lien vers la page de suivi avec la couche « Couverture ». Dépend de : TODO-4.4, NL-TODO-4.59.
+- [ ] **TODO-4.10**: Alerte d'une sortie renseignée ([RG-VEI-05](../02-regles-metier.md#rg-vei-05), NL-RG-NOT-11) : paragraphe « Réseau mobile » avec les mots de Roadlink, après la phrase générale, phrase de la notification, ligne de l'e-mail SOS, en cinq langues ; lien vers la page de suivi avec la couche « Couverture ». Dépend de : TODO-4.4, NL-TODO-4.59.
   - Critères d'acceptation : aucun mot marin dans le paragraphe ; scénario TS-VEI-06 ; conduite à tenir de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) inchangée ; alerte de retard de NautiLink inchangée ; essais Go de chaque niveau de couverture.
 
 ## 5. Application mobile
 
 Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
 
-- [~] **TODO-5.1**: Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Fil de Route, branchée sur l'API commune. Dépend de : TODO-1.4.
-  - Critères d'acceptation : elle s'installe à côté de NautiLink sur le même téléphone ; aucun secret ni identifiant de NautiLink n'est repris ; les cartes s'identifient comme Fil de Route.
+- [~] **TODO-5.1**: Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Roadlink, branchée sur l'API commune. Dépend de : TODO-1.4.
+  - Critères d'acceptation : elle s'installe à côté de NautiLink sur le même téléphone ; aucun secret ni identifiant de NautiLink n'est repris ; les cartes s'identifient comme Roadlink.
   - Fait (2026-12-17) : copie de NautiLink 0.6.23 (commit `2ce98aa`), version 0.0.1 ; identifiant `org.moulard.filderoute` ([D-32](../07-decisions.md#d-32)), icône provisoire (`outils/icones.py`), règles citées dans le code préfixées `NL-`. Reste : installation à côté de NautiLink à constater sur un téléphone ; adresse de contact et pages de NautiLink encore citées, faute de site et d'adresse propres (TODO-1.4, TODO-6.3).
 - [~] **TODO-5.2**: Retrait de ce qui ne vaut pas à terre ([RG-APP-07](../02-regles-metier.md#rg-app-07)) : météo, Windy, balisage, mémo, « PAN - Incident », chef de bord, personnes à bord, fiche bateau, destination, sponsor, mode démonstration. Dépend de : TODO-5.1.
   - Critères d'acceptation : aucun mot marin dans les textes affichés, dans les cinq langues ; un essai le vérifie.
@@ -132,18 +135,18 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 - [ ] **TODO-6.1**: Page de suivi ([RG-WEB-01](../02-regles-metier.md#rg-web-01) à [RG-WEB-03](../02-regles-metier.md#rg-web-03)). Dépend de : TODO-4.5.
   - Critères d'acceptation : lisible sur un petit téléphone, mise à jour seule, absente des moteurs de recherche.
-- [ ] **TODO-6.2**: Book, amis et paramètres sur le Web, aux couleurs de Fil de Route. Dépend de : TODO-6.1 ; périmètre : [Q-12](../06-questions-ouvertes.md#q-12).
+- [ ] **TODO-6.2**: Book, amis et paramètres sur le Web, aux couleurs de Roadlink. Dépend de : TODO-6.1 ; périmètre : [Q-12](../06-questions-ouvertes.md#q-12).
 - [ ] **TODO-6.3**: Site de présentation, en français et en anglais, avec conditions, confidentialité et avertissement. Dépend de : TODO-1.4, TODO-3.4.
 
 - [ ] **TODO-6.4**: Page de suivi : ligne de couverture sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-36](../07-decisions.md#d-36)), couche « Couverture » de l'opérateur du voyageur sur la carte, légende, source, lien vers « Mon réseau mobile ». Dépend de : TODO-6.1, NL-TODO-6.61. À demander pendant la réalisation : ligne quand l'opérateur est inconnu.
-  - Critères d'acceptation : scénario TS-SOR-09 ; lisible sur un petit téléphone ; aux couleurs de Fil de Route ; textes dans les cinq langues.
+  - Critères d'acceptation : scénario TS-SOR-09 ; lisible sur un petit téléphone ; aux couleurs de Roadlink ; textes dans les cinq langues.
 
 ## 8. Essais et publication
 
 - [ ] **TODO-8.1**: Construction de l'APK et de l'IPA par GitHub, envoi à TestFlight. Dépend de : TODO-5.8.
-  - Reste à faire par l'utilisateur : application « Fil de Route » à créer dans App Store Connect et Google Play Console ; secrets à poser dans le dépôt (le guide sera écrit avec l'action).
+  - Reste à faire par l'utilisateur : application « Roadlink » à créer dans App Store Connect et Google Play Console ; secrets à poser dans le dépôt (le guide sera écrit avec l'action).
 - [ ] **TODO-8.2**: Essais réels sur iPhone et Android : une marche, une sortie à vélo, un trajet en train ; batterie mesurée sur 4 heures. Dépend de : TODO-8.1.
-- [ ] **TODO-8.3**: Avertissement bêta de Fil de Route, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
+- [ ] **TODO-8.3**: Avertissement bêta de Roadlink, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
 - [ ] **TODO-8.4**: Conditions, confidentialité : deux applications, un compte ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)) ; carte des trous de réseau vécus, à laquelle les sorties contribuent (NL-D-382). Dépend de : TODO-6.3.
 - [ ] **TODO-8.5**: Fiches des stores, sans « gratuit » dans le titre ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : TODO-3.4.
 - [ ] **TODO-8.6**: Demande à Google Play pour les SMS automatiques ([Q-09](../06-questions-ouvertes.md#q-09)). Dépend de : TODO-8.5.

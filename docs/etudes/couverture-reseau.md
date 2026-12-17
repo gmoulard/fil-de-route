@@ -1,23 +1,23 @@
 # Couverture du réseau mobile à terre
 
-Étude des demandes de l'utilisateur du 2026-12-17 : « Pour Fil de Route, comment prévoir les zones où le téléphone n'aura pas de réseau ? », « Tu peux intégrer la couverture réseau dans l'application ? », puis « dans les messages d'alerte, indiquer quel est le taux de couverture, où trouver l'info et donner les cartes avec le bon [opérateur], pour aider les personnes à savoir s'il y a un risque ».
+Étude des demandes de l'utilisateur du 2026-12-17 : « Pour Roadlink, comment prévoir les zones où le téléphone n'aura pas de réseau ? », « Tu peux intégrer la couverture réseau dans l'application ? », puis « dans les messages d'alerte, indiquer quel est le taux de couverture, où trouver l'info et donner les cartes avec le bon [opérateur], pour aider les personnes à savoir s'il y a un risque ».
 
-L'utilisateur a demandé de ne pas modifier le code : cette étude dit ce qu'il faut faire. La partie commune (données de l'Arcep, opérateur du téléphone, serveur, alerte de retard) est dans l'étude de NautiLink, qui fait foi : [couverture-reseau.md de NautiLink](https://github.com/gmoulard/nautilink/blob/main/docs/etudes/couverture-reseau.md) (questions NL-Q-112 à NL-Q-116, lots NL-LOT-53 et NL-LOT-54). Ce document ne dit que ce qui change à terre. Choix propres à Fil de Route : tranchés le 2026-12-17 ([D-36](../07-decisions.md#d-36)) ; travail : [TODO](../todo/TODO.md) (LOT-13).
+L'utilisateur a demandé de ne pas modifier le code : cette étude dit ce qu'il faut faire. La partie commune (données de l'Arcep, opérateur du téléphone, serveur, alerte de retard) est dans l'étude de NautiLink, qui fait foi : [couverture-reseau.md de NautiLink](https://github.com/gmoulard/nautilink/blob/main/docs/etudes/couverture-reseau.md) (questions NL-Q-112 à NL-Q-116, lots NL-LOT-53 et NL-LOT-54). Ce document ne dit que ce qui change à terre. Choix propres à Roadlink : tranchés le 2026-12-17 ([D-36](../07-decisions.md#d-36)) ; travail : [TODO](../todo/TODO.md) (LOT-13).
 
 > **État** : rédigé le 2026-12-17. **Rien n'est codé.**
 
 ## 1. Pourquoi c'est plus important à terre
 
-- Les sorties de Fil de Route passent par des vallées, des forêts et la montagne, où le réseau manque souvent ; le [cahier des charges](../01-cahier-des-charges.md#5-risques) en fait un risque (« Zones sans réseau »).
+- Les sorties de Roadlink passent par des vallées, des forêts et la montagne, où le réseau manque souvent ; le [cahier des charges](../01-cahier-des-charges.md#5-risques) en fait un risque (« Zones sans réseau »).
 - Après 1 heure sans point, le serveur prévient tous les amis ([RG-VEI-04](../02-regles-metier.md#rg-vei-04)). Le message dit aujourd'hui, en général, que c'est fréquent dans une zone sans réseau ([RG-VEI-05](../02-regles-metier.md#rg-vei-05)). Avec les cartes de l'Arcep, il peut dire si **ce lieu-là** est couvert : l'alerte devient plus utile et reste crédible.
 - La page de suivi affiche « Pas de réseau » quand aucun point n'est arrivé depuis 60 minutes ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)) et explique que les points arrivent plus tard sans réseau ([RG-WEB-03](../02-regles-metier.md#rg-web-03)). Elle peut montrer la couverture autour du dernier point.
 - Les cartes de l'Arcep décrivent la couverture **dehors** (et dedans) : c'est le cas d'un randonneur ou d'un cycliste. Elles disent moins bien ce qui se passe en voiture ou en train.
 
-## 2. Ce que Fil de Route ajouterait
+## 2. Ce que Roadlink ajouterait
 
 ### 2.1 Alerte « Aucune position » renseignée
 
-Tranché dans NautiLink le 2026-12-17 (NL-D-378, règle NL-RG-NOT-11) : niveau au dernier point, taux de couverture dans un rayon égal à la distance parcourue en 1 heure à la vitesse moyenne (entre 2 et 20 km : environ 4 km à pied, 15 à 20 km à vélo), carte et liens, **pas de phrase d'aide** ; une phrase dans la notification ; rien dans les SMS du serveur ; une ligne dans l'e-mail SOS. Fil de Route le reprend avec ses mots (*voyageur*, *sortie*, *points*), sans mot marin ([RG-APP-07](../02-regles-metier.md#rg-app-07)). La phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05) reste. Exemple d'e-mail :
+Tranché dans NautiLink le 2026-12-17 (NL-D-378, règle NL-RG-NOT-11) : niveau au dernier point, taux de couverture dans un rayon égal à la distance parcourue en 1 heure à la vitesse moyenne (entre 2 et 20 km : environ 4 km à pied, 15 à 20 km à vélo), carte et liens, **pas de phrase d'aide** ; une phrase dans la notification ; rien dans les SMS du serveur ; une ligne dans l'e-mail SOS. Roadlink le reprend avec ses mots (*voyageur*, *sortie*, *points*), sans mot marin ([RG-APP-07](../02-regles-metier.md#rg-app-07)). La phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05) reste. Exemple d'e-mail :
 
 ```text
 Aucune position de Léa depuis 14:32 (13:32 UTC). C'est fréquent dans une zone sans réseau.
@@ -47,7 +47,7 @@ Que faire : appeler Léa ; sans réponse, prévenir les secours au 112 en donnan
 
 ### 2.3 Application
 
-Tranché dans NautiLink le 2026-12-17 (NL-D-380, règles NL-RG-NAV-58 et NL-RG-NAV-59) : bouton « Couverture » désactivé par défaut, couverture gardée 30 km autour du départ, pointillé quand les points arrivent avec plus de 10 minutes de retard, pas d'avertissement au départ. Propre à Fil de Route, tranché ([D-36](../07-decisions.md#d-36)) : pas de carte sur l'écran de départ ; rappel du 112 retenu ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)) ; la couverture gardée s'affiche sur le fond uni ([RG-CAR-02](../02-regles-metier.md#rg-car-02)).
+Tranché dans NautiLink le 2026-12-17 (NL-D-380, règles NL-RG-NAV-58 et NL-RG-NAV-59) : bouton « Couverture » désactivé par défaut, couverture gardée 30 km autour du départ, pointillé quand les points arrivent avec plus de 10 minutes de retard, pas d'avertissement au départ. Propre à Roadlink, tranché ([D-36](../07-decisions.md#d-36)) : pas de carte sur l'écran de départ ; rappel du 112 retenu ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)) ; la couverture gardée s'affiche sur le fond uni ([RG-CAR-02](../02-regles-metier.md#rg-car-02)).
 
 - ~~**Départ** : sur l'écran de départ, une carte de la couverture autour de soi~~ (écartée, [D-36](../07-decisions.md#d-36)).
 - **Sortie en cours** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04)) : couche « Couverture » sur la carte. Au départ, avec du réseau, les dalles de couverture de l'opérateur sont gardées sur le téléphone autour du départ. [RG-CAR-02](../02-regles-metier.md#rg-car-02) interdit les cartes hors ligne d'OpenStreetMap, pas ces dalles, qui viennent du serveur commun : sans réseau, le tracé s'affiche sur un fond uni avec la couverture par-dessus.
@@ -58,9 +58,9 @@ Tranché dans NautiLink le 2026-12-17 (NL-D-380, règles NL-RG-NAV-58 et NL-RG-N
 
 ## 3. Ce qui reste commun
 
-Données de l'Arcep, préparation de la grille et des dalles, opérateur du téléphone, couverture au point, alerte de retard et page de couverture se font une seule fois, dans le dépôt NautiLink, sur une branche, et ne sont mis en service qu'avec l'accord de l'utilisateur ([D-25](../07-decisions.md#d-25)). Fil de Route ajoute ses textes et ses écrans.
+Données de l'Arcep, préparation de la grille et des dalles, opérateur du téléphone, couverture au point, alerte de retard et page de couverture se font une seule fois, dans le dépôt NautiLink, sur une branche, et ne sont mis en service qu'avec l'accord de l'utilisateur ([D-25](../07-decisions.md#d-25)). Roadlink ajoute ses textes et ses écrans.
 
-| Action de Fil de Route | Contenu | Action de NautiLink dont elle dépend |
+| Action de Roadlink | Contenu | Action de NautiLink dont elle dépend |
 |------------------------|---------|--------------------------------------|
 | TODO-2.6 | Cette étude ; points à vérifier à terre | NL-TODO-2.86 |
 | TODO-1.6 | Décisions ([D-36](../07-decisions.md#d-36)), réalisée | NL-TODO-1.34 |

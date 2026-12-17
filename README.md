@@ -1,22 +1,22 @@
-# Fil de Route
+# Roadlink
 
-**Fil de Route, le road book gratuit de vos aventures.**
+**Roadlink, le road book gratuit de vos aventures.**
 
 Français · [English](README.en.md)
 
-Fil de Route est une application mobile pour partir l'esprit tranquille, à pied, en roller, à vélo ou autrement. Vos amis voient où vous êtes et savent que tout va bien. Vous partagez un moment quand vous en avez envie, et chaque sortie rejoint votre book d'aventures.
+Roadlink est une application mobile pour partir l'esprit tranquille, à pied, en roller, à vélo ou autrement. Vos amis voient où vous êtes et savent que tout va bien. Vous partagez un moment quand vous en avez envie, et chaque sortie rejoint votre book d'aventures.
 
 ![Départ, sortie en cours, page de suivi et book](docs/maquettes/apercu.png)
 
 *Maquettes : l'application est en cours de développement, rien n'est encore à installer.*
 
-Fil de Route utilise le même serveur que [NautiLink](https://github.com/gmoulard/nautilink), son application sœur pour la mer : un seul compte, une seule liste d'amis et un seul abonnement pour les deux.
+Roadlink utilise le même serveur que [NautiLink](https://github.com/gmoulard/nautilink), son application sœur pour la mer : un seul compte, une seule liste d'amis et un seul abonnement pour les deux.
 
 ## Versions
 
 | Composant | Version | Modifications majeures |
 |-----------|---------|------------------------|
-| Application mobile (Android, iPhone) | 0.0.1, pas encore à installer | Copie de l'application NautiLink sous le nom Fil de Route |
+| Application mobile (Android, iPhone) | 0.0.1, pas encore à installer | Copie de l'application NautiLink sous le nom Roadlink |
 | Site de présentation | pas encore de version | |
 | Serveur commun | voir [NautiLink](https://github.com/gmoulard/nautilink#versions) | |
 

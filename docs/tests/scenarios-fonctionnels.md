@@ -1,4 +1,4 @@
-# Fil de Route — Scénarios de tests fonctionnels
+# Roadlink — Scénarios de tests fonctionnels
 
 Scénarios tirés des [règles métier](../02-regles-metier.md). Chacun porte un identifiant `TS-<DOMAINE>-<nn>` et cite la règle qu'il vérifie. Une règle qui renvoie à une question ouverte n'est pas testée tant que la question n'est pas tranchée. Les règles communes ont leurs scénarios dans le dépôt NautiLink.
 
@@ -14,12 +14,12 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 
 ## 2. Deux applications, un serveur
 
-- **TS-APP-01** ([RG-APP-02](../02-regles-metier.md#rg-app-02)) — Étant donné un compte créé dans NautiLink, quand son propriétaire se connecte dans Fil de Route avec les mêmes identifiants, alors il retrouve son nom, son téléphone et ses amis.
-- **TS-APP-02** ([RG-APP-03](../02-regles-metier.md#rg-app-03)) — Étant donné un ami qui suit toutes les navigations d'une personne dans NautiLink, quand cette personne part à vélo avec Fil de Route, alors cet ami peut suivre la sortie sans nouvelle invitation.
+- **TS-APP-01** ([RG-APP-02](../02-regles-metier.md#rg-app-02)) — Étant donné un compte créé dans NautiLink, quand son propriétaire se connecte dans Roadlink avec les mêmes identifiants, alors il retrouve son nom, son téléphone et ses amis.
+- **TS-APP-02** ([RG-APP-03](../02-regles-metier.md#rg-app-03)) — Étant donné un ami qui suit toutes les navigations d'une personne dans NautiLink, quand cette personne part à vélo avec Roadlink, alors cet ami peut suivre la sortie sans nouvelle invitation.
 - **TS-APP-03** ([RG-APP-03](../02-regles-metier.md#rg-app-03)) — Étant donné un ami qui n'a accès qu'à une seule navigation, quand la personne part à vélo, alors cet ami ne voit pas la sortie.
-- **TS-APP-04** ([RG-APP-04](../02-regles-metier.md#rg-app-04)) — Étant donné une sortie Fil de Route, quand les e-mails, SMS et notifications partent, alors aucun ne contient « NautiLink », « navigation » ou « bateau ».
-- **TS-APP-07** ([RG-APP-08](../02-regles-metier.md#rg-app-08)) — Étant donné un compte avec une navigation en mer et une sortie à vélo, quand il ouvre le book de Fil de Route puis le log de nav de NautiLink, alors le premier ne montre que la sortie et le second que la navigation.
-- **TS-APP-05** ([RG-APP-05](../02-regles-metier.md#rg-app-05)) — Étant donné une version de NautiLink installée avant Fil de Route, quand elle démarre, suit et termine une navigation, alors tout se passe comme avant, alerte de retard comprise.
+- **TS-APP-04** ([RG-APP-04](../02-regles-metier.md#rg-app-04)) — Étant donné une sortie Roadlink, quand les e-mails, SMS et notifications partent, alors aucun ne contient « NautiLink », « navigation » ou « bateau ».
+- **TS-APP-07** ([RG-APP-08](../02-regles-metier.md#rg-app-08)) — Étant donné un compte avec une navigation en mer et une sortie à vélo, quand il ouvre le book de Roadlink puis le log de nav de NautiLink, alors le premier ne montre que la sortie et le second que la navigation.
+- **TS-APP-05** ([RG-APP-05](../02-regles-metier.md#rg-app-05)) — Étant donné une version de NautiLink installée avant Roadlink, quand elle démarre, suit et termine une navigation, alors tout se passe comme avant, alerte de retard comprise.
 - **TS-APP-06** ([RG-APP-07](../02-regles-metier.md#rg-app-07)) — Étant donné l'application dans chacune des cinq langues, quand on ouvre tous les écrans, alors aucun ne parle de météo marine, de bateau, d'équipage ni de VHF.
 
 ## 3. Types de sortie
@@ -40,7 +40,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-SOR-06** ([RG-SOR-09](../02-regles-metier.md#rg-sor-09)) — Étant donné une sortie en cours et un téléphone immobile depuis 2 heures, quand le rappel d'arrêt part, alors seul le voyageur le reçoit et la sortie reste en cours.
 - **TS-SOR-08** ([RG-SOR-02](../02-regles-metier.md#rg-sor-02)) — Étant donné un départ en balade sans nom le 17 décembre, quand la sortie commence, alors elle s'appelle « Balade du 17 décembre », et son nom peut être changé.
 - **TS-SOR-09** ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-36](../07-decisions.md#d-36)) — Étant donné un voyageur réglé sur « Orange » sans point depuis 60 minutes, quand un ami ouvre la page de suivi, alors il lit « Pas de réseau », puis « Zone peu couverte par Orange d'après l'Arcep » si le dernier point est en couverture limitée ou absente, « Zone couverte par Orange d'après l'Arcep » s'il est en bonne ou très bonne couverture, et aucune ligne hors de France.
-- **TS-SOR-07** ([RG-SOR-12](../02-regles-metier.md#rg-sor-12)) — Étant donné une navigation NautiLink en cours sur le téléphone, quand le voyageur part avec Fil de Route, alors les deux sont en cours et gardent chacune leurs points.
+- **TS-SOR-07** ([RG-SOR-12](../02-regles-metier.md#rg-sor-12)) — Étant donné une navigation NautiLink en cours sur le téléphone, quand le voyageur part avec Roadlink, alors les deux sont en cours et gardent chacune leurs points.
 
 ### 4.1 Veille
 
@@ -72,5 +72,5 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 
 ## 8. Abonnement et paramètres
 
-- **TS-ECO-01** ([RG-ECO-02](../02-regles-metier.md#rg-eco-02), [RG-ECO-03](../02-regles-metier.md#rg-eco-03)) — Étant donné un abonnement acheté dans NautiLink, quand le même compte ouvre « Offre et abonnement » dans Fil de Route, alors l'abonnement est actif avec sa date de fin et aucun achat n'est proposé.
-- **TS-PRM-01** ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)) — Étant donné le nom changé dans Fil de Route, quand le compte ouvre NautiLink, alors le nouveau nom y est affiché.
+- **TS-ECO-01** ([RG-ECO-02](../02-regles-metier.md#rg-eco-02), [RG-ECO-03](../02-regles-metier.md#rg-eco-03)) — Étant donné un abonnement acheté dans NautiLink, quand le même compte ouvre « Offre et abonnement » dans Roadlink, alors l'abonnement est actif avec sa date de fin et aucun achat n'est proposé.
+- **TS-PRM-01** ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)) — Étant donné le nom changé dans Roadlink, quand le compte ouvre NautiLink, alors le nouveau nom y est affiché.

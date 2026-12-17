@@ -2,7 +2,7 @@
 
 Faite le 2026-12-17, pour [D-24](../07-decisions.md#d-24), [RG-ECO-02](../02-regles-metier.md#rg-eco-02) et [RG-ECO-03](../02-regles-metier.md#rg-eco-03) (TODO-2.4).
 
-Question : un achat fait dans NautiLink peut-il ouvrir des fonctions dans Fil de Route, et inversement ?
+Question : un achat fait dans NautiLink peut-il ouvrir des fonctions dans Roadlink, et inversement ?
 
 ## Apple
 
@@ -12,7 +12,7 @@ Source : [App Store Review Guidelines](https://developer.apple.com/app-store/rev
 |-------|----------------|-------------|
 | 3.1.1 | Ouvrir une fonction dans l'application : « you must use in-app purchase ». | Dans chaque application iPhone, l'abonnement doit pouvoir s'acheter par l'achat intégré d'Apple. Une clé ou un code maison est interdit. |
 | 3.1.1 | Prévoir un moyen de restaurer les achats restaurables. | Bouton de restauration dans « Offre et abonnement ». |
-| 3.1.3(b) | Accès permis à ce qui a été acquis « in your app on other platforms or your web site », si l'article est aussi vendu en achat intégré. | Un abonnement acheté ailleurs (Android, autre application) peut ouvrir les fonctions, à condition que Fil de Route le vende aussi en achat intégré. |
+| 3.1.3(b) | Accès permis à ce qui a été acquis « in your app on other platforms or your web site », si l'article est aussi vendu en achat intégré. | Un abonnement acheté ailleurs (Android, autre application) peut ouvrir les fonctions, à condition que Roadlink le vende aussi en achat intégré. |
 | 3.1.2(a) | Renvoie à [Offering a subscription across multiple apps](https://developer.apple.com/documentation/storekit/in-app_purchase/offering_a_subscription_across_multiple_apps). | Apple prévoit le partage d'un abonnement entre applications d'un même développeur. |
 | 3.1.2(a) | Abonnement renouvelable : au moins 7 jours, « available across all of the user's devices ». | Ne vise que les abonnements renouvelables ; l'abonnement de 10 ans ne se renouvelle pas (§ 2 de [04-modele-economique.md](../04-modele-economique.md)). |
 
