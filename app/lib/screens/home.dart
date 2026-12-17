@@ -15,7 +15,6 @@ import 'compte_par_defaut.dart';
 import 'connexion.dart';
 import 'dashboard.dart';
 import 'detail_reel.dart';
-import 'memo.dart';
 import 'navigation.dart';
 import 'navigation_reel.dart';
 import 'suivi_reel.dart';
@@ -138,25 +137,7 @@ class HomeScreen extends StatelessWidget {
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.bodySmall,
       ),
-      // Lien vers les règles de sécurité, sous le SOS (NL-D-166).
-      if (!demo)
-        TextButton.icon(
-          key: const Key('home-memo'),
-          icon: const Icon(Icons.health_and_safety_outlined),
-          label: Text(l.homeSecurityRules),
-          onPressed: () => openSecurityMemo(context),
-        ),
       const SizedBox(height: 24),
-      // Sponsor : le guidon de la SRT seul, sans texte (NL-D-131).
-      Center(
-        child: Image.asset(
-          'assets/sponsor-srt.png',
-          key: const Key('home-sponsor'),
-          height: 44,
-          semanticLabel: l.sponsorLogoLabel,
-        ),
-      ),
-      const SizedBox(height: 8),
       // NL-RG-ECO-10 : « Version gratuite » ou « Version abonné », vers
       // « Offre et abonnement » (NL-D-131).
       Center(
@@ -174,12 +155,6 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       if (demo) ...[
-        // Mémo sécurité en mer intégré, lisible hors connexion (NL-RG-SOS-22).
-        TextButton.icon(
-          icon: const Icon(Icons.health_and_safety_outlined),
-          label: Text(l.homeSecurityMemo),
-          onPressed: () => openSecurityMemo(context),
-        ),
         // Petit lien vers le site de présentation (NL-TODO-3.13).
         Center(
           child: InkWell(
@@ -195,7 +170,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ],
-      // Pied de page en fin de page, mémo compris (NL-D-166).
+      // Pied de page en fin de page (NL-D-166).
       const PiedDePage(),
     ];
     PopupMenuItem<String> entree(String v, IconData icone, String texte) =>

@@ -45,7 +45,6 @@ dependencies:
   sqflite: ^2.4.6
   uuid: ^4.6.0
   path: ^1.9.1
-  webview_flutter: ^4.14.1
   geolocator: ^14.1.2
   path_provider: ^2.1.6
   image_picker: ^1.2.4
@@ -90,7 +89,6 @@ flutter:
   # Textes de l'interface générés depuis lib/l10n/*.arb (voir l10n.yaml).
   generate: true
   assets:
-    - assets/sponsor-srt.png
     # Logo provisoire (TODO-3.4), en-tête de l'écran de connexion.
     - assets/logo-fil-de-route.png
     # Fond de tous les écrans de la vraie application et bandeau de l'accueil et de la connexion
@@ -99,10 +97,6 @@ flutter:
     # Logos officiels de Google et d'Apple, boutons de connexion (NL-RG-CPT-02, NL-RG-CPT-11).
     - assets/identites/google.png
     - assets/identites/apple.png
-    # Mémo sécurité en mer, tiré de la section #securite de site/index.html par outils/copier-memo.sh (NL-RG-SOS-22, NL-D-192).
-    - assets/memo/securite.html
-    # Mémo en anglais, tiré de site/en/index.html (NL-RG-PRM-09, NL-D-231).
-    - assets/memo/securite-en.html
   # Police de l'identité graphique du 2026-11-26 (NL-D-157, docs/05-identite-marque.md §15),
   # sous licence OFL : assets/fonts/Inter-OFL.txt.
   fonts:

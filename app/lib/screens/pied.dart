@@ -5,13 +5,11 @@ import '../data.dart';
 import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../theme.dart';
-import 'memo.dart';
 import 'warning.dart';
 
 /// Pied de page de la vraie application (NL-D-166) : intégré à la fin de la
-/// page, après les boutons, et non plus fixé en bas de l'écran ; il porte le
-/// lien vers le mémo sécurité en mer (NL-RG-SOS-22) sur toutes les pages, puis
-/// la ligne « Tous droits réservés · Fil de Route · version » (NL-D-128, NL-D-149).
+/// page, après les boutons, et non plus fixé en bas de l'écran ; il porte la
+/// ligne « Tous droits réservés · Fil de Route · version » (NL-D-128, NL-D-149).
 class PiedDePage extends StatelessWidget {
   const PiedDePage({super.key});
 
@@ -29,14 +27,6 @@ class PiedDePage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Vagues au-dessus du pied de page (NL-D-157, §15).
-            if (!estNuit(context)) const Vagues(),
-            TextButton.icon(
-              key: const Key('footer-memo'),
-              icon: const Icon(Icons.health_and_safety_outlined),
-              label: Text(l.homeSecurityMemo),
-              onPressed: () => openSecurityMemo(context),
-            ),
             // « Version bêta » vers l'avertissement, à la place du bandeau
             // (NL-D-178, NL-RG-CPT-07).
             BuildFooterLine(

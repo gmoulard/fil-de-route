@@ -375,11 +375,6 @@ class SeaMap extends StatelessWidget {
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
               userAgentPackageName: 'org.moulard.filderoute',
             ),
-            TileLayer(
-              urlTemplate:
-                  'https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',
-              userAgentPackageName: 'org.moulard.filderoute',
-            ),
           ],
           PolylineLayer(
             polylines: [

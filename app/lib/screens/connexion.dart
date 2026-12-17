@@ -387,9 +387,6 @@ class _ConnexionScreenState extends State<ConnexionScreen> {
                             textAlign: TextAlign.center,
                           ),
                         ],
-                        // Sponsor intégré à la page, après les boutons (NL-D-166).
-                        const SizedBox(height: 24),
-                        const SponsorFooter(),
                         const PiedDePage(),
                       ],
                     ),

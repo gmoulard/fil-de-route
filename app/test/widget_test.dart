@@ -158,13 +158,11 @@ void main() {
   });
 
   testWidgets(
-    'accueil : guidon de la SRT sans texte, lien « Version gratuite » (NL-RG-ECO-10, NL-D-131)',
+    'accueil : lien « Version gratuite » (NL-RG-ECO-10, NL-D-131)',
     (tester) async {
       setPhone(tester);
       await openHome(tester);
-      await reveal(tester, find.byKey(const Key('home-sponsor')));
-      expect(find.byKey(const Key('home-sponsor')), findsOneWidget);
-      expect(find.text('Sponsorisée par la SRT'), findsNothing);
+      await reveal(tester, find.text('Version gratuite'));
       // Pied de page de tous les écrans (NL-D-128) : licence, dépôt, version.
       expect(find.text('Tous droits réservés · '), findsOneWidget);
       expect(
@@ -182,18 +180,8 @@ void main() {
     },
   );
 
-  testWidgets('accueil : lien « Mémo sécurité en mer » (NL-TODO-3.12)', (
-    tester,
-  ) async {
-    setPhone(tester);
-    await openHome(tester);
-    await reveal(tester, find.text('Mémo sécurité en mer'));
-    expect(find.text('Mémo sécurité en mer'), findsOneWidget);
-    expect(securityMemoUrl, 'https://nautilink.org/memo.html');
-  });
-
   testWidgets(
-    'pied de page : lien « Site de Fil de Route » sous le sponsor (NL-TODO-3.13)',
+    'pied de page : lien « Site de Fil de Route » (NL-TODO-3.13)',
     (tester) async {
       setPhone(tester);
       await openHome(tester);

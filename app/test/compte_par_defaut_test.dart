@@ -244,7 +244,7 @@ void main() {
     // Compte par défaut encore sans nom : ni nom du navigateur ni
     // identifiant du compte dans le pied de page (NL-D-287).
     await tester.scrollUntilVisible(
-      find.byKey(const Key('footer-memo')),
+      find.byKey(const Key('footer-privacy')),
       300,
       scrollable: find.byType(Scrollable).first,
     );
@@ -332,7 +332,7 @@ void main() {
     await tester.tap(find.byKey(const Key('first-continue')));
     await tester.pumpAndSettle();
     expect(serveur.appels, contains('POST /v1/comptes/par-defaut'));
-    expect(find.byKey(const Key('home-memo')), findsOneWidget);
+    expect(find.byKey(const Key('home-version')), findsOneWidget);
     expect(find.byKey(const Key('first-accept')), findsNothing);
   });
 

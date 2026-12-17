@@ -218,12 +218,6 @@ String smsTypeLabel(AppLocalizations l, SmsType t) => switch (t) {
 const subscriptionInfoUrl =
     'https://github.com/gmoulard/fil-de-route/blob/main/docs/04-modele-economique.md';
 
-/// Mémo sécurité en mer du site, page à part pour les applications, identique à la copie hors ligne (NL-TODO-3.12, NL-RG-SOS-22, NL-D-193).
-const securityMemoUrl = 'https://nautilink.org/memo.html';
-
-/// Mémo en anglais sur le site (NL-RG-PRM-09, NL-D-231, NL-TODO-5.35).
-const securityMemoUrlEn = 'https://nautilink.org/en/memo.html';
-
 /// Site de présentation, cité en pied de page ; le dépôt en attendant le site (TODO-6.3).
 const siteUrl = 'https://github.com/gmoulard/fil-de-route';
 
@@ -642,16 +636,6 @@ String demoWeather(Position p) {
   const seas = ['mer belle', 'mer peu agitée', 'mer agitée'];
   return '${dirs[r.nextInt(dirs.length)]} ${8 + r.nextInt(12)} nœuds · ${seas[r.nextInt(seas.length)]} · ${1008 + r.nextInt(14)} hPa';
 }
-
-/// Météo marine de Météo-France, ouverte depuis l'écran de navigation (NL-D-166).
-const meteoMarineUrl = 'https://meteofrance.com/meteo-marine';
-
-/// « Prévision AROME » : modèle AROME de Météo-France sur Windy, centré sur la
-/// dernière position connue, sinon la France entière (NL-RG-NAV-37, NL-D-201,
-/// NL-D-232).
-String aromeUrl(double? lat, double? lon) => lat == null || lon == null
-    ? 'https://www.windy.com/?arome,46.6,2.4,5'
-    : 'https://www.windy.com/?arome,${lat.toStringAsFixed(4)},${lon.toStringAsFixed(4)},9';
 
 /// Milles avec une décimale, virgule sauf en anglais (« 1,2 »).
 String fmtMilles(AppLocalizations l, double metres) {

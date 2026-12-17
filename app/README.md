@@ -9,7 +9,7 @@ Application Flutter, un seul code pour Android et iPhone. Elle part d'une copie 
 - `lib/depot/` : modèles et accès aux données, communs aux écrans.
 - `lib/reel/` : session, échanges avec le serveur, base locale, file d'attente, GPS, SMS, photos, notifications, achats.
 - `lib/screens/` : écrans.
-- `lib/l10n/` : textes en français (référence), anglais, espagnol, italien et allemand ; `flutter pub get` régénère `app_localizations*.dart`.
+- `lib/l10n/` : textes en français (référence), anglais, espagnol, italien et allemand ; `flutter pub get` en fabrique `app_localizations*.dart`, qui ne sont pas dans le dépôt.
 - `test/` : essais, avec un faux serveur (`faux_serveur.dart`).
 
 Les noms internes hérités de l'API (`navigation`, `bateau`) restent dans le code. Une règle citée avec `NL-` est une règle de NautiLink.

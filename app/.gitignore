@@ -47,3 +47,6 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 /android/build/
+
+# Textes Dart fabriqués par `flutter pub get` depuis lib/l10n/*.arb
+lib/l10n/app_localizations*.dart

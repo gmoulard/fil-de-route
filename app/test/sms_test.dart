@@ -257,7 +257,6 @@ void main() {
         IssueSms.sansDestinataire,
       );
     }
-    // SMS météo du début : mêmes destinataires, donc personne (NL-RG-SMS-10).
     expect(sms.destinataires(decochee(), 'debut', null), isEmpty);
     expect(canal.envoyes, isEmpty);
     expect(canal.preremplis, isEmpty);

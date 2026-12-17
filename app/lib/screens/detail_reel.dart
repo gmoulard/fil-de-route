@@ -11,7 +11,6 @@ import '../reel/suivi.dart';
 import '../theme.dart';
 import 'connexion.dart' show messageErreur;
 import 'pied.dart';
-import 'recapitulatif_reel.dart' show texteMeteo;
 import 'suivi_reel.dart' show CarteSuivi, EvenementSuiviTile;
 
 /// Écran de détail d'une navigation du navigateur, ouvert depuis
@@ -167,10 +166,6 @@ class _DetailNavigationScreenState extends State<DetailNavigationScreen> {
                   InfoGras(l.infoArrival, fmtDate(l, r.fin!.toLocal())),
                   InfoGras(l.infoArrivalPlace, d.lieuArrivee),
                 ],
-                if (d.meteoDepart != null)
-                  InfoGras(l.infoWeatherStart, texteMeteo(l, d.meteoDepart!)),
-                if (d.meteoArrivee != null)
-                  InfoGras(l.infoWeatherEnd, texteMeteo(l, d.meteoArrivee!)),
                 if (r.dureeMinutes != null)
                   InfoGras(
                     l.infoDuration,

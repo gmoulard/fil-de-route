@@ -13,12 +13,10 @@ import '../reel/unite_vitesse.dart';
 import '../theme.dart';
 import 'bateaux.dart';
 import 'compte_par_defaut.dart';
-import 'meteo.dart';
 import 'mon_compte.dart';
 import 'pied.dart';
 import 'connexion.dart';
 import 'langue.dart';
-import 'memo.dart';
 
 /// Écrans « Autres écrans » de l'application mobile (cahier des charges §5.5) :
 /// contacts, paramètres généraux, historique des alertes SOS, assistance.
@@ -945,20 +943,6 @@ class SettingsScreen extends StatelessWidget {
             ]),
           bloc(navigationSms),
           if (reel != null) ...[
-            // NL-RG-NAV-45, NL-D-346 : site ouvert par « Météo ».
-            Card(
-              margin: const EdgeInsets.only(bottom: 16),
-              child: ListTile(
-                key: const Key('settings-weather'),
-                leading: const Icon(Icons.cloud_outlined),
-                title: Text(l.weatherButton),
-                subtitle: Text(l.weatherSettingHint),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const MeteoScreen()),
-                ),
-              ),
-            ),
             // NL-RG-NAV-47, NL-D-368 : unité de « Vitesse & cap ».
             bloc([
               titre(l.speedUnitSetting, 'settings-speed-unit'),
@@ -1282,15 +1266,6 @@ class AssistanceScreen extends StatelessWidget {
               title: Text(l.assistanceWarning),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => ouvrirAvertissement(context),
-            ),
-          ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.health_and_safety_outlined),
-              title: Text(l.homeSecurityMemo),
-              subtitle: Text(l.assistanceMemoHint),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => openSecurityMemo(context),
             ),
           ),
           // « Supprimer mon compte » (NL-RG-CPT-14), vraie application seulement.

@@ -233,7 +233,7 @@ class _NavigationSuivieScreenState extends State<NavigationSuivieScreen> {
 }
 
 /// Carte de la navigation : tracé, dernière position (cahier des charges §6.2),
-/// fonds OpenStreetMap et OpenSeaMap.
+/// fond OpenStreetMap (RG-CAR-01).
 class CarteSuivi extends StatelessWidget {
   const CarteSuivi({super.key, required this.trace, required this.enCours});
   final List<PositionGps> trace;
@@ -274,11 +274,6 @@ class CarteSuivi extends StatelessWidget {
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
               userAgentPackageName: 'org.moulard.filderoute',
             ),
-            TileLayer(
-              urlTemplate:
-                  'https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',
-              userAgentPackageName: 'org.moulard.filderoute',
-            ),
           ],
           PolylineLayer(
             polylines: [
@@ -311,9 +306,9 @@ class CarteSuivi extends StatelessWidget {
   }
 }
 
-/// Mention des fonds de carte, sur toutes les cartes (NL-RG-NAV-29, NL-D-180) :
-/// « Fond de carte © les contributeurs d'OpenStreetMap · balisage ©
-/// OpenSeaMap », en bas de la carte, sur un fond clair arrondi.
+/// Mention du fond de carte, sur toutes les cartes (RG-CAR-01) :
+/// « © les contributeurs d'OpenStreetMap », en bas de la carte, sur un fond
+/// clair arrondi.
 class MentionCarte extends StatelessWidget {
   const MentionCarte({super.key});
 

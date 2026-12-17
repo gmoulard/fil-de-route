@@ -3,8 +3,7 @@ import 'package:fil_de_route/data.dart';
 import 'package:fil_de_route/depot/modeles.dart';
 import 'package:fil_de_route/reel/conduite.dart';
 
-/// Distance parcourue et « Prévision AROME » de l'écran de navigation
-/// (NL-RG-NAV-10, NL-RG-NAV-37, NL-D-232).
+/// Distance parcourue affichée sur l'écran de navigation (NL-RG-NAV-10).
 void main() {
   PositionGps p(double lat, double lon) => PositionGps(
     latitude: lat,
@@ -57,13 +56,5 @@ void main() {
     final n = nav([]);
     expect(n.distanceParcourue, 0);
     expect(n.dernierePositionConnue, isNull);
-  });
-
-  test('adresse Windy du modèle AROME', () {
-    expect(
-      aromeUrl(43.1, 5.9),
-      'https://www.windy.com/?arome,43.1000,5.9000,9',
-    );
-    expect(aromeUrl(null, null), 'https://www.windy.com/?arome,46.6,2.4,5');
   });
 }

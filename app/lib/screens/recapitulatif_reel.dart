@@ -121,8 +121,6 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
             ConduiteNavigation.distanceMetres(trace[i - 1], trace[i]);
       }
     }
-    final meteoDepart = d?.meteoDepart;
-    final meteoArrivee = d?.meteoArrivee;
 
     return Scaffold(
       appBar: AppBar(
@@ -165,10 +163,6 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
               d?.lieuDepart ?? coordonnees(traceLocale.firstOrNull),
             ),
           ),
-          if (meteoDepart != null)
-            Text(info(l.infoWeatherStart, texteMeteo(l, meteoDepart))),
-          if (meteoArrivee != null)
-            Text(info(l.infoWeatherEnd, texteMeteo(l, meteoArrivee))),
           Text(info(l.infoDuration, fmtDuration(l, duree))),
           Text(info(l.infoDistance, l.distanceNm(fmtMilles(l, distance!)))),
           if (trace.isNotEmpty) ...[
@@ -196,22 +190,4 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
       ),
     );
   }
-}
-
-/// Météo d'une navigation (schéma `Meteo`, NL-RG-NAV-28) en une ligne :
-/// « vent 12 nœuds (270°) · mer peu agitée · 1015 hPa ».
-String texteMeteo(AppLocalizations l, Map<String, Object?> m) {
-  if (m['indisponible'] == true) return l.weatherUnavailable;
-  final vent = m['ventVitesseNoeuds'] as num?;
-  final direction = m['ventDirectionDegres'] as num?;
-  final pression = m['pressionHpa'] as num?;
-  final mer = m['etatMer'] as String?;
-  final parties = [
-    if (vent != null)
-      l.weatherWind(vent.round().toString()) +
-          (direction == null ? '' : ' (${direction.round()}°)'),
-    if (mer != null) l.weatherSea(mer),
-    if (pression != null) '${pression.round()} hPa',
-  ];
-  return parties.isEmpty ? l.weatherUnavailable : parties.join(' · ');
 }

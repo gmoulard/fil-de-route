@@ -439,15 +439,6 @@ class _StartReelScreenState extends State<StartReelScreen> {
               recu: etat.recu,
             )
           : null;
-      // SMS météo du début, aux mêmes destinataires, dès que la météo du
-      // départ est relevée (NL-RG-SMS-10).
-      if (depot.canalSms.disponible) {
-        await depot.smsMeteo.attendre(
-          n,
-          depot.sms.destinataires(n, 'debut', depot.parametres),
-        );
-        unawaited(depot.smsMeteo.verifier());
-      }
       if (!mounted) return;
       await Navigator.of(context).pushReplacement(
         MaterialPageRoute(
@@ -1222,43 +1213,6 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
     });
   }
 
-  bool _ouvreMeteo = false;
-
-  /// « Météo » (NL-RG-NAV-45, NL-D-346) : ouvre directement le site choisi dans
-  /// « Paramètres » ; sans réponse du serveur, propose la météo marine de
-  /// Météo-France.
-  Future<void> _meteo(DepotReel depot, PositionGps? position) async {
-    if (_ouvreMeteo) return;
-    _ouvreMeteo = true;
-    final l = AppLocalizations.of(context);
-    String? lien;
-    try {
-      lien = await depot.lienMeteo(position) ?? meteoMarineUrl;
-    } catch (_) {
-      if (!mounted) return;
-      lien = await showDialog<String>(
-        context: context,
-        builder: (c) => AlertDialog(
-          content: Text(l.weatherSitesError, key: const Key('weather-error')),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(c).pop(),
-              child: Text(l.cancel),
-            ),
-            TextButton(
-              key: const Key('weather-fallback'),
-              onPressed: () => Navigator.of(c).pop(meteoMarineUrl),
-              child: Text(l.weatherMeteoFrance),
-            ),
-          ],
-        ),
-      );
-    } finally {
-      _ouvreMeteo = false;
-    }
-    if (lien != null) await ouvrirLien(Uri.parse(lien));
-  }
-
   List<Widget> _boutons(DepotReel depot, AppLocalizations l) {
     final c = depot.conduite;
     final medias = depot.medias;
@@ -1526,39 +1480,6 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                             ],
                           ),
                         ),
-                        // NL-RG-NAV-45, NL-D-346 : « Météo » (site choisi dans
-                        // « Paramètres ») ; NL-RG-NAV-37, NL-D-248 : « Windy » (prévision
-                        // AROME centrée sur la dernière position connue).
-                        Row(
-                          children: [
-                            Expanded(
-                              child: BoutonCompact(
-                                key: const Key('weather-link'),
-                                icon: Icons.cloud_outlined,
-                                label: l.weatherButton,
-                                onPressed: () =>
-                                    _meteo(depot, n.dernierePositionConnue),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: BoutonCompact(
-                                key: const Key('arome-link'),
-                                icon: Icons.air,
-                                label: l.weatherWindy,
-                                onPressed: () {
-                                  final p = n.dernierePositionConnue;
-                                  ouvrirLien(
-                                    Uri.parse(
-                                      aromeUrl(p?.latitude, p?.longitude),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
                         const SizedBox(height: 8),
                         ..._boutons(depot, l),
                         const SizedBox(height: 24),
@@ -1739,8 +1660,6 @@ class _PoliceCommune extends StatelessWidget {
       return TaillePoliceBoutons(
         taille: TaillePoliceBoutons.calculer(context, [
           for (final t in [
-            l.weatherButton,
-            l.weatherWindy,
             l.sendPosition,
             l.speedCourseButton,
             l.panButton,
@@ -2613,11 +2532,6 @@ class _DestinationCarteScreenState extends State<DestinationCarteScreen> {
                   TileLayer(
                     urlTemplate:
                         'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'org.moulard.filderoute',
-                  ),
-                  TileLayer(
-                    urlTemplate:
-                        'https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',
                     userAgentPackageName: 'org.moulard.filderoute',
                   ),
                 ],

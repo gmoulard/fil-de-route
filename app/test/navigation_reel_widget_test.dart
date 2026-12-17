@@ -196,13 +196,10 @@ void main() {
   );
 
   testWidgets(
-    'remarques du 2026-11-26 : E-mail et SMS par personne, chronomètres, météo, « Envoyer position », mémo en pied de page (Q-102)',
+    'remarques du 2026-11-26 : E-mail et SMS par personne, chronomètres, « Envoyer position » (Q-102)',
     (tester) async {
       await connecter(tester);
-      // Mémo sécurité en mer sous le SOS et en pied de page de l'accueil.
-      expect(find.byKey(const Key('home-memo')), findsOneWidget);
-      await reveal(tester, find.byKey(const Key('footer-memo')));
-      expect(find.byKey(const Key('footer-memo')), findsOneWidget);
+      await reveal(tester, find.byKey(const Key('footer-privacy')));
       // Nom du navigateur dans le pied de page (NL-D-287).
       expect(find.text('Navigateur : Marin'), findsOneWidget);
       await tester.drag(find.byType(ListView).first, const Offset(0, 2000));
@@ -245,7 +242,7 @@ void main() {
         isEmpty,
       );
       // Écran de navigation : un seul chronomètre (NL-D-229), dernier envoi et
-      // prochain prévu, météo, « Envoyer position ».
+      // prochain prévu, « Envoyer position ».
       expect(find.text('Depuis le début'), findsOneWidget);
       expect(find.text('Depuis le dernier envoi position'), findsNothing);
       expect(
@@ -257,8 +254,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('weather-link')), findsOneWidget);
-      // NL-D-232 : distance parcourue et « Prévision AROME » (NL-RG-NAV-10, NL-RG-NAV-37).
+      // NL-D-232 : distance parcourue (NL-RG-NAV-10).
       expect(
         find.byWidgetPredicate(
           (w) =>
@@ -268,11 +264,9 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('arome-link')), findsOneWidget);
-      // NL-D-248, NL-D-338 : « Météo » et « Windy » côte à côte.
-      expect(find.text('Météo'), findsOneWidget);
-      expect(find.text('Météo-France'), findsNothing);
-      expect(find.text('Windy'), findsOneWidget);
+      // Ni météo ni Windy à terre (RG-APP-07).
+      expect(find.text('Météo'), findsNothing);
+      expect(find.text('Windy'), findsNothing);
       expect(find.text('Envoyer position'), findsOneWidget);
       // NL-D-241 : « SOS - Mayday » sans l'icône qui répétait « SOS » ; « Note »
       // écrit comme « Photo » et « Vocal ».
@@ -293,8 +287,6 @@ void main() {
           findsOneWidget,
         );
       }
-      await reveal(tester, find.byKey(const Key('footer-memo')));
-      expect(find.byKey(const Key('footer-memo')), findsOneWidget);
     },
   );
 
@@ -775,10 +767,8 @@ void main() {
       expect(find.text('Personnes à bord : 1'), findsOneWidget);
       expect(find.text('Chef de bord : Marin'), findsOneWidget);
       expect(find.text('Lieu de départ : Port-Haliguen'), findsOneWidget);
-      expect(
-        find.text('Météo au départ : vent 12 nœuds (270°) · mer peu agitée'),
-        findsOneWidget,
-      );
+      // Météo relevée par le serveur : jamais affichée (RG-APP-07).
+      expect(find.textContaining('Météo'), findsNothing);
       expect(find.text('Durée : 1 h 35 min'), findsOneWidget);
       expect(find.text('Distance : 6,0 milles'), findsOneWidget);
       expect(find.byKey(const Key('follow-map')), findsOneWidget);
@@ -1090,55 +1080,6 @@ void main() {
     expect(theme('Note').scaffoldBackgroundColor, isNot(Colors.black));
   });
 
-  testWidgets('« Météo » : ouvre directement le site du compte, la météo '
-      'marine de Météo-France par défaut (NL-RG-NAV-45, NL-D-346)', (tester) async {
-    final ouverts = <Uri>[];
-    ouvrirLien = (u) async {
-      ouverts.add(u);
-      return true;
-    };
-    addTearDown(() => ouvrirLien = (_) async => false);
-    await naviguer(tester);
-    await toucher(tester, 'Météo');
-    expect(ouverts, [Uri.parse('https://meteofrance.com/meteo-marine')]);
-    expect(find.text('Envoyer position'), findsOneWidget);
-    expect(
-      serveur.adresses
-          .lastWhere((u) => u.path.endsWith('/v1/sites-meteo'))
-          .queryParameters
-          .keys,
-      containsAll(['latitude', 'longitude']),
-    );
-
-    // Site changé dans « Paramètres ».
-    for (final s in serveur.sitesMeteo) {
-      s['choisi'] = s['id'] == 'm1';
-    }
-    await toucher(tester, 'Météo');
-    expect(
-      ouverts.last,
-      Uri.parse('https://meteofrance.com/recherche/Lorient'),
-    );
-    expect(serveur.choixMeteo, isEmpty);
-  });
-
-  testWidgets('« Météo » sans serveur : Météo-France proposée (NL-RG-NAV-45)', (
-    tester,
-  ) async {
-    final ouverts = <Uri>[];
-    ouvrirLien = (u) async {
-      ouverts.add(u);
-      return true;
-    };
-    addTearDown(() => ouvrirLien = (_) async => false);
-    await naviguer(tester);
-    serveur.coupe = true;
-    await toucher(tester, 'Météo');
-    expect(find.byKey(const Key('weather-error')), findsOneWidget);
-    await toucher(tester, 'Météo-France');
-    expect(ouverts, [Uri.parse('https://meteofrance.com/meteo-marine')]);
-  });
-
   testWidgets('même taille de police pour tous les boutons de la navigation, '
       'texte du téléphone agrandi ou non (NL-D-339)', (tester) async {
     await naviguer(tester);
@@ -1152,8 +1093,6 @@ void main() {
       await attendre(tester);
       final tailles = <String, double>{};
       for (final b in [
-        'Météo',
-        'Windy',
         'Envoyer position',
         'Vitesse & cap',
         'Note',
@@ -1214,24 +1153,17 @@ void main() {
       sms.autorisee = true;
       serveur.smsParType = {'debut': true, 'positionsManuelles': true};
       await naviguer(tester);
-      // SMS de début parti tout seul, sans application SMS, puis le SMS
-      // météo dès la météo du départ lue sur le serveur (NL-RG-SMS-10).
+      // SMS de début parti tout seul, sans application SMS, et aucun SMS
+      // météo (RG-APP-07).
       expect(sms.preremplis, isEmpty);
-      expect(sms.envoyes.length, 2);
+      expect(sms.envoyes.length, 1);
       expect(sms.envoyes.first.$3, contains('début de navigation'));
-      expect(
-        sms.envoyes[1].$3,
-        allOf(
-          startsWith('Fil de Route Alizé — météo au départ à '),
-          contains("vent d'ouest 12 nœuds, mer peu agitée (Météo-France)"),
-        ),
-      );
       await toucher(tester, 'Envoyer position');
       expect(
         find.text('SMS : envoyé automatiquement à 1 destinataire'),
         findsOneWidget,
       );
-      expect(sms.envoyes.length, 3);
+      expect(sms.envoyes.length, 2);
       expect(sms.preremplis, isEmpty);
     },
   );

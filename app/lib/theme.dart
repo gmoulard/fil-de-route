@@ -770,58 +770,6 @@ class _VagueBandeauPainter extends CustomPainter {
   bool shouldRepaint(covariant _VagueBandeauPainter old) => old.fond != fond;
 }
 
-/// Vagues turquoise et bleues (§15), au-dessus du pied de page.
-class Vagues extends StatelessWidget {
-  const Vagues({super.key, this.hauteur = 36});
-  final double hauteur;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: hauteur,
-    width: double.infinity,
-    child: const CustomPaint(painter: _VaguesPainter()),
-  );
-}
-
-class _VaguesPainter extends CustomPainter {
-  const _VaguesPainter();
-
-  Path _vague(Size s, double base, double amplitude, double decalage) {
-    final p = Path()..moveTo(0, s.height * base);
-    for (var i = 0; i < 2; i++) {
-      final x0 = s.width * i / 2;
-      final w = s.width / 2;
-      p.cubicTo(
-        x0 + w * .25 + decalage,
-        s.height * (base - amplitude),
-        x0 + w * .75 + decalage,
-        s.height * (base + amplitude),
-        x0 + w,
-        s.height * base,
-      );
-    }
-    return p
-      ..lineTo(s.width, s.height)
-      ..lineTo(0, s.height)
-      ..close();
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawPath(
-      _vague(size, .45, .35, 0),
-      Paint()..color = NlColors.turquoise.withValues(alpha: .22),
-    );
-    canvas.drawPath(
-      _vague(size, .65, .3, 30),
-      Paint()..color = NlColors.accent.withValues(alpha: .18),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _VaguesPainter oldDelegate) => false;
-}
-
 /// Bouton SOS rouge « SOS - Mayday », réservé à l'alerte (NL-RG-SOS-01, NL-D-225) ;
 /// icône d'alerte sans le mot « SOS », déjà dans le libellé (NL-D-241).
 class SosButton extends StatelessWidget {
@@ -967,66 +915,6 @@ const String buildCommit = String.fromEnvironment('FILDEROUTE_COMMIT');
 
 /// Dépôt affiché dans le pied de page.
 const String repositoryUrl = 'https://github.com/gmoulard/fil-de-route';
-
-/// Mention du sponsor : la SRT et son guidon.
-class SponsorFooter extends StatelessWidget {
-  const SponsorFooter({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final dark = theme.brightness == Brightness.dark;
-    return Container(
-      width: double.infinity,
-      // Fond de l'application, en thème clair comme en sombre (NL-D-97).
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        border: const Border(
-          top: BorderSide(color: Color(0xFFF8D818), width: 3),
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Image.asset(
-            'assets/sponsor-srt.png',
-            height: 30,
-            semanticLabel: l.sponsorLogoLabel,
-          ),
-          const SizedBox(width: 10),
-          Flexible(
-            child: Text(
-              l.sponsorText,
-              style: TextStyle(
-                color: dark ? NlColors.inkDark : const Color(0xFF1E3296),
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          // NL-TODO-3.13 : petit lien vers le site de présentation.
-          InkWell(
-            onTap: () => launchUrl(
-              Uri.parse(siteUrl),
-              mode: LaunchMode.externalApplication,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                l.footerSiteLink,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  decoration: TextDecoration.underline,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 /// Bandeau rappelant que tout est simulé.
 class DemoBanner extends StatelessWidget {

@@ -19,7 +19,6 @@ import 'lecture_fichier.dart';
 import 'medias.dart';
 import 'notifications.dart';
 import 'sms.dart';
-import 'sms_meteo.dart';
 import 'sms_navigation.dart';
 import 'stockage_session.dart';
 import 'unite_vitesse.dart';
@@ -77,17 +76,6 @@ class DepotReel extends Depot {
       pageNavigation: pageNavigation,
       statutsSos: this.file.statutsSms,
     )..declarerSms = this.file.smsNavigation;
-    // SMS météo du début (NL-RG-SMS-10) : météo du départ lue sur le serveur.
-    smsMeteo = SmsMeteoDebut(
-      base: base,
-      sms: sms,
-      lire: (id) => api.appelObjet('GET', '/v1/navigations/$id'),
-      demarrageEnFile: (id) async {
-        final e = await this.file.etat('demarrage:$id');
-        return !e.recu && !e.refuse;
-      },
-      pas: pasVerification == null ? null : const Duration(minutes: 2),
-    );
     // Navigation en cours retenue pour la notification après un redémarrage
     // (NL-RG-NAV-12).
     conduite.surEnCours = (v) => unawaited(session.marquerNavigationEnCours(v));
@@ -190,9 +178,6 @@ class DepotReel extends Depot {
   final CanalSms canalSms;
   late final EnvoisSms envoisSms;
   late final SmsNavigation sms;
-
-  /// SMS météo du début attendus (NL-RG-SMS-10).
-  late final SmsMeteoDebut smsMeteo;
 
   /// Notifications push de l'ami (NL-RG-IOS-06, NL-RG-AND-08) ; vides sans
   /// configuration Firebase.
@@ -473,7 +458,6 @@ class DepotReel extends Depot {
       }
       await base.ecrireCopie('actualise', null, maintenant);
       _horsConnexion = false;
-      unawaited(smsMeteo.verifier());
     } on HorsConnexion {
       _horsConnexion = true;
     } on ErreurApi catch (e) {
@@ -1090,48 +1074,6 @@ class DepotReel extends Depot {
     return nom == null || nom.isEmpty ? null : nom;
   }
 
-  /// Sites météo communs à tous les navigateurs (`GET /v1/sites-meteo`,
-  /// NL-RG-NAV-45, NL-D-338), liens prêts à ouvrir à [p]. Lève [HorsConnexion] ou
-  /// [ErreurApi].
-  Future<List<SiteMeteo>> sitesMeteo(PositionGps? p) async {
-    final r = await api.appel(
-      'GET',
-      '/v1/sites-meteo',
-      parametres: p == null
-          ? null
-          : {
-              'latitude': p.latitude.toStringAsFixed(5),
-              'longitude': p.longitude.toStringAsFixed(5),
-            },
-    );
-    return [
-      for (final s in (r as List?) ?? const [])
-        if (s is Map) ?SiteMeteo.depuisJson(s),
-    ];
-  }
-
-  /// Nouveau site météo, enregistré si son adresse répond 200
-  /// (`POST /v1/sites-meteo`).
-  Future<void> ajouterSiteMeteo(String nom, String adresse) => api.appel(
-    'POST',
-    '/v1/sites-meteo',
-    json: {'nom': nom, 'adresse': adresse},
-  );
-
-  /// Site ouvert par « Météo », réglé dans « Paramètres » et gardé par le
-  /// serveur pour le compte (`PUT /v1/sites-meteo/{id}/choix`, NL-D-346).
-  Future<void> choisirSiteMeteo(String id) =>
-      api.appel('PUT', '/v1/sites-meteo/$id/choix');
-
-  /// Adresse ouverte par « Météo » à [p] : le site du compte, null si le
-  /// serveur n'en donne pas. Lève [HorsConnexion] ou [ErreurApi].
-  Future<String?> lienMeteo(PositionGps? p) async {
-    for (final s in await sitesMeteo(p)) {
-      if (s.choisi) return s.lien;
-    }
-    return null;
-  }
-
   /// Version en vigueur de l'avertissement bêta (`GET /v1/avertissement`, NL-RG-CPT-06).
   Future<String> versionAvertissement() async {
     final a = await api.appelObjet(
@@ -1728,7 +1670,6 @@ class DepotReel extends Depot {
       }
     }
     await base.effacerTout();
-    smsMeteo.fermer();
     await compte.charger();
     await _chargerCopies();
     await session.effacer();
@@ -1742,7 +1683,6 @@ class DepotReel extends Depot {
   @override
   void dispose() {
     _ferme = true;
-    smsMeteo.fermer();
     conduite.dispose();
     envoisSms.dispose();
     _fichiersDeposes?.cancel();
@@ -1752,45 +1692,4 @@ class DepotReel extends Depot {
     file.fermer();
     super.dispose();
   }
-}
-
-/// Un site de la liste commune « Météo » (NL-RG-NAV-45).
-class SiteMeteo {
-  const SiteMeteo({
-    required this.id,
-    required this.nom,
-    required this.lien,
-    required this.choix,
-    this.choisi = false,
-  });
-
-  /// Vide si l'adresse n'est pas celle d'un site Web.
-  static SiteMeteo? depuisJson(Map<Object?, Object?> j) {
-    final id = j['id'], nom = j['nom'], lien = j['lien'], choix = j['choix'];
-    if (id is! String || nom is! String || lien is! String) return null;
-    final u = Uri.tryParse(lien);
-    if (u == null || (u.scheme != 'https' && u.scheme != 'http')) return null;
-    return SiteMeteo(
-      id: id,
-      nom: nom,
-      lien: lien,
-      choix: choix is num ? choix.toInt() : 0,
-      choisi: j['choisi'] == true,
-    );
-  }
-
-  final String id;
-  final String nom;
-
-  /// Adresse à ouvrir, variables remplacées par le serveur.
-  final String lien;
-
-  /// Nombre de navigateurs qui l'ont choisi.
-  final int choix;
-
-  /// Ouvert par « Météo » pour ce compte (NL-D-346).
-  final bool choisi;
-
-  /// Nom du site Web, affiché sous [nom].
-  String get hote => Uri.parse(lien).host.replaceFirst(RegExp(r'^www\.'), '');
 }
