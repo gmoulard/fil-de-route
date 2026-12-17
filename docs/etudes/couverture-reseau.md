@@ -49,7 +49,7 @@ Que faire : appeler Léa ; sans réponse, prévenir les secours au 112 en donnan
 - **Sortie en cours** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04)) : couche « Couverture » sur la carte. Au départ, avec du réseau, les dalles de couverture de l'opérateur sont gardées sur le téléphone autour du départ. [RG-CAR-02](../02-regles-metier.md#rg-car-02) interdit les cartes hors ligne d'OpenStreetMap, pas ces dalles, qui viennent du serveur commun : sans réseau, le tracé s'affiche sur un fond uni avec la couverture par-dessus.
 - **Logbook** ([RG-LOG-01](../02-regles-metier.md#rg-log-01)) : tronçons dont les points sont arrivés en retard, en pointillé (« Points arrivés en retard (pas de réseau ?) »).
 - **SOS** : après un SOS ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)), si l'opérateur du voyageur ne capte pas à cet endroit, rappeler que le 112 passe par le réseau de n'importe quel opérateur. Proposition à valider avec le texte de [Q-11](../06-questions-ouvertes.md#q-11).
-- **Paramètres** ([RG-PRM-01](../02-regles-metier.md#rg-prm-01)) : « Réseau de mon téléphone », repris de NautiLink (NL-Q-113). C'est un réglage de l'appareil, pas du compte : il suit la SIM.
+- **Paramètres** ([RG-PRM-01](../02-regles-metier.md#rg-prm-01)) : « Réseau de mon téléphone », repris de NautiLink (NL-RG-PRM-10, tranché par NL-D-379) : réglage gardé par téléphone ; opérateur inconnu, les quatre opérateurs dans l'alerte.
 
 ## 3. Ce qui reste commun
 
