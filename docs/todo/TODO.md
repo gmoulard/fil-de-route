@@ -132,6 +132,9 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
   - À faire dans le même commit : Q-16 tranchée en `D-nn` (« Liste des sorties »), mot ajouté au glossaire, « Log de nav » retiré de la liste d'attente de l'essai des mots marins (`app/test/mots_marins_test.dart`) ; même libellé sur le Web avec TODO-6.2.
   - Critères d'acceptation : plus aucun « Log de nav » affiché dans l'application, dans les cinq langues ; essai des mots marins vert.
 
+- [~] **TODO-5.19**: « Couverture réseau » dans le menu ⋮ de l'accueil, vers la carte publique de l'Application web ([RG-CAR-03](../02-regles-metier.md#rg-car-03), [D-46](../07-decisions.md#d-46)). Fait dans `app/lib/screens/home.dart` et les cinq fichiers `.arb`. Dépend de la page `/couverture` du serveur (NL-TODO-6.78).
+  - Critères d'acceptation : `flutter analyze` et `flutter test` verts ; l'entrée ouvre la carte sur un vrai téléphone.
+
 ## 6. Web
 
 - [ ] **TODO-6.1**: Page de suivi ([RG-WEB-01](../02-regles-metier.md#rg-web-01) à [RG-WEB-03](../02-regles-metier.md#rg-web-03)). Dépend de : TODO-4.5.

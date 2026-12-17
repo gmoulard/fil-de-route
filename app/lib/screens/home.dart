@@ -142,6 +142,15 @@ class HomeScreen extends StatelessWidget {
           depot.deconnecter();
           return;
         }
+        if (v == 'couverture') {
+          // Carte publique de la couverture du réseau mobile, ouverte dans
+          // le navigateur Internet (NL-RG-NAV-64, NL-D-408).
+          launchUrl(
+            Uri.parse(carteCouvertureUrl),
+            mode: LaunchMode.externalApplication,
+          );
+          return;
+        }
         if (v == 'connexion') {
           // Connexion à un compte existant, puis fusion ou mise de côté du
           // compte sans mot de passe (NL-RG-CPT-22, NL-RG-CPT-23, NL-D-293).
@@ -171,6 +180,7 @@ class HomeScreen extends StatelessWidget {
           // enregistrées » (NL-RG-IOS-05, NL-RG-AND-09, NL-D-234).
           entree('sos', Icons.warning_amber_rounded, l.menuSosHistory),
           // « Mon compte » est une rubrique de « Paramètres » (NL-D-252).
+          entree('couverture', Icons.signal_cellular_alt, l.menuCoverage),
           entree('assistance', Icons.help_outline, l.menuAssistance),
           // Compte sans mot de passe : pas de déconnexion, qui le perdrait ;
           // « Se connecter » ouvre la connexion (NL-RG-CPT-22, NL-D-281, NL-D-293).
@@ -549,6 +559,10 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
 /// Page d'une navigation sur la plateforme Web (`<chemin>/navigations/<id>`,
 /// NL-TODO-6.2), sur le domaine de l'Application web (NL-D-237).
 String voyagePageUrl(String id) => '$kWebUrl/navigations/$id';
+
+/// Carte publique « Couverture réseau » de l'Application web : couverture
+/// de l'Arcep par opérateur et trous de réseau vécus (NL-RG-NAV-64, NL-D-408).
+const carteCouvertureUrl = '$kWebUrl/couverture';
 
 /// Offre et abonnement (NL-RG-ECO-09, NL-D-367) : navigation gratuite sans limite,
 /// ce qui est limité sans abonnement, abonnement.
