@@ -56,9 +56,6 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 ## 3. Préparation et maquettes
 
-- [~] **TODO-3.1**: Vérification automatique de l'application : workflow « AppVerification », analyse et essais à chaque envoi qui touche `app/`. Dépend de : TODO-5.1.
-  - Critères d'acceptation : le workflow passe sur `main` et échoue quand un essai échoue.
-  - Fait (2026-12-17) : `.github/workflows/AppVerification.yml`.
 - [ ] **TODO-3.2**: Maquettes de la confirmation du SOS, de « Que faire maintenant », de la question « Tout va bien ? » et du réglage de la veille dans « Paramètres ». Dépend de : TODO-1.3.
   - Critères d'acceptation : écrans ajoutés au dossier `maquettes/`, regardés par l'utilisateur.
 - [ ] **TODO-3.3**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.

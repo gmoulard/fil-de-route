@@ -18,3 +18,7 @@ Actions de la [feuille de route](TODO.md) réalisées et validées (`[x]`), reti
 ## 2. Études
 
 - [x] **TODO-2.1**: Ce que l'API de NautiLink fait déjà et les dix ajouts nécessaires : [étude](../etudes/api-commune.md) (2026-12-17, [D-21](../07-decisions.md#d-21) à [D-24](../07-decisions.md#d-24)).
+
+## 3. Préparation et maquettes
+
+- [x] **TODO-3.1**: Vérification automatique de l'application : workflow « AppVerification » (`.github/workflows/AppVerification.yml`), constaté le 2026-12-17 : il passe sur `main` et a échoué sur des essais ratés (commits `e8a4ad9`, `3f0750c`).
