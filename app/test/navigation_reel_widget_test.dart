@@ -55,7 +55,7 @@ void main() {
   /// l'autorisation d'envoi de SMS, redemandée tant qu'elle manque (NL-RG-AND-02),
   /// laissée pour plus tard.
   Future<void> demarrer(WidgetTester tester) async {
-    await toucher(tester, 'Début de navigation');
+    await toucher(tester, 'Début de la sortie');
     if (find.text('Envoi de SMS').evaluate().isNotEmpty) {
       await toucher(tester, 'Plus tard');
     }
@@ -97,9 +97,9 @@ void main() {
     '« Démarrer navigation » : écran de démarrage, envoi, écran de navigation (NL-TODO-5.2)',
     (tester) async {
       await connecter(tester);
-      await toucher(tester, 'Démarrer navigation');
+      await toucher(tester, 'Partir');
       // Plus de rappel avant la première navigation (NL-D-280).
-      expect(find.text('Avant votre première navigation'), findsNothing);
+      expect(find.text('Avant votre première sortie'), findsNothing);
 
       // Deux bateaux dans le compte : menu déroulant, celui du téléphone
       // choisi d'office (NL-D-254).
@@ -142,12 +142,12 @@ void main() {
 
       await demarrer(tester);
       // NL-RG-COM-03 : résultat de chaque circuit.
-      expect(find.text('Navigation démarrée'), findsOneWidget);
+      expect(find.text('Sortie commencée'), findsOneWidget);
       expect(find.text('Serveur : envoyé'), findsOneWidget);
       await toucher(tester, 'OK');
       expect(find.text('Alizé — Houat'), findsOneWidget);
       expect(find.text('Depuis le début'), findsOneWidget);
-      expect(find.textContaining('Début de navigation'), findsWidgets);
+      expect(find.textContaining('Début de la sortie'), findsWidgets);
       final c = serveur.elements.single.$3 as Map;
       expect(c['personnesABord'], 2);
       expect(c['destination'], {'texte': 'Houat'});
@@ -165,7 +165,7 @@ void main() {
   ) async {
     serveur.sansAmi = true;
     await connecter(tester);
-    await toucher(tester, 'Démarrer navigation');
+    await toucher(tester, 'Partir');
     expect(find.byKey(const Key('start-no-friend')), findsOneWidget);
     expect(
       find.text(
@@ -180,8 +180,8 @@ void main() {
     'autorisation d\'envoi de SMS : paramètres d\'Android ouverts (NL-D-286)',
     (tester) async {
       await connecter(tester);
-      await toucher(tester, 'Démarrer navigation');
-      await toucher(tester, 'Début de navigation');
+      await toucher(tester, 'Partir');
+      await toucher(tester, 'Début de la sortie');
       expect(find.text('Envoi de SMS'), findsOneWidget);
       expect(
         find.textContaining('Autoriser les paramètres restreints'),
@@ -201,10 +201,10 @@ void main() {
       await connecter(tester);
       await reveal(tester, find.byKey(const Key('footer-privacy')));
       // Nom du navigateur dans le pied de page (NL-D-287).
-      expect(find.text('Navigateur : Marin'), findsOneWidget);
+      expect(find.text('Voyageur : Marin'), findsOneWidget);
       await tester.drag(find.byType(ListView).first, const Offset(0, 2000));
       await attendre(tester);
-      await toucher(tester, 'Démarrer navigation');
+      await toucher(tester, 'Partir');
       // Claire : numéro sans adresse : « SMS » coché, « E-mail » impossible.
       // NL-TODO-5.14 : tableau sans bordure, cases « E-mail » et « SMS ».
       expect(find.byKey(const Key('alerted-table')), findsOneWidget);
@@ -223,7 +223,7 @@ void main() {
       expect(smsChoix.value, isTrue);
       // « Début de navigation », puis « Paramètres de cette navigation »,
       // au-dessus de la liste.
-      final yDebut = tester.getTopLeft(find.text('Début de navigation')).dy;
+      final yDebut = tester.getTopLeft(find.text('Début de la sortie')).dy;
       final yParam = tester
           .getTopLeft(find.byKey(const Key('start-settings')))
           .dy;
@@ -294,7 +294,7 @@ void main() {
       '(NL-RG-NAV-34, NL-D-294)', (tester) async {
     serveur.aucunBateau = true;
     await connecter(tester);
-    await toucher(tester, 'Démarrer navigation');
+    await toucher(tester, 'Partir');
     expect(serveur.bateauxAjoutes, hasLength(1));
     expect(serveur.bateauxAjoutes.single['nom'], 'Mon bateau');
     expect(serveur.bateauxAjoutes.single['type'], 'voilier');
@@ -304,7 +304,7 @@ void main() {
       find.descendant(of: nom, matching: find.text('Mon bateau')),
       findsOneWidget,
     );
-    expect(find.text('Début de navigation'), findsWidgets);
+    expect(find.text('Début de la sortie'), findsWidgets);
   });
 
   testWidgets(
@@ -313,7 +313,7 @@ void main() {
     (tester) async {
       serveur.unSeulBateau = true;
       await connecter(tester);
-      await toucher(tester, 'Démarrer navigation');
+      await toucher(tester, 'Partir');
       expect(find.byKey(const Key('start-boat')), findsNothing);
       final nom = find.byKey(const Key('start-boat-name'));
       expect(nom, findsOneWidget);
@@ -334,7 +334,7 @@ void main() {
     (tester) async {
       serveur.quotaEpuise = true;
       await connecter(tester);
-      await toucher(tester, 'Démarrer navigation');
+      await toucher(tester, 'Partir');
       await demarrer(tester);
       expect(find.text('Démarrage refusé'), findsOneWidget);
       expect(
@@ -356,7 +356,7 @@ void main() {
       'Vérifiez d\'abord votre adresse e-mail.',
     );
     await connecter(tester);
-    await toucher(tester, 'Démarrer navigation');
+    await toucher(tester, 'Partir');
     await demarrer(tester);
     expect(
       find.text('Vérifiez d\'abord votre adresse e-mail.'),
@@ -366,7 +366,7 @@ void main() {
 
   Future<void> naviguer(WidgetTester tester, {String? destination}) async {
     await connecter(tester);
-    await toucher(tester, 'Démarrer navigation');
+    await toucher(tester, 'Partir');
     if (destination != null) {
       await tester.enterText(
         find.byKey(const Key('start-destination')),
@@ -420,7 +420,7 @@ void main() {
         ..['clotureAutomatiqueLe'] = heureRfc3339(DateTime.now());
       unawaited(depot.actualiser());
       await attendre(tester);
-      expect(find.text('Aucune navigation en cours.'), findsOneWidget);
+      expect(find.text('Aucune sortie en cours.'), findsOneWidget);
       expect(find.byKey(const Key('voyage-closed')), findsOneWidget);
       await tester.tap(find.byIcon(Icons.close).hitTestable());
       await attendre(tester);
@@ -439,7 +439,7 @@ void main() {
       sms.autorisee = true;
       await naviguer(tester);
       await reveal(tester, find.byKey(const Key('voyage-params')));
-      final y = tester.getTopLeft(find.text('Journal de bord')).dy;
+      final y = tester.getTopLeft(find.text('Logbook')).dy;
       expect(
         tester.getTopLeft(find.byKey(const Key('voyage-params'))).dy,
         greaterThan(y),
@@ -455,7 +455,7 @@ void main() {
       await attendre(tester);
       expect(
         find.text(
-          'Paramètres de la navigation enregistrés et inscrits au journal de bord.',
+          'Paramètres de la sortie enregistrés et inscrits au logbook.',
         ),
         findsOneWidget,
       );
@@ -594,7 +594,7 @@ void main() {
       expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
       await toucher(tester, "J'ai compris");
       expect(find.byKey(const Key('sos-after-screen')), findsNothing);
-      expect(find.text('Démarrer navigation'), findsOneWidget);
+      expect(find.text('Partir'), findsOneWidget);
     },
   );
 
@@ -690,10 +690,10 @@ void main() {
       await tester.enterText(find.byKey(const Key('note-text')), 'Bouée verte');
       await toucher(tester, 'Valider l\'envoi');
       await toucher(tester, 'OK');
-      await toucher(tester, 'Terminer la navigation');
-      expect(find.text('Terminer la navigation ?'), findsOneWidget);
+      await toucher(tester, 'Je suis rentré');
+      expect(find.text('Terminer la sortie ?'), findsOneWidget);
       await toucher(tester, 'Terminer');
-      expect(find.text('Navigation terminée'), findsOneWidget);
+      expect(find.text('Sortie terminée'), findsOneWidget);
       expect(find.text('Serveur : envoyé'), findsOneWidget);
       await toucher(tester, 'OK');
       await attendre(tester);
@@ -717,7 +717,7 @@ void main() {
       expect(find.text('Bouée verte'), findsOneWidget);
       await toucher(tester, 'Retour à l\'accueil');
       expect(find.byKey(const Key('recap')), findsNothing);
-      expect(find.text('Démarrer navigation'), findsOneWidget);
+      expect(find.text('Partir'), findsOneWidget);
     },
   );
 
@@ -732,7 +732,7 @@ void main() {
       addTearDown(() => ouvrirLien = (_) async => false);
       await naviguer(tester, destination: 'Houat');
       serveur.coupe = true;
-      await toucher(tester, 'Terminer la navigation');
+      await toucher(tester, 'Je suis rentré');
       await toucher(tester, 'Terminer');
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
@@ -752,7 +752,7 @@ void main() {
       await tester.tap(find.byKey(const Key('recap-back')));
       await attendre(tester);
       expect(find.byKey(const Key('recap')), findsNothing);
-      expect(find.text('Démarrer navigation'), findsOneWidget);
+      expect(find.text('Partir'), findsOneWidget);
     },
   );
 
@@ -761,7 +761,7 @@ void main() {
     (tester) async {
       serveur.navigationEnCours = true;
       await connecter(tester);
-      await toucher(tester, 'Reprendre la dernière navigation');
+      await toucher(tester, 'Reprendre la dernière sortie');
       // NL-D-184 : navigation inconnue du téléphone : l'application demande.
       expect(
         find.text(
@@ -775,7 +775,7 @@ void main() {
       expect(find.byKey(const Key('voyage-name')), findsOneWidget);
       expect(find.text('Alizé — Houat'), findsOneWidget);
       expect(find.text('Envoyer position'), findsOneWidget);
-      expect(find.text('Terminer la navigation'), findsOneWidget);
+      expect(find.text('Je suis rentré'), findsOneWidget);
       expect(serveur.elements.where((e) => e.$1 == 'rejoindre'), isEmpty);
     },
   );
@@ -785,12 +785,12 @@ void main() {
     (tester) async {
       serveur.navigationEnCours = true;
       await connecter(tester);
-      await toucher(tester, 'Reprendre la dernière navigation');
+      await toucher(tester, 'Reprendre la dernière sortie');
       await tester.tap(find.byKey(const Key('join-no')));
       await attendre(tester);
       expect(find.text('Alizé — Houat'), findsOneWidget);
       expect(find.byKey(const Key('joined-info')), findsOneWidget);
-      expect(find.text('Terminer la navigation'), findsNothing);
+      expect(find.text('Je suis rentré'), findsNothing);
       expect(find.byKey(const Key('next-auto-position')), findsNothing);
       final rejoindre = serveur.elements.firstWhere((e) => e.$1 == 'rejoindre');
       expect(rejoindre.$2, 'n1');
@@ -822,11 +822,11 @@ void main() {
     (tester) async {
       serveur.navigationEnCours = true;
       await connecter(tester, plateforme: 'ios');
-      await toucher(tester, 'Reprendre la dernière navigation');
+      await toucher(tester, 'Reprendre la dernière sortie');
       await tester.tap(find.byKey(const Key('join-no')));
       await attendre(tester);
       expect(find.byKey(const Key('joined-info')), findsOneWidget);
-      expect(find.text('Terminer la navigation'), findsNothing);
+      expect(find.text('Je suis rentré'), findsNothing);
       final rejoindre = serveur.elements.firstWhere((e) => e.$1 == 'rejoindre');
       expect(rejoindre.$2, 'n1');
       await toucher(tester, 'Envoyer position');
@@ -848,7 +848,7 @@ void main() {
     'iPhone : avertissement au démarrage, aucun SMS, SOS sans Internet (NL-RG-IOS-02 à NL-RG-IOS-04)',
     (tester) async {
       await connecter(tester, plateforme: 'ios');
-      await toucher(tester, 'Démarrer navigation');
+      await toucher(tester, 'Partir');
       await reveal(tester, find.byKey(const Key('ios-start-warning')));
       expect(find.byKey(const Key('ios-start-warning')), findsOneWidget);
       // Claire est ami sans e-mail : elle ne sera pas prévenue.
@@ -887,7 +887,7 @@ void main() {
     '« Ajouter une personne » : nouveau contact coché, enregistré au démarrage avec le périmètre choisi (NL-RG-NAV-26, NL-RG-PAR-02)',
     (tester) async {
       await connecter(tester);
-      await toucher(tester, 'Démarrer navigation');
+      await toucher(tester, 'Partir');
       await reveal(tester, find.byKey(const Key('start-add-person')));
       await tester.tap(find.byKey(const Key('start-add-person')));
       await attendre(tester);
@@ -936,7 +936,7 @@ void main() {
   testWidgets('destination choisie sur une carte (NL-RG-NAV-04)', (tester) async {
     SeaMap.tilesEnabled = false;
     await connecter(tester);
-    await toucher(tester, 'Démarrer navigation');
+    await toucher(tester, 'Partir');
     await tester.tap(find.byKey(const Key('start-destination-map')));
     await attendre(tester);
     await tester.tap(find.byKey(const Key('destination-map')));
@@ -964,7 +964,7 @@ void main() {
     SeaMap.tilesEnabled = false;
     serveur.nomLieu = null;
     await connecter(tester);
-    await toucher(tester, 'Démarrer navigation');
+    await toucher(tester, 'Partir');
     await tester.tap(find.byKey(const Key('start-destination-map')));
     await attendre(tester);
     await tester.tap(find.byKey(const Key('destination-map')));
@@ -1038,7 +1038,7 @@ void main() {
         'Photo',
         'Vocal',
         'SOS - Mayday',
-        'Terminer la navigation',
+        'Je suis rentré',
       ]) {
         final f = find.descendant(
           of: find.byWidgetPredicate((w) => w is FilledButton),
@@ -1095,7 +1095,7 @@ void main() {
       // météo (RG-APP-07).
       expect(sms.preremplis, isEmpty);
       expect(sms.envoyes.length, 1);
-      expect(sms.envoyes.first.$3, contains('début de navigation'));
+      expect(sms.envoyes.first.$3, contains('début de la sortie'));
       await toucher(tester, 'Envoyer position');
       expect(
         find.text('SMS : envoyé automatiquement à 1 destinataire'),

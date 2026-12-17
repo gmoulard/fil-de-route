@@ -37,7 +37,7 @@ Future<void> openHome(WidgetTester tester) async {
 
 /// Ouvre l'écran de démarrage (NL-RG-NAV-23 compris).
 Future<void> openStart(WidgetTester tester) async {
-  await tester.tap(find.text('Démarrer navigation'));
+  await tester.tap(find.text('Partir'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('J\'ai compris'));
   await tester.pumpAndSettle();
@@ -45,7 +45,7 @@ Future<void> openStart(WidgetTester tester) async {
 
 Future<void> startVoyage(WidgetTester tester) async {
   await openStart(tester);
-  await tapText(tester, 'Début de navigation');
+  await tapText(tester, 'Début de la sortie');
   expect(find.text('Depuis le début'), findsOneWidget);
 }
 
@@ -153,7 +153,7 @@ void main() {
     await tester.tap(find.text('I have read and accept this warning'));
     await tester.pump();
     await tapText(tester, 'Continue');
-    expect(find.text('Start voyage'), findsOneWidget);
+    expect(find.text('Go'), findsOneWidget);
     expect(find.text('SOS - Mayday'), findsOneWidget);
   });
 
@@ -217,7 +217,7 @@ void main() {
       expect(find.text('Yann'), findsOneWidget);
       expect(find.text('06 11 22 33 44'), findsWidgets);
 
-      await tapText(tester, 'Début de navigation');
+      await tapText(tester, 'Début de la sortie');
       // SOS avec problème rencontré (NL-RG-SOS-02, NL-RG-SOS-07).
       await tapText(tester, 'SOS - Mayday');
       await tester.enterText(
@@ -287,10 +287,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Démo : simuler 2 h sans bouger'));
       await tester.pumpAndSettle();
-      expect(find.text('Navigation terminée ?'), findsOneWidget);
-      await tester.tap(find.text('Terminer la navigation').last);
+      expect(find.text('Sortie terminée ?'), findsOneWidget);
+      await tester.tap(find.text('Je suis rentré').last);
       await tester.pumpAndSettle();
-      expect(find.text('Journal de bord'), findsOneWidget);
+      expect(find.text('Logbook'), findsOneWidget);
       expect(find.text('Météo à l\'arrivée'), findsOneWidget);
     },
   );
@@ -301,7 +301,7 @@ void main() {
       setPhone(tester);
       await openHome(tester);
       await startVoyage(tester);
-      await tapText(tester, 'Terminer la navigation');
+      await tapText(tester, 'Je suis rentré');
       await tester.tap(find.text('Terminer'));
       await tester.pumpAndSettle();
       expect(find.text('Personnes à bord'), findsOneWidget);
@@ -312,10 +312,10 @@ void main() {
         find.byType(BackButton),
       ); // pageBack() cherche l'infobulle anglaise « Back »
       await tester.pumpAndSettle();
-      expect(find.text('Démarrer navigation'), findsOneWidget);
+      expect(find.text('Partir'), findsOneWidget);
 
       // Photo en grand et écoute dans le journal d'une navigation passée.
-      await tapText(tester, 'Navigations enregistrées');
+      await tapText(tester, 'Sorties enregistrées');
       await tapText(tester, 'Alizé — Belle-Île');
       await tapText(tester, 'Phare de Kerdonis par le travers');
       expect(find.text('Fermer'), findsOneWidget);

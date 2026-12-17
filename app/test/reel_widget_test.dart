@@ -91,8 +91,8 @@ void main() {
         'secret123',
       );
       await tapText(tester, 'Se connecter');
-      expect(find.text('Démarrer navigation'), findsOneWidget);
-      expect(find.text('Navigation en cours : Alizé — Houat'), findsOneWidget);
+      expect(find.text('Partir'), findsOneWidget);
+      expect(find.text('Sortie en cours : Alizé — Houat'), findsOneWidget);
       // Accueil : « Version gratuite » seulement ; détail sur « Quota et
       // abonnement » (NL-RG-ECO-10, NL-D-131).
       await tester.scrollUntilVisible(
@@ -110,7 +110,7 @@ void main() {
         tester
             .widget<ButtonStyleButton>(
               find.ancestor(
-                of: find.text('Démarrer navigation'),
+                of: find.text('Partir'),
                 matching: find.bySubtype<ButtonStyleButton>(),
               ),
             )
@@ -136,17 +136,17 @@ void main() {
         'secret123',
       );
       await tapText(tester, 'Se connecter');
-      expect(find.text('Navigation en cours : Alizé — Houat'), findsOneWidget);
+      expect(find.text('Sortie en cours : Alizé — Houat'), findsOneWidget);
 
       serveur.coupe = true;
       // Accueil tiré vers le bas : actualisation sans réseau.
-      await tester.drag(find.text('Démarrer navigation'), const Offset(0, 400));
+      await tester.drag(find.text('Partir'), const Offset(0, 400));
       await tester.pumpAndSettle();
       expect(
         find.textContaining('Hors connexion · données du'),
         findsOneWidget,
       );
-      expect(find.text('Navigation en cours : Alizé — Houat'), findsOneWidget);
+      expect(find.text('Sortie en cours : Alizé — Houat'), findsOneWidget);
 
       await tapText(tester, 'Log de nav');
       expect(
@@ -156,7 +156,7 @@ void main() {
       await tapText(tester, 'Alizé — Belle-Île');
       expect(
         find.text(
-          'La page de la navigation sera disponible au retour de la connexion.',
+          'La page de l\'aventure sera disponible au retour de la connexion.',
         ),
         findsOneWidget,
       );
@@ -184,7 +184,7 @@ void main() {
       await tapText(tester, 'J\'ai lu et j\'accepte cet avertissement');
       expect(tester.widget<FilledButton>(bouton).onPressed, isNotNull);
       await tapText(tester, 'Créer mon compte');
-      expect(find.text('Démarrer navigation'), findsOneWidget);
+      expect(find.text('Partir'), findsOneWidget);
       // Adresse pas encore confirmée (NL-RG-CPT-09).
       expect(
         find.textContaining(
@@ -230,7 +230,7 @@ void main() {
       );
       await tapText(tester, 'J\'ai lu et j\'accepte cet avertissement');
       await tapText(tester, 'Continuer');
-      expect(find.text('Démarrer navigation'), findsOneWidget);
+      expect(find.text('Partir'), findsOneWidget);
       expect(
         (serveur.corps['POST /v1/sessions'] as Map)['avertissementVersion'],
         '2027-01-01',
@@ -262,7 +262,7 @@ void main() {
       expect(find.text(m), findsOneWidget);
     }
     // Plus de menu « Mes amis en mer » ni « Contacts » (NL-D-234).
-    expect(find.text('Mes amis en mer'), findsNothing);
+    expect(find.text('Sorties de mes amis'), findsNothing);
     expect(find.text('Contacts'), findsNothing);
     await tapText(tester, 'Se déconnecter');
     expect(find.text('Se connecter'), findsOneWidget);
