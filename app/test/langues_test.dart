@@ -41,7 +41,7 @@ void main() {
     );
     expect(
       lookupAppLocalizations(const Locale('es')).sosButton,
-      'SOS - Mayday',
+      'SOS - Problema',
     );
     expect(lookupAppLocalizations(const Locale('it')).localeName, 'it');
     expect(lookupAppLocalizations(const Locale('de')).localeName, 'de');

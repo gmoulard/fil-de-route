@@ -101,7 +101,7 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('Version gratuite'), findsOneWidget);
-      expect(find.text('SOS - Mayday'), findsOneWidget);
+      expect(find.text('SOS - Problème'), findsOneWidget);
       // NL-D-225 : « PAN - Incident » seulement pendant une navigation.
       expect(find.text('PAN - Incident'), findsNothing);
       // Une navigation est en cours sur le compte, inconnue de ce téléphone :

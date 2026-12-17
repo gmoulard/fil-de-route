@@ -1639,7 +1639,7 @@ Future<void> openNavigationReel(BuildContext context) async {
 Future<bool> Function(Uri) ouvrirLien = (u) =>
     launchUrl(u, mode: LaunchMode.externalApplication);
 
-/// « SOS - Mayday » de la vraie application, depuis l'accueil ou l'écran
+/// « SOS - Problème » de la vraie application, depuis l'accueil ou l'écran
 /// de navigation (NL-RG-SOS-01, NL-RG-SOS-15). Pendant la navigation du téléphone,
 /// l'alerte lui est rattachée ; sinon au bateau du téléphone, choisi s'il y
 /// en a plusieurs, avant la confirmation (NL-D-142).

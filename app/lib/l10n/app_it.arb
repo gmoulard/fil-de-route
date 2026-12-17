@@ -9,7 +9,7 @@
   "buildLocal": "build locale",
   "buildCommit": "Commit {commit}",
   "@buildCommit": {"placeholders": {"commit": {"type": "String"}}},
-  "sosButton": "SOS - Mayday",
+  "sosButton": "SOS - Problema",
   "cancel": "Annulla",
   "close": "Chiudi",
   "ok": "OK",
@@ -167,7 +167,7 @@
   "stopAndSend": "Ferma e invia",
   "photo": "Foto",
 
-  "sosQuestion": "Inviare un SOS - Mayday?",
+  "sosQuestion": "Inviare un SOS - Problema?",
   "sosConfirmText": "I suoi amici riceveranno la sua posizione e i dati della barca. Allerti anche i soccorsi: canale 16 VHF o 196.",
   "sosProblem": "Problema riscontrato (facoltativo)",
   "sosProblemHint": "Via d'acqua, avaria al motore, ferito…",

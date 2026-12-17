@@ -61,7 +61,7 @@ const _enAttente = <String, List<String>>{
   ],
   // TODO-5.8 : SOS à terre, avec les textes de docs/textes/.
   'TODO-5.8': [
-    'sosButton', 'sosQuestion', 'sosAfterStep1', 'sosAfterStep2',
+    'sosAfterStep1', 'sosAfterStep2',
     'sosAfterStep4', 'sosAfterStep5', 'sosSmsProcedure',
     'sosSmsProcedureNoPhone', 'homeDistressHint', 'iosSosOffline',
   ],

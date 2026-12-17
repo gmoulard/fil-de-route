@@ -9,7 +9,7 @@
   "buildLocal": "local build",
   "buildCommit": "Commit {commit}",
   "@buildCommit": {"placeholders": {"commit": {"type": "String"}}},
-  "sosButton": "SOS - Mayday",
+  "sosButton": "SOS - Problem",
   "cancel": "Cancel",
   "close": "Close",
   "ok": "OK",
@@ -167,7 +167,7 @@
   "stopAndSend": "Stop and send",
   "photo": "Photo",
 
-  "sosQuestion": "Send an SOS - Mayday?",
+  "sosQuestion": "Send an SOS - Problem?",
   "sosConfirmText": "Your friends will receive your position and the boat's details. Also alert the rescue services: VHF channel 16 or 196.",
   "sosProblem": "Problem encountered (optional)",
   "sosProblemHint": "Leak, engine failure, injury…",

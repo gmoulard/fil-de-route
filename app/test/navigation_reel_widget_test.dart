@@ -250,7 +250,7 @@ void main() {
       expect(find.text('Météo'), findsNothing);
       expect(find.text('Windy'), findsNothing);
       expect(find.text('Envoyer position'), findsOneWidget);
-      // NL-D-241 : « SOS - Mayday » sans l'icône qui répétait « SOS » ; « Note »
+      // NL-D-241 : « SOS - Problème » sans l'icône qui répétait « SOS » ; « Note »
       // écrit comme « Photo » et « Vocal ».
       expect(
         find.descendant(
@@ -516,8 +516,8 @@ void main() {
     'SOS depuis l\'accueil : confirmation, SMS SOS prérempli, alerte au serveur (NL-TODO-5.5, NL-RG-SOS-15, NL-RG-AND-04)',
     (tester) async {
       await connecter(tester);
-      await toucher(tester, 'SOS - Mayday');
-      expect(find.text('Envoyer un SOS - Mayday ?'), findsOneWidget);
+      await toucher(tester, 'SOS - Problème');
+      expect(find.text('Envoyer un SOS - Problème ?'), findsOneWidget);
       await tester.enterText(
         find.byKey(const Key('sos-problem')),
         'Avarie moteur',
@@ -580,10 +580,10 @@ void main() {
     ouvrirLien = (_) async => true;
     addTearDown(() => ouvrirLien = (_) async => false);
     await naviguer(tester);
-    await toucher(tester, 'SOS - Mayday');
+    await toucher(tester, 'SOS - Problème');
     await toucher(tester, 'Annuler');
     expect(serveur.alertesRecues, isEmpty);
-    await toucher(tester, 'SOS - Mayday');
+    await toucher(tester, 'SOS - Problème');
     // NL-RG-SOS-02, NL-D-211 : texte modèle, curseur à la fin.
     final champ = tester.widget<TextField>(
       find.byKey(const Key('sos-problem')),
@@ -849,7 +849,7 @@ void main() {
       await toucher(tester, 'OK');
 
       serveur.coupe = true;
-      await toucher(tester, 'SOS - Mayday');
+      await toucher(tester, 'SOS - Problème');
       await toucher(tester, 'Confirmer le SOS');
       await attendre(tester);
       expect(
@@ -972,7 +972,7 @@ void main() {
         'Note',
         'Photo',
         'Vocal',
-        'SOS - Mayday',
+        'SOS - Problème',
         'Je suis rentré',
       ]) {
         final f = find.descendant(

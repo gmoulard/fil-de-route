@@ -779,7 +779,7 @@ class _VagueBandeauPainter extends CustomPainter {
   bool shouldRepaint(covariant _VagueBandeauPainter old) => old.fond != fond;
 }
 
-/// Bouton SOS rouge « SOS - Mayday », réservé à l'alerte (NL-RG-SOS-01, NL-D-225) ;
+/// Bouton SOS rouge « SOS - Problème », réservé à l'alerte (NL-RG-SOS-01, NL-D-225) ;
 /// icône d'alerte sans le mot « SOS », déjà dans le libellé (NL-D-241).
 class SosButton extends StatelessWidget {
   const SosButton({super.key, required this.onPressed});

@@ -154,7 +154,7 @@ void main() {
         ),
       ),
     );
-    for (final libelle in ['SOS - Mayday']) {
+    for (final libelle in ['SOS - Problème']) {
       final style = DefaultTextStyle.of(
         tester.element(find.text(libelle)),
       ).style;
