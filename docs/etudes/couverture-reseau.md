@@ -54,6 +54,7 @@ Tranché dans NautiLink le 2026-12-17 (NL-D-380, règles NL-RG-NAV-58 et NL-RG-N
 - **Logbook** ([RG-LOG-01](../02-regles-metier.md#rg-log-01)) : tronçons dont les points sont arrivés en retard, en pointillé (« Points arrivés en retard (pas de réseau ?) »).
 - **SOS** : après un SOS ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)), si l'opérateur du voyageur ne capte pas à cet endroit, rappeler que le 112 passe par le réseau de n'importe quel opérateur. Retenu ([D-36](../07-decisions.md#d-36)) ; à relire avec le texte de [Q-11](../06-questions-ouvertes.md#q-11).
 - **Paramètres** ([RG-PRM-01](../02-regles-metier.md#rg-prm-01)) : « Réseau de mon téléphone », repris de NautiLink (NL-RG-PRM-10, tranché par NL-D-379) : réglage gardé par téléphone ; opérateur inconnu, les quatre opérateurs dans l'alerte.
+- **Carte des trous de réseau vécus** (NL-D-382, NL-RG-NAV-60) : les points arrivés en retard des sorties comptent aussi, par cases de 100 m, sauf pour un compte qui désactive « Contribuer à la carte des trous de réseau » (NL-RG-PRM-11, réglage du compte, donc commun aux deux applications) ; utile en montagne, où les cartes de l'Arcep sont théoriques.
 
 ## 3. Ce qui reste commun
 
