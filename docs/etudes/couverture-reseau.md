@@ -2,7 +2,7 @@
 
 Étude des demandes de l'utilisateur du 2026-12-17 : « Pour Fil de Route, comment prévoir les zones où le téléphone n'aura pas de réseau ? », « Tu peux intégrer la couverture réseau dans l'application ? », puis « dans les messages d'alerte, indiquer quel est le taux de couverture, où trouver l'info et donner les cartes avec le bon [opérateur], pour aider les personnes à savoir s'il y a un risque ».
 
-L'utilisateur a demandé de ne pas modifier le code : cette étude dit ce qu'il faut faire. La partie commune (données de l'Arcep, opérateur du téléphone, serveur, alerte de retard) est dans l'étude de NautiLink, qui fait foi : [couverture-reseau.md de NautiLink](https://github.com/gmoulard/nautilink/blob/main/docs/etudes/couverture-reseau.md) (questions NL-Q-112 à NL-Q-116, lots NL-LOT-53 et NL-LOT-54). Ce document ne dit que ce qui change à terre. Choix à faire : [Q-19](../06-questions-ouvertes.md#q-19) ; travail : [TODO](../todo/TODO.md) (LOT-13).
+L'utilisateur a demandé de ne pas modifier le code : cette étude dit ce qu'il faut faire. La partie commune (données de l'Arcep, opérateur du téléphone, serveur, alerte de retard) est dans l'étude de NautiLink, qui fait foi : [couverture-reseau.md de NautiLink](https://github.com/gmoulard/nautilink/blob/main/docs/etudes/couverture-reseau.md) (questions NL-Q-112 à NL-Q-116, lots NL-LOT-53 et NL-LOT-54). Ce document ne dit que ce qui change à terre. Choix propres à Fil de Route : tranchés le 2026-12-17 ([D-36](../07-decisions.md#d-36)) ; travail : [TODO](../todo/TODO.md) (LOT-13).
 
 > **État** : rédigé le 2026-12-17. **Rien n'est codé.**
 
@@ -40,17 +40,19 @@ Que faire : appeler Léa ; sans réponse, prévenir les secours au 112 en donnan
 
 ### 2.2 Page de suivi
 
+> **Tranché** ([D-36](../07-decisions.md#d-36), [RG-SOR-06](../02-regles-metier.md#rg-sor-06)) : la ligne sous « Pas de réseau » est retenue.
+
 - Sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)), une ligne : « Zone peu couverte par Orange d'après l'Arcep » ou « Zone couverte par Orange d'après l'Arcep ».
 - Couche « Couverture » sur la carte de la page, avec la légende, la source et un lien vers « Mon réseau mobile ». C'est la carte « avec le bon opérateur » donnée par l'alerte : pas besoin d'une page à part, comme dans NautiLink.
 
 ### 2.3 Application
 
-Tranché dans NautiLink le 2026-12-17 (NL-D-380, règles NL-RG-NAV-58 et NL-RG-NAV-59) : bouton « Couverture » désactivé par défaut, couverture gardée 30 km autour du départ, pointillé quand les points arrivent avec plus de 10 minutes de retard, pas d'avertissement au départ. Reste propre à Fil de Route ([Q-19](../06-questions-ouvertes.md#q-19)) : la carte de l'écran de départ, la ligne de la page de suivi, le rappel du 112.
+Tranché dans NautiLink le 2026-12-17 (NL-D-380, règles NL-RG-NAV-58 et NL-RG-NAV-59) : bouton « Couverture » désactivé par défaut, couverture gardée 30 km autour du départ, pointillé quand les points arrivent avec plus de 10 minutes de retard, pas d'avertissement au départ. Propre à Fil de Route, tranché ([D-36](../07-decisions.md#d-36)) : pas de carte sur l'écran de départ ; rappel du 112 retenu ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)) ; la couverture gardée s'affiche sur le fond uni ([RG-CAR-02](../02-regles-metier.md#rg-car-02)).
 
-- **Départ** : sur l'écran de départ, une carte de la couverture autour de soi, pour voir avant de partir si la vallée est couverte.
+- ~~**Départ** : sur l'écran de départ, une carte de la couverture autour de soi~~ (écartée, [D-36](../07-decisions.md#d-36)).
 - **Sortie en cours** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04)) : couche « Couverture » sur la carte. Au départ, avec du réseau, les dalles de couverture de l'opérateur sont gardées sur le téléphone autour du départ. [RG-CAR-02](../02-regles-metier.md#rg-car-02) interdit les cartes hors ligne d'OpenStreetMap, pas ces dalles, qui viennent du serveur commun : sans réseau, le tracé s'affiche sur un fond uni avec la couverture par-dessus.
 - **Logbook** ([RG-LOG-01](../02-regles-metier.md#rg-log-01)) : tronçons dont les points sont arrivés en retard, en pointillé (« Points arrivés en retard (pas de réseau ?) »).
-- **SOS** : après un SOS ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)), si l'opérateur du voyageur ne capte pas à cet endroit, rappeler que le 112 passe par le réseau de n'importe quel opérateur. Proposition à valider avec le texte de [Q-11](../06-questions-ouvertes.md#q-11).
+- **SOS** : après un SOS ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)), si l'opérateur du voyageur ne capte pas à cet endroit, rappeler que le 112 passe par le réseau de n'importe quel opérateur. Retenu ([D-36](../07-decisions.md#d-36)) ; à relire avec le texte de [Q-11](../06-questions-ouvertes.md#q-11).
 - **Paramètres** ([RG-PRM-01](../02-regles-metier.md#rg-prm-01)) : « Réseau de mon téléphone », repris de NautiLink (NL-RG-PRM-10, tranché par NL-D-379) : réglage gardé par téléphone ; opérateur inconnu, les quatre opérateurs dans l'alerte.
 
 ## 3. Ce qui reste commun
@@ -60,7 +62,7 @@ Données de l'Arcep, préparation de la grille et des dalles, opérateur du tél
 | Action de Fil de Route | Contenu | Action de NautiLink dont elle dépend |
 |------------------------|---------|--------------------------------------|
 | TODO-2.6 | Cette étude ; points à vérifier à terre | NL-TODO-2.86 |
-| TODO-1.6 | Décision [Q-19](../06-questions-ouvertes.md#q-19) | NL-TODO-1.34 |
+| TODO-1.6 | Décisions ([D-36](../07-decisions.md#d-36)), réalisée | NL-TODO-1.34 |
 | TODO-4.10 | Alerte d'une sortie renseignée, textes à terre | NL-TODO-4.59, TODO-4.4 |
 | TODO-5.17 | Départ, sortie en cours, logbook, SOS, « Paramètres » | NL-TODO-5.94, NL-TODO-5.95 |
 | TODO-6.4 | Page de suivi | NL-TODO-6.61, TODO-6.1 |

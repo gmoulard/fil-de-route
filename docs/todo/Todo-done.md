@@ -13,6 +13,7 @@ Actions de la [feuille de route](TODO.md) réalisées et validées (`[x]`), reti
 - [x] **TODO-1.1**: Ce que montre chaque application (2026-12-17, [D-26](../07-decisions.md#d-26)).
 - [x] **TODO-1.4**: Identifiant, domaine et adresse de la page de suivi (2026-12-17, [D-32](../07-decisions.md#d-32)).
 - [x] **TODO-1.5**: Aventure à plusieurs (2026-12-17, [D-33](../07-decisions.md#d-33)).
+- [x] **TODO-1.6**: Couverture du réseau mobile à terre : alerte, page de suivi, rappel du 112, pas de carte au départ (2026-12-17, [D-36](../07-decisions.md#d-36) ; choix communs NL-D-378 à NL-D-381).
 
 ## 2. Études
 

@@ -10,6 +10,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-SOS-02** ([RG-SOS-02](../02-regles-metier.md#rg-sos-02)) — Étant donné une sortie en cours et trois amis, dont un décoché au départ, quand le voyageur confirme un SOS, alors les trois amis sont prévenus ; sans confirmation, rien ne part.
 - **TS-SOS-03** ([RG-SOS-03](../02-regles-metier.md#rg-sos-03)) — Étant donné une sortie à vélo, quand un SOS part, alors le message donne le nom, le téléphone, « vélo », la position avec son heure et le 112 ; il ne contient ni « VHF », ni « CROSS », ni « Mayday », ni « bateau ».
 - **TS-SOS-04** ([RG-SOS-05](../02-regles-metier.md#rg-sos-05)) — Étant donné une sortie en cours, quand personne ne confirme le SOS, alors aucun message intitulé « SOS » ne part, même si la veille prévient les amis.
+- **TS-SOS-05** ([RG-SOS-04](../02-regles-metier.md#rg-sos-04), [D-36](../07-decisions.md#d-36)) — Étant donné un voyageur réglé sur « Free » qui envoie un SOS d'un lieu où Free n'a pas de couverture pour les appels, quand « Que faire maintenant » s'ouvre, alors il dit « Le 112 passe par le réseau de tous les opérateurs. » ; d'un lieu couvert, cette phrase n'apparaît pas.
 
 ## 2. Deux applications, un serveur
 
@@ -38,6 +39,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-SOR-05** ([RG-SOR-10](../02-regles-metier.md#rg-sor-10)) — Étant donné une arrivée à 16:20 et un arrêt oublié jusqu'à 18:05, quand le voyageur arrête et confirme l'heure proposée, alors la durée s'arrête à 16:20 et le logbook dit « Corrigée : arrêt oublié jusqu'à 18:05 ».
 - **TS-SOR-06** ([RG-SOR-09](../02-regles-metier.md#rg-sor-09)) — Étant donné une sortie en cours et un téléphone immobile depuis 2 heures, quand le rappel d'arrêt part, alors seul le voyageur le reçoit et la sortie reste en cours.
 - **TS-SOR-08** ([RG-SOR-02](../02-regles-metier.md#rg-sor-02)) — Étant donné un départ en balade sans nom le 17 décembre, quand la sortie commence, alors elle s'appelle « Balade du 17 décembre », et son nom peut être changé.
+- **TS-SOR-09** ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-36](../07-decisions.md#d-36)) — Étant donné un voyageur réglé sur « Orange » sans point depuis 60 minutes, quand un ami ouvre la page de suivi, alors il lit « Pas de réseau », puis « Zone peu couverte par Orange d'après l'Arcep » si le dernier point est en couverture limitée ou absente, « Zone couverte par Orange d'après l'Arcep » s'il est en bonne ou très bonne couverture, et aucune ligne hors de France.
 - **TS-SOR-07** ([RG-SOR-12](../02-regles-metier.md#rg-sor-12)) — Étant donné une navigation NautiLink en cours sur le téléphone, quand le voyageur part avec Fil de Route, alors les deux sont en cours et gardent chacune leurs points.
 
 ### 4.1 Veille
@@ -47,6 +49,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-VEI-03** ([RG-VEI-04](../02-regles-metier.md#rg-vei-04)) — Étant donné un téléphone éteint pendant une sortie, quand 1 heure passe, alors tous les amis sont prévenus une seule fois, et pas de nouveau 1 heure plus tard.
 - **TS-VEI-04** ([RG-VEI-06](../02-regles-metier.md#rg-vei-06)) — Étant donné des amis prévenus après 1 heure sans réseau, quand un point arrive, alors ces amis, et eux seuls, reçoivent la fin de l'alerte avec cette position.
 - **TS-VEI-05** ([RG-VEI-01](../02-regles-metier.md#rg-vei-01)) — Étant donné la veille coupée dans « Paramètres », quand le téléphone reste immobile puis s'éteint, alors aucun ami n'est prévenu ; le bouton SOS marche toujours.
+- **TS-VEI-06** ([RG-VEI-05](../02-regles-metier.md#rg-vei-05), [D-36](../07-decisions.md#d-36)) — Étant donné une sortie sans point depuis 1 heure, quand l'alerte « Aucune position » part, alors elle dit que c'est fréquent dans une zone sans réseau, puis donne le paragraphe « Réseau mobile » de NautiLink avec « points » et « sortie », sans mot marin.
 
 ## 5. Vitesse et cap
 

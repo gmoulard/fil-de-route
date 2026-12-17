@@ -22,7 +22,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [ ] |
 | LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [ ] |
 | LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [ ] |
-| LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [ ] |
+| LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
 
 ## 0. Dépôt
 
@@ -36,8 +36,6 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Tranché le 2026-12-17 : rappel d'arrêt ([D-27](../07-decisions.md#d-27)), aventure sans nom ([D-28](../07-decisions.md#d-28)), notification « Tout va bien » ([D-29](../07-decisions.md#d-29)). « En pause » et « Pas de réseau », réglables par chaque voyageur ([D-34](../07-decisions.md#d-34)). Reste : durée du « Tout va bien » en tête ([Q-06](../06-questions-ouvertes.md#q-06)).
 - [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
   - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)).
-
-- [ ] **TODO-1.6**: Couverture du réseau mobile à terre ([Q-19](../06-questions-ouvertes.md#q-19)). Demande du 2026-12-17 ; [étude](../etudes/couverture-reseau.md). Choix communs pris dans NautiLink le 2026-12-17 (NL-D-378 à NL-D-381). Dépend de : aucune. Bloque TODO-4.10, TODO-5.17 et TODO-6.4.
 
 ## 2. Études
 
@@ -54,7 +52,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 - [~] **TODO-2.6**: Couverture du réseau mobile à terre ([étude](../etudes/couverture-reseau.md), étude commune dans NautiLink). Demande du 2026-12-17. Dépend de : NL-TODO-2.86.
   - Critères d'acceptation : les trois points du [§ 4 de l'étude](../etudes/couverture-reseau.md#4-à-vérifier-à-terre-todo-26) constatés et notés.
-  - Fait (2026-12-17) : étude écrite, sans code, à la demande de l'utilisateur ; question [Q-19](../06-questions-ouvertes.md#q-19). Reste : les trois points à vérifier, puis la décision (TODO-1.6).
+  - Fait (2026-12-17) : étude écrite, sans code, à la demande de l'utilisateur ; décisions prises le 2026-12-17 ([D-36](../07-decisions.md#d-36), TODO-1.6). Reste : les trois points à vérifier.
 
 ## 3. Préparation et maquettes
 
@@ -96,8 +94,8 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 - [ ] **TODO-4.8**: Participants de comptes différents, auteur de chaque ligne (ajout A10, [RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-1.5, TODO-4.3.
 - [ ] **TODO-4.9**: Veille : alerte « ne répond pas » envoyée par le téléphone et sa fin, réglage de la veille, notification « Tout va bien » que l'ami peut couper (ajout A11, [RG-VEI-01](../02-regles-metier.md#rg-vei-01), [RG-VEI-03](../02-regles-metier.md#rg-vei-03), [RG-VEI-06](../02-regles-metier.md#rg-vei-06), [RG-SOR-05](../02-regles-metier.md#rg-sor-05)). Dépend de : TODO-4.3, TODO-4.4.
 
-- [!] **TODO-4.10**: Alerte d'une sortie renseignée (NL-RG-NOT-11, NL-D-378) : paragraphe « Réseau mobile » avec les mots de Fil de Route, après la phrase générale de [RG-VEI-05](../02-regles-metier.md#rg-vei-05), phrase de la notification, ligne de l'e-mail SOS, en cinq langues ; lien vers la page de suivi avec la couche « Couverture ». Dépend de : TODO-1.6, TODO-4.4, NL-TODO-4.59.
-  - Critères d'acceptation : aucun mot marin dans le paragraphe ; conduite à tenir de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) inchangée ; alerte de retard de NautiLink inchangée ; essais Go de chaque niveau de couverture.
+- [ ] **TODO-4.10**: Alerte d'une sortie renseignée ([RG-VEI-05](../02-regles-metier.md#rg-vei-05), NL-RG-NOT-11) : paragraphe « Réseau mobile » avec les mots de Fil de Route, après la phrase générale, phrase de la notification, ligne de l'e-mail SOS, en cinq langues ; lien vers la page de suivi avec la couche « Couverture ». Dépend de : TODO-4.4, NL-TODO-4.59.
+  - Critères d'acceptation : aucun mot marin dans le paragraphe ; scénario TS-VEI-06 ; conduite à tenir de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) inchangée ; alerte de retard de NautiLink inchangée ; essais Go de chaque niveau de couverture.
 
 ## 5. Application mobile
 
@@ -129,8 +127,8 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [ ] **TODO-5.16**: Veille : détection de l'immobilité, question « Tout va bien ? », alerte sans réponse ([RG-VEI-01](../02-regles-metier.md#rg-vei-01) à [RG-VEI-06](../02-regles-metier.md#rg-vei-06)). Dépend de : TODO-1.3, TODO-2.5, TODO-3.2, TODO-4.9.
   - Critères d'acceptation : essayé sur un vrai téléphone, écran éteint et en silencieux ; aucun ami prévenu pendant une pause où le voyageur répond, ni après un retour près du départ.
 
-- [!] **TODO-5.17**: Couverture dans l'application : « Réseau de mon téléphone » dans « Paramètres » (repris de NL-TODO-5.94), carte de la couverture sur l'écran de départ, couche « Couverture » sur la sortie en cours avec dalles gardées autour du départ, points arrivés en retard en pointillé dans le logbook, rappel du 112 dans « Que faire maintenant » ([étude § 2.3](../etudes/couverture-reseau.md#23-application)). Dépend de : TODO-1.6, TODO-5.5, NL-TODO-5.94, NL-TODO-5.95.
-  - Critères d'acceptation : couche affichée en mode avion après un départ avec réseau ; mention « Source : Arcep, Mon réseau mobile, <trimestre> » visible ; essayé sur une vraie sortie dans une zone mal couverte.
+- [ ] **TODO-5.17**: Couverture dans l'application ([D-36](../07-decisions.md#d-36)) : « Réseau de mon téléphone » dans « Paramètres » (NL-RG-PRM-10, repris de NL-TODO-5.94), bouton « Couverture » sur la carte de la sortie en cours avec la couverture gardée autour du départ, affichée sans réseau sur le fond uni ([RG-CAR-02](../02-regles-metier.md#rg-car-02)), points arrivés en retard en pointillé dans le logbook (NL-RG-NAV-58, NL-RG-NAV-59), rappel du 112 dans « Que faire maintenant » ([RG-SOS-04](../02-regles-metier.md#rg-sos-04)) ([étude § 2.3](../etudes/couverture-reseau.md#23-application)). Dépend de : TODO-5.5, NL-TODO-5.94, NL-TODO-5.95. À demander pendant la réalisation : rappel du 112 quand l'opérateur est inconnu.
+  - Critères d'acceptation : scénario TS-SOS-05 ; couche affichée en mode avion après un départ avec réseau ; mention « Source : Arcep, Mon réseau mobile, <trimestre> » visible ; essayé sur une vraie sortie dans une zone mal couverte.
 
 ## 6. Web
 
@@ -139,8 +137,8 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [ ] **TODO-6.2**: Book, amis et paramètres sur le Web, aux couleurs de Fil de Route. Dépend de : TODO-6.1 ; périmètre : [Q-12](../06-questions-ouvertes.md#q-12).
 - [ ] **TODO-6.3**: Site de présentation, en français et en anglais, avec conditions, confidentialité et avertissement. Dépend de : TODO-1.4, TODO-3.4.
 
-- [!] **TODO-6.4**: Page de suivi : ligne de couverture sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)), couche « Couverture » de l'opérateur du voyageur sur la carte, légende, source, lien vers « Mon réseau mobile ». Dépend de : TODO-1.6, TODO-6.1, NL-TODO-6.61.
-  - Critères d'acceptation : lisible sur un petit téléphone ; aux couleurs de Fil de Route ; textes dans les cinq langues.
+- [ ] **TODO-6.4**: Page de suivi : ligne de couverture sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-36](../07-decisions.md#d-36)), couche « Couverture » de l'opérateur du voyageur sur la carte, légende, source, lien vers « Mon réseau mobile ». Dépend de : TODO-6.1, NL-TODO-6.61. À demander pendant la réalisation : ligne quand l'opérateur est inconnu.
+  - Critères d'acceptation : scénario TS-SOR-09 ; lisible sur un petit téléphone ; aux couleurs de Fil de Route ; textes dans les cinq langues.
 
 ## 8. Essais et publication
 
