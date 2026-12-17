@@ -18,12 +18,6 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Faut-il un peu de publicité dans la version gratuite ?
 - Proposition : lancer sans publicité. Si elle vient un jour : dans le book seulement, sans utiliser la position, jamais pendant une sortie, sur le SOS ou sur la page de suivi, et aucune pour les abonnés.
 
-## <a id="q-06"></a>Q-06 — « Tout va bien » ancien
-
-- Priorité : bloquant.
-- Question : Un « Tout va bien » ancien reste-t-il la première phrase ? Les délais de « En pause » et de « Pas de réseau » sont tranchés ([D-34](07-decisions.md#d-34)).
-- Proposition (non validée) : « Tout va bien » reste en premier pendant 2 heures, puis passe sous le signe de vie.
-
 ## <a id="q-07"></a>Q-07 — Dénivelé
 
 - Priorité : bloquant.
