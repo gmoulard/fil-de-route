@@ -134,7 +134,8 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [ ] **TODO-6.1**: Page de suivi ([RG-WEB-01](../02-regles-metier.md#rg-web-01) à [RG-WEB-03](../02-regles-metier.md#rg-web-03)). Dépend de : TODO-4.5.
   - Critères d'acceptation : lisible sur un petit téléphone, mise à jour seule, absente des moteurs de recherche.
 - [ ] **TODO-6.2**: Book, amis et paramètres sur le Web, aux couleurs de Roadlink. Dépend de : TODO-6.1 ; périmètre : [Q-12](../06-questions-ouvertes.md#q-12).
-- [ ] **TODO-6.3**: Site de présentation, en français et en anglais, avec conditions, confidentialité et avertissement. Dépend de : TODO-1.4, TODO-3.4.
+- [~] **TODO-6.3**: Site de présentation, en français et en anglais, avec conditions, confidentialité et avertissement. Dépend de : TODO-1.4, TODO-3.4.
+  - Fait (2026-12-17), à la demande de l'utilisateur : site 0.1.0 publié sur GitHub Pages (`site/`, workflow « Site ») : une page en français et en anglais, reprise du README. Reste : conditions, confidentialité, avertissement ; page validée par l'utilisateur.
 
 - [ ] **TODO-6.4**: Page de suivi : ligne de couverture sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-36](../07-decisions.md#d-36)), couche « Couverture » de l'opérateur du voyageur sur la carte, légende, source, lien vers « Mon réseau mobile ». Dépend de : TODO-6.1, NL-TODO-6.61. À demander pendant la réalisation : ligne quand l'opérateur est inconnu.
   - Critères d'acceptation : scénario TS-SOR-09 ; lisible sur un petit téléphone ; aux couleurs de Roadlink ; textes dans les cinq langues.

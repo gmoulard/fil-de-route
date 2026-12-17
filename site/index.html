@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadlink</title><meta name="description" content="Roadlink, le road book gratuit de vos aventures."><link rel="icon" href="logo-petit.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#14231C;--douce:#4B5F55;--neige:#F1F5F2;--lichen:#DCE7E0;--sapin:#173B2D;--foret:#2E6049;--ciel:#C5DDD6;--fil:#FFC61A}
+@media (prefers-color-scheme:dark){:root{--encre:#F1F5F2;--douce:#C5D3CB;--neige:#0F1F18;--lichen:#173B2D;--foret:#9DBFAE;--ciel:#173B2D}}
+*{box-sizing:border-box}body{margin:0;background:var(--neige);color:var(--encre);font:17px/1.55 Figtree,system-ui,sans-serif}
+header{background:var(--ciel);padding:48px 16px 40px;text-align:center}
+.logo{width:96px;height:96px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.4rem,7vw,3.6rem);margin:.2em 0 .1em;display:inline-block;border-bottom:6px solid var(--fil);border-radius:3px}
+.accroche{font-size:1.2rem;color:var(--douce);margin:.6em 0 0}
+main{max-width:860px;margin:0 auto;padding:32px 16px}
+.apercu{width:100%;height:auto;border-radius:24px;background:var(--lichen)}
+.note{background:var(--lichen);border-radius:16px;padding:14px 18px;margin:24px 0}
+a{color:var(--foret)}nav.langues{position:absolute;top:12px;right:16px;font-size:.95rem}
+footer{text-align:center;color:var(--douce);font-size:.9rem;padding:24px 16px 40px}
+</style></head><body>
+<nav class="langues"><a href="en/">English</a></nav>
+<header><img class="logo" src="logo.svg" alt=""><br><h1>Roadlink</h1><p class="accroche">Roadlink, le road book gratuit de vos aventures.</p></header>
+<main><p>Roadlink est une application mobile pour partir l'esprit tranquille, à pied, en roller, à vélo ou autrement. Vos amis voient où vous êtes et savent que tout va bien. Vous partagez un moment quand vous en avez envie, et chaque sortie rejoint votre book d'aventures.</p>
+<img class="apercu" src="apercu.png" alt="Départ, sortie en cours, page de suivi et book">
+<p class="note">Maquettes : l'application est en cours de développement, rien n'est encore à installer.</p>
+<p>Roadlink utilise le même serveur que <a href="https://github.com/gmoulard/nautilink">NautiLink</a>, son application sœur pour la mer : un seul compte, une seule liste d'amis et un seul abonnement pour les deux.</p></main>
+<footer>Code et documents : <a href="https://github.com/gmoulard/roadlink">github.com/gmoulard/roadlink</a></footer>
+</body></html>

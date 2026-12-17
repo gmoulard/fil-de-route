@@ -1,0 +1,35 @@
+name: Site
+
+# Publie le site de présentation (site/) sur GitHub Pages à chaque envoi sur main
+# qui touche le site, le logo ou l'aperçu des maquettes.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "docs/marque/**", "docs/maquettes/apercu.png", ".github/workflows/Site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Logo et aperçu, pris dans docs/ (une image, un seul endroit)
+        run: cp docs/marque/logo.svg docs/marque/logo-petit.svg docs/maquettes/apercu.png site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
