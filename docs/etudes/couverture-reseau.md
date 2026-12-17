@@ -9,8 +9,8 @@ L'utilisateur a demandé de ne pas modifier le code : cette étude dit ce qu'il 
 ## 1. Pourquoi c'est plus important à terre
 
 - Les sorties de Roadlink passent par des vallées, des forêts et la montagne, où le réseau manque souvent ; le [cahier des charges](../01-cahier-des-charges.md#5-risques) en fait un risque (« Zones sans réseau »).
-- Après 1 heure sans point, le serveur prévient tous les amis ([RG-VEI-04](../02-regles-metier.md#rg-vei-04)). Le message dit aujourd'hui, en général, que c'est fréquent dans une zone sans réseau ([RG-VEI-05](../02-regles-metier.md#rg-vei-05)). Avec les cartes de l'Arcep, il peut dire si **ce lieu-là** est couvert : l'alerte devient plus utile et reste crédible.
-- La page de suivi affiche « Pas de réseau » quand aucun point n'est arrivé depuis 60 minutes ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)) et explique que les points arrivent plus tard sans réseau ([RG-WEB-03](../02-regles-metier.md#rg-web-03)). Elle peut montrer la couverture autour du dernier point.
+- Après le délai choisi au départ (1 heure à la première sortie) sans point, le serveur prévient tous les amis ([RG-VEI-04](../02-regles-metier.md#rg-vei-04)). Le message dit aujourd'hui, en général, que c'est fréquent dans une zone sans réseau ([RG-VEI-05](../02-regles-metier.md#rg-vei-05)). Avec les cartes de l'Arcep, il peut dire si **ce lieu-là** est couvert : l'alerte devient plus utile et reste crédible.
+- La page de suivi affiche « Pas de réseau » quand aucun point n'est arrivé depuis le délai choisi au départ ([D-38](../07-decisions.md#d-38)) ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)) et explique que les points arrivent plus tard sans réseau ([RG-WEB-03](../02-regles-metier.md#rg-web-03)). Elle peut montrer la couverture autour du dernier point.
 - Les cartes de l'Arcep décrivent la couverture **dehors** (et dedans) : c'est le cas d'un randonneur ou d'un cycliste. Elles disent moins bien ce qui se passe en voiture ou en train.
 
 ## 2. Ce que Roadlink ajouterait
