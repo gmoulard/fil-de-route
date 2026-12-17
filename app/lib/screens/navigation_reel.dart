@@ -24,7 +24,6 @@ import 'home.dart';
 import 'mode_nuit.dart';
 import 'navigation.dart';
 import 'suivi_reel.dart';
-import 'vitesse_cap.dart';
 
 /// Écrans de la navigation de la vraie application (NL-D-127) : mêmes écrans que
 /// la démonstration (`navigation.dart`), branchés sur le serveur par
@@ -1118,23 +1117,7 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                     ),
             ),
           ),
-          const SizedBox(width: 8),
-          // NL-RG-NAV-44 : vitesse et route en direct, mode nuit.
-          Expanded(
-            child: BoutonCompact(
-              key: const Key('vitesse-cap'),
-              icon: Icons.speed,
-              label: l.speedCourseButton,
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => VitesseCapScreen(
-                    positions: depot.positions,
-                    unite: depot.uniteVitesse,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          // D-45 : plus de bouton « Vitesse & cap » sur la sortie en cours.
         ],
       ),
       const SizedBox(height: 12),

@@ -938,16 +938,10 @@ void main() {
     Navigator.of(tester.element(find.byType(AlertDialog))).pop();
     await attendre(tester);
 
-    // « Vitesse & cap » s'ouvre en mode nuit ; le retour au jour vaut pour
-    // les deux écrans.
-    await toucher(tester, 'Vitesse & cap');
-    expect(
-      tester.widget<Scaffold>(find.byType(Scaffold).last).backgroundColor,
-      Colors.black,
-    );
+    // Plus de « Vitesse & cap » sur la sortie en cours (D-45) ; retour au jour.
+    expect(find.byKey(const Key('vitesse-cap')), findsNothing);
     await tester.tap(find.byKey(const Key('mode-nuit')));
     await attendre(tester);
-    await toucher(tester, 'Retour aux messages');
     expect(fondBouton(), Colors.white);
     expect(theme('Note').scaffoldBackgroundColor, isNot(Colors.black));
   });
@@ -966,7 +960,6 @@ void main() {
       final tailles = <String, double>{};
       for (final b in [
         'Envoyer position',
-        'Vitesse & cap',
         'Note',
         'Photo',
         'Vocal',

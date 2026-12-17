@@ -116,7 +116,7 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
   - Critères d'acceptation : SOS essayé sans Internet, sans réseau et sans GPS.
 - [ ] **TODO-5.9**: Logbook et page de l'aventure, ajout et correction après la sortie ([RG-LOG-01](../02-regles-metier.md#rg-log-01) à [RG-LOG-04](../02-regles-metier.md#rg-log-04), [RG-BOK-01](../02-regles-metier.md#rg-bok-01)). Dépend de : TODO-5.7.
 - [ ] **TODO-5.10**: Book : liste, filtres, carte générale, statistiques ([RG-BOK-01](../02-regles-metier.md#rg-bok-01) à [RG-BOK-05](../02-regles-metier.md#rg-bok-05)). Dépend de : TODO-5.9, TODO-4.7.
-- [ ] **TODO-5.11**: « Vitesse et cap » en km/h, filtre pour la marche, le vélo et la moto, boussole à l'arrêt ([RG-VIT-01](../02-regles-metier.md#rg-vit-01) à [RG-VIT-08](../02-regles-metier.md#rg-vit-08)). Dépend de : TODO-5.5.
+- [!] **TODO-5.11**: Bloqué : bouton « Vitesse et cap » retiré de la sortie en cours à la demande de l'utilisateur ([D-45](../07-decisions.md#d-45)) ; à reprendre seulement s'il le redemande. « Vitesse et cap » en km/h, filtre pour la marche, le vélo et la moto, boussole à l'arrêt ([RG-VIT-01](../02-regles-metier.md#rg-vit-01) à [RG-VIT-08](../02-regles-metier.md#rg-vit-08)). Dépend de : TODO-5.5.
   - Critères d'acceptation : essayé à pied, à vélo et en voiture ; passage de la boussole au GPS sans saut gênant.
 - [ ] **TODO-5.12**: « Mes amis » ([RG-PAR-01](../02-regles-metier.md#rg-par-01)). Dépend de : TODO-5.3.
 - [ ] **TODO-5.13**: « Paramètres » ([RG-PRM-01](../02-regles-metier.md#rg-prm-01), [RG-PRM-02](../02-regles-metier.md#rg-prm-02), [RG-TYP-06](../02-regles-metier.md#rg-typ-06)). Dépend de : TODO-5.12.

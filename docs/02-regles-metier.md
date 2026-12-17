@@ -76,7 +76,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 
 ## 4. Vitesse et cap
 
-- <a id="rg-vit-01"></a>**RG-VIT-01** — « Vitesse et cap » s'ouvre depuis la sortie en cours et reprend l'écran de NautiLink dans sa version du 2026-12-17 (NL-RG-NAV-44, NL-D-368). Il n'envoie rien et n'écrit rien dans le logbook ([D-12](07-decisions.md#d-12)).
+- <a id="rg-vit-01"></a>**RG-VIT-01** — Plus de bouton « Vitesse et cap » sur la sortie en cours ([D-45](07-decisions.md#d-45)) : l'écran n'est plus proposé, et les règles [RG-VIT-02](#rg-vit-02) à [RG-VIT-08](#rg-vit-08) attendent qu'il revienne. Quand il revenait, il reprenait l'écran de NautiLink dans sa version du 2026-12-17 (NL-RG-NAV-44, NL-D-368). Il n'envoie rien et n'écrit rien dans le logbook ([D-12](07-decisions.md#d-12)).
 - <a id="rg-vit-02"></a>**RG-VIT-02** — La vitesse est en haut, la boussole en bas. Toucher l'une des deux l'affiche en pleine page ; toucher de nouveau revient aux deux ([D-12](07-decisions.md#d-12)).
 - <a id="rg-vit-03"></a>**RG-VIT-03** — Vitesse : un grand chiffre avec une décimale, devant sa courbe depuis l'ouverture de l'écran, sur deux heures au plus. Au bord de la courbe, la barre « GPS » montre la vitesse mesurée à l'instant ; la barre « Vitesse », deux fois plus longue, la vitesse lissée ([D-12](07-decisions.md#d-12)).
 - <a id="rg-vit-04"></a>**RG-VIT-04** — Cap : en degrés sur trois chiffres, au centre d'une boussole, le nord en haut. En mouvement, c'est la direction suivie, d'après le GPS. À l'arrêt, sous 1 km/h environ, c'est la direction du téléphone, d'après sa boussole. L'écran dit laquelle des deux est affichée ([D-13](07-decisions.md#d-13)).
