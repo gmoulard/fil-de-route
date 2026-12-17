@@ -1,0 +1,64 @@
+name: AppStoreSoumission
+
+# Soumet à la vérification d'Apple le dernier build de l'application iPhone
+# , sans passer par la page d'App Store Connect. Le
+# build est construit et envoyé à App Store Connect par le workflow
+# « AppIphoneIPA »  ; celui-ci ne construit rien : il attend que le
+# build soit traité par Apple, crée la version de l'App Store (celle du build)
+# ou reprend celle en préparation ou refusée, écrit « Nouveautés de cette
+# version » sans fichier à écrire (tirées de la ligne « Application mobile » du
+# tableau « Versions » du README.md), joint le build, choisit la
+# publication automatique après acceptation et soumet.
+#
+# Déclenchement : manuel seulement (Actions → AppStoreSoumission → Run
+# workflow) : dernier build envoyé à App Store Connect, ou celui donné ;
+# case « soumettre » décochée pour tout préparer sans soumettre.
+# Rien n'est soumis, sans échec, quand une version est déjà en vérification chez
+# Apple ou que la version du build est déjà publiée.
+#
+# Authentification : la clé d'API App Store Connect du workflow AppIphoneIPA
+# (secrets APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID,
+# APP_STORE_CONNECT_KEY_P8), jeton JWT de 20 minutes signé sur la machine ;
+# la clé doit avoir le rôle « Admin » ou « App Manager ».
+# Ce qu'Apple demande en plus (captures, confidentialité, compte de relecture,
+# docs/etudes/publication-stores.md) se règle toujours dans App Store Connect.
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Numéro de build (vide : le dernier envoyé à App Store Connect)"
+        required: false
+        default: ""
+      soumettre:
+        description: "Soumettre à la vérification d'Apple (décoché : tout préparer sans soumettre)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store-soumission
+  cancel-in-progress: false
+
+jobs:
+  soumettre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4   # README.md et docs/09-versions.md, pour les nouveautés
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances
+        run: pip install --quiet "pyjwt[crypto]==2.10.1"
+      - name: Soumettre à Apple
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          BUNDLE_ID: org.moulard.roadlink
+          BUILD: ${{ inputs.build }}
+          SOUMETTRE: ${{ inputs.soumettre && '1' || '0' }}
+          ATTENTE_MINUTES: "90"
+        run: python3 .github/scripts/soumettre-app-store.py
