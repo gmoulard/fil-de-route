@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
-import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data.dart';
@@ -22,7 +20,6 @@ import 'pied.dart';
 import 'recapitulatif_reel.dart';
 import 'compte_par_defaut.dart';
 import 'connexion.dart';
-import 'dashboard.dart' show SeaMap;
 import 'home.dart';
 import 'mode_nuit.dart';
 import 'navigation.dart';
@@ -191,7 +188,6 @@ class _StartReelScreenState extends State<StartReelScreen> {
   Map<String, bool>? smsParType;
   bool? smsActifs;
   bool envoi = false;
-  final destination = TextEditingController();
 
   /// Personnes ajoutées par « Ajouter une personne » (NL-RG-NAV-26) : nouveaux
   /// contacts, cochés, enregistrés au démarrage avec le périmètre choisi
@@ -205,7 +201,6 @@ class _StartReelScreenState extends State<StartReelScreen> {
 
   @override
   void dispose() {
-    destination.dispose();
     nomBateau.dispose();
     super.dispose();
   }
@@ -416,7 +411,6 @@ class _StartReelScreenState extends State<StartReelScreen> {
           email: alertees!,
           sms: depot.canalSms.disponible ? alerteesSms! : null,
         ),
-        destination: destination.text,
         parametres: _parametres(depot),
       );
       if (!mounted) return;
@@ -594,18 +588,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
                   ),
                   const SizedBox(height: 16),
                 ],
-                // NL-RG-NAV-04, NL-D-331 : destination facultative, tapée ou
-                // nommée d'après un point touché sur une carte (la cible à
-                // droite du champ) ; seul le nom du lieu est gardé.
-                ChampDestination(
-                  key: const Key('start-destination-row'),
-                  controller: destination,
-                  champKey: const Key('start-destination'),
-                  cibleKey: const Key('start-destination-map'),
-                  labelText: l.destinationOptional,
-                  hintText: l.destinationHint,
-                  initiale: () => depot.positions.derniereConnue,
-                ),
+                // RG-APP-07 : pas de destination.
                 const SizedBox(height: 20),
                 // NL-TODO-5.13, NL-TODO-5.14 : « Début de navigation » au-dessus des
                 // personnes alertées, puis « Paramètres de cette navigation ».
@@ -2237,218 +2220,9 @@ class EvenementTile extends StatelessWidget {
   }
 }
 
-/// Champ de la destination (NL-RG-NAV-04, NL-D-331), un peu raccourci pour
-/// laisser à sa droite une petite cible : elle ouvre
-/// [DestinationCarteScreen], dont le nom du lieu choisi remplit le champ.
-class ChampDestination extends StatelessWidget {
-  const ChampDestination({
-    super.key,
-    required this.controller,
-    required this.labelText,
-    required this.initiale,
-    this.hintText,
-    this.champKey,
-    this.cibleKey,
-    this.onNomChoisi,
-  });
-
-  final TextEditingController controller;
-  final String labelText;
-  final String? hintText;
-  final Key? champKey, cibleKey;
-
-  /// Point où centrer la carte : la dernière position connue.
-  final PositionGps? Function() initiale;
-
-  /// Appelé quand un nom choisi sur la carte remplit le champ.
-  final VoidCallback? onNomChoisi;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Row(
-      children: [
-        Expanded(
-          child: TextField(
-            key: champKey,
-            controller: controller,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: labelText,
-              hintText: hintText,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-        ),
-        const SizedBox(width: 4),
-        IconButton(
-          key: cibleKey,
-          tooltip: l.destinationOnMap,
-          color: couleurIcone(context),
-          icon: const Icon(Icons.gps_fixed),
-          onPressed: () async {
-            final nom = await Navigator.of(context).push<String>(
-              MaterialPageRoute(
-                builder: (_) => DestinationCarteScreen(initiale: initiale()),
-              ),
-            );
-            if (nom != null && nom.isNotEmpty) {
-              controller.text = nom;
-              onNomChoisi?.call();
-            }
-          },
-        ),
-      ],
-    );
-  }
-}
-
-/// Destination choisie sur une carte (NL-RG-NAV-04, NL-D-331) : un toucher place
-/// le point, le serveur en donne le nom (`GET /v1/lieu`) et « Valider » rend
-/// ce nom, jamais les coordonnées.
-class DestinationCarteScreen extends StatefulWidget {
-  const DestinationCarteScreen({super.key, this.initiale});
-  final PositionGps? initiale;
-
-  @override
-  State<DestinationCarteScreen> createState() => _DestinationCarteScreenState();
-}
-
-enum _EtatNom { attente, recherche, trouve, sansNom, erreur }
-
-class _DestinationCarteScreenState extends State<DestinationCarteScreen> {
-  LatLng? point;
-  String? nom;
-  _EtatNom etat = _EtatNom.attente;
-  int _demande = 0;
-
-  Future<void> _poser(LatLng q) async {
-    final n = ++_demande;
-    setState(() {
-      point = q;
-      nom = null;
-      etat = _EtatNom.recherche;
-    });
-    String? trouve;
-    var e = _EtatNom.sansNom;
-    try {
-      trouve = await _depot(context).nomDuLieu(q.latitude, q.longitude);
-      if (trouve != null) e = _EtatNom.trouve;
-    } catch (_) {
-      e = _EtatNom.erreur;
-    }
-    if (!mounted || n != _demande) return;
-    setState(() {
-      nom = trouve;
-      etat = e;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final p = point;
-    final i = widget.initiale;
-    final centre = i == null ? null : LatLng(i.latitude, i.longitude);
-    final texte = switch (etat) {
-      _EtatNom.attente => l.destinationMapHint,
-      _EtatNom.recherche => l.destinationSearching,
-      _EtatNom.trouve => nom!,
-      _EtatNom.sansNom => l.destinationNoName,
-      _EtatNom.erreur => l.destinationNameError,
-    };
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.destinationOnMap),
-        actions: [
-          TextButton(
-            key: const Key('destination-validate'),
-            onPressed: etat == _EtatNom.trouve
-                ? () => Navigator.of(context).pop(nom)
-                : null,
-            child: Text(l.validate),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: FlutterMap(
-              key: const Key('destination-map'),
-              options: MapOptions(
-                // Sans position connue : les côtes françaises.
-                initialCenter: centre ?? const LatLng(47.0, -2.5),
-                initialZoom: centre == null ? 6 : 11,
-                backgroundColor: const Color(0xFFDCEFF8),
-                onTap: (_, q) => _poser(q),
-              ),
-              children: [
-                if (SeaMap.tilesEnabled) ...[
-                  TileLayer(
-                    urlTemplate:
-                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'org.moulard.filderoute',
-                  ),
-                ],
-                if (p != null)
-                  MarkerLayer(
-                    markers: [
-                      Marker(
-                        point: p,
-                        width: 40,
-                        height: 40,
-                        alignment: Alignment.topCenter,
-                        child: const Icon(
-                          Icons.place,
-                          color: NlColors.alert,
-                          size: 40,
-                        ),
-                      ),
-                    ],
-                  ),
-                // NL-RG-NAV-29, NL-D-180 : mention des fonds de carte.
-                const MentionCarte(),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: [
-                if (etat == _EtatNom.recherche)
-                  const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                else
-                  Icon(
-                    etat == _EtatNom.trouve ? Icons.place : Icons.info_outline,
-                    color: couleurIcone(context),
-                  ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    texte,
-                    key: const Key('destination-name'),
-                    style: etat == _EtatNom.trouve
-                        ? const TextStyle(fontWeight: FontWeight.w600)
-                        : null,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const PiedDePage(),
-        ],
-      ),
-    );
-  }
-}
-
 // ------------------------------------------------- paramètres navigation
 
-/// « Paramètres navigation » (NL-RG-NAV-42, NL-D-216) : bateau, destination,
+/// « Paramètres navigation » (NL-RG-NAV-42, NL-D-216) : bateau
 /// et personnes alertées avec leurs cases de la
 /// navigation en cours, changés par le serveur ; hors connexion, gardés sur
 /// le téléphone et envoyés au retour (NL-RG-COM-05).
@@ -2463,10 +2237,6 @@ class ParametresNavigationScreen extends StatefulWidget {
 class _ParametresNavigationScreenState
     extends State<ParametresNavigationScreen> {
   String? bateauId;
-  final destination = TextEditingController();
-
-  /// Destination choisie sur une carte (NL-RG-NAV-04, NL-D-221).
-  PositionGps? point;
   final email = <String>{}, sms = <String>{};
   bool pret = false, envoi = false;
 
@@ -2479,18 +2249,10 @@ class _ParametresNavigationScreenState
     final n = depot.conduite.enCours;
     if (n == null) return;
     bateauId = n.bateauId;
-    destination.text = n.destination ?? '';
-    point = n.destinationPosition;
     for (final c in depot.contacts) {
       if (n.personnesAlertees.contains(c.id)) email.add(c.id);
       if (n.recoitSms(c.id)) sms.add(c.id);
     }
-  }
-
-  @override
-  void dispose() {
-    destination.dispose();
-    super.dispose();
   }
 
   Future<void> _enregistrer() async {
@@ -2500,8 +2262,6 @@ class _ParametresNavigationScreenState
     setState(() => envoi = true);
     final refus = await depot.changerParametres(
       bateau: depot.bateaux.where((b) => b.id == bateauId).firstOrNull,
-      destination: destination.text,
-      destinationPosition: point,
       casesAmis: NavigationLocale.cases(
         [for (final c in depot.contacts) c.id],
         email: email,
@@ -2559,16 +2319,6 @@ class _ParametresNavigationScreenState
             ),
             const SizedBox(height: 16),
           ],
-          // NL-RG-NAV-04, NL-D-221, NL-D-331 : la cible nomme un point de la carte.
-          ChampDestination(
-            controller: destination,
-            champKey: const Key('params-destination'),
-            cibleKey: const Key('params-destination-map'),
-            labelText: l.destinationOptional,
-            initiale: () => depot.positions.derniereConnue,
-            // Un nom choisi sur la carte remplace l'ancien point.
-            onNomChoisi: () => setState(() => point = null),
-          ),
           const SizedBox(height: 20),
           Text(
             l.alertedFriends,

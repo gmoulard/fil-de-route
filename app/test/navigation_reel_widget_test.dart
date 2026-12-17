@@ -7,7 +7,6 @@ import 'package:fil_de_route/data.dart' show fmtTime;
 import 'package:fil_de_route/depot/depot.dart' show heureRfc3339;
 import 'package:fil_de_route/l10n/app_localizations.dart';
 import 'package:fil_de_route/main.dart';
-import 'package:fil_de_route/screens/dashboard.dart' show SeaMap;
 import 'package:fil_de_route/screens/mode_nuit.dart';
 import 'package:fil_de_route/screens/navigation_reel.dart';
 import 'package:fil_de_route/theme.dart' show SosButton, rougeNuit;
@@ -119,11 +118,8 @@ void main() {
       expect(bouton, lessThan(tester.getTopLeft(find.text('Claire')).dy));
       // Plus de fréquence à choisir (NL-RG-NAV-05, NL-D-342).
       expect(find.text('Fréquence d\'envoi automatique'), findsNothing);
-      await tester.enterText(
-        find.byKey(const Key('start-destination')),
-        'Houat',
-      );
-      // RG-APP-07 : pas de personnes à bord.
+      // RG-APP-07 : ni destination ni personnes à bord.
+      expect(find.byKey(const Key('start-destination')), findsNothing);
       expect(find.byKey(const Key('persons')), findsNothing);
 
       await demarrer(tester);
@@ -131,12 +127,12 @@ void main() {
       expect(find.text('Sortie commencée'), findsOneWidget);
       expect(find.text('Serveur : envoyé'), findsOneWidget);
       await toucher(tester, 'OK');
-      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.textContaining('Alizé — '), findsOneWidget);
       expect(find.text('Depuis le début'), findsOneWidget);
       expect(find.textContaining('Début de la sortie'), findsWidgets);
       final c = serveur.elements.single.$3 as Map;
       expect(c['personnesABord'], 1); // valeur fixe pour l'API (RG-APP-07)
-      expect(c['destination'], {'texte': 'Houat'});
+      expect(c.containsKey('destination'), isFalse);
       // NL-RG-NAV-25 : cases de chaque ami envoyées avec le démarrage ;
       // « alerteSeulement » toujours vraie (NL-D-298).
       final cases = (c['casesAmis'] as List).cast<Map>();
@@ -350,15 +346,9 @@ void main() {
     );
   });
 
-  Future<void> naviguer(WidgetTester tester, {String? destination}) async {
+  Future<void> naviguer(WidgetTester tester) async {
     await connecter(tester);
     await toucher(tester, 'Partir');
-    if (destination != null) {
-      await tester.enterText(
-        find.byKey(const Key('start-destination')),
-        destination,
-      );
-    }
     await demarrer(tester);
     await toucher(tester, 'OK');
     serveur.elements.clear();
@@ -672,7 +662,7 @@ void main() {
         return true;
       };
       addTearDown(() => ouvrirLien = (_) async => false);
-      await naviguer(tester, destination: 'Houat');
+      await naviguer(tester);
       await toucher(tester, 'Note');
       await tester.enterText(find.byKey(const Key('note-text')), 'Bouée verte');
       await toucher(tester, 'Valider l\'envoi');
@@ -688,7 +678,7 @@ void main() {
       // Aucun navigateur Internet : le récapitulatif reste dans l'application.
       expect(liens, isEmpty);
       expect(find.byKey(const Key('recap')), findsOneWidget);
-      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.textContaining('Alizé — '), findsOneWidget);
       expect(find.text('Bateau : Alizé'), findsOneWidget);
       // RG-APP-07 : ni personnes à bord ni chef de bord.
       expect(find.textContaining('à bord'), findsNothing);
@@ -718,7 +708,7 @@ void main() {
         return true;
       };
       addTearDown(() => ouvrirLien = (_) async => false);
-      await naviguer(tester, destination: 'Houat');
+      await naviguer(tester);
       serveur.coupe = true;
       await toucher(tester, 'Je suis rentré');
       await toucher(tester, 'Terminer');
@@ -731,7 +721,7 @@ void main() {
       expect(liens, isEmpty);
       expect(find.byKey(const Key('recap')), findsOneWidget);
       expect(find.byKey(const Key('recap-offline')), findsOneWidget);
-      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.textContaining('Alizé — '), findsOneWidget);
       expect(find.textContaining('à bord'), findsNothing);
       expect(find.text('Distance : 0,0 milles'), findsOneWidget);
       // Positions du téléphone : la carte reste affichée.
@@ -761,7 +751,7 @@ void main() {
       await tester.tap(find.byKey(const Key('join-yes')));
       await attendre(tester);
       expect(find.byKey(const Key('voyage-name')), findsOneWidget);
-      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.textContaining('Alizé — '), findsOneWidget);
       expect(find.text('Envoyer position'), findsOneWidget);
       expect(find.text('Je suis rentré'), findsOneWidget);
       expect(serveur.elements.where((e) => e.$1 == 'rejoindre'), isEmpty);
@@ -776,7 +766,7 @@ void main() {
       await toucher(tester, 'Reprendre la dernière sortie');
       await tester.tap(find.byKey(const Key('join-no')));
       await attendre(tester);
-      expect(find.text('Alizé — Houat'), findsOneWidget);
+      expect(find.textContaining('Alizé — '), findsOneWidget);
       expect(find.byKey(const Key('joined-info')), findsOneWidget);
       expect(find.text('Je suis rentré'), findsNothing);
       expect(find.byKey(const Key('next-auto-position')), findsNothing);
@@ -920,49 +910,6 @@ void main() {
       expect(sms.preremplis.last.$1, contains('+33622222222'));
     },
   );
-
-  testWidgets('destination choisie sur une carte (NL-RG-NAV-04)', (tester) async {
-    SeaMap.tilesEnabled = false;
-    await connecter(tester);
-    await toucher(tester, 'Partir');
-    await tester.tap(find.byKey(const Key('start-destination-map')));
-    await attendre(tester);
-    await tester.tap(find.byKey(const Key('destination-map')));
-    await attendre(tester);
-    // NL-D-331 : le serveur nomme le point touché.
-    expect(serveur.appels, contains('GET /v1/lieu'));
-    expect(find.text('Port-Tudy'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('destination-validate')));
-    await attendre(tester);
-    final champ = tester.widget<TextField>(
-      find.byKey(const Key('start-destination')),
-    );
-    expect(champ.controller!.text, 'Port-Tudy');
-    await demarrer(tester);
-    final c = serveur.elements.firstWhere((e) => e.$1 == 'demarrage').$3 as Map;
-    final d = c['destination'] as Map;
-    // Seul le nom du lieu part, jamais les coordonnées.
-    expect(d['texte'], 'Port-Tudy');
-    expect(d.containsKey('position'), isFalse);
-  });
-
-  testWidgets('point sans nom sur la carte : rien à valider (NL-D-331)', (
-    tester,
-  ) async {
-    SeaMap.tilesEnabled = false;
-    serveur.nomLieu = null;
-    await connecter(tester);
-    await toucher(tester, 'Partir');
-    await tester.tap(find.byKey(const Key('start-destination-map')));
-    await attendre(tester);
-    await tester.tap(find.byKey(const Key('destination-map')));
-    await attendre(tester);
-    expect(find.textContaining('Aucun nom de lieu'), findsOneWidget);
-    final valider = tester.widget<TextButton>(
-      find.byKey(const Key('destination-validate')),
-    );
-    expect(valider.onPressed, isNull);
-  });
 
   testWidgets('mode nuit de l\'écran de navigation, le même dans « Vitesse & '
       'cap » et les boîtes de dialogue (NL-RG-NAV-46, NL-D-344)', (tester) async {

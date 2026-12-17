@@ -12,7 +12,7 @@ import 'suivi_reel.dart';
 
 /// Récapitulatif de la navigation terminée, dans l'application, après le
 /// message d'envoi de « Terminer la navigation » (NL-RG-NAV-13, NL-D-190) : titre
-/// (bateau — destination), fiche, carte du tracé, journal de bord, et
+/// (nom de la sortie), fiche, carte du tracé, journal de bord, et
 /// « Retour à l'accueil ». Avec la fin reçue par le serveur, il est fait
 /// d'après la page de la navigation du serveur ; sinon (sans Internet,
 /// NL-RG-NAV-14, ou serveur injoignable), avec les données du téléphone.
@@ -99,11 +99,8 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
         ? null
         : '${p.latitude.toStringAsFixed(5)}, ${p.longitude.toStringAsFixed(5)}';
 
-    final bateau = d?.resume.bateauNom ?? n.bateauNom;
-    final destination = d?.destination ?? n.destination;
-    final titre = destination == null || destination.isEmpty
-        ? (d?.resume.nom ?? n.nom)
-        : '$bateau — $destination';
+    // RG-APP-07 : pas de destination dans le titre.
+    final titre = d?.resume.nom ?? n.nom;
     final traceLocale = [
       for (final e in _journalLocal)
         if (e.position != null) e.position!,
@@ -146,7 +143,7 @@ class _RecapitulatifScreenState extends State<RecapitulatifScreen> {
             ),
             const SizedBox(height: 8),
           ],
-          Text(info(l.boat, bateau)),
+          Text(info(l.boat, d?.resume.bateauNom ?? n.bateauNom)),
           Text(
             info(
               l.infoDeparture,

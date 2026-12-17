@@ -162,7 +162,7 @@ void main() {
     );
     final debut = sms.texte(navigation(), 'debut', position: p);
     expect(debut, contains('début de la sortie'));
-    expect(debut, contains('Destination : Houat.'));
+    expect(debut, isNot(contains('Destination'))); // RG-APP-07
     expect(debut, contains('https://maps.google.com/?q=47.38000,-2.95000'));
     expect(
       debut,

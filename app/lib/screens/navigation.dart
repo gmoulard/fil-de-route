@@ -21,13 +21,6 @@ class _StartScreenState extends State<StartScreen> {
   int boat = 0;
   int? frequency;
   Set<String>? alerted;
-  final destination = TextEditingController();
-
-  @override
-  void dispose() {
-    destination.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,15 +57,6 @@ class _StartScreenState extends State<StartScreen> {
             ),
             const SizedBox(height: 16),
           ],
-          TextField(
-            controller: destination,
-            decoration: InputDecoration(
-              labelText: l.destinationOptional,
-              hintText: l.destinationHint,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 16),
           DropdownButtonFormField<int>(
             isExpanded: true,
             initialValue: frequency,
@@ -150,7 +134,6 @@ class _StartScreenState extends State<StartScreen> {
             onPressed: () {
               state.startVoyage(
                 boat: state.boats[boat],
-                destination: destination.text.trim(),
                 frequency: frequency!,
                 alerted: {...alerted!},
               );

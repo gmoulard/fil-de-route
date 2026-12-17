@@ -157,8 +157,6 @@ class _DetailNavigationScreenState extends State<DetailNavigationScreen> {
                 InfoGras(l.boat, r.bateauNom),
                 InfoGras(l.infoDeparture, fmtDate(l, r.debut.toLocal())),
                 InfoGras(l.infoDeparturePlace, d.lieuDepart),
-                if (d.destination != null)
-                  InfoGras(l.infoDestination, d.destination),
                 if (r.fin != null) ...[
                   InfoGras(l.infoArrival, fmtDate(l, r.fin!.toLocal())),
                   InfoGras(l.infoArrivalPlace, d.lieuArrivee),
@@ -276,7 +274,7 @@ class InfoGras extends StatelessWidget {
 }
 
 /// Écran « Modification » d'une navigation (NL-RG-NAV-41, NL-D-200) : nom ;
-/// une fois la navigation terminée, destination, bateau et heures
+/// une fois la navigation terminée, bateau et heures
 /// (NL-RG-NAV-22 ; pas de bateau pendant la navigation, NL-D-199) ; textes et
 /// suppression des éléments du journal (NL-RG-JRN-06, NL-RG-JRN-07) ; ajout de
 /// notes et de photos (NL-RG-JRN-05) et suppression de la navigation
@@ -294,7 +292,6 @@ class ModificationNavigationScreen extends StatefulWidget {
 class _ModificationNavigationScreenState
     extends State<ModificationNavigationScreen> {
   late final TextEditingController nom;
-  late final TextEditingController destination;
   final ajout = TextEditingController();
   String? bateauId;
   late DateTime debut;
@@ -310,7 +307,6 @@ class _ModificationNavigationScreenState
   void initState() {
     super.initState();
     nom = TextEditingController(text: d.resume.nom);
-    destination = TextEditingController(text: d.destination ?? '');
     bateauId = d.resume.bateauId;
     debut = d.resume.debut.toLocal();
     fin = d.resume.fin?.toLocal();
@@ -319,7 +315,6 @@ class _ModificationNavigationScreenState
   @override
   void dispose() {
     nom.dispose();
-    destination.dispose();
     ajout.dispose();
     super.dispose();
   }
@@ -364,10 +359,6 @@ class _ModificationNavigationScreenState
     final n = nom.text.trim();
     if (n.isNotEmpty && n != d.resume.nom) champs['nom'] = n;
     if (terminee) {
-      final dest = destination.text.trim();
-      if (dest != (d.destination ?? '')) {
-        champs['destination'] = dest.isEmpty ? null : {'texte': dest};
-      }
       if (bateauId != null && bateauId != d.resume.bateauId) {
         champs['bateauId'] = bateauId;
       }
@@ -576,12 +567,6 @@ class _ModificationNavigationScreenState
                 decoration: InputDecoration(labelText: l.name),
               ),
               if (terminee) ...[
-                TextField(
-                  key: const Key('detail-destination'),
-                  controller: destination,
-                  maxLength: 200,
-                  decoration: InputDecoration(labelText: l.infoDestination),
-                ),
                 DropdownButtonFormField<String>(
                   key: const Key('detail-boat'),
                   initialValue: bateaux.any((b) => b.id == bateauId)

@@ -65,7 +65,8 @@ void main() {
           }
         }
       }
-      expect(valeurs, containsAll(['1', 'Alizé', 'Belle-Île']));
+      expect(valeurs, containsAll(['1', 'Alizé']));
+      expect(valeurs, isNot(contains('Belle-Île'))); // RG-APP-07 : pas de destination
       expect(valeurs, isNot(contains('Marin'))); // RG-APP-07 : pas de chef de bord
       expect(find.text('Dauphins par le travers'), findsWidgets);
       // Lecture seule : aucun champ de saisie sur l'écran de détail.
@@ -139,7 +140,6 @@ void main() {
       for (final k in [
         'detail-boat',
         'detail-start',
-        'detail-destination',
         'detail-add',
         'detail-delete',
       ]) {

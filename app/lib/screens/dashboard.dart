@@ -154,8 +154,6 @@ class VoyageScreen extends StatelessWidget {
       if (v.end != null && v.track.isNotEmpty)
         (l.infoArrivalPlace, placeName(l, v.track.last)),
       if (v.weatherEnd != null) (l.infoWeatherEnd, v.weatherEnd!),
-      if (v.destination?.isNotEmpty == true)
-        (l.infoDestination, v.destination!),
       (l.infoDuration, fmtDuration(l, v.duration)),
       (l.infoDistance, l.distanceNm(v.distanceNm.toStringAsFixed(1))),
       (l.infoNavigator, v.navigator ?? l.me),

@@ -49,7 +49,7 @@ const _horsEssai = {'logMonths'};
 
 /// Textes encore marins, en attendant leur action.
 const _enAttente = <String, List<String>>{
-  // TODO-5.2 : fiche bateau, destination,
+  // TODO-5.2 : fiche bateau,
   // démonstration, encore utilisés par les écrans.
   'TODO-5.2': [
     'boat', 'boatAdd', 'boatDelete', 'boatDeleteBody', 'boatDeleteTitle',
@@ -59,7 +59,6 @@ const _enAttente = <String, List<String>>{
     'sosReelChooseBoat', 'sosReelNoBoat', 'sosReelMotorboat',
     'sosReelSailboat', 'sosAfterUnknownBoat', 'sosSmsSecond',
     'sosConfirmText', 'sosProblemTemplate', 'joinQuestion',
-    'destinationNoName',
     'chooseFollowerText', 'chooseNavigatorText', 'chooseNavigatorTitle',
   ],
   // TODO-5.8 : SOS à terre, avec les textes de docs/textes/.

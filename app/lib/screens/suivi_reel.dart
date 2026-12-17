@@ -127,8 +127,6 @@ class _NavigationSuivieScreenState extends State<NavigationSuivieScreen> {
                 Text(info(l.infoNavigator, d.navigateur?.nom)),
                 Text(info(l.infoDeparture, fmtDate(l, r.debut.toLocal()))),
                 Text(info(l.infoDeparturePlace, d.lieuDepart)),
-                if (d.destination != null)
-                  Text(info(l.infoDestination, d.destination)),
                 if (r.fin != null) ...[
                   Text(info(l.infoArrival, fmtDate(l, r.fin!.toLocal()))),
                   Text(info(l.infoArrivalPlace, d.lieuArrivee)),

@@ -302,8 +302,6 @@ class SmsNavigation {
     }.contains(type);
     return [
       l.smsHeader(n.bateauNom, kind, heureEnvoyee(l, heure ?? DateTime.now())),
-      if (type == 'debut' && (n.destination?.isNotEmpty ?? false))
-        l.smsDestination(n.destination!),
       if (avecPosition)
         position == null
             ? l.smsGpsUnavailable

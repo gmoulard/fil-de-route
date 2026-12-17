@@ -385,7 +385,7 @@ class _EmailNonVerifieState extends State<_EmailNonVerifie> {
 /// NL-TODO-5.17) : « n° 3 · 26-nov-26 14:00-18:00 7 milles vers Toulon » ;
 /// numéro de la navigation pour son bateau (NL-RG-NAV-40), heures locales du
 /// téléphone, « en cours » sans fin, milles arrondis (« 0,4 mille » sous un
-/// mille), « vers » la destination, sinon le lieu d'arrivée, sinon rien.
+/// mille), « vers » le lieu d'arrivée, sinon rien.
 String titreLog(AppLocalizations l, ResumeNavigation n) {
   String d2(int v) => v.toString().padLeft(2, '0');
   final d = n.debut.toLocal();
@@ -408,7 +408,8 @@ String titreLog(AppLocalizations l, ResumeNavigation n) {
   } else {
     s.write(' ${l.logMiles('${m.round()}')}');
   }
-  final vers = n.destination ?? (n.fin != null ? n.lieuArrivee : null);
+  // RG-APP-07 : pas de destination ; le lieu d'arrivée seulement.
+  final vers = n.fin != null ? n.lieuArrivee : null;
   if (vers != null && vers.isNotEmpty) s.write(' ${l.logTowards(vers)}');
   return s.toString();
 }

@@ -48,7 +48,8 @@ void main() {
           destination: 'Toulon darse vieille',
         ),
       ),
-      'n° 3 · 26-nov-26 14:00-18:00 7 milles vers Toulon darse vieille',
+      // RG-APP-07 : la destination n'est plus montrée.
+      'n° 3 · 26-nov-26 14:00-18:00 7 milles',
     );
     expect(
       titreLog(fr, nav('a', debut: debut, fin: fin, arrivee: 'Port-Tudy')),
@@ -70,7 +71,7 @@ void main() {
         en,
         nav('a', debut: debut, fin: fin, numero: 2, destination: 'Groix'),
       ),
-      'No. 2 · 26-Nov-26 14:00-18:00 7 miles to Groix',
+      'No. 2 · 26-Nov-26 14:00-18:00 7 miles',
     );
   });
 
