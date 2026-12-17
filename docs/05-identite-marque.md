@@ -72,4 +72,4 @@ Phrases courtes, au « vous ». On parle de ce que fait le téléphone, jamais d
 
 ## 11. Reste à faire
 
-Icônes de l'application : `outils/icones.py` les fabrique toutes à partir de ce logo. Reste : images des stores, [TODO-3.4](todo/TODO.md).
+Icônes de l'application : `outils/icones.py` les fabrique toutes à partir de ce logo. Images des stores : `outils/stores.py` les fabrique dans [`stores/`](stores/), à partir des maquettes ; légendes au « vous », sans « gratuit » ([Q-01](06-questions-ouvertes.md#q-01)). Reste la validation : [TODO-3.4](todo/TODO.md).

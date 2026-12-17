@@ -60,7 +60,8 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Critères d'acceptation : icône lisible en petit, sur fond clair et sombre ; validée par l'utilisateur.
   - [x] Logo et version simplifiée dessinés (`docs/marque/`), charte reportée dans [05-identite-marque.md](../05-identite-marque.md).
   - [x] Icônes Android (classique, adaptative, monochrome) et iPhone, fabriquées par `outils/icones.py` ; version simplifiée à 64 px et moins.
-  - [ ] Images des stores.
+  - [x] Images des stores dans `docs/stores/`, fabriquées par `outils/stores.py` : icône 512 px et bannière 1024 × 500 pour Google Play, 5 captures légendées (1080 × 1920 pour Google Play, 1290 × 2796 pour l'App Store) tirées des maquettes.
+  - [ ] Validation par l'utilisateur ; captures à refaire depuis l'application réelle avant la soumission (TODO-8.5).
 - [ ] **TODO-3.5**: Scénarios de tests : un au moins par règle propre à Fil de Route. Dépend de : LOT-2.
   - Critères d'acceptation : chaque règle `RG-` en vigueur a un scénario, ou la raison de son absence.
   - Fait (2026-12-17) : scénarios des règles déjà décidées.
