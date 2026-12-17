@@ -1,0 +1,49 @@
+# Fil de Route
+
+**Fil de Route, le road book gratuit de vos aventures.**
+
+Français · [English](README.en.md)
+
+Fil de Route est une application mobile pour partir l'esprit tranquille, à pied, en roller, à vélo ou autrement. Vos amis voient où vous êtes et savent que tout va bien. Vous partagez un moment quand vous en avez envie, et chaque sortie rejoint votre book d'aventures.
+
+![Départ, sortie en cours, page de suivi et book](docs/maquettes/apercu.png)
+
+*Maquettes : l'application est en cours de développement, rien n'est encore à installer.*
+
+Fil de Route utilise le même serveur que [NautiLink](https://github.com/gmoulard/nautilink), son application sœur pour la mer : un seul compte, une seule liste d'amis et un seul abonnement pour les deux.
+
+## Versions
+
+| Composant | Version | Modifications majeures |
+|-----------|---------|------------------------|
+| Application mobile (Android, iPhone) | pas encore de version | Spécification et maquettes |
+| Site de présentation | pas encore de version | |
+| Serveur commun | voir [NautiLink](https://github.com/gmoulard/nautilink#versions) | |
+
+Compatibilité : [docs/09-versions.md](docs/09-versions.md).
+
+## Documents
+
+| Fichier | Contenu |
+|---------|---------|
+| [`docs/00-glossaire.md`](docs/00-glossaire.md) | Vocabulaire commun à tous les documents. |
+| [`docs/01-cahier-des-charges.md`](docs/01-cahier-des-charges.md) | But, périmètre, architecture, écrans, risques. |
+| [`docs/02-regles-metier.md`](docs/02-regles-metier.md) | Règles détaillées numérotées `RG-…`. **Fait foi en cas d'écart.** |
+| [`docs/03-parcours-utilisateur.md`](docs/03-parcours-utilisateur.md) | Parcours pas à pas du voyageur et de ses amis. |
+| [`docs/04-modele-economique.md`](docs/04-modele-economique.md) | Ce qui est gratuit, abonnement commun. |
+| [`docs/05-identite-marque.md`](docs/05-identite-marque.md) | Nom, accroche, couleurs, polices, ton. |
+| [`docs/06-questions-ouvertes.md`](docs/06-questions-ouvertes.md) | Tout ce qui n'est pas décidé, numéroté `Q-…`. |
+| [`docs/07-decisions.md`](docs/07-decisions.md) | Journal des choix, numérotés `D-…`. |
+| [`docs/08-architecture.md`](docs/08-architecture.md) | Application, serveur commun, vérifications. |
+| [`docs/09-versions.md`](docs/09-versions.md) | Versions et compatibilité. |
+| [`docs/etudes/api-commune.md`](docs/etudes/api-commune.md) | Étude : ce que l'API de NautiLink fait déjà, ce qu'il faut y ajouter. |
+| [`docs/etudes/cartes.md`](docs/etudes/cartes.md) | Étude : fonds de carte. |
+| [`docs/textes/conduite-apres-sos.md`](docs/textes/conduite-apres-sos.md) | Texte montré après un SOS. |
+| [`docs/tests/scenarios-fonctionnels.md`](docs/tests/scenarios-fonctionnels.md) | Scénarios de tests `TS-…`. |
+| [`docs/maquettes/`](docs/maquettes/README.md) | Maquettes des écrans. |
+| [`docs/todo/TODO.md`](docs/todo/TODO.md) | Feuille de route : actions, lots, critères d'acceptation. |
+| [`docs/todo/Todo-done.md`](docs/todo/Todo-done.md) | Actions réalisées. |
+
+## Licence
+
+Copyright (c) 2026 gmoulard. Tous droits réservés, comme NautiLink : le code et les documents sont visibles pour information, sans licence d'utilisation. Voir [`LICENSE`](LICENSE).

@@ -1,0 +1,31 @@
+# Fil de Route
+
+**Fil de Route, the free road book of your adventures.**
+
+[Français](README.md) · English
+
+Translation of the [French README](README.md), which prevails.
+
+Fil de Route is a mobile app for setting out with peace of mind, on foot, on skates, by bike or any other way. Your friends see where you are and know that all is well. You share a moment when you feel like it, and every outing joins your book of adventures.
+
+![Departure, outing in progress, tracking page and book](docs/maquettes/apercu.png)
+
+*Mock-ups: the app is under development, there is nothing to install yet.*
+
+Fil de Route uses the same server as [NautiLink](https://github.com/gmoulard/nautilink), its sister app for the sea: one account, one list of friends and one subscription for both.
+
+## Versions
+
+| Component | Version | Latest change |
+|-----------|---------|---------------|
+| Mobile app (Android, iPhone) | no version yet | Specification and mock-ups |
+| Website | no version yet | |
+| Shared server | see [NautiLink](https://github.com/gmoulard/nautilink/blob/main/README.en.md) | |
+
+## Documents
+
+The documents are in French. Start with the [scope](docs/01-cahier-des-charges.md), the [business rules](docs/02-regles-metier.md), the [roadmap](docs/todo/TODO.md) and the [mock-ups](docs/maquettes/README.md).
+
+## Licence
+
+Copyright (c) 2026 gmoulard. All rights reserved, as for NautiLink: the code and documents are visible for information only, with no licence to use them. See [`LICENSE`](LICENSE).
