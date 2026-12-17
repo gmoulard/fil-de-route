@@ -37,7 +37,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 - [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
   - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)).
 
-- [ ] **TODO-1.6**: Couverture du réseau mobile à terre ([Q-19](../06-questions-ouvertes.md#q-19)). Demande du 2026-12-17 ; [étude](../etudes/couverture-reseau.md). Dépend de : NL-TODO-1.34 (choix communs de NautiLink). Bloque TODO-4.10, TODO-5.17 et TODO-6.4.
+- [ ] **TODO-1.6**: Couverture du réseau mobile à terre ([Q-19](../06-questions-ouvertes.md#q-19)). Demande du 2026-12-17 ; [étude](../etudes/couverture-reseau.md). Choix communs pris dans NautiLink le 2026-12-17 (NL-D-378 à NL-D-381). Dépend de : aucune. Bloque TODO-4.10, TODO-5.17 et TODO-6.4.
 
 ## 2. Études
 
