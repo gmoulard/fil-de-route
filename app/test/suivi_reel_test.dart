@@ -31,7 +31,7 @@ void main() {
 
   for (final plateforme in ['android', 'ios']) {
     testWidgets(
-      'navigations des amis dans « Log de nav », page avec carte, journal, alerte SOS, mise à jour ($plateforme)',
+      'navigations des amis dans « Liste des sorties », page avec carte, journal, alerte SOS, mise à jour ($plateforme)',
       (tester) async {
         setPhone(tester);
         final session = await tester.runAsync(StockageSession.ouvrir);
@@ -56,7 +56,7 @@ void main() {
         await tester.tap(find.text('Se connecter'));
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Log de nav'));
+        await tester.tap(find.text('Liste des sorties'));
         await attendre(tester);
         // Navigations des amis sous les miennes, sous « Mes amis en mer »,
         // sans filtre (NL-D-234, NL-D-249) ; seul le premier log (bateau du
@@ -65,17 +65,17 @@ void main() {
         expect(find.text('Sorties de mes amis'), findsOneWidget);
         expect(find.byType(ChoiceChip), findsNothing);
         expect(find.text('Comme voyageur'), findsNothing);
-        // Serveur sans nom du navigateur : titre « Log de nav de <bateau> ».
-        expect(find.text('Log de nav de Alizé'), findsOneWidget);
+        // Serveur sans nom du navigateur : titre « Sorties : <type> ».
+        expect(find.text('Sorties : Alizé'), findsOneWidget);
         expect(find.text('Mistral — Glénan'), findsNothing);
-        await tester.tap(find.text('Log de nav de Yann sur Mistral'));
+        await tester.tap(find.text('Sorties de Yann : Mistral'));
         await attendre(tester);
         expect(find.text('Mistral — Glénan'), findsOneWidget);
         // Un deuxième appui sur le titre ferme le log, un troisième le rouvre.
-        await tester.tap(find.text('Log de nav de Yann sur Mistral'));
+        await tester.tap(find.text('Sorties de Yann : Mistral'));
         await attendre(tester);
         expect(find.text('Mistral — Glénan'), findsNothing);
-        await tester.tap(find.text('Log de nav de Yann sur Mistral'));
+        await tester.tap(find.text('Sorties de Yann : Mistral'));
         await attendre(tester);
 
         await tester.tap(find.text('Mistral — Glénan'));

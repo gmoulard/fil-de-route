@@ -28,6 +28,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 | iPhone, Android | NL-RG-IOS-01 à NL-RG-IOS-10, NL-RG-AND-01 à NL-RG-AND-09 |
 
 - <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Roadlink : la météo relevée par le serveur, les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination et le forum ([D-20](07-decisions.md#d-20)).
+- <a id="rg-app-09"></a>**RG-APP-09** — La liste des sorties enregistrées s'ouvre par le bouton « Liste des sorties » de l'accueil et porte ce titre ; chaque groupe s'intitule « Sorties : {type de sortie} », ou « Sorties de {voyageur} : {type de sortie} » quand le serveur donne le nom du voyageur ([D-47](07-decisions.md#d-47)).
 
 ## 2. Types de sortie
 

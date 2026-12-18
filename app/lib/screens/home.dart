@@ -93,7 +93,7 @@ class HomeScreen extends StatelessWidget {
           context,
         ).push(MaterialPageRoute(builder: (_) => const SavedVoyagesScreen())),
         icon: Icons.history,
-        // « Log de nav » (NL-D-253).
+        // « Liste des sorties » (RG-APP-09, D-47).
         label: l.logNav,
       ),
       const SizedBox(height: 32),
@@ -484,7 +484,7 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
         },
       ),
     );
-    // NL-D-246 : chaque titre « Log de nav de <bateau> » ouvre ou ferme sa
+    // NL-D-246 : chaque titre « Sorties : <type> » ouvre ou ferme sa
     // liste ; bateaux du navigateur d'abord, puis ceux des amis.
     String? premier;
     List<Widget> log(List<ResumeNavigation> liste, String groupe) => [

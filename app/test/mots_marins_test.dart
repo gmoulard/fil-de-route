@@ -72,8 +72,6 @@ const _enAttente = <String, List<String>>{
   ],
   // TODO-5.3 : image de fond par défaut.
   'TODO-5.3': ['backgroundDefault'],
-  // Q-16 : nom de la liste des sorties (« Log de nav »).
-  'Q-16': ['logNav', 'logOfBoat', 'logOfSkipperBoat'],
 };
 
 RegExp _motif(List<String> mots) => RegExp(

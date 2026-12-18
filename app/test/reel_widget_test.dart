@@ -118,7 +118,7 @@ void main() {
         isNotNull,
       );
 
-      await tapText(tester, 'Log de nav');
+      await tapText(tester, 'Liste des sorties');
       expect(find.text('Alizé — Belle-Île'), findsOneWidget);
     },
   );
@@ -148,7 +148,7 @@ void main() {
       );
       expect(find.text('Sortie en cours : Alizé — Houat'), findsOneWidget);
 
-      await tapText(tester, 'Log de nav');
+      await tapText(tester, 'Liste des sorties');
       expect(
         find.textContaining('Hors connexion : dernière liste reçue le'),
         findsOneWidget,
