@@ -41,3 +41,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : lancement.
 - Question : Les serveurs gratuits d'OpenStreetMap n'offrent aucune garantie de service.
 - Proposition : commencer avec eux, comme NautiLink, et prévoir un hébergeur payant si l'application grandit ([étude](etudes/cartes.md)).
+
+## <a id="q-20"></a>Q-20 — Météo dans le bloc chronomètre
+
+- Priorité : bloquant (pour [TODO-5.21](todo/TODO.md)).
+- Question : La demande du 2026-12-18 met la météo dans le bloc chronomètre de la sortie en cours, mais [RG-APP-07](02-regles-metier.md#rg-app-07) exclut de Roadlink la météo relevée par le serveur. Quelle météo afficher (vent, température, pluie ?), d'où la tirer, et faut-il revenir sur RG-APP-07 ?
+- Proposition (non validée) : reprendre la météo relevée par le serveur pour NautiLink (NL-RG-NAV-55), avec des mots de terre (température, vent en km/h, pluie), et limiter l'exclusion de RG-APP-07 à la météo marine.

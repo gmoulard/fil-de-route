@@ -14,7 +14,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [x] |
 | LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3, TODO-2.7, TODO-5.18 | LOT-1 | [~] |
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] TODO-4.3 en branche NautiLink ; TODO-4.4 débloqué (TODO-1.3 tranché) |
-| LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7 | LOT-2, LOT-3, LOT-4 | [ ] |
+| LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7, TODO-5.21 | LOT-2, LOT-3, LOT-4 | [ ] |
 | LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [ ] |
 | LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [ ] |
 | LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [ ] |
@@ -134,6 +134,9 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
   - Critères d'acceptation : `flutter analyze` et `flutter test` verts ; l'entrée ouvre la carte sur un vrai téléphone.
 - [~] **TODO-5.20**: Bouton « Carte » sur la sortie en cours, comme NautiLink ([RG-SOR-15](../02-regles-metier.md#rg-sor-15), [D-48](../07-decisions.md#d-48)). Demande de l'utilisateur du 2026-12-18. Fait : écran `app/lib/screens/carte_cap.dart` repris de NautiLink sans balisage marin, bouton dans `navigation_reel.dart`, textes des cinq langues, essai `app/test/carte_cap_test.dart`.
   - Critères d'acceptation : `flutter analyze` et `flutter test` verts ; sur un vrai téléphone, pendant une sortie, la carte montre la position et la direction suivie, et « Retour » ramène à la sortie.
+
+- [ ] **TODO-5.21**: Bloc chronomètre de la sortie en cours au même format que celui de l'écran de navigation de NautiLink (NL-RG-NAV-10, NL-D-229, NL-D-400, NL-D-402) : temps écoulé depuis le départ, distance, météo. Demande de l'utilisateur du 2026-12-18. Dépend de : TODO-5.5 ; [Q-20](../06-questions-ouvertes.md#q-20) pour la météo, que [RG-APP-07](../02-regles-metier.md#rg-app-07) exclut aujourd'hui de Roadlink.
+  - Critères d'acceptation : même disposition, mêmes polices et mêmes tailles que le bloc de NautiLink ; temps et distance mis à jour pendant la sortie ; météo selon la réponse à Q-20 ; `flutter analyze` et `flutter test` verts ; constaté sur un vrai téléphone.
 
 ## 6. Web
 
