@@ -35,9 +35,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 ## 2. Études
 
-- [ ] **TODO-2.2**: Nom « Roadlink » : INPI, EUIPO, domaines, réseaux sociaux, stores ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots.
+- [ ] **TODO-2.2**: Nom « Roadlink » : INPI, EUIPO, domaines, réseaux sociaux, stores ([D-55](../07-decisions.md#d-55)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots.
   - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-roadlink.md` ; nom confirmé ou changé.
-- [ ] **TODO-2.3**: Dénivelé : comparer l'altitude du GPS, lissée, et celle d'un service d'altitude, sur de vraies sorties ([Q-07](../06-questions-ouvertes.md#q-07)). Dépend de : TODO-4.7.
+- [ ] **TODO-2.3**: Dénivelé : choisir le service d'altitude du terrain et l'essayer sur de vraies sorties ([D-53](../07-decisions.md#d-53)). Dépend de : TODO-4.7.
   - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
 - [~] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
   - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.
@@ -63,7 +63,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - [ ] Validation par l'utilisateur ; captures à refaire depuis l'application réelle avant la soumission (TODO-8.5).
 - [ ] **TODO-3.5**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2.
   - Critères d'acceptation : chaque règle `RG-` en vigueur a un scénario, ou la raison de son absence.
-  - Fait (2026-12-17) : scénarios des règles déjà décidées. Fait aussi : scénarios des règles VIT, BOK, PAR, GRP, WEB, ECO, SOR, CAR restantes (sauf RG-BOK-04, attend Q-07).
+  - Fait (2026-12-17) : scénarios des règles déjà décidées. Fait aussi : scénarios des règles VIT, BOK, PAR, GRP, WEB, ECO, SOR, CAR restantes (sauf RG-BOK-04, à écrire maintenant que D-53 a choisi la source).
 
 ## 4. Serveur commun (dépôt NautiLink)
 
@@ -85,7 +85,7 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 - [ ] **TODO-4.6**: Réglages par application : paquet Android, identifiant iPhone, produit payant, notifications (ajout A8, [RG-ECO-02](../02-regles-metier.md#rg-eco-02)). Dépend de : TODO-4.1, TODO-1.4.
   - Critères d'acceptation : un achat d'essai fait dans une application ouvre l'abonnement dans l'autre.
 - [~] **TODO-4.7**: Altitude des points et dénivelé (ajout A9, [RG-BOK-04](../02-regles-metier.md#rg-bok-04)). Dépend de : TODO-4.1.
-  - Fait en partie dans la [PR n° 2](https://github.com/gmoulard/nautilink/pull/2), branche `fil-de-route-lot-4` : champ facultatif `altitudeMetres` de la position (migration 55), essai `TestAltitudePositions` passé. Reste : dénivelé, selon [Q-07](../06-questions-ouvertes.md#q-07) ; partie altitude fusionnée dans main de NautiLink le 2026-12-17 (commit 40b911b).
+  - Fait en partie dans la [PR n° 2](https://github.com/gmoulard/nautilink/pull/2), branche `fil-de-route-lot-4` : champ facultatif `altitudeMetres` de la position (migration 55), essai `TestAltitudePositions` passé. Reste : dénivelé, selon [D-53](../07-decisions.md#d-53) ; partie altitude fusionnée dans main de NautiLink le 2026-12-17 (commit 40b911b).
 - [ ] **TODO-4.8**: Participants de comptes différents, auteur de chaque ligne (ajout A10, [RG-GRP-01](../02-regles-metier.md#rg-grp-01), [RG-GRP-02](../02-regles-metier.md#rg-grp-02)). Dépend de : TODO-1.5, TODO-4.3.
 - [ ] **TODO-4.9**: Veille : alerte « ne répond pas » envoyée par le téléphone et sa fin, réglage de la veille, notification « Tout va bien » que l'ami peut couper (ajout A11, [RG-VEI-01](../02-regles-metier.md#rg-vei-01), [RG-VEI-03](../02-regles-metier.md#rg-vei-03), [RG-VEI-06](../02-regles-metier.md#rg-vei-06), [RG-SOR-05](../02-regles-metier.md#rg-sor-05)). Dépend de : TODO-4.3, TODO-4.4.
 
@@ -135,14 +135,14 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [~] **TODO-5.20**: Bouton « Carte » sur la sortie en cours, comme NautiLink ([RG-SOR-15](../02-regles-metier.md#rg-sor-15), [D-48](../07-decisions.md#d-48)). Demande de l'utilisateur du 2026-12-18. Fait : écran `app/lib/screens/carte_cap.dart` repris de NautiLink sans balisage marin, bouton dans `navigation_reel.dart`, textes des cinq langues, essai `app/test/carte_cap_test.dart`.
   - Critères d'acceptation : `flutter analyze` et `flutter test` verts ; sur un vrai téléphone, pendant une sortie, la carte montre la position et la direction suivie, et « Retour » ramène à la sortie.
 
-- [ ] **TODO-5.21**: Bloc chronomètre de la sortie en cours au même format que celui de l'écran de navigation de NautiLink (NL-RG-NAV-10, NL-D-229, NL-D-400, NL-D-402) : temps écoulé depuis le départ, distance, météo. Demande de l'utilisateur du 2026-12-18. Dépend de : TODO-5.5 ; [Q-20](../06-questions-ouvertes.md#q-20) pour la météo, que [RG-APP-07](../02-regles-metier.md#rg-app-07) exclut aujourd'hui de Roadlink.
-  - Critères d'acceptation : même disposition, mêmes polices et mêmes tailles que le bloc de NautiLink ; temps et distance mis à jour pendant la sortie ; météo selon la réponse à Q-20 ; `flutter analyze` et `flutter test` verts ; constaté sur un vrai téléphone.
+- [ ] **TODO-5.21**: Bloc chronomètre de la sortie en cours au même format que celui de l'écran de navigation de NautiLink (NL-RG-NAV-10, NL-D-229, NL-D-400, NL-D-402) : temps écoulé depuis le départ, distance, météo. Demande de l'utilisateur du 2026-12-18. Dépend de : TODO-5.5 ; météo de terre selon [D-52](../07-decisions.md#d-52).
+  - Critères d'acceptation : même disposition, mêmes polices et mêmes tailles que le bloc de NautiLink ; temps et distance mis à jour pendant la sortie ; météo de terre (température, vent en km/h, pluie, D-52) ; `flutter analyze` et `flutter test` verts ; constaté sur un vrai téléphone.
 
 ## 6. Web
 
 - [ ] **TODO-6.1**: Page de suivi ([RG-WEB-01](../02-regles-metier.md#rg-web-01) à [RG-WEB-03](../02-regles-metier.md#rg-web-03)). Dépend de : TODO-4.5.
   - Critères d'acceptation : lisible sur un petit téléphone, mise à jour seule, absente des moteurs de recherche.
-- [ ] **TODO-6.2**: Book, amis et paramètres sur le Web, aux couleurs de Roadlink. Dépend de : TODO-6.1 ; périmètre : [Q-12](../06-questions-ouvertes.md#q-12).
+- [ ] **TODO-6.2**: Book, amis et paramètres sur le Web, aux couleurs de Roadlink. Dépend de : TODO-6.1 ; périmètre : [D-57](../07-decisions.md#d-57).
 - [~] **TODO-6.3**: Site de présentation, en français et en anglais, avec conditions, confidentialité et avertissement. Dépend de : TODO-1.4, TODO-3.4.
   - Fait (2026-12-17), à la demande de l'utilisateur : site publié sur GitHub Pages (`site/`, workflow « Site ») ; 0.2.0 sur le modèle du site de NautiLink, en français et en anglais, fabriqué par `outils/site.py` à partir des documents (README, cahier des charges, parcours, modèle économique). Reste : conditions, confidentialité, avertissement ; page validée par l'utilisateur.
 
@@ -163,8 +163,8 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [~] **TODO-8.3**: Avertissement bêta de Roadlink, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
   - Fait (2026-12-17) : sections 2 et 3 de l'avertissement réécrites à terre dans les cinq langues (plus de réglementation maritime, VHF ni chef de bord ; « pas un équipement de sécurité », 112, responsabilité du voyageur) ; essai des mots marins mis à jour. Texte proposé, non validé : à relire (TODO-1.3). `flutter analyze` et `flutter test` n'ont pas tourné ici (AppVerification les lance après envoi).
 - [ ] **TODO-8.4**: Conditions, confidentialité : deux applications, un compte ([RG-PRM-02](../02-regles-metier.md#rg-prm-02)) ; carte des trous de réseau vécus, à laquelle les sorties contribuent (NL-D-382). Dépend de : TODO-6.3.
-- [ ] **TODO-8.5**: Fiches des stores, sans « gratuit » dans le titre ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : TODO-3.4.
-- [ ] **TODO-8.6**: Demande à Google Play pour les SMS automatiques ([Q-09](../06-questions-ouvertes.md#q-09)). Dépend de : TODO-8.5.
+- [ ] **TODO-8.5**: Fiches des stores, sans « gratuit » dans le titre ([D-55](../07-decisions.md#d-55)). Dépend de : TODO-3.4.
+- [ ] **TODO-8.6**: Demande à Google Play pour les SMS automatiques ([D-54](../07-decisions.md#d-54)). Dépend de : TODO-8.5.
 - [ ] **TODO-8.7**: Soumission à l'App Store et à Google Play. Dépend de : TODO-8.2, TODO-8.4, TODO-8.5 ; accord de l'utilisateur.
 - [ ] **TODO-8.8**: Connexion par Google et par Apple sur Android. Demande de l'utilisateur du 2026-12-18 : « les connexions SSO Google et Android ne marchent pas ». Cause constatée dans le journal du build 73 (commit `3016e69`) : variables `ROADLINK_GOOGLE_SERVEUR` et `ROADLINK_APPLE_SERVICE` absentes (boutons désactivés, `app/README.md`) et APK signé avec une clé de débogage, différente à chaque build. Dépend de : TODO-8.1.
   - Reste à faire par l'utilisateur : clé de signature propre à Roadlink et ses quatre secrets `ANDROID_KEY*` ; identifiant OAuth Android pour `org.moulard.roadlink` avec l'empreinte SHA-1 de cette clé, dans le même projet Google Cloud que l'identifiant Web du serveur ; variables `ROADLINK_GOOGLE_SERVEUR` (identifiant Web accepté par le serveur de NautiLink) et `ROADLINK_APPLE_SERVICE` ([publication-stores.md](../etudes/publication-stores.md)).
@@ -173,5 +173,5 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 ## 9. Évolutions futures
 
 - [ ] **TODO-9.1**: Plan IGN comme second fond de carte en France. Dépend de : LOT-11.
-- [ ] **TODO-9.2**: Cartes hors ligne et hébergeur de cartes ([Q-13](../06-questions-ouvertes.md#q-13)). Dépend de : LOT-11.
-- [ ] **TODO-9.3**: Publicité ([Q-03](../06-questions-ouvertes.md#q-03)). Dépend de : LOT-11.
+- [ ] **TODO-9.2**: Cartes hors ligne et hébergeur de cartes ([D-58](../07-decisions.md#d-58)). Dépend de : LOT-11.
+- [ ] **TODO-9.3**: Publicité ([D-56](../07-decisions.md#d-56)). Dépend de : LOT-11.

@@ -65,7 +65,7 @@ Maquettes : dossier [`maquettes/`](maquettes/README.md).
 
 - **Production de NautiLink** : le serveur commun sert déjà une application publiée. Chaque ajout passe par une branche, par tous les essais du serveur, et n'est mis en service qu'avec l'accord de l'utilisateur ([D-25](07-decisions.md#d-25)).
 - **App Store** : Apple peut refuser une application trop proche d'une autre. Les écrans et les fonctions doivent être vraiment différents de ceux de NautiLink.
-- **SMS automatiques sur Android** : [Q-09](06-questions-ouvertes.md#q-09).
+- **SMS automatiques sur Android** : [D-54](07-decisions.md#d-54).
 - **Zones sans réseau** : les points arrivent en retard. Après 1 heure, les amis sont prévenus même si tout va bien ([RG-VEI-04](02-regles-metier.md#rg-vei-04)) : le message doit dire que c'est fréquent, pour que l'alerte reste crédible ([RG-SOR-06](02-regles-metier.md#rg-sor-06)). Couverture du réseau dans les alertes et sur les cartes : [étude](etudes/couverture-reseau.md), [D-36](07-decisions.md#d-36).
 - **Vie privée** : les amis actuels de NautiLink verront les sorties à terre dès la première ([D-23](07-decisions.md#d-23)). L'application le dit avant la première sortie d'un compte qui a déjà des amis (à écrire avec TODO-5.4).
 
@@ -73,5 +73,5 @@ Maquettes : dossier [`maquettes/`](maquettes/README.md).
 
 - Plan IGN, gratuit, comme second fond de carte en France.
 - Cartes hors ligne, avec un hébergeur de cartes.
-- Partir depuis le Web ([Q-12](06-questions-ouvertes.md#q-12)).
-- Publicité ([Q-03](06-questions-ouvertes.md#q-03)).
+- Partir depuis le Web ([D-57](07-decisions.md#d-57)).
+- Publicité ([D-56](07-decisions.md#d-56)).

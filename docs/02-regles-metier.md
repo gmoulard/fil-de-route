@@ -27,7 +27,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 | Conservation des données | NL-RG-DON-01 à NL-RG-DON-03 |
 | iPhone, Android | NL-RG-IOS-01 à NL-RG-IOS-10, NL-RG-AND-01 à NL-RG-AND-09 |
 
-- <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Roadlink : la météo relevée par le serveur, les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination et le forum ([D-20](07-decisions.md#d-20)).
+- <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Roadlink : la météo marine (la météo de terre vaut, [D-52](07-decisions.md#d-52)), les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination et le forum ([D-20](07-decisions.md#d-20)).
 - <a id="rg-app-09"></a>**RG-APP-09** — La liste des sorties enregistrées s'ouvre par le bouton « Liste des sorties » de l'accueil et porte ce titre ; chaque groupe s'intitule « Sorties : {type de sortie} », ou « Sorties de {voyageur} : {type de sortie} » quand le serveur donne le nom du voyageur ([D-47](07-decisions.md#d-47)).
 
 ## 2. Types de sortie
@@ -108,7 +108,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 - <a id="rg-bok-01"></a>**RG-BOK-01** — Le book réunit toutes les aventures terminées du compte. Chaque aventure a une page : la carte, puis les chiffres, puis le logbook ([D-07](07-decisions.md#d-07)).
 - <a id="rg-bok-02"></a>**RG-BOK-02** — La carte générale montre tous les tracés du compte sur une seule carte ([D-02](07-decisions.md#d-02)).
 - <a id="rg-bok-03"></a>**RG-BOK-03** — Les statistiques donnent le nombre d'aventures, les kilomètres, le dénivelé et la durée, par année et par type de sortie ([D-02](07-decisions.md#d-02)).
-- <a id="rg-bok-04"></a>**RG-BOK-04** — Dénivelé : somme des montées. Sa source reste à choisir ([Q-07](06-questions-ouvertes.md#q-07)).
+- <a id="rg-bok-04"></a>**RG-BOK-04** — Dénivelé : somme des montées. Altitude du terrain donnée par un service d'altitude extérieur ([D-53](07-decisions.md#d-53)).
 - <a id="rg-bok-05"></a>**RG-BOK-05** — Une aventure terminée se supprime par la corbeille, restaurable pendant 30 jours (NL-RG-NAV-20).
 
 ## 7. Partage
@@ -166,6 +166,6 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 ## 13. Page de suivi
 
 - <a id="rg-web-01"></a>**RG-WEB-01** — Les amis et ceux qui ont le lien ouvrent l'aventure dans un navigateur Internet, sans installer l'application : les phrases de [RG-SOR-06](#rg-sor-06), la carte, les moments et le logbook, en lecture seule ([D-10](07-decisions.md#d-10)).
-- <a id="rg-web-02"></a>**RG-WEB-02** — La page porte le nom, les couleurs et les textes de Roadlink, même si elle vient du serveur commun ([RG-APP-04](#rg-app-04)). En attendant le domaine de Roadlink ([Q-01](06-questions-ouvertes.md#q-01)), elle est à l'adresse du serveur de NautiLink ([D-32](07-decisions.md#d-32)).
+- <a id="rg-web-02"></a>**RG-WEB-02** — La page porte le nom, les couleurs et les textes de Roadlink, même si elle vient du serveur commun ([RG-APP-04](#rg-app-04)). En attendant le domaine de Roadlink ([D-55](07-decisions.md#d-55)), elle est à l'adresse du serveur de NautiLink ([D-32](07-decisions.md#d-32)).
 - <a id="rg-web-03"></a>**RG-WEB-03** — La page explique qu'un point arrive toutes les 5 minutes et que, sans réseau, les points arrivent plus tard, tous ensemble ([D-04](07-decisions.md#d-04)).
-- <a id="rg-web-04"></a>**RG-WEB-04** — Partir depuis l'Application web, comme dans NautiLink (NL-RG-WEB-01) : [Q-12](06-questions-ouvertes.md#q-12).
+- <a id="rg-web-04"></a>**RG-WEB-04** — Pas de départ d'une sortie depuis l'Application web, contrairement à NautiLink (NL-RG-WEB-01) ([D-57](07-decisions.md#d-57)).

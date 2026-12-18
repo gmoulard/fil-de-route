@@ -4,7 +4,7 @@ Thème : l'aventure, dans le style d'une affiche de parc naturel en aplats.
 
 ## 1. Nom et accroche
 
-- Nom : **Roadlink**, en un mot, avec R majuscule ([D-37](07-decisions.md#d-37)). Vérification du nom : [Q-01](06-questions-ouvertes.md#q-01).
+- Nom : **Roadlink**, en un mot, avec R majuscule ([D-37](07-decisions.md#d-37)). Vérification du nom : [D-55](07-decisions.md#d-55).
 - Accroche : « Roadlink, le road book gratuit de vos aventures. »
 - « Logbook » et « book » restent des mots de l'application, pas du nom ([D-07](07-decisions.md#d-07)).
 
@@ -76,4 +76,4 @@ Phrases courtes, au « vous ». On parle de ce que fait le téléphone, jamais d
 
 ## 11. Reste à faire
 
-Icônes de l'application : `outils/icones.py` les fabrique toutes à partir de ce logo. Images des stores : `outils/stores.py` les fabrique dans [`stores/`](stores/), à partir des maquettes ; légendes au « vous », sans « gratuit » ([Q-01](06-questions-ouvertes.md#q-01)). Reste la validation : [TODO-3.4](todo/TODO.md).
+Icônes de l'application : `outils/icones.py` les fabrique toutes à partir de ce logo. Images des stores : `outils/stores.py` les fabrique dans [`stores/`](stores/), à partir des maquettes ; légendes au « vous », sans « gratuit » ([D-55](07-decisions.md#d-55)). Reste la validation : [TODO-3.4](todo/TODO.md).

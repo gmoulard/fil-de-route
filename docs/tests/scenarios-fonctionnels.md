@@ -73,7 +73,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-BOK-01** ([RG-BOK-03](../02-regles-metier.md#rg-bok-03)) — Étant donné trois balades et deux sorties à vélo dans l'année, quand le voyageur choisit « Vélo », alors la liste et les chiffres ne comptent que les deux sorties à vélo.
 - **TS-BOK-02** ([RG-BOK-01](../02-regles-metier.md#rg-bok-01), [RG-BOK-02](../02-regles-metier.md#rg-bok-02)) — Étant donné trois aventures terminées, quand le voyageur ouvre le book, alors chaque aventure a une page (carte, chiffres, logbook) et la carte générale montre les trois tracés.
 - **TS-BOK-03** ([RG-BOK-05](../02-regles-metier.md#rg-bok-05)) — Étant donné une aventure terminée supprimée, quand 29 jours passent, alors elle se restaure depuis la corbeille ; après 30 jours, non.
-- **TS-BOK-04** ([RG-BOK-04](../02-regles-metier.md#rg-bok-04)) — À écrire quand la source du dénivelé est choisie ([Q-07](../06-questions-ouvertes.md#q-07)).
+- **TS-BOK-04** ([RG-BOK-04](../02-regles-metier.md#rg-bok-04)) — À écrire : source du dénivelé choisie ([D-53](../07-decisions.md#d-53)).
 
 ## 7. Partage
 
