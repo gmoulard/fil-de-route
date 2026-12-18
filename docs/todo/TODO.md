@@ -163,6 +163,9 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [ ] **TODO-8.5**: Fiches des stores, sans « gratuit » dans le titre ([Q-01](../06-questions-ouvertes.md#q-01)). Dépend de : TODO-3.4.
 - [ ] **TODO-8.6**: Demande à Google Play pour les SMS automatiques ([Q-09](../06-questions-ouvertes.md#q-09)). Dépend de : TODO-8.5.
 - [ ] **TODO-8.7**: Soumission à l'App Store et à Google Play. Dépend de : TODO-8.2, TODO-8.4, TODO-8.5 ; accord de l'utilisateur.
+- [ ] **TODO-8.8**: Connexion par Google et par Apple sur Android. Demande de l'utilisateur du 2026-12-18 : « les connexions SSO Google et Android ne marchent pas ». Cause constatée dans le journal du build 73 (commit `3016e69`) : variables `ROADLINK_GOOGLE_SERVEUR` et `ROADLINK_APPLE_SERVICE` absentes (boutons désactivés, `app/README.md`) et APK signé avec une clé de débogage, différente à chaque build. Dépend de : TODO-8.1.
+  - Reste à faire par l'utilisateur : clé de signature propre à Roadlink et ses quatre secrets `ANDROID_KEY*` ; identifiant OAuth Android pour `org.moulard.roadlink` avec l'empreinte SHA-1 de cette clé, dans le même projet Google Cloud que l'identifiant Web du serveur ; variables `ROADLINK_GOOGLE_SERVEUR` (identifiant Web accepté par le serveur de NautiLink) et `ROADLINK_APPLE_SERVICE` ([publication-stores.md](../etudes/publication-stores.md)).
+  - Critères d'acceptation : sur un APK reconstruit, connexion par Google puis par Apple réussie sur Android, compte retrouvé dans NautiLink.
 
 ## 9. Évolutions futures
 
