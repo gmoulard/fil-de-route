@@ -16,6 +16,7 @@ import '../reel/sms.dart';
 import '../reel/sms_navigation.dart';
 import '../reel/telephone.dart';
 import '../theme.dart';
+import 'carte_cap.dart';
 import 'pied.dart';
 import 'recapitulatif_reel.dart';
 import 'compte_par_defaut.dart';
@@ -1117,7 +1118,22 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                     ),
             ),
           ),
-          // D-45 : plus de bouton « Vitesse & cap » sur la sortie en cours.
+          // D-45 : plus de bouton « Vitesse & cap » sur la sortie en cours ;
+          // D-48 : « Carte » plein écran à côté d'« Envoyer position »
+          // (RG-SOR-15).
+          const SizedBox(width: 8),
+          Expanded(
+            child: BoutonCompact(
+              key: const Key('carte-ouvrir'),
+              icon: Icons.map,
+              label: l.mapButton,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => CarteCapScreen(positions: depot.positions),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
       const SizedBox(height: 12),

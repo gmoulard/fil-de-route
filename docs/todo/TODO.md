@@ -134,6 +134,8 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 - [~] **TODO-5.19**: « Couverture réseau » dans le menu ⋮ de l'accueil, vers la carte publique de l'Application web ([RG-CAR-03](../02-regles-metier.md#rg-car-03), [D-46](../07-decisions.md#d-46)). Fait dans `app/lib/screens/home.dart` et les cinq fichiers `.arb`. Dépend de la page `/couverture` du serveur (NL-TODO-6.78).
   - Critères d'acceptation : `flutter analyze` et `flutter test` verts ; l'entrée ouvre la carte sur un vrai téléphone.
+- [~] **TODO-5.20**: Bouton « Carte » sur la sortie en cours, comme NautiLink ([RG-SOR-15](../02-regles-metier.md#rg-sor-15), [D-48](../07-decisions.md#d-48)). Demande de l'utilisateur du 2026-12-18. Fait : écran `app/lib/screens/carte_cap.dart` repris de NautiLink sans balisage marin, bouton dans `navigation_reel.dart`, textes des cinq langues, essai `app/test/carte_cap_test.dart`.
+  - Critères d'acceptation : `flutter analyze` et `flutter test` verts ; sur un vrai téléphone, pendant une sortie, la carte montre la position et la direction suivie, et « Retour » ramène à la sortie.
 
 ## 6. Web
 
