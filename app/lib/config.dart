@@ -45,9 +45,10 @@ const bool kAppleConnexion = bool.fromEnvironment('ROADLINK_APPLE');
 const String kAppleService = String.fromEnvironment('ROADLINK_APPLE_SERVICE');
 
 /// Adresse de retour d'Apple vers l'application Android, déclarée sur le
-/// Services ID : le serveur la renvoie à l'application (NL-D-263).
+/// Services ID : le serveur la renvoie à l'application (NL-D-263) ; adresse
+/// propre à Roadlink, qui rend la main au paquet org.moulard.roadlink (NL-D-423).
 final Uri kAppleRetourAndroid = Uri.parse(
-  '${kApiUrl.replaceFirst(RegExp(r'/api$'), '')}/connexion/apple/android',
+  '${kApiUrl.replaceFirst(RegExp(r'/api$'), '')}/connexion/apple/android/roadlink',
 );
 
 /// Notifications push (NL-RG-IOS-06, NL-RG-AND-08) : application Firebase de la
