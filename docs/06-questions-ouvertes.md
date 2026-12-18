@@ -30,13 +30,6 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Google Play demande une autorisation propre à chaque application pour envoyer des SMS sans geste de l'utilisateur.
 - Proposition : première version avec des SMS préremplis, que le voyageur envoie d'un geste, comme sur iPhone ; demande à Google Play ensuite.
 
-## <a id="q-11"></a>Q-11 — Texte « Que faire maintenant »
-
-- Priorité : bloquant.
-- Question : Texte montré au voyageur et aux amis après un SOS à terre. Il engage la sécurité : il doit être relu.
-- Proposition : texte de travail dans [textes/conduite-apres-sos.md](textes/conduite-apres-sos.md), réécrit d'après la page de Ma Sécurité ([D-42](07-decisions.md#d-42)), à valider par l'utilisateur.
-- Relu le 2026-12-17 par l'utilisateur : texte refusé, à réécrire puis à faire relire par un secouriste.
-
 ## <a id="q-12"></a>Q-12 — Partir depuis le Web
 
 - Priorité : plus tard.
@@ -48,17 +41,3 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : lancement.
 - Question : Les serveurs gratuits d'OpenStreetMap n'offrent aucune garantie de service.
 - Proposition : commencer avec eux, comme NautiLink, et prévoir un hébergeur payant si l'application grandit ([étude](etudes/cartes.md)).
-
-
-
-## <a id="q-17"></a>Q-17 — Abonnement commun dans les stores
-
-- Priorité : bloquant (pour TODO-5.14).
-- Question : Les règles lues ([étude](etudes/abonnement-commun.md)) permettent d'honorer dans une application un abonnement acheté dans l'autre, si chacune le vend aussi par l'achat intégré de son store. Restent à vérifier : les conditions du partage d'abonnement entre applications chez Apple (même compte développeur, achat sans renouvellement accepté ?) et la vente croisée de Google ; et quel type d'achat créer pour « 15 € pour 10 ans » (abonnement sans renouvellement ou achat définitif).
-- Proposition : vendre dans chaque application le même produit, vérifier l'achat sur le serveur et le rattacher au compte ; texte de l'écran d'achat de l'étude, non validé.
-
-## <a id="q-18"></a>Q-18 — Sonnerie de la veille en silencieux
-
-- Priorité : bloquant (pour [TODO-5.16](todo/TODO.md)).
-- Question : Comment faire sonner « Tout va bien ? » ([RG-VEI-02](02-regles-metier.md#rg-vei-02)) quand le téléphone est en silencieux ? Sur Android, Google Play retire la permission plein écran aux applications autres que réveil et appels ; sur iPhone, AlarmKit n'existe qu'à partir d'iOS 26 et Critical Alerts dépend d'Apple. Voir [l'étude](etudes/veille-telephone.md).
-- Proposition : AlarmKit sur iPhone récent, canal d'alarme et permission plein écran demandée sur Android ; prévenir le voyageur au départ quand son téléphone ne peut pas sonner ; demander Critical Alerts à Apple.

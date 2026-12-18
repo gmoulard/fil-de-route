@@ -2,7 +2,7 @@
 
 Textes de [RG-SOS-03](../02-regles-metier.md#rg-sos-03) et [RG-SOS-04](../02-regles-metier.md#rg-sos-04), inclus dans l'application et lisibles sans réseau.
 
-**Statut : texte de travail du 2026-12-17, réécrit d'après Ma Sécurité ([D-42](../07-decisions.md#d-42)), à valider ([Q-11](../06-questions-ouvertes.md#q-11)).**
+**Statut : validé le 2026-12-18 ([D-49](../07-decisions.md#d-49)), réécrit d'après Ma Sécurité ([D-42](../07-decisions.md#d-42)).**
 
 Source : [Ma Sécurité, « Famille et aides aux victimes »](https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/famille-et-aides-aux-victimes), ministère de l'Intérieur, sous [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), fiches [numéros utiles nationaux](https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/famille-et-aides-aux-victimes/numeros-utiles-nationaux), [17, police secours](https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/famille-et-aides-aux-victimes/17-police-secours) et [114](https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/famille-et-aides-aux-victimes/114-service-urgence-personnes-sourdes-sourdaveugles-malentendantes-aphasiques), mises à jour le 2026-11-10, lues le 2026-12-17. Les numéros 15, 17, 18 et 114 ne sont à proposer qu'en France.
 

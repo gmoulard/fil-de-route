@@ -11,9 +11,9 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | Lot | Titre | Actions | Dépend de | État |
 |-----|-------|---------|-----------|------|
 | LOT-1 | Dépôt, spécification et feuille de route | TODO-0.1, TODO-0.2, TODO-0.3, TODO-2.1 | aucun | [x] |
-| LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [~] |
+| LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [x] |
 | LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3, TODO-2.7, TODO-5.18 | LOT-1 | [~] |
-| LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] TODO-4.3 en branche NautiLink ; TODO-4.4 attend TODO-1.3 |
+| LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] TODO-4.3 en branche NautiLink ; TODO-4.4 débloqué (TODO-1.3 tranché) |
 | LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7 | LOT-2, LOT-3, LOT-4 | [ ] |
 | LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [ ] |
 | LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [ ] |
@@ -32,8 +32,6 @@ Tout est réalisé : voir [Actions réalisées](Todo-done.md).
 
 Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règle écrite dans les règles métier, question retirée des questions ouvertes.
 
-- [~] **TODO-1.3**: Sécurité. Dépend de : aucune. Bloque TODO-5.8 et TODO-5.16.
-  - Tranché le 2026-12-17 : la veille ([D-30](../07-decisions.md#d-30)), délais de « Tout va bien ? » ([D-31](../07-decisions.md#d-31)). Reste : texte « Que faire maintenant » ([Q-11](../06-questions-ouvertes.md#q-11)), refusé le 2026-12-17, réécrit le même jour d'après Ma Sécurité ([D-42](../07-decisions.md#d-42)) : à valider et à faire relire par un secouriste.
 
 ## 2. Études
 
@@ -43,9 +41,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
 - [~] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
   - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.
-  - Fait (2026-12-17) : [étude](../etudes/abonnement-commun.md) des règles d'Apple (3.1.1, 3.1.2(a), 3.1.3(b)) et du règlement sur les paiements de Google ; texte de l'écran d'achat proposé, non validé. Reste : conditions du partage chez Apple, vente croisée de Google, type d'achat ([Q-17](../06-questions-ouvertes.md#q-17)), puis validation du texte.
+  - Fait (2026-12-17) : [étude](../etudes/abonnement-commun.md) des règles d'Apple (3.1.1, 3.1.2(a), 3.1.3(b)) et du règlement sur les paiements de Google ; texte de l'écran d'achat proposé, non validé. Reste : conditions du partage chez Apple, vente croisée de Google, type d'achat ([D-51](../07-decisions.md#d-51)), puis validation du texte.
 
-- [~] **TODO-2.5**: Veille : faire sonner un téléphone en silencieux ou en veille, sur Android et sur iPhone (où Apple réserve ce droit à certaines applications), et détecter l'immobilité sans vider la batterie ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)). Dépend de : aucune. Fait (2026-12-17) : étude [veille-telephone](../etudes/veille-telephone.md), question [Q-18](../06-questions-ouvertes.md#q-18). Reste : relire setAlarmClock, « Ne pas déranger », Time Sensitive, CMMotionActivity et géorepérage ; trancher Q-18 ; essais sur téléphones.
+- [~] **TODO-2.5**: Veille : faire sonner un téléphone en silencieux ou en veille, sur Android et sur iPhone (où Apple réserve ce droit à certaines applications), et détecter l'immobilité sans vider la batterie ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)). Dépend de : aucune. Fait (2026-12-17) : étude [veille-telephone](../etudes/veille-telephone.md), décision [D-50](../07-decisions.md#d-50). Reste : relire setAlarmClock, « Ne pas déranger », Time Sensitive, CMMotionActivity et géorepérage ; sonnerie en silencieux tranchée ([D-50](../07-decisions.md#d-50)) : notification normale ; essais sur téléphones.
   - Critères d'acceptation : règles d'Apple et de Google lues et citées ; ce qui sonne vraiment, et dans quel cas rien ne sonne, écrit dans une étude.
 
 - [~] **TODO-2.6**: Couverture du réseau mobile à terre ([étude](../etudes/couverture-reseau.md), étude commune dans NautiLink). Demande du 2026-12-17. Dépend de : NL-TODO-2.86.

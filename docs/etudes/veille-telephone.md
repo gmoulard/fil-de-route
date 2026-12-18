@@ -1,6 +1,6 @@
 # Étude : faire sonner le téléphone et détecter l'immobilité
 
-Faite le 2026-12-17, pour [TODO-2.5](../todo/TODO.md), [RG-VEI-02](../02-regles-metier.md#rg-vei-02) et [D-31](../07-decisions.md#d-31). Ce qui n'est pas décidé est dans [Q-18](../06-questions-ouvertes.md#q-18).
+Faite le 2026-12-17, pour [TODO-2.5](../todo/TODO.md), [RG-VEI-02](../02-regles-metier.md#rg-vei-02) et [D-31](../07-decisions.md#d-31). Choix retenu : notification normale, sans sonnerie forcée ([D-50](../07-decisions.md#d-50)).
 
 La question « Tout va bien ? » doit sonner et vibrer toutes les 2 minutes ([RG-VEI-02](../02-regles-metier.md#rg-vei-02)), téléphone en poche, en veille, souvent en silencieux.
 
