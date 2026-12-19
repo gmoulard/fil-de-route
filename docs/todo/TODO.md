@@ -55,7 +55,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 - [~] **TODO-3.2**: Maquettes de la confirmation du SOS, de « Que faire maintenant », de la question « Tout va bien ? » et du réglage de la veille dans « Paramètres ». Dépend de : TODO-1.3.
   - Critères d'acceptation : écrans ajoutés au dossier `maquettes/`, regardés par l'utilisateur.
   - Fait (2026-12-19) : quatre écrans ajoutés (`sos-confirmation.png`, `que-faire.png`, `tout-va-bien.png`, `parametres-veille.png`), sources dans `maquettes/source/`. Reste : l'utilisateur les regarde.
-- [ ] **TODO-3.3**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.
+- [~] **TODO-3.3**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.
+  - Critères d'acceptation : écrans ajoutés au dossier `maquettes/`, regardés par l'utilisateur.
+  - Fait (2026-12-19) : quatre écrans (`groupe-depart.png`, `groupe-inviter.png`, `groupe-rejoindre.png`, `groupe-encours.png`), source `maquettes/source/ecrans-groupe.html`. Reste : l'utilisateur les regarde.
 - [~] **TODO-3.4**: Logo et icône de l'application, images des stores. Dépend de : TODO-2.2.
   - Critères d'acceptation : icône lisible en petit, sur fond clair et sombre ; validée par l'utilisateur.
   - [x] Logo et version simplifiée dessinés (`docs/marque/`), charte reportée dans [05-identite-marque.md](../05-identite-marque.md).

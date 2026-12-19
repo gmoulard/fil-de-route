@@ -22,4 +22,8 @@ Les écrans sont dessinés par `source/build.py` et `source/paysage.py` (Python,
 
 Ces quatre écrans (TODO-3.2, [RG-SOS-02](../02-regles-metier.md#rg-sos-02), [RG-SOS-04](../02-regles-metier.md#rg-sos-04), [RG-VEI-01](../02-regles-metier.md#rg-vei-01), [RG-VEI-02](../02-regles-metier.md#rg-vei-02)) sont en HTML simple dans `source/ecrans-sos.html`, exportés par `node source/rendu-sos.js <dossier des PNG>`.
 
-Reste à dessiner : partir à plusieurs (TODO-3.3).
+| Départ | Inviter | Invitation reçue | Sortie en cours |
+|---|---|---|---|
+| ![Départ](groupe-depart.png) | ![Inviter](groupe-inviter.png) | ![Rejoindre](groupe-rejoindre.png) | ![En cours](groupe-encours.png) |
+
+Ces quatre écrans (TODO-3.3, [RG-GRP-01](../02-regles-metier.md#rg-grp-01) à [RG-GRP-03](../02-regles-metier.md#rg-grp-03)) sont dans `source/ecrans-groupe.html`, exportés par `node source/rendu-groupe.js <dossier des PNG>`. Les libellés sont des exemples, non validés.

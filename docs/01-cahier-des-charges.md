@@ -59,7 +59,7 @@ Maquettes : dossier [`maquettes/`](maquettes/README.md).
 | Mes amis | `Amis` | RG-PAR |
 | Paramètres | `Parametres` | [RG-PRM-01](02-regles-metier.md#rg-prm-01) |
 | SOS, « Que faire maintenant », « Tout va bien ? » | à dessiner | RG-SOS, RG-VEI |
-| Partir à plusieurs | à dessiner | RG-GRP |
+| Partir à plusieurs | [maquettes](maquettes/README.md) | RG-GRP |
 
 ## 5. Risques
 
