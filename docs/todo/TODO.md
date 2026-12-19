@@ -62,9 +62,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
   - [x] Icônes Android (classique, adaptative, monochrome) et iPhone, fabriquées par `outils/icones.py` ; version simplifiée à 64 px et moins.
   - [x] Images des stores dans `docs/stores/`, fabriquées par `outils/stores.py` : icône 512 px et bannière 1024 × 500 pour Google Play, 5 captures légendées (1080 × 1920 pour Google Play, 1290 × 2796 pour l'App Store) tirées des maquettes.
   - [ ] Validation par l'utilisateur ; captures à refaire depuis l'application réelle avant la soumission (TODO-8.5).
-- [ ] **TODO-3.5**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2.
+- [~] **TODO-3.5**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2.
   - Critères d'acceptation : chaque règle `RG-` en vigueur a un scénario, ou la raison de son absence.
-  - Fait (2026-12-17) : scénarios des règles déjà décidées. Fait aussi : scénarios des règles VIT, BOK, PAR, GRP, WEB, ECO, SOR, CAR restantes (sauf RG-BOK-04, à écrire maintenant que D-53 a choisi la source).
+  - Fait (2026-12-17) : scénarios des règles déjà décidées. Fait aussi : scénarios des règles VIT, BOK, PAR, GRP, WEB, ECO, SOR, CAR restantes. Fait (2026-12-19) : TS-BOK-04 (RG-BOK-04, dénivelé), écrit. Reste : relecture par l'utilisateur.
 
 ## 4. Serveur commun (dépôt NautiLink)
 
