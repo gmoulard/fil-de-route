@@ -8,7 +8,7 @@ T={
 'fr':dict(
 lang='fr',root='',autre='en/',autrelang='en',autrelib='English',
 title='Roadlink',desc="Roadlink, le road book gratuit de vos aventures : partez l'esprit tranquille, vos amis voient où vous êtes et savent que tout va bien. En cours de développement.",
-nav=[('#fonctions','Fonctionnalités'),('#comment','Comment ça marche'),('#tarifs','Tarifs'),('#nautilink','NautiLink'),('#a-propos','À propos')],
+nav=[('#pour-qui','Pour qui'),('#fonctions','Fonctionnalités'),('#comment','Comment ça marche'),('#tarifs','Tarifs'),('#faq','FAQ'),('#nautilink','NautiLink'),('#a-propos','À propos')],
 cta='Bientôt',badge='En développement',
 h1=["Partez l'esprit tranquille.","Racontez vos aventures."],
 slogan="Roadlink, le road book gratuit de vos aventures.",
@@ -49,12 +49,23 @@ n_p="Roadlink utilise le même serveur que NautiLink, son application sœur pour
 n_btn='Découvrir NautiLink',
 ap_kick='À propos',ap_h='Roadlink',
 ap_p="Roadlink est développé par gmoulard, comme NautiLink. Le code et les documents sont visibles sur GitHub, pour information.",
+uses_kick='Pour qui',uses_h='Partir à pied, à vélo, en roller, en moto…',uses_p="Roadlink sert à toutes les sorties où quelqu'un vous attend.",
+uses=[('Marche et randonnée','Vos proches voient où vous êtes et savent que tout va bien, sans que vous ayez à écrire.'),('Vélo et roller','Un point toutes les 5 minutes, écran éteint ; « Tout va bien » d\'un geste au guidon.'),('Moto et route','Vitesse, cap et mode nuit en pleine page ; vos amis suivent le trajet.'),('Voyage seul','Une aventure par voyage, un book qui garde chaque étape.')],
+d_kick='Télécharger',d_h='Roadlink arrive sur iPhone et sur Android',d_stores=['App Store','Google Play'],d_soon='Bientôt',
+d_note="Les liens des stores seront ajoutés ici dès la publication ; l'application n'est pas encore à installer.",
+t3_kick='En trois étapes',t3_h='Comment commencer',t3=['Installez Roadlink et créez votre compte, sans mot de passe si vous le souhaitez.','Choisissez vos amis et touchez « Partir ».','Touchez « Je suis rentré » : la sortie rejoint votre book.'],
+faq_kick='Questions fréquentes',faq_h='Questions fréquentes',
+faq=[("Roadlink remplace-t-il les secours ?","Non. En cas de danger, appelez le 112. Voir l'avertissement ci-dessous."),("Combien ça coûte ?","Partir est gratuit. L'abonnement de 15 € pour 10 ans, sans renouvellement, ajoute la conservation sans limite des photos et messages vocaux et les SMS envoyés par le serveur."),("Faut-il un compte NautiLink ?","Non. Le compte est commun aux deux applications, mais l'un n'exige pas l'autre."),("Mes amis doivent-ils installer l'application ?","Non : ils reçoivent un lien vers une page de suivi, dans leur navigateur.")],
+legal_h='Avertissement, conditions et confidentialité',legal_p="Textes proposés, en cours de relecture par un juriste : ils ne sont pas encore définitifs.",
+avert_h='Avertissement',avert=["Roadlink est en cours de développement : des erreurs, des retards ou des interruptions sont possibles.","Roadlink ne remplace pas les secours : en cas de danger, appelez le 112.","Vous restez seul responsable de votre sortie et de votre sécurité."],
+cond_h='Conditions d\'utilisation',cond_p="Un seul compte pour Roadlink et NautiLink ; vous choisissez qui voit vos sorties et vous supprimez votre compte depuis l'application. Texte complet :",cond_l='conditions.md',
+conf_h='Confidentialité',conf_p="Vos positions, notes et photos ne sont montrées qu'aux amis que vous choisissez ; vous supprimez votre compte à tout moment. Texte complet :",conf_l='confidentialite.md',
 pied_lang='English version',pied_code='Code et documents',
 ),
 'en':dict(
 lang='en',root='../',autre='../',autrelang='fr',autrelib='Français',
 title='Roadlink',desc="Roadlink, the free road book of your adventures: set out with peace of mind, your friends see where you are and know that all is well. Under development.",
-nav=[('#fonctions','Features'),('#comment','How it works'),('#tarifs','Pricing'),('#nautilink','NautiLink'),('#a-propos','About')],
+nav=[('#pour-qui','Who for'),('#fonctions','Features'),('#comment','How it works'),('#tarifs','Pricing'),('#faq','FAQ'),('#nautilink','NautiLink'),('#a-propos','About')],
 cta='Coming soon',badge='Under development',
 h1=["Set out with peace of mind.","Tell your adventures."],
 slogan="Roadlink, the free road book of your adventures.",
@@ -95,6 +106,17 @@ n_p="Roadlink uses the same server as NautiLink, its sister app for the sea: one
 n_btn='Discover NautiLink',
 ap_kick='About',ap_h='Roadlink',
 ap_p="Roadlink is developed by gmoulard, like NautiLink. The code and documents are visible on GitHub, for information.",
+uses_kick='Who it is for',uses_h='On foot, by bike, on skates, by motorbike…',uses_p="Roadlink is for every outing where someone is waiting for you.",
+uses=[('Walking and hiking','Your friends see where you are and know that all is well, without you writing a word.'),('Bike and skates','A point every 5 minutes, screen off; “All is well” in one tap on the handlebars.'),('Motorbike and road','Speed, heading and night mode full screen; your friends follow the trip.'),('Travelling alone','One adventure per trip, a book that keeps every stage.')],
+d_kick='Download',d_h='Roadlink is coming to iPhone and Android',d_stores=['App Store','Google Play'],d_soon='Coming soon',
+d_note="Store links will be added here as soon as the app is published; it is not ready to install yet.",
+t3_kick='In three steps',t3_h='How to start',t3=['Install Roadlink and create your account, with no password if you prefer.','Choose your friends and tap “Go”.','Tap “I\'m back”: the outing joins your book.'],
+faq_kick='FAQ',faq_h='Frequently asked questions',
+faq=[("Does Roadlink replace emergency services?","No. In case of danger, call 112. See the warning below."),("How much does it cost?","Going out is free. The €15 subscription for 10 years, with no renewal, adds unlimited storage of photos and voice messages and SMS sent by the server."),("Do I need a NautiLink account?","No. The account is shared by both apps, but neither requires the other."),("Do my friends have to install the app?","No: they receive a link to a tracking page, in their browser.")],
+legal_h='Warning, terms and privacy',legal_p="Proposed texts, being reviewed by a lawyer: they are not final yet.",
+avert_h='Warning',avert=["Roadlink is under development: errors, delays or interruptions are possible.","Roadlink does not replace emergency services: in case of danger, call 112.","You remain solely responsible for your outing and your safety."],
+cond_h='Terms of use',cond_p="One account for Roadlink and NautiLink; you choose who sees your outings and you delete your account from the app. Full text (in French):",cond_l='conditions.md',
+conf_h='Privacy',conf_p="Your positions, notes and photos are shown only to the friends you choose; you can delete your account at any time. Full text (in French):",conf_l='confidentialite.md',
 pied_lang='Version française',pied_code='Code and documents',
 )}
 CHK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4.2-4.2 1.4-1.4 2.8 2.8 5.9-5.9 1.4 1.4z"/></svg>'
@@ -113,6 +135,10 @@ def page(d):
     strip=''.join(f'<li><a href="{h}"><span class="pastille" aria-hidden="true"></span><span>{t}</span></a></li>' for h,t in d['strip'])
     checks=''.join(f'<li>{CHK}{c}</li>' for c in d['checks'])
     feats=''.join(f'<div class="feature {c}" id="{i}"><h3>{h}</h3><p>{p}</p></div>' for i,h,p,c in d['feats'])
+    stores=''.join(f'<span class="button large store" aria-disabled="true">{n} · {d["d_soon"]}</span> ' for n in d['d_stores'])
+    uses=''.join(f'<div class="feature"><h3>{h}</h3><p>{p}</p></div>' for h,p in d['uses'])
+    faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in d['faq'])
+    base='https://github.com/gmoulard/roadlink/blob/main/docs/textes/'
     ol=lambda l:''.join(f'<li>{x}</li>' for x in l)
     return f'''<!doctype html>
 <html lang="{d['lang']}">
@@ -148,7 +174,7 @@ def page(d):
     <p class="slogan">{d['slogan']}</p>
     <a class="ruban" href="#tarifs">{CHK}<span>{d['ruban1']}</span></a>
     <a class="ruban" href="#installer">{CHK}<span>{d['ruban2']}</span></a>
-    <p><a class="button jaune large" href="#fonctions">{d['decouvrir']}</a></p>
+    <p class="stores">{stores}<a class="button jaune large" href="#fonctions">{d['decouvrir']}</a></p>
   </div>
   {PAYSAGE}
 </section>
@@ -163,6 +189,11 @@ def page(d):
     <figure class="card apercu"><img src="{r}apercu.png" alt="{d['apercu_alt']}" loading="lazy"><figcaption>{d['apercu_note']}</figcaption></figure>
   </div>
 
+  <section id="pour-qui"><div class="wrap">
+    <div class="head"><span class="kicker">{d['uses_kick']}</span><h2>{d['uses_h']}</h2><p class="muted">{d['uses_p']}</p></div>
+    <div class="features">{uses}</div>
+  </div></section>
+
   <section id="fonctions"><div class="wrap">
     <div class="head"><span class="kicker">{d['f_kick']}</span><h2>{d['f_h']}</h2><p class="muted">{d['f_p']}</p></div>
     <div class="features">{feats}</div>
@@ -176,7 +207,14 @@ def page(d):
     </div>
   </div></section>
 
+  <section id="trois"><div class="wrap">
+    <div class="head"><span class="kicker">{d['t3_kick']}</span><h2>{d['t3_h']}</h2></div>
+    <ol class="trois">{ol(d['t3'])}</ol>
+  </div></section>
+
   <section id="installer"><div class="wrap">
+    <div class="head"><span class="kicker">{d['d_kick']}</span><h2>{d['d_h']}</h2><p class="muted">{d['d_note']}</p></div>
+    <p class="stores">{stores}</p>
     <div class="head"><span class="kicker">{d['i_kick']}</span><h2>{d['i_h']}</h2><p class="muted">{d['i_p']}</p></div>
     <p><a class="button" href="https://github.com/gmoulard/roadlink">{d['i_btn']}</a></p>
   </div></section>
@@ -192,6 +230,18 @@ def page(d):
   <section id="nautilink"><div class="wrap">
     <div class="head"><span class="kicker">{d['n_kick']}</span><h2>{d['n_h']}</h2><p class="muted">{d['n_p']}</p></div>
     <p><a class="button" href="https://nautilink.org/">{d['n_btn']}</a></p>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <div class="head"><span class="kicker">{d['faq_kick']}</span><h2>{d['faq_h']}</h2></div>
+    {faq}
+  </div></section>
+
+  <section id="avertissement"><div class="wrap">
+    <div class="head"><span class="kicker">{d['avert_h']}</span><h2>{d['legal_h']}</h2><p class="muted">{d['legal_p']}</p></div>
+    <div class="roles"><div class="role"><h3>{d['avert_h']}</h3><ul>{ol(d['avert'])}</ul></div>
+    <div class="role"><h3 id="conditions">{d['cond_h']}</h3><p>{d['cond_p']} <a href="{base}{d['cond_l']}">{d['cond_l']}</a></p>
+    <h3 id="confidentialite">{d['conf_h']}</h3><p>{d['conf_p']} <a href="{base}{d['conf_l']}">{d['conf_l']}</a></p></div></div>
   </div></section>
 
   <section id="a-propos"><div class="wrap">

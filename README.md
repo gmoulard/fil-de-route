@@ -17,7 +17,7 @@ Roadlink utilise le même serveur que [NautiLink](https://github.com/gmoulard/na
 | Composant | Version | Modifications majeures |
 |-----------|---------|------------------------|
 | Application mobile (Android, iPhone) | 0.0.1, pas encore à installer | Copie de l'application NautiLink sous le nom Roadlink |
-| Site de présentation | 0.2.0, sur [GitHub Pages](https://gmoulard.github.io/roadlink/) | Page unique à sections, sur le modèle du site de NautiLink, en français et en anglais |
+| Site de présentation | 0.3.0, sur [GitHub Pages](https://gmoulard.github.io/roadlink/) | Page unique à sections, sur le modèle du site de NautiLink, en français et en anglais ; cas d'usage, FAQ, avertissement, conditions et confidentialité (textes non validés) |
 | Serveur commun | voir [NautiLink](https://github.com/gmoulard/nautilink#versions) | |
 
 ## Télécharger l'application mobile
