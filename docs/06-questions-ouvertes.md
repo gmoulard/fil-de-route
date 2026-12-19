@@ -71,3 +71,10 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : à partir de quel nombre d'utilisateurs gratuits reconsidérer la publicité ?
 - Proposition (non validée) : ne pas la reconsidérer avant 10 000 utilisateurs actifs.
 
+
+## <a id="q-86"></a>Q-86 — Traduire les quatre types de sortie de base
+
+- Priorité : avant la publication (relevé par la validation Web, `docs/validation/README.md`).
+- Constat : « Balade », « Marche », « Roller » et « Vélo » ([RG-TYP-01](02-regles-metier.md)) sont les types de base du code (`typesDeBase`) ; ils s'affichent en français dans les cinq langues, car le nom du type est la donnée enregistrée par le serveur et sert d'identité (`cleType`).
+- Question : traduire seulement l'affichage des types de base (le nom enregistré restant français), ou enregistrer le nom dans la langue du téléphone ?
+- Proposition (non validée) : afficher la traduction, garder le nom français enregistré.
