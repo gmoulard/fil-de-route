@@ -487,7 +487,7 @@ class SmsNavigation {
     required String alerteId,
     required NavigationLocale? navigation,
     required String premier,
-    required String second,
+    String? second, // un seul message pour une sortie (RG-SOS-03)
   }) async {
     if (!disponible) return (IssueSms.aucun, 0);
     final d = amisSos(navigation);
@@ -497,7 +497,7 @@ class SmsNavigation {
       await envois.envoyer(
         'sos:$alerteId',
         tous,
-        [premier, second],
+        [premier, ?second],
         sos: true,
         rappel: (liste) => unawaited(
           statutsSos(alerteId, [for (final s in liste) s.versJson()]),
@@ -508,7 +508,7 @@ class SmsNavigation {
     try {
       if (await canal.ouvrirPrerempli([
         for (final x in tous) x.numero,
-      ], '$premier\n$second')) {
+      ], second == null ? premier : '$premier\n$second')) {
         // iPhone : SMS SOS déclarés envoyés quand « Envoyer » est touché
         // (NL-RG-SMS-12) ; le serveur l'envoie aux autres numéros.
         _siEnvoye(

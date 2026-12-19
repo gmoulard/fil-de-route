@@ -1909,19 +1909,17 @@ class _SosReelScreenState extends State<SosReelScreen> {
         widget.bateau ??
         d.bateaux.where((x) => x.id == n?.bateauId).firstOrNull;
     final nom = b?.nom ?? n?.bateauNom ?? '';
-    final type = b?.type == 'moteur' ? l.sosReelMotorboat : l.sosReelSailboat;
-    // NL-D-245 : longueur en pieds, largeur en mètres.
-    String mesure(double? x, String u) => x == null
-        ? '—'
-        : '${x.toStringAsFixed(x == x.roundToDouble() ? 0 : 1)} $u';
-    final longueur = mesure(b?.longueurPieds, l.unitFeet);
-    final largeur = mesure(b?.largeurMetres, 'm');
+    // RG-SOS-03 : nom du voyageur et type de sortie (le « bateau » de l'API).
+    final profil = d.profil;
+    final voyageur = profil == null
+        ? ''
+        : (profil.nom.trim().isEmpty ? profil.email : profil.nom.trim());
     final p = position?.$1;
     final coord = p == null
         ? ''
         : '${p.latitude.toStringAsFixed(5)}, ${p.longitude.toStringAsFixed(5)}';
     return [
-      l.sosSmsBoatSize(nom, type, longueur, largeur, b?.immatriculation ?? '—'),
+      l.sosSmsSortie(voyageur, nom),
       if (widget.probleme.isNotEmpty) l.sosSmsProblem(widget.probleme),
       switch (position?.$2) {
         NaturePosition.actuelle => l.sosSmsPosition(
@@ -1948,15 +1946,6 @@ class _SosReelScreenState extends State<SosReelScreen> {
     return tel.isEmpty
         ? l.sosSmsProcedureNoPhone(nom)
         : l.sosSmsProcedure(nom, tel);
-  }
-
-  /// Second SMS SOS (NL-RG-SOS-08).
-  String _secondSms(DepotReel d) {
-    final n = d.conduite.enCours;
-    final b =
-        widget.bateau ??
-        d.bateaux.where((x) => x.id == n?.bateauId).firstOrNull;
-    return d.sms.secondSos(b, b?.nom ?? n?.bateauNom ?? '');
   }
 
   /// Après le résultat : écran « Que faire maintenant » à la place de
@@ -1996,7 +1985,6 @@ class _SosReelScreenState extends State<SosReelScreen> {
         alerteId: id,
         navigation: d.conduite.enCours,
         premier: _texteSms(l, d),
-        second: _secondSms(d),
       );
       if (mounted) setState(() => sms = r);
     }
@@ -2028,7 +2016,7 @@ class _SosReelScreenState extends State<SosReelScreen> {
       dense: true,
       leading: Icon(icone, color: couleur ?? couleurIcone(context)),
       title: Text(s.destinataire.numero),
-      subtitle: Text('${s.rang == 2 ? '2/2' : '1/2'} · $etat'),
+      subtitle: Text(etat),
     );
   }
 
@@ -2204,10 +2192,9 @@ class ConduiteApresSosScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final nom = bateau?.trim() ?? '';
     final etapes = [
       l.sosAfterStep1,
-      l.sosAfterStep2(nom.isEmpty ? l.sosAfterUnknownBoat : nom),
+      l.sosAfterStep2,
       l.sosAfterStep3,
       l.sosAfterStep4,
       l.sosAfterStep5,

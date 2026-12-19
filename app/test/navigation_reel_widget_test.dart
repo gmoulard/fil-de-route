@@ -541,11 +541,10 @@ void main() {
       );
       final (numeros, texte, _) = sms.preremplis.single;
       expect(numeros, ['+33612345678']);
-      expect(texte, contains('SOS Alizé'));
-      // NL-D-245 : longueur en pieds, largeur en mètres.
-      expect(texte, contains('longueur 31 pieds, largeur 3.2 m'));
-      expect(texte, contains('(suite)')); // second SMS (NL-RG-SOS-08)
-      expect(texte, contains('Largeur : 3.2 m.'));
+      // RG-SOS-03 : voyageur et type de sortie, un seul message.
+      expect(texte, contains('SOS Roadlink : Marin, Alizé.'));
+      expect(texte, isNot(contains('(suite)')));
+      expect(texte, isNot(contains('Largeur')));
       expect(texte, contains('Problème : Avarie moteur.'));
       expect(texte, contains('Appelez d\'abord Marin'));
       // SOS depuis l'accueil, sans navigation : chef de bord inconnu.
@@ -610,7 +609,7 @@ void main() {
     expect(
       texte,
       contains(
-        'Appelez d\'abord Marin, puis, sans réponse, prévenez les secours : canal 16 de la VHF ou 196 (CROSS).',
+        'Appelez d\'abord Marin, puis, sans réponse, prévenez les secours au 112 en donnant cette position.',
       ),
     );
     // NL-RG-SOS-24 : le retour du téléphone mène aussi à « Que faire
@@ -623,7 +622,7 @@ void main() {
   });
 
   testWidgets(
-    '« Que faire maintenant » sans bateau connu, et en anglais (NL-RG-SOS-24, NL-D-226)',
+    '« Que faire maintenant » en français et en anglais (NL-RG-SOS-24, NL-D-226)',
     (tester) async {
       Future<void> afficher(Locale locale) async {
         await tester.pumpWidget(
@@ -640,14 +639,14 @@ void main() {
       await afficher(const Locale('fr'));
       expect(find.text('Que faire maintenant'), findsOneWidget);
       expect(
-        find.textContaining('ici le nom de votre bateau (3 fois)'),
+        find.textContaining('écrivez au 114 par SMS'),
         findsOneWidget,
       );
       expect(find.text("J'ai compris"), findsOneWidget);
       await afficher(const Locale('en'));
       expect(find.text('What to do now'), findsOneWidget);
       expect(
-        find.textContaining('this is the name of your boat (3 times)'),
+        find.textContaining('send a text message to 114'),
         findsOneWidget,
       );
     },

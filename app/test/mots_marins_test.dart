@@ -55,15 +55,8 @@ const _enAttente = <String, List<String>>{
     'boatDeleteTripsTitle', 'boatDeleted', 'boatHomePort', 'boatMotorboat',
     'boatNew', 'boatPhoto', 'boatSailboat', 'boatSaved', 'boatSpeed',
     'boatsNone', 'settingsBoats', 'followBoatSheet', 'detailLaterFields',
-    'sosReelChooseBoat', 'sosReelNoBoat', 'sosReelMotorboat',
-    'sosReelSailboat', 'sosAfterUnknownBoat', 'sosSmsSecond',
-    'sosConfirmText', 'sosProblemTemplate', 'joinQuestion',
-  ],
-  // TODO-5.8 : SOS à terre, avec les textes de docs/textes/.
-  'TODO-5.8': [
-    'sosAfterStep1', 'sosAfterStep2',
-    'sosAfterStep4', 'sosAfterStep5', 'sosSmsProcedure',
-    'sosSmsProcedureNoPhone', 'homeDistressHint', 'iosSosOffline',
+    'sosReelMotorboat', 'sosReelSailboat', 'sosAfterUnknownBoat',
+    'sosSmsSecond', 'sosProblemTemplate', 'joinQuestion',
   ],
   // TODO-5.11 : kilomètres et km/h au lieu des milles et des nœuds.
   'TODO-5.11': [
