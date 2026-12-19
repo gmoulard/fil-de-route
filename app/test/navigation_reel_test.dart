@@ -230,8 +230,7 @@ void main() {
       expect(c.questionVeille(active: false), isFalse); // veille coupée (RG-VEI-01)
       await c.veilleRepondue();
       expect(c.questionVeille(active: true), isFalse);
-      await position(0.003);
-      expect(c.questionVeille(active: true), isFalse);
+      // La position de la réponse ouvre la nouvelle heure : 1 heure après, question.
       await position(0.003);
       expect(c.questionVeille(active: true), isTrue); // nouvelle heure
       // Sans réponse : l'événement « ne répond pas » est inscrit (RG-VEI-03).
