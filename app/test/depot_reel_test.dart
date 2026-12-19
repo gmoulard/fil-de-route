@@ -21,6 +21,29 @@ void main() {
     serveur = FauxServeur();
   });
 
+  test('réglages « Mes sorties » : valeurs locales envoyées au serveur une '
+      'fois, puis lues du serveur (D-66)', () async {
+    SharedPreferences.setMockInitialValues({
+      'roadlink.veille': false,
+      'roadlink.delaiPauseMinutes': 45,
+      'roadlink.smsToutVaBien': true,
+    });
+    session = await StockageSession.ouvrir();
+    final d = serveur.depot(session, base);
+    await d.ouvrir();
+    await d.connexion('marin@example.org', 'secret123');
+    expect(serveur.corps['PATCH /v1/parametres'], {
+      'veille': false,
+      'delaiEnPauseMinutes': 45,
+      'smsParType': {'toutVaBien': true},
+    });
+    expect(d.veille, isFalse);
+    expect(d.delaiPauseMinutes, 45);
+    expect(d.smsToutVaBien, isTrue);
+    expect(d.rappelArret, isTrue);
+    expect(session.reglagesLocauxChoisis(), isEmpty);
+  });
+
   test('connexion : session gardée, téléphone enregistré puis associé aux bateaux sans téléphone, accueil rempli', () async {
     final d = serveur.depot(session, base);
     await d.ouvrir();

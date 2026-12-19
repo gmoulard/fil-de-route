@@ -29,6 +29,18 @@ class FauxServeur {
   /// Vrai : `GET /v1/contacts` ne rend aucun ami (NL-D-359).
   bool sansAmi = false;
 
+  /// Champs facultatifs de `Parametres` reçus par `PATCH /v1/parametres`.
+  final parametresPlus = <String, Object?>{};
+
+  Map<String, Object?> parametresServeur() => {
+    if (fond != null) 'fondEcranVersion': '$versionFond',
+    'smsActifs': true,
+    'smsParType': smsParType,
+    'photoEnMms': false,
+    'frequenceParDefaut': 60,
+    ...parametresPlus,
+  };
+
   /// Types de SMS réglés dans le compte (NL-RG-SMS-02).
   Map<String, bool> smsParType = {'debut': true};
 
@@ -783,14 +795,18 @@ class FauxServeur {
       case ('DELETE', '/v1/fond-ecran'):
         fond = null;
         return reponse(204);
-      case ('GET', '/v1/parametres'):
-        return reponse(200, {
-          if (fond != null) 'fondEcranVersion': '$versionFond',
-          'smsActifs': true,
-          'smsParType': smsParType,
-          'photoEnMms': false,
-          'frequenceParDefaut': 60,
+      case ('PATCH', '/v1/parametres'):
+        final m = c as Map;
+        m.forEach((k, v) {
+          if (k == 'smsParType' && v is Map) {
+            smsParType.addAll(v.cast<String, bool>());
+          } else {
+            parametresPlus[k as String] = v;
+          }
         });
+        return reponse(200, parametresServeur());
+      case ('GET', '/v1/parametres'):
+        return reponse(200, parametresServeur());
       case ('GET', '/v1/alertes-sos'):
         if (r.url.queryParameters['navigationId'] == 's1') {
           return reponse(200, [

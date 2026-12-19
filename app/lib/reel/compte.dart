@@ -155,10 +155,27 @@ class GestionCompte {
         frequenceParDefaut: m.champs['frequenceParDefaut'] is int
             ? m.champs['frequenceParDefaut'] as int
             : base.frequenceParDefaut,
+        lienParAventure: _bool(
+          m.champs,
+          'lienParAventure',
+          base.lienParAventure,
+        ),
+        rappelArret: _bool(m.champs, 'rappelArret', base.rappelArret),
+        veille: _bool(m.champs, 'veille', base.veille),
+        delaiEnPauseMinutes: m.champs.containsKey('delaiEnPauseMinutes')
+            ? m.champs['delaiEnPauseMinutes'] as int?
+            : base.delaiEnPauseMinutes,
+        dureeToutVaBienEnTeteHeures:
+            m.champs.containsKey('dureeToutVaBienEnTeteHeures')
+            ? m.champs['dureeToutVaBienEnTeteHeures'] as int?
+            : base.dureeToutVaBienEnTeteHeures,
       );
     }
     return p;
   }
+
+  static bool? _bool(Map<String, Object?> c, String k, bool? defaut) =>
+      c.containsKey(k) ? c[k] as bool? : defaut;
 
   // ------------------------------------------------------------ modifications
 

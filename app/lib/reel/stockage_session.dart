@@ -210,8 +210,7 @@ class StockageSession {
   /// Délai « Pas de réseau » de la sortie précédente, 1 heure à la première
   /// (RG-SOR-02, D-38).
   int get dernierDelaiSansPoint => _p.getInt(_delai) ?? 60;
-  Future<void> retenirDelaiSansPoint(int minutes) =>
-      _p.setInt(_delai, minutes);
+  Future<void> retenirDelaiSansPoint(int minutes) => _p.setInt(_delai, minutes);
 
   /// Navigation en cours sur ce téléphone, lue après un redémarrage par
   /// `RedemarrageRecepteur.kt` (« flutter.navigation_en_cours », NL-RG-NAV-12).
@@ -269,8 +268,33 @@ class StockageSession {
 
   /// SMS « Tout va bien » aux amis, désactivé par défaut (RG-PRM-01).
   static const _smsToutVaBien = 'roadlink.smsToutVaBien';
-  bool get smsToutVaBien => _p.getBool(_smsToutVaBien) ?? false;
-  Future<void> choisirSmsToutVaBien(bool v) => _p.setBool(_smsToutVaBien, v);
+  bool get smsToutVaBienLocal => _p.getBool(_smsToutVaBien) ?? false;
+
+  /// Valeurs locales déjà choisies, à envoyer une fois au serveur (migration
+  /// de D-66) : seulement celles qui existent.
+  Map<String, Object> reglagesLocauxChoisis() => {
+    if (_p.containsKey(_lienParAventure))
+      'lienParAventure': _p.getBool(_lienParAventure)!,
+    if (_p.containsKey(_rappelArret)) 'rappelArret': _p.getBool(_rappelArret)!,
+    if (_p.containsKey(_veille)) 'veille': _p.getBool(_veille)!,
+    if (_p.containsKey(_delaiPause))
+      'delaiEnPauseMinutes': _p.getInt(_delaiPause)!,
+    if (_p.containsKey(_dureeToutVaBien))
+      'dureeToutVaBienEnTeteHeures': _p.getInt(_dureeToutVaBien)!,
+  };
+
+  Future<void> oublierReglagesLocaux() async {
+    for (final k in [
+      _lienParAventure,
+      _rappelArret,
+      _veille,
+      _delaiPause,
+      _dureeToutVaBien,
+      _smsToutVaBien,
+    ]) {
+      await _p.remove(k);
+    }
+  }
 
   /// Identifiant du téléphone (`PUT /v1/appareils/{id}`), tiré au hasard à
   /// la première ouverture puis gardé.

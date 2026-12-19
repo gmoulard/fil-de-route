@@ -181,20 +181,17 @@ void main() {
     final (serveur, session) = await ouvrir(tester, const Locale('fr', 'FR'));
     await parametres(tester);
 
-    // Mes sorties : valeurs par défaut, réglages gardés sur le téléphone.
+    // Mes sorties : valeurs par défaut, réglages gardés par le serveur (D-66).
     await voir(tester, 'settings-stop-reminder');
     await tester.pumpAndSettle();
     expect(find.text('Un lien pour chaque nouvelle aventure'), findsOneWidget);
-    expect(session.rappelArret, isTrue);
-    expect(session.veille, isTrue);
-    expect(session.delaiPauseMinutes, 30);
-    expect(session.dureeToutVaBienHeures, 2);
+    expect(serveur.corps['PATCH /v1/parametres'], isNull);
     await tester.tap(find.byKey(const Key('settings-stop-reminder')));
     await tester.pumpAndSettle();
-    expect(session.rappelArret, isFalse);
+    expect(serveur.corps['PATCH /v1/parametres'], {'rappelArret': false});
     await tester.tap(find.byKey(const Key('settings-watch')));
     await tester.pumpAndSettle();
-    expect(session.veille, isFalse);
+    expect(serveur.corps['PATCH /v1/parametres'], {'veille': false});
 
     // Mes types de sortie : un type ajouté se retire (masque), sans suppression.
     await voir(tester, 'type-b1');

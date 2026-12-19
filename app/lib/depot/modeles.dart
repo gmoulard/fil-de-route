@@ -407,8 +407,21 @@ class ParametresGeneraux {
     required this.smsParType,
     required this.photoEnMms,
     required this.frequenceParDefaut,
+    this.lienParAventure,
+    this.rappelArret,
+    this.veille,
+    this.delaiEnPauseMinutes,
+    this.dureeToutVaBienEnTeteHeures,
   });
   final bool smsActifs;
+
+  /// « Mes sorties » (RG-PRM-01, D-66) : null tant que le serveur ne les
+  /// a jamais reçus.
+  final bool? lienParAventure;
+  final bool? rappelArret;
+  final bool? veille;
+  final int? delaiEnPauseMinutes;
+  final int? dureeToutVaBienEnTeteHeures;
 
   /// Clés de `smsParType` : debut, positionsAutomatiques, positionsManuelles,
   /// notes, photos, notesVocales, fin.
@@ -430,6 +443,12 @@ class ParametresGeneraux {
       smsParType: types,
       photoEnMms: j['photoEnMms'] == true,
       frequenceParDefaut: (j['frequenceParDefaut'] as num?)?.toInt() ?? 30,
+      lienParAventure: j['lienParAventure'] as bool?,
+      rappelArret: j['rappelArret'] as bool?,
+      veille: j['veille'] as bool?,
+      delaiEnPauseMinutes: (j['delaiEnPauseMinutes'] as num?)?.toInt(),
+      dureeToutVaBienEnTeteHeures: (j['dureeToutVaBienEnTeteHeures'] as num?)
+          ?.toInt(),
     );
   }
 
@@ -438,6 +457,11 @@ class ParametresGeneraux {
     'smsParType': smsParType,
     'photoEnMms': photoEnMms,
     'frequenceParDefaut': frequenceParDefaut,
+    'lienParAventure': ?lienParAventure,
+    'rappelArret': ?rappelArret,
+    'veille': ?veille,
+    'delaiEnPauseMinutes': ?delaiEnPauseMinutes,
+    'dureeToutVaBienEnTeteHeures': ?dureeToutVaBienEnTeteHeures,
   };
 }
 

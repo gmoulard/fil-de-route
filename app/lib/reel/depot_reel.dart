@@ -435,6 +435,7 @@ class DepotReel extends Depot {
       await _actualiserContacts(maintenant);
       final parametres = await api.appel('GET', '/v1/parametres');
       await base.ecrireCopie('parametres', parametres, maintenant);
+      await _migrerReglagesLocaux(parametres);
       await _actualiserFond(parametres);
 
       // Historique des alertes SOS de chaque bateau (NL-RG-SOS-13).
@@ -767,13 +768,14 @@ class DepotReel extends Depot {
     _notifier();
   }
 
-  /// Réglages de RG-PRM-01 gardés sur le téléphone (Q-35).
-  bool get lienParAventure => session.lienParAventure;
-  bool get rappelArret => session.rappelArret;
-  bool get veille => session.veille;
-  int get delaiPauseMinutes => session.delaiPauseMinutes;
-  int get dureeToutVaBienHeures => session.dureeToutVaBienHeures;
-  bool get smsToutVaBien => session.smsToutVaBien;
+  /// Réglages de RG-PRM-01 gardés par le serveur (D-66) ; valeurs par
+  /// défaut tant qu'il n'en a jamais reçu.
+  bool get lienParAventure => parametres?.lienParAventure ?? true;
+  bool get rappelArret => parametres?.rappelArret ?? true;
+  bool get veille => parametres?.veille ?? true;
+  int get delaiPauseMinutes => parametres?.delaiEnPauseMinutes ?? 30;
+  int get dureeToutVaBienHeures => parametres?.dureeToutVaBienEnTeteHeures ?? 2;
+  bool get smsToutVaBien => parametres?.smsParType['toutVaBien'] ?? false;
 
   Future<void> reglerSortie({
     bool? lienParAventure,
@@ -783,21 +785,38 @@ class DepotReel extends Depot {
     int? dureeToutVaBienHeures,
     bool? smsToutVaBien,
   }) async {
-    if (lienParAventure != null) {
-      await session.choisirLienParAventure(lienParAventure);
-    }
-    if (rappelArret != null) await session.choisirRappelArret(rappelArret);
-    if (veille != null) await session.choisirVeille(veille);
-    if (delaiPauseMinutes != null) {
-      await session.choisirDelaiPause(delaiPauseMinutes);
-    }
-    if (dureeToutVaBienHeures != null) {
-      await session.choisirDureeToutVaBien(dureeToutVaBienHeures);
-    }
-    if (smsToutVaBien != null) {
-      await session.choisirSmsToutVaBien(smsToutVaBien);
-    }
+    final champs = <String, Object?>{
+      'lienParAventure': ?lienParAventure,
+      'rappelArret': ?rappelArret,
+      'veille': ?veille,
+      'delaiEnPauseMinutes': ?delaiPauseMinutes,
+      'dureeToutVaBienEnTeteHeures': ?dureeToutVaBienHeures,
+      if (smsToutVaBien != null) 'smsParType': {'toutVaBien': smsToutVaBien},
+    };
+    if (champs.isEmpty) return;
+    await compte.modifierParametres(champs);
     _notifier();
+  }
+
+  /// D-66 : les valeurs choisies avant le serveur, gardées sur le téléphone,
+  /// lui sont envoyées une fois quand il n'en a pas, puis oubliées.
+  Future<void> _migrerReglagesLocaux(Object? parametres) async {
+    final locaux = session.reglagesLocauxChoisis();
+    final envoi = <String, Object?>{};
+    if (parametres is Map) {
+      locaux.forEach((k, v) {
+        if (parametres[k] == null) envoi[k] = v;
+      });
+    }
+    if (session.smsToutVaBienLocal &&
+        parametres is Map &&
+        (parametres['smsParType'] as Map?)?['toutVaBien'] == null) {
+      envoi['smsParType'] = {'toutVaBien': true};
+    }
+    if (envoi.isNotEmpty) await compte.modifierParametres(envoi);
+    if (locaux.isNotEmpty || session.smsToutVaBienLocal) {
+      await session.oublierReglagesLocaux();
+    }
   }
 
   /// RG-TYP-06 : retire un type ajouté (il n'est plus proposé, les sorties
