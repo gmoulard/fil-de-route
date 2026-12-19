@@ -906,6 +906,18 @@ class SettingsScreen extends StatelessWidget {
               titre(l.settingsTypes, 'settings-types'),
               RubriqueTypes(depot: reel),
             ]),
+          if (reel != null)
+            bloc([
+              titre(l.settingsOutings, 'settings-outings'),
+              SwitchListTile(
+                key: const Key('stop-reminder'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.stopReminder),
+                subtitle: Text(l.stopReminderHint),
+                value: reel.rappelArret,
+                onChanged: reel.choisirRappelArret,
+              ),
+            ]),
           bloc(navigationSms),
           if (reel != null) ...[
             // NL-RG-NAV-47, NL-D-368 : unité de « Vitesse & cap ».

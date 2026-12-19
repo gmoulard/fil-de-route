@@ -199,6 +199,23 @@ void main() {
     expect(serveur.appels, isNot(contains('DELETE /v1/bateaux/b1')));
   });
 
+  testWidgets('« Rappel d\'arrêt » dans « Paramètres » : activé par défaut, se coupe (RG-SOR-09)', (tester) async {
+    await ouvrir(tester, const Locale('fr', 'FR'));
+    await parametres(tester);
+    await voir(tester, 'stop-reminder');
+    await tester.pumpAndSettle();
+    Switch interrupteur() => tester.widget<Switch>(
+      find.descendant(
+        of: find.byKey(const Key('stop-reminder')),
+        matching: find.byType(Switch),
+      ),
+    );
+    expect(interrupteur().value, isTrue);
+    await tester.tap(find.byKey(const Key('stop-reminder')));
+    await tester.pumpAndSettle();
+    expect(interrupteur().value, isFalse);
+  });
+
   testWidgets('menu ⋮ en anglais : plus de « My account » (NL-D-252)', (
     tester,
   ) async {

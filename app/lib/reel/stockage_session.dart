@@ -240,6 +240,12 @@ class StockageSession {
   Future<void> choisirUniteVitesse(String code) =>
       _p.setString(_uniteVitesse, code);
 
+  /// Rappel d'arrêt (RG-SOR-09, RG-PRM-01), gardé sur le téléphone ;
+  /// activé par défaut.
+  static const _rappelArret = 'roadlink.rappelArret';
+  bool get rappelArret => _p.getBool(_rappelArret) ?? true;
+  Future<void> choisirRappelArret(bool v) => _p.setBool(_rappelArret, v);
+
   /// Identifiant du téléphone (`PUT /v1/appareils/{id}`), tiré au hasard à
   /// la première ouverture puis gardé.
   Future<String> appareilId() async {

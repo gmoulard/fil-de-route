@@ -764,6 +764,14 @@ class DepotReel extends Depot {
     _notifier();
   }
 
+  /// Rappel d'arrêt (RG-SOR-09), activé par défaut.
+  bool get rappelArret => session.rappelArret;
+
+  Future<void> choisirRappelArret(bool v) async {
+    await session.choisirRappelArret(v);
+    _notifier();
+  }
+
   /// Langue choisie dans les paramètres ; vide : langue du téléphone (NL-RG-PRM-03).
   String? get langueChoisie => session.langue;
 
