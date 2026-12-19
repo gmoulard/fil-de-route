@@ -6,12 +6,6 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - **Proposition** : choix suggéré, **non validé**. Ne pas le développer tant que le porteur du projet ne l'a pas confirmé.
 - Quand une question est tranchée : ajouter une décision dans [07-decisions.md](07-decisions.md), reporter la règle dans [02-regles-metier.md](02-regles-metier.md) et les autres documents, puis supprimer la question d'ici. Son identifiant n'est pas réutilisé.
 
-## <a id="q-80"></a>Q-80 — Service d'altitude du terrain pour le dénivelé
-
-- Priorité : bloquant (pour le dénivelé du book, [RG-BOK-04](02-regles-metier.md#rg-bok-04), [D-53](07-decisions.md#d-53)).
-- Question : quel service donne l'altitude du terrain, et faut-il un service pour la France et un autre pour le monde ? Candidats et points à vérifier : [étude](etudes/altitude-denivele.md).
-- Proposition (non validée) : un service mondial gratuit appelé par le serveur à la fin de la sortie, essayé sur trois sorties au dénivelé connu avant de choisir ; l'IGN en France si l'écart est trop grand.
-
 ## <a id="q-81"></a>Q-81 — Sous-titre de l'App Store plus long que la limite
 
 - Priorité : lancement (pour [TODO-8.5](todo/TODO.md)).
@@ -41,10 +35,3 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : plus tard (pour [TODO-9.3](todo/TODO.md), [D-56](07-decisions.md#d-56), [étude](etudes/publicite.md)).
 - Question : à partir de quel nombre d'utilisateurs gratuits reconsidérer la publicité ?
 - Proposition (non validée) : ne pas la reconsidérer avant 10 000 utilisateurs actifs.
-
-## <a id="q-86"></a>Q-86 — Traduire les quatre types de sortie de base
-
-- Priorité : avant la publication (relevé par la validation Web, `docs/validation/README.md`).
-- Constat : « Balade », « Marche », « Roller » et « Vélo » ([RG-TYP-01](02-regles-metier.md)) sont les types de base du code (`typesDeBase`) ; ils s'affichent en français dans les cinq langues, car le nom du type est la donnée enregistrée par le serveur et sert d'identité (`cleType`).
-- Question : traduire seulement l'affichage des types de base (le nom enregistré restant français), ou enregistrer le nom dans la langue du téléphone ?
-- Proposition (non validée) : afficher la traduction, garder le nom français enregistré.

@@ -39,6 +39,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 - <a id="rg-typ-05"></a>**RG-TYP-05** — Les types et leur historique sont liés au compte : ils sont les mêmes sur tous les appareils. Sans réseau, l'application utilise la dernière liste reçue, complétée de ce qui a été fait sur le téléphone ([D-09](07-decisions.md#d-09)).
 - <a id="rg-typ-06"></a>**RG-TYP-06** — Un type ajouté se retire dans « Paramètres » ([RG-PRM-01](#rg-prm-01)). Il n'est plus proposé, mais les sorties déjà faites le gardent. Les quatre types de [RG-TYP-01](#rg-typ-01) ne se retirent pas ([D-14](07-decisions.md#d-14)).
 - <a id="rg-typ-07"></a>**RG-TYP-07** — Tous les types fonctionnent de la même façon : un point toutes les 5 minutes, et dans le book le tracé, la distance, la durée et le dénivelé ([D-09](07-decisions.md#d-09)).
+- <a id="rg-typ-08"></a>**RG-TYP-08** — Les noms des quatre types de [RG-TYP-01](#rg-typ-01) s'affichent dans la langue de l'application ; le nom français enregistré par le serveur reste l'identité du type ([D-68](07-decisions.md#d-68)).
 
 ## 3. Sorties
 
@@ -109,7 +110,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 - <a id="rg-bok-01"></a>**RG-BOK-01** — Le book réunit toutes les aventures terminées du compte. Chaque aventure a une page : la carte, puis les chiffres, puis le logbook ([D-07](07-decisions.md#d-07)).
 - <a id="rg-bok-02"></a>**RG-BOK-02** — La carte générale montre tous les tracés du compte sur une seule carte, demandés au serveur en une seule requête (tracés simplifiés des sorties terminées) ([D-02](07-decisions.md#d-02), [D-65](07-decisions.md#d-65)).
 - <a id="rg-bok-03"></a>**RG-BOK-03** — Les statistiques donnent le nombre d'aventures, les kilomètres, le dénivelé et la durée, par année et par type de sortie ([D-02](07-decisions.md#d-02)).
-- <a id="rg-bok-04"></a>**RG-BOK-04** — Dénivelé : somme des montées. Altitude du terrain donnée par un service d'altitude extérieur ([D-53](07-decisions.md#d-53)).
+- <a id="rg-bok-04"></a>**RG-BOK-04** — Dénivelé : somme des montées. Altitude du terrain donnée par un service d'altitude mondial gratuit, appelé par le serveur à la fin de la sortie ; essayé sur trois sorties au dénivelé connu avant d'être figé, l'IGN en France si l'écart est trop grand ([D-53](07-decisions.md#d-53), [D-67](07-decisions.md#d-67)).
 - <a id="rg-bok-05"></a>**RG-BOK-05** — Une aventure terminée se supprime par la corbeille, restaurable pendant 30 jours (NL-RG-NAV-20).
 
 ## 7. Partage

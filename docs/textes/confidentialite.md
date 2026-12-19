@@ -17,7 +17,7 @@ gmoulard, éditeur de Roadlink et de NautiLink (adresse et contact : à complét
 | Carte des trous de réseau | Améliorer l'information de couverture | Par case de 100 m : seulement des nombres, sans heure ni compte (NL-RG-DON-04) ; les sorties à terre y contribuent (à décider : confirmer avec l'utilisateur) |
 
 ## Qui voit quoi
-Vos amis voient vos sorties selon l'accès que vous leur donnez. L'administrateur du service peut consulter les données pour assister ou corriger (NL-RG-ADM-03). Services extérieurs : fonds de carte OpenStreetMap, service d'altitude (à décider, [Q-80](../06-questions-ouvertes.md#q-80)), envoi de SMS (NL-D-313), météo (liste à compléter).
+Vos amis voient vos sorties selon l'accès que vous leur donnez. L'administrateur du service peut consulter les données pour assister ou corriger (NL-RG-ADM-03). Services extérieurs : fonds de carte OpenStreetMap, service d'altitude (service mondial gratuit, [D-67](../07-decisions.md#d-67), à figer après essai), envoi de SMS (NL-D-313), météo (liste à compléter).
 
 ## Vos droits
 Accès, rectification, suppression (dans l'application, NL-RG-CPT-14), portabilité, opposition ; réclamation auprès de la CNIL. Contact : à compléter. Pas de publicité ni de revente des données (à confirmer par l'utilisateur avant publication).

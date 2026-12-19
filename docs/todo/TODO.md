@@ -16,7 +16,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] TODO-4.3 en branche NautiLink ; TODO-4.4 débloqué (TODO-1.3 tranché) |
 | LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7, TODO-5.21 | LOT-2, LOT-3, LOT-4 | [~] 5.5, 5.6, 5.7 en partie ; 5.21 : météo débloquée (D-64) |
 | LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [~] essais sur téléphone à faire |
-| LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [~] 4.7 bloquée (Q-80) ; 5.10 : carte générale débloquée (D-65) ; 6.1, 6.2 non commencées |
+| LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [~] 4.7 débloquée (D-67) ; 5.10 : carte générale débloquée (D-65) ; 6.1, 6.2 non commencées |
 | LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [~] 5.11 bloquée (D-45) |
 | LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [~] 8.2 : essais sur téléphone |
 | LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [~] reste : inviter un ami sans compte, écran « Rejoindre » |
@@ -37,7 +37,7 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 - [~] **TODO-2.2**: Nom « Roadlink » : INPI, EUIPO, domaines, réseaux sociaux, stores ([D-55](../07-decisions.md#d-55)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots. Fait (2026-12-19) : [étude](../etudes/nom-roadlink.md), antériorités par moteur de recherche (trois entreprises de transport nommées Roadlink, aucune application). Reste à l'utilisateur : INPI, EUIPO, TMview, OMPI (classes 9, 39, 42), domaines, réseaux sociaux, noms dans les stores ; confirmer ou changer le nom.
   - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-roadlink.md` ; nom confirmé ou changé.
-- [~] **TODO-2.3**: Dénivelé : choisir le service d'altitude du terrain et l'essayer sur de vraies sorties ([D-53](../07-decisions.md#d-53)). Dépend de : TODO-4.7. Fait (2026-12-19) : [étude](../etudes/altitude-denivele.md) des candidats (non relus sur les sites officiels), question [Q-80](../06-questions-ouvertes.md#q-80). Reste : choix par l'utilisateur, essai sur trois sorties réelles.
+- [~] **TODO-2.3**: Dénivelé : choisir le service d'altitude du terrain et l'essayer sur de vraies sorties ([D-53](../07-decisions.md#d-53)). Dépend de : TODO-4.7. Fait (2026-12-19) : [étude](../etudes/altitude-denivele.md) des candidats (non relus sur les sites officiels), décision [D-67](../07-decisions.md#d-67). [!] débloquée. Reste : essai sur trois sorties réelles avant de figer le service.
   - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
 - [~] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
   - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.

@@ -1,6 +1,6 @@
 # Étude : service d'altitude pour le dénivelé (TODO-2.3)
 
-Faite le 2026-12-19, pour [D-53](../07-decisions.md#d-53) et [RG-BOK-04](../02-regles-metier.md#rg-bok-04). **Statut : candidats listés d'après la connaissance de l'auteur, conditions et quotas non relus sur les sites officiels ; aucun essai** (dépend de TODO-4.7, sorties réelles). Aucun choix : question [Q-80](../06-questions-ouvertes.md#q-80) à poser.
+Faite le 2026-12-19, pour [D-53](../07-decisions.md#d-53) et [RG-BOK-04](../02-regles-metier.md#rg-bok-04). **Statut : candidats listés d'après la connaissance de l'auteur, conditions et quotas non relus sur les sites officiels ; aucun essai** (dépend de TODO-4.7, sorties réelles). Choix : [D-67](../07-decisions.md#d-67), à essayer avant de le figer.
 
 ## 1. Besoin
 
@@ -23,4 +23,4 @@ Trois sorties de dénivelé connu (balisage, topo, ou relevé d'un autre apparei
 
 ## 4. Question à poser à l'utilisateur (proposition non validée)
 
-Voir [Q-80](../06-questions-ouvertes.md#q-80) : quel service, et France seule ou monde.
+Décidé : [D-67](../07-decisions.md#d-67) (service mondial gratuit, essai sur trois sorties, IGN en France si l'écart est trop grand).
