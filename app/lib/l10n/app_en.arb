@@ -519,5 +519,7 @@
   "outingTypeOtherName": "Type name",
   "outingName": "Adventure name (optional)",
   "allGood": "All good",
-  "allGoodSent": "“All good” sent"
+  "allGoodSent": "“All good” sent",
+  "distanceKm": "{distance} km",
+  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}}
 }

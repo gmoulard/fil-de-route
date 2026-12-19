@@ -136,8 +136,9 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 - [~] **TODO-5.20**: Bouton « Carte » sur la sortie en cours, comme NautiLink ([RG-SOR-15](../02-regles-metier.md#rg-sor-15), [D-48](../07-decisions.md#d-48)). Demande de l'utilisateur du 2026-12-18. Fait : écran `app/lib/screens/carte_cap.dart` repris de NautiLink sans balisage marin, bouton dans `navigation_reel.dart`, textes des cinq langues, essai `app/test/carte_cap_test.dart`.
   - Critères d'acceptation : `flutter analyze` et `flutter test` verts ; sur un vrai téléphone, pendant une sortie, la carte montre la position et la direction suivie, et « Retour » ramène à la sortie.
 
-- [ ] **TODO-5.21**: Bloc chronomètre de la sortie en cours au même format que celui de l'écran de navigation de NautiLink (NL-RG-NAV-10, NL-D-229, NL-D-400, NL-D-402) : temps écoulé depuis le départ, distance, météo. Demande de l'utilisateur du 2026-12-18. Dépend de : TODO-5.5 ; météo de terre selon [D-52](../07-decisions.md#d-52).
+- [~] **TODO-5.21**: Bloc chronomètre de la sortie en cours au même format que celui de l'écran de navigation de NautiLink (NL-RG-NAV-10, NL-D-229, NL-D-400, NL-D-402) : temps écoulé depuis le départ, distance, météo. Demande de l'utilisateur du 2026-12-18. Dépend de : TODO-5.5 ; météo de terre selon [D-52](../07-decisions.md#d-52).
   - Critères d'acceptation : même disposition, mêmes polices et mêmes tailles que le bloc de NautiLink ; temps et distance mis à jour pendant la sortie ; météo de terre (température, vent en km/h, pluie, D-52) ; `flutter analyze` et `flutter test` verts ; constaté sur un vrai téléphone.
+  - Fait (2026-12-19) : `Chronos` au format de NautiLink, temps écoulé sans zéros non significatifs et distance en km, à la même taille (28), sans intitulé ; ancienne ligne « Distance parcourue … milles » retirée. Reste : météo de terre (D-52), qui attend une source côté serveur ; essai sur un vrai téléphone.
 
 ## 6. Web
 

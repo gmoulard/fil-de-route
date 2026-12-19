@@ -519,5 +519,7 @@
   "outingTypeOtherName": "Name der Art",
   "outingName": "Name des Abenteuers (optional)",
   "allGood": "Alles in Ordnung",
-  "allGoodSent": "„Alles in Ordnung“ gesendet"
+  "allGoodSent": "„Alles in Ordnung“ gesendet",
+  "distanceKm": "{distance} km",
+  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}}
 }

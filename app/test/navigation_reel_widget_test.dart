@@ -132,7 +132,8 @@ void main() {
       expect(find.text('Serveur : envoyé'), findsOneWidget);
       await toucher(tester, 'OK');
       expect(find.textContaining('Alizé — '), findsOneWidget);
-      expect(find.text('Depuis le début'), findsOneWidget);
+      // TODO-5.21 : chronomètre sans intitulé (NL-D-402).
+      expect(find.byKey(const Key('since-start')), findsOneWidget);
       expect(find.textContaining('Début de la sortie'), findsWidgets);
       final c = serveur.elements.single.$3 as Map;
       expect(c['personnesABord'], 1); // valeur fixe pour l'API (RG-APP-07)
@@ -229,7 +230,8 @@ void main() {
       );
       // Écran de navigation : un seul chronomètre (NL-D-229), dernier envoi et
       // prochain prévu, « Envoyer position ».
-      expect(find.text('Depuis le début'), findsOneWidget);
+      // TODO-5.21 : chronomètre sans intitulé (NL-D-402).
+      expect(find.byKey(const Key('since-start')), findsOneWidget);
       expect(find.text('Depuis le dernier envoi position'), findsNothing);
       expect(
         find.byWidgetPredicate(
@@ -240,12 +242,12 @@ void main() {
         ),
         findsOneWidget,
       );
-      // NL-D-232 : distance parcourue (NL-RG-NAV-10).
+      // TODO-5.21 : distance en km dans le chronomètre.
       expect(
         find.byWidgetPredicate(
           (w) =>
               w is Text &&
-              RegExp(r'^Distance parcourue : \d+,\d milles$')
+              RegExp(r'^\d+(,\d)? km$')
                   .hasMatch(w.data ?? ''),
         ),
         findsOneWidget,

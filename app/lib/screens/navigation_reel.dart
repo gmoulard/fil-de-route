@@ -1360,7 +1360,11 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                         if (cloture != null)
                           AvisCloture(cloture: cloture, maintenant: maintenant),
                         // NL-RG-NAV-10, NL-D-229 : un seul chronomètre.
-                        Chronos(depuisDebut: maintenant.difference(n.debut)),
+                        Chronos(
+                          depuisDebut: maintenant.difference(n.debut),
+                          // TODO-5.21 : distance après le temps écoulé.
+                          distance: fmtKmChrono(l, n.distanceParcourue),
+                        ),
                         if (refus == null &&
                             depot.conduite.prochaineAutomatique != null) ...[
                           const SizedBox(height: 8),
@@ -1375,13 +1379,6 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                             key: const Key('next-auto-position'),
                           ),
                         ],
-                        // NL-RG-NAV-10, NL-D-232 : distance parcourue, avec le
-                        // dernier envoi.
-                        const SizedBox(height: 4),
-                        Text(
-                          l.distanceTravelled(fmtMilles(l, n.distanceParcourue)),
-                          key: const Key('distance-travelled'),
-                        ),
                         // NL-RG-SMS-07 : SMS de position automatique en échec après 3 essais.
                         ListenableBuilder(
                           listenable: depot.envoisSms,
@@ -1623,34 +1620,41 @@ class BoutonCompact extends StatelessWidget {
   );
 }
 
-/// Le chronomètre de l'écran de navigation (NL-RG-NAV-10, NL-D-229) :
-/// « Depuis le début ».
+/// Le chronomètre de la sortie en cours, au format de NautiLink (TODO-5.21,
+/// NL-RG-NAV-10, NL-D-229, NL-D-402) : temps écoulé et distance à la même
+/// taille, sans intitulé. Météo de terre (D-52) : à ajouter dessous.
 class Chronos extends StatelessWidget {
-  const Chronos({super.key, required this.depuisDebut});
+  const Chronos({super.key, required this.depuisDebut, this.distance});
 
   final Duration depuisDebut;
 
+  /// Distance parcourue, « 12,3 km » ; `null` : rien.
+  final String? distance;
+
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final petit = Theme.of(context).textTheme.bodySmall;
     const chiffres = [FontFeature.tabularFigures()];
+    const style = TextStyle(
+      fontFamily: kMonoFont,
+      fontSize: 28, // même taille (NL-D-402)
+      fontWeight: FontWeight.w600,
+      fontFeatures: chiffres,
+    );
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Column(
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: 12,
           children: [
-            Text(l.sinceStart, style: petit),
             Text(
-              fmtClock(depuisDebut),
+              fmtChrono(depuisDebut),
               key: const Key('since-start'),
-              style: const TextStyle(
-                fontFamily: kMonoFont,
-                fontSize: 34,
-                fontWeight: FontWeight.w600,
-                fontFeatures: chiffres,
-              ),
+              style: style,
             ),
+            if (distance case final d?)
+              Text(d, key: const Key('distance-travelled'), style: style),
           ],
         ),
       ),

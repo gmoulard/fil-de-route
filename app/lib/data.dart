@@ -163,6 +163,26 @@ String fmtHeuresMinutes(AppLocalizations l, Duration d) {
   return l.durationHoursMinutes(d.inHours, m);
 }
 
+/// Chronomètre de la sortie en cours, sans zéros non significatifs
+/// (TODO-5.21, NL-D-441) : « 57 », « 4:05 », « 1:02:03 ».
+String fmtChrono(Duration d) {
+  final h = d.inHours;
+  final m = d.inMinutes.remainder(60);
+  final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+  if (h > 0) return '$h:${m.toString().padLeft(2, '0')}:$s';
+  if (m > 0) return '$m:$s';
+  return '${d.inSeconds.remainder(60)}';
+}
+
+/// Distance du chronomètre en kilomètres (TODO-5.21, RG-BOK-03), au
+/// dixième, sans décimale nulle, virgule ou point selon la langue.
+String fmtKmChrono(AppLocalizations l, double metres) {
+  final v = (metres / 100).round() / 10;
+  var n = v == v.truncateToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
+  if (!l.localeName.startsWith('en')) n = n.replaceAll('.', ',');
+  return l.distanceKm(n);
+}
+
 String fmtClock(Duration d) {
   final h = d.inHours.toString().padLeft(2, '0');
   final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
