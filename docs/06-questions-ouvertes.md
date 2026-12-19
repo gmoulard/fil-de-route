@@ -24,14 +24,15 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : en secours direct, l'application s'identifie par `Roadlink/1.0 (+https://nautilink.org; flutter_map (org.moulard.roadlink))`. Quel contact ou quelle adresse de site faut-il y mettre, et le secours direct est-il voulu pour Roadlink (une application de plus qui s'adresse à OpenStreetMap) ?
 - Proposition (non validée) : garder le secours, avec l'adresse du site de Roadlink dès qu'il existe.
 
-## <a id="q-90"></a>Q-90 — Préchargement des tuiles au démarrage et plan IGN
+## <a id="q-92"></a>Q-92 — Plan IGN : direct ou par un relais du serveur
 
-- Priorité : plus tard ([D-72](07-decisions.md#d-72), [D-71](07-decisions.md#d-71)).
-- Question : NautiLink précharge au démarrage les tuiles du zoom 14 à 5 milles de la position (environ 150 tuiles, NL-D-446). Roadlink en a le code (`prechargerTuiles`, rayon de 9,26 km), non lancé : [D-72](07-decisions.md#d-72) écrit « cache des tuiles déjà vues, pas de téléchargement de région ». Faut-il le lancer, avec quel rayon en km ? Et le plan IGN ([RG-CAR-04](02-regles-metier.md#rg-car-04)) : le relais ne sert pas l'IGN (fond OpenStreetMap et balisage seulement) ; l'application le demande-t-elle directement à l'IGN, ou le serveur ajoute-t-il un relais ?
-- Proposition (non validée) : pas de préchargement tant que D-72 n'est pas relu ; IGN en direct, cache de l'application.
+- Priorité : plus tard ([RG-CAR-04](02-regles-metier.md#rg-car-04), [D-71](07-decisions.md#d-71)).
+- Question : le relais de tuiles du serveur commun ne sert que le fond OpenStreetMap ([RG-CAR-05](02-regles-metier.md#rg-car-05)), pas le plan IGN. L'application demande-t-elle l'IGN directement, ou le serveur ajoute-t-il un relais (changement à faire dans NautiLink) ?
+- Proposition (non validée) : IGN en direct, avec le cache de l'application ; rien n'est ajouté tant que ce n'est pas tranché.
 
-## <a id="q-91"></a>Q-91 — Trajet tracé sur la carte plein écran
+## <a id="q-93"></a>Q-93 — Cartes de suivi : « Ma position », couverture de l'opérateur, point choisi
 
-- Priorité : plus tard ([RG-SOR-15](02-regles-metier.md#rg-sor-15)).
-- Question : NautiLink trace le trajet d'après un journal du GPS (NL-D-443), absent de Roadlink. Le trajet tracé doit-il venir du journal de la sortie en cours (à reprendre), de la dernière position seule, ou des seuls points reçus pendant que la carte est ouverte ?
-- Proposition (non validée) : seulement les points reçus carte ouverte, effacés à la fermeture, en attendant le journal.
+- Priorité : plus tard ([RG-CAR-07](02-regles-metier.md#rg-car-07), [D-76](07-decisions.md#d-76)).
+- Question : sur la carte en plein écran d'une sortie (suivi d'un ami, détail, récapitulatif), NautiLink ajoute trois éléments que Roadlink n'a pas : le bouton « Ma position » (carte pleine page de la position du téléphone), la couverture de l'opérateur du téléphone d'après les cartes de l'Arcep avec sa légende et son trimestre (NL-RG-NAV-58), et un point choisi au toucher avec la couverture de chaque réseau (NL-D-391). Roadlink garde sa couche de couverture simple et son bouton « Couverture ». Faut-il les reprendre ? Même question pour la carte de choix d'une position ou d'une destination, absente de Roadlink.
+- Proposition (non validée) : reprendre « Ma position » et la couverture de l'opérateur ; ne pas reprendre le choix d'une position ni d'une destination (pas d'écran correspondant à terre).
+
