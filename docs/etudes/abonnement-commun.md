@@ -30,6 +30,17 @@ Source : [Règlement sur les paiements de Google Play](https://support.google.co
 
 Le règlement ne dit rien d'un achat qui ouvre des fonctions dans une autre application. Google décrit la vente croisée entre applications : [Sell products across apps with cross-sell](https://developer.android.com/google/play/billing/cross-sell) (page non lue en entier, à vérifier, [D-51](../07-decisions.md#d-51)).
 
+## Complément : partage entre applications chez Apple (lu le 2026-12-19)
+
+Source : [Offering a subscription across multiple apps](https://developer.apple.com/documentation/storekit/offering-a-subscription-across-multiple-apps), documentation StoreKit lue en entier le 2026-12-19.
+
+- Le modèle d'Apple : créer dans App Store Connect **un produit équivalent par application**, identifier l'utilisateur par **un compte commun** (Apple recommande Sign in with Apple), valider les achats **côté serveur** et accorder l'accès dans toutes les applications. C'est exactement [RG-ECO-02](../02-regles-metier.md#rg-eco-02) : un serveur et un compte communs.
+- « If the user has purchased the subscription from an app, you must propagate the purchase across all the apps » : l'achat fait dans l'une doit valoir dans l'autre, et l'application vérifie l'abonnement avant d'en proposer un second (c'est [RG-ECO-03](../02-regles-metier.md#rg-eco-03)).
+- Apple décrit des abonnements **renouvelables**. L'abonnement de 10 ans sans renouvellement est un autre type d'achat ([D-51](../07-decisions.md#d-51)) ; la page ne dit rien de ce cas. À trancher avec l'utilisateur (non-renouvelable ou non consommable), sans rien décider ici.
+- Apple propose aussi des « subscription suites » (même abonnement dans plusieurs applications) ; page non lue, à relire avant le choix du type d'achat.
+
+Reste ouvert : vente croisée de Google (page non lue), choix du type d'achat, validation du texte par l'utilisateur.
+
 ## Conclusion
 
 - **Permis** : rattacher l'abonnement au compte ([RG-ECO-02](../02-regles-metier.md#rg-eco-02)) et l'honorer dans les deux applications, pourvu que chacune le vende aussi par l'achat intégré de son store (Apple 3.1.1 et 3.1.3(b), Google section 2).
