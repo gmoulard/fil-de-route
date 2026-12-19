@@ -60,12 +60,13 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 - <a id="rg-sor-07"></a>**RG-SOR-07** — Un moment (note, photo, message vocal) part seulement quand le voyageur le partage, à son point précis. Une photo ou un message vocal suit les limites de NL-RG-JRN-04 et NL-RG-JRN-08 ([D-02](07-decisions.md#d-02)).
 - <a id="rg-sor-08"></a>**RG-SOR-08** — « Je suis rentré » termine la sortie après une confirmation, envoie l'arrivée aux amis alertés et ouvre la page de l'aventure dans le book. Sans réseau, l'arrivée est gardée avec son heure réelle et envoyée au retour du réseau (NL-RG-NAV-14) ([D-15](07-decisions.md#d-15)).
 - <a id="rg-sor-09"></a>**RG-SOR-09** — Rappel d'arrêt : l'application propose d'arrêter quand le téléphone ne s'est pas éloigné de plus de 20 mètres pendant 2 heures, ou quand il est revenu à moins de 200 mètres du départ depuis 20 minutes. La notification va au voyageur seul, et revient toutes les 2 heures. L'application n'arrête jamais la sortie elle-même. Le rappel se désactive dans « Paramètres » ([D-03](07-decisions.md#d-03), [D-27](07-decisions.md#d-27)).
-- <a id="rg-sor-10"></a>**RG-SOR-10** — À l'arrêt, après un oubli, l'application propose l'heure réelle de retour. Le voyageur la confirme ou la corrige ; la durée et le tracé s'arrêtent à cette heure, et le logbook dit « Corrigée : arrêt oublié jusqu'à <heure> » ([D-03](07-decisions.md#d-03)).
-- <a id="rg-sor-11"></a>**RG-SOR-11** — « Réglages » change, pour cette sortie seulement, le nom de l'aventure, les amis alertés et le lien ([D-14](07-decisions.md#d-14)).
+- <a id="rg-sor-10"></a>**RG-SOR-10** — À l'arrêt, après un oubli, l'application propose l'heure réelle de retour. Le voyageur la confirme ou la corrige ; la durée et le tracé s'arrêtent à cette heure, et le logbook dit « Corrigée : arrêt oublié jusqu'à <heure> », événement ajouté au serveur ([D-03](07-decisions.md#d-03), [D-63](07-decisions.md#d-63)).
+- <a id="rg-sor-11"></a>**RG-SOR-11** — « Réglages » change, pour cette sortie seulement, le nom de l'aventure, les amis alertés et le lien (champ `lienPublic` de la sortie, [D-63](07-decisions.md#d-63)) ([D-14](07-decisions.md#d-14)).
 - <a id="rg-sor-12"></a>**RG-SOR-12** — Un téléphone a au plus une sortie en cours dans Roadlink. Une navigation NautiLink peut être en cours en même temps ([D-21](07-decisions.md#d-21)).
 - <a id="rg-sor-13"></a>**RG-SOR-13** — Après une fermeture forcée ou un redémarrage du téléphone, la sortie reste en cours et les points reprennent à la réouverture de l'application (NL-RG-NAV-12).
 - <a id="rg-sor-14"></a>**RG-SOR-14** — ~~L'application ne prévient jamais un proche à la place du voyageur : ni alerte de retard, ni alerte d'immobilité.~~ Remplacée par la veille, [RG-VEI-01](#rg-vei-01) à [RG-VEI-06](#rg-vei-06) ([D-30](07-decisions.md#d-30)).
 - <a id="rg-sor-15"></a>**RG-SOR-15** — Sur l'écran de la sortie en cours, « Carte », à côté d'« Envoyer position », ouvre une carte plein écran (fond OpenStreetMap, avec sa mention, [RG-CAR-01](#rg-car-01)). Un point bleu marque la position actuelle, lue en direct sur le GPS du téléphone, sans rien envoyer ; la carte reste centrée sur elle et la suit, nord en haut. Un grand trait rouge part du point dans la direction suivie et sort de l'écran à tout zoom ; à l'arrêt, pas de trait. Zoom par pincement, double toucher, boutons + et −. Sans position, l'écran dit « En attente de la position… ». « Retour », en bas à droite, ferme la carte. Comme NL-RG-NAV-65, sans balisage marin ([D-48](07-decisions.md#d-48)).
+- <a id="rg-sor-16"></a>**RG-SOR-16** — Le bloc chronomètre montre le vent en km/h, la température à 2 m et la pluie de l'heure, relevés par le serveur à chaque position avec le même modèle (Météo-France, AROME puis ARPEGE) pour les sorties de Roadlink ([D-64](07-decisions.md#d-64), [D-52](07-decisions.md#d-52)).
 
 ### 3.1 Veille
 
@@ -74,7 +75,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 - <a id="rg-vei-03"></a>**RG-VEI-03** — Sans réponse, tous les amis sont prévenus par tous les moyens connus, cochés au départ ou non, comme pour un SOS (NL-RG-SOS-05, NL-RG-SOS-06) ([D-30](07-decisions.md#d-30)).
 - <a id="rg-vei-04"></a>**RG-VEI-04** — Quand le serveur ne reçoit aucun point pendant le délai choisi au départ ([RG-SOR-02](#rg-sor-02), 1 heure à la première sortie), il prévient tous les amis, une seule fois jusqu'au point suivant, comme dans NautiLink (NL-RG-NOT-09). Cela couvre un téléphone éteint, cassé ou sans réseau ([D-30](07-decisions.md#d-30), [D-38](07-decisions.md#d-38)).
 - <a id="rg-vei-05"></a>**RG-VEI-05** — Ces messages ne s'appellent pas « SOS ». Ils disent ce que l'on sait : « <voyageur> ne répond pas depuis <heure> » ou « Aucune position de <voyageur> depuis <heure> », avec le dernier point connu, puis la conduite à tenir de [RG-SOS-03](#rg-sos-03). Le second ajoute que c'est fréquent dans une zone sans réseau ([D-30](07-decisions.md#d-30)). Le second porte ensuite le paragraphe « Réseau mobile » de NautiLink (NL-RG-NOT-11), avec les mots de Roadlink ([D-36](07-decisions.md#d-36)).
-- <a id="rg-vei-06"></a>**RG-VEI-06** — Dès que le voyageur répond, qu'un point arrive ou que la sortie se termine, ceux qui ont été prévenus, et eux seuls, reçoivent la fin de l'alerte (NL-RG-NOT-09) ([D-30](07-decisions.md#d-30)).
+- <a id="rg-vei-06"></a>**RG-VEI-06** — Dès que le voyageur répond, qu'un point arrive (même d'un téléphone immobile) ou que la sortie se termine, ceux qui ont été prévenus, et eux seuls, reçoivent la fin de l'alerte (NL-RG-NOT-09) ([D-30](07-decisions.md#d-30), [D-62](07-decisions.md#d-62)).
 
 ## 4. Vitesse et cap
 
@@ -106,7 +107,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 ## 6. Book
 
 - <a id="rg-bok-01"></a>**RG-BOK-01** — Le book réunit toutes les aventures terminées du compte. Chaque aventure a une page : la carte, puis les chiffres, puis le logbook ([D-07](07-decisions.md#d-07)).
-- <a id="rg-bok-02"></a>**RG-BOK-02** — La carte générale montre tous les tracés du compte sur une seule carte ([D-02](07-decisions.md#d-02)).
+- <a id="rg-bok-02"></a>**RG-BOK-02** — La carte générale montre tous les tracés du compte sur une seule carte, demandés au serveur en une seule requête (tracés simplifiés des sorties terminées) ([D-02](07-decisions.md#d-02), [D-65](07-decisions.md#d-65)).
 - <a id="rg-bok-03"></a>**RG-BOK-03** — Les statistiques donnent le nombre d'aventures, les kilomètres, le dénivelé et la durée, par année et par type de sortie ([D-02](07-decisions.md#d-02)).
 - <a id="rg-bok-04"></a>**RG-BOK-04** — Dénivelé : somme des montées. Altitude du terrain donnée par un service d'altitude extérieur ([D-53](07-decisions.md#d-53)).
 - <a id="rg-bok-05"></a>**RG-BOK-05** — Une aventure terminée se supprime par la corbeille, restaurable pendant 30 jours (NL-RG-NAV-20).
@@ -136,7 +137,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 
 ## 10. Paramètres
 
-- <a id="rg-prm-01"></a>**RG-PRM-01** — « Paramètres » réunit les réglages ci-dessous, chacun à un seul endroit. Les réglages du compte sont gardés par le serveur et les mêmes sur tous les appareils ([D-14](07-decisions.md#d-14)).
+- <a id="rg-prm-01"></a>**RG-PRM-01** — « Paramètres » réunit les réglages ci-dessous, chacun à un seul endroit. Les réglages du compte sont gardés par le serveur (champs facultatifs de `Parametres`, `toutVaBien` dans `smsParType`) et les mêmes sur tous les appareils ([D-14](07-decisions.md#d-14), [D-66](07-decisions.md#d-66)). « En pause » : 15, 30, 45, 60 ou 120 min ; « Tout va bien » en tête : 1, 2, 4, 8 ou 12 h.
 
 | Rubrique | Réglages | Par défaut |
 |----------|----------|------------|
