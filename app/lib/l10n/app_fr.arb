@@ -674,5 +674,16 @@
   "groupRemove": "Retirer",
   "groupLeave": "Quitter",
   "groupError": "Action impossible : {erreur}",
-  "@groupError": {"placeholders": {"erreur": {"type": "String"}}}
+  "@groupError": {"placeholders": {"erreur": {"type": "String"}}},
+  "settingsNetwork": "Réseau de mon téléphone",
+  "settingsNetworkUnknown": "Je ne sais pas",
+  "settingsNetworkHint": "Sert à la couverture du réseau mobile des cartes et des alertes. Réglage gardé pour ce téléphone.",
+  "settingsContribute": "Contribuer à la carte des trous de réseau",
+  "coverageButton": "Couverture",
+  "coverageHide": "Masquer la couverture",
+  "coverageHoles": "Réseau souvent absent",
+  "coverageLegendLate": "Points arrivés en retard (pas de réseau ?)",
+  "coverageLegendHoles": "Réseau souvent absent (positions des utilisateurs)",
+  "coverageSource": "Source : Arcep, Mon réseau mobile. Carte théorique, qui ne garantit rien.",
+  "sosAfterNetwork112": "Le 112 passe par le réseau de tous les opérateurs."
 }

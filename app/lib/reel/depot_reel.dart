@@ -892,7 +892,11 @@ class DepotReel extends Depot {
   Future<void> changerLienPublic(bool actif) async {
     final id = conduite.enCours?.id;
     if (id == null) return;
-    await api.appel('PATCH', '/v1/navigations/$id', json: {'lienPublic': actif});
+    await api.appel(
+      'PATCH',
+      '/v1/navigations/$id',
+      json: {'lienPublic': actif},
+    );
     await conduite.reprendreParametres(
       await api.appelObjet('GET', '/v1/navigations/$id'),
     );
@@ -993,6 +997,75 @@ class DepotReel extends Depot {
   Future<void> modifierPush(Map<String, bool> champs) async {
     await api.appel('PATCH', '/v1/compte', json: {'push': champs});
     await actualiser();
+  }
+
+  /// « Réseau de mon téléphone » (NL-RG-PRM-10) : `orange`, `sfr`, `bouygues`,
+  /// `free` ; null : « Je ne sais pas ».
+  String? get operateur => session.operateur;
+
+  /// Choix gardé sur le téléphone et envoyé au serveur avec l'appareil.
+  Future<void> choisirOperateur(String? code) async {
+    await session.choisirOperateur(code);
+    _notifier();
+    final p = plateforme;
+    if (p == null) return;
+    try {
+      final id = await session.appareilId();
+      await api.appel(
+        'PUT',
+        '/v1/appareils/$id',
+        json: {
+          'plateforme': p,
+          'nom': ?nomAppareil,
+          'versionApplication': versionApplication,
+          'operateur': code ?? '',
+        },
+      );
+    } catch (e) {
+      debugPrint('Réseau du téléphone : $e');
+    }
+  }
+
+  /// « Contribuer à la carte des trous de réseau » (NL-RG-PRM-11).
+  bool get contribuerTrousReseau => profil?.contribuerTrousReseau ?? true;
+
+  Future<void> reglerContribution(bool v) =>
+      modifierCompte({'contribuerTrousReseau': v});
+
+  /// Adresse des dalles de couverture de l'opérateur du téléphone, Orange
+  /// quand il est inconnu (NL-RG-NAV-58), ou des cases « Réseau souvent
+  /// absent » (NL-RG-NAV-60) ; elles sont à la racine du serveur.
+  String modeleCouverture({bool trous = false}) {
+    final racine = api.base.replaceFirst(RegExp(r'/api$'), '');
+    return trous
+        ? '$racine/couverture/trous/{z}/{x}/{y}.png'
+        : '$racine/couverture/${operateur ?? 'orange'}/internet/{z}/{x}/{y}.png';
+  }
+
+  /// Rappel du 112 après un SOS (RG-SOS-04) : vrai quand l'opérateur du
+  /// téléphone n'a pas de couverture pour les appels au point du SOS ; avec
+  /// l'opérateur inconnu, quand aucun des quatre n'en a (Q-87, proposition).
+  /// Faux sans réponse du serveur.
+  Future<bool> sansCouvertureAppels(double lat, double lon) async {
+    try {
+      final r = await api.appelObjet(
+        'GET',
+        '/v1/couverture',
+        parametres: {
+          'latitude': '$lat',
+          'longitude': '$lon',
+          'operateur': ?operateur,
+        },
+      );
+      final reseaux = [
+        for (final e in (r['reseaux'] as List?) ?? const [])
+          if (e is Map) e['appelsSms'],
+      ];
+      return reseaux.isNotEmpty && reseaux.every((n) => n == 'aucune');
+    } catch (e) {
+      debugPrint('Couverture au point du SOS : $e');
+      return false;
+    }
   }
 
   /// « Lien public pour mes nouvelles navigations » (NL-RG-PAR-15, NL-D-233).

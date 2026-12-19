@@ -39,9 +39,8 @@ class RubriqueMesSorties extends StatelessWidget {
           leading: const Icon(Icons.people_outline),
           title: Text(l.menuContacts),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const ContactsScreen()),
-          ),
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const ContactsScreen())),
         ),
         SwitchListTile(
           key: const Key('settings-link'),
@@ -94,6 +93,63 @@ class RubriqueMesSorties extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(l.settingsLocalHint, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
+  }
+}
+
+/// Opérateurs proposés dans « Réseau de mon téléphone » (NL-RG-PRM-10) : code
+/// du serveur et nom affiché. Les réseaux d'outre-mer restent à ajouter.
+const operateursProposes = {
+  'orange': 'Orange',
+  'sfr': 'SFR',
+  'bouygues': 'Bouygues Telecom',
+  'free': 'Free',
+};
+
+/// Rubrique « Réseau de mon téléphone » de « Paramètres » (NL-RG-PRM-10,
+/// NL-RG-PRM-11, D-36) : opérateur du téléphone et contribution à la carte des
+/// trous de réseau.
+class RubriqueReseau extends StatelessWidget {
+  const RubriqueReseau({super.key, required this.depot});
+  final DepotReel depot;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final actuel = operateursProposes.containsKey(depot.operateur)
+        ? depot.operateur
+        : null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DropdownButtonFormField<String?>(
+          key: const Key('settings-operator'),
+          isExpanded: true,
+          initialValue: actuel,
+          decoration: InputDecoration(labelText: l.settingsNetwork),
+          items: [
+            DropdownMenuItem<String?>(
+              value: null,
+              child: Text(l.settingsNetworkUnknown),
+            ),
+            for (final e in operateursProposes.entries)
+              DropdownMenuItem<String?>(value: e.key, child: Text(e.value)),
+          ],
+          onChanged: (v) => depot.choisirOperateur(v),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l.settingsNetworkHint,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        SwitchListTile(
+          key: const Key('settings-contribute'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.settingsContribute),
+          value: depot.contribuerTrousReseau,
+          onChanged: (v) => depot.reglerContribution(v),
+        ),
       ],
     );
   }

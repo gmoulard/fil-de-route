@@ -87,13 +87,16 @@ void main() {
       expect(f.valeur.routeDegres, closeTo(90, 0.001));
     });
 
-    test('secours sans vitesse du GPS : pas de vitesse maximale (NL-D-340)', () {
-      final f = FiltreVitesseRoute();
-      f.ajouter(m(0, -1, -1, latitude: 47, longitude: -3));
-      // 0,002° de latitude ≈ 222 m en 10 s : environ 43,2 nœuds.
-      f.ajouter(m(10, -1, -1, latitude: 47.002, longitude: -3));
-      expect(f.valeur.vitesseNoeuds, closeTo(43.2, 0.2));
-    });
+    test(
+      'secours sans vitesse du GPS : pas de vitesse maximale (NL-D-340)',
+      () {
+        final f = FiltreVitesseRoute();
+        f.ajouter(m(0, -1, -1, latitude: 47, longitude: -3));
+        // 0,002° de latitude ≈ 222 m en 10 s : environ 43,2 nœuds.
+        f.ajouter(m(10, -1, -1, latitude: 47.002, longitude: -3));
+        expect(f.valeur.vitesseNoeuds, closeTo(43.2, 0.2));
+      },
+    );
 
     test('route qui oscille dans la houle : vitesse pas sous-estimée '
         '(NL-D-326)', () {
@@ -254,10 +257,7 @@ void main() {
     expect(find.byType(GrapheVitesse), findsNothing);
     expect(find.byType(GrapheRoute), findsOneWidget);
     expect(find.text('Cap des 10 dernières minutes'), findsOneWidget);
-    expect(
-      tester.widget<Boussole>(find.byType(Boussole)).transparente,
-      isTrue,
-    );
+    expect(tester.widget<Boussole>(find.byType(Boussole)).transparente, isTrue);
     await tester.tap(find.byKey(const Key('moitie-route')));
     await tester.pump();
     expect(find.byType(GrapheVitesse), findsOneWidget);
@@ -322,10 +322,7 @@ void main() {
       hasLength(2),
     );
     expect(
-      tester
-          .widget<Boussole>(find.byType(Boussole))
-          .routes
-          .map((r) => r.$2),
+      tester.widget<Boussole>(find.byType(Boussole)).routes.map((r) => r.$2),
       [false, true],
     );
     await tester.tap(find.byKey(const Key('lissage')));

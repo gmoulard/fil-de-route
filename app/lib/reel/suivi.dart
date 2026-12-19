@@ -55,7 +55,8 @@ class EvenementSuivi {
       id: j['id'] as String,
       type: j['type'] as String,
       heure: h.toLocal(),
-      position: PositionGps.depuisJson(j['position']),
+      position: PositionGps.depuisJson(j['position'])
+          ?.avecRetard(j['enRetard'] == true),
       lieu: j['lieu'] as String?,
       texte: j['texte'] as String?,
       typeMedia: f is Map ? f['typeMedia'] as String? : null,
