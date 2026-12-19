@@ -530,5 +530,16 @@
   "sendLinkUnknown": "Der Link ist noch nicht bekannt: Versuchen Sie es mit Netz erneut.",
   "returnTimeHelp": "Tatsächliche Rückkehrzeit",
   "returnCorrected": "Korrigiert: Stopp vergessen bis {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "bookStats": "Statistik",
+  "bookStatsCount": "{n, plural, =0{Keine Ausflüge} =1{1 Ausflug} other{{n} Ausflüge}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} Std. {m} Min.",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "Alle",
+  "bookParAnnee": "Pro Jahr",
+  "bookParType": "Pro Ausflugsart",
+  "bookTotal": "Gesamt"
 }

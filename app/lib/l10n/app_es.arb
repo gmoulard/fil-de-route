@@ -530,5 +530,16 @@
   "sendLinkUnknown": "El enlace aún no se conoce: vuelva a intentarlo con red.",
   "returnTimeHelp": "Hora real de regreso",
   "returnCorrected": "Corregida: parada olvidada hasta las {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "bookStats": "Estadísticas",
+  "bookStatsCount": "{n, plural, =0{Ninguna salida} =1{1 salida} other{{n} salidas}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} h {m} min",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "Todas",
+  "bookParAnnee": "Por año",
+  "bookParType": "Por tipo de salida",
+  "bookTotal": "Total"
 }

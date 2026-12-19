@@ -603,5 +603,16 @@
   "sendLinkUnknown": "Le lien n'est pas encore connu : réessayez avec du réseau.",
   "returnTimeHelp": "Heure réelle de retour",
   "returnCorrected": "Corrigée : arrêt oublié jusqu'à {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "bookStats": "Statistiques",
+  "bookStatsCount": "{n, plural, =0{Aucune sortie} =1{1 sortie} other{{n} sorties}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} h {m} min",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "Toutes",
+  "bookParAnnee": "Par année",
+  "bookParType": "Par type de sortie",
+  "bookTotal": "Total"
 }

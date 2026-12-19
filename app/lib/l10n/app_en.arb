@@ -530,5 +530,16 @@
   "sendLinkUnknown": "The link is not known yet: try again with a network connection.",
   "returnTimeHelp": "Actual return time",
   "returnCorrected": "Corrected: stop forgotten until {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "bookStats": "Statistics",
+  "bookStatsCount": "{n, plural, =0{No outings} =1{1 outing} other{{n} outings}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} h {m} min",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "All",
+  "bookParAnnee": "By year",
+  "bookParType": "By outing type",
+  "bookTotal": "Total"
 }

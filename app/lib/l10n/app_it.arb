@@ -530,5 +530,16 @@
   "sendLinkUnknown": "Il link non è ancora noto: riprova con la rete.",
   "returnTimeHelp": "Ora reale di rientro",
   "returnCorrected": "Corretta: arresto dimenticato fino alle {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "bookStats": "Statistiche",
+  "bookStatsCount": "{n, plural, =0{Nessuna uscita} =1{1 uscita} other{{n} uscite}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} h {m} min",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "Tutte",
+  "bookParAnnee": "Per anno",
+  "bookParType": "Per tipo di uscita",
+  "bookTotal": "Totale"
 }
