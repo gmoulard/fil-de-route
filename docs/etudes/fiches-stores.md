@@ -7,7 +7,7 @@ Rédigé le 2026-12-19. **Textes proposés, non validés.** Limites des stores c
 | Champ | Texte | Longueur |
 |-------|-------|----------|
 | Titre (les deux stores) | Roadlink | 8 |
-| App Store, sous-titre | Your trail, your safety, your story. | 36, **au-dessus de 30** : voir [Q-81](../06-questions-ouvertes.md#q-81) |
+| App Store, sous-titre | Your trail, your safety, your story. | 36, **au-dessus de 30** ; l'App Store prend « Your trail, your story. » (23), [D-69](../07-decisions.md#d-69) |
 | Google Play, description courte | Your trail, your safety, your story. | 36, sous 80 |
 
 Aucun « gratuit » dans le titre ([D-55](../07-decisions.md#d-55)).
@@ -52,7 +52,7 @@ Dans `docs/stores/` : icône 512 px, bannière 1024 × 500, cinq captures (fabri
 - Ce que l'on demande : `SEND_SMS`, pour envoyer sans geste « Tout va bien », la veille et le SOS à des amis, écran verrouillé.
 - Argument : fonction de sécurité à l'initiative de l'utilisateur, déclenchée par lui (SOS) ou par la veille qu'il a activée.
 - **Risque** (règle lue de mémoire, non relue) : Google limite ces autorisations aux applications SMS ou téléphone par défaut et à quelques exceptions listées ; une application de sécurité qui envoie sans geste n'y figure probablement pas, donc refus probable. Repli : SMS préremplis ([D-54](../07-decisions.md#d-54)) et SMS envoyés par le serveur pour les abonnés ([NL-D-313](https://github.com/gmoulard/nautilink/blob/main/docs/07-decisions.md)).
-- À faire : relire la politique Google Play « SMS and call log permissions » et ses exceptions, puis décider de déposer ou non la demande ([Q-82](../06-questions-ouvertes.md#q-82)).
+- À faire : relire la politique Google Play « SMS and call log permissions » et ses exceptions, puis déposer la demande dans une mise à jour, après une première publication avec des SMS préremplis ([D-70](../07-decisions.md#d-70)).
 
 ## 6. Soumission (TODO-8.7), liste de contrôle
 

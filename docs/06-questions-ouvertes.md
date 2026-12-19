@@ -6,18 +6,6 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - **Proposition** : choix suggéré, **non validé**. Ne pas le développer tant que le porteur du projet ne l'a pas confirmé.
 - Quand une question est tranchée : ajouter une décision dans [07-decisions.md](07-decisions.md), reporter la règle dans [02-regles-metier.md](02-regles-metier.md) et les autres documents, puis supprimer la question d'ici. Son identifiant n'est pas réutilisé.
 
-## <a id="q-81"></a>Q-81 — Sous-titre de l'App Store plus long que la limite
-
-- Priorité : lancement (pour [TODO-8.5](todo/TODO.md)).
-- Question : « Your trail, your safety, your story. » ([D-60](07-decisions.md#d-60)) fait 36 caractères ; l'App Store limite le sous-titre à 30 (à contrôler dans App Store Connect).
-- Proposition (non validée) : garder la phrase entière sur Google Play (description courte) et pour le site, et prendre « Your trail. Your safety. » (24) ou « Your trail, your story. » (23) comme sous-titre de l'App Store.
-
-## <a id="q-82"></a>Q-82 — Déposer ou non la demande d'envoi de SMS automatique à Google Play
-
-- Priorité : plus tard (pour [TODO-8.6](todo/TODO.md), [D-54](07-decisions.md#d-54)).
-- Question : la politique de Google réserve l'envoi de SMS sans geste à des cas limités ; Roadlink risque un refus et un retard de publication si la demande est déposée avec la première version.
-- Proposition (non validée) : publier d'abord avec des SMS préremplis, relire la politique, puis déposer la demande dans une mise à jour.
-
 ## <a id="q-83"></a>Q-83 — Proposer le plan IGN et basculer seul hors de France
 
 - Priorité : plus tard (pour [TODO-9.1](todo/TODO.md), [étude](etudes/plan-ign.md)).
