@@ -14,14 +14,14 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-2 | Décisions avant le code | TODO-1.1, TODO-1.2, TODO-1.3, TODO-1.4, TODO-1.5 | LOT-1 | [x] |
 | LOT-3 | Application : copie de NautiLink, nom et thème | TODO-3.1, TODO-5.1, TODO-5.2, TODO-5.3, TODO-2.7, TODO-5.18 | LOT-1 | [~] |
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] TODO-4.3 en branche NautiLink ; TODO-4.4 débloqué (TODO-1.3 tranché) |
-| LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7, TODO-5.21 | LOT-2, LOT-3, LOT-4 | [ ] |
-| LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [ ] |
-| LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [ ] |
-| LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [ ] |
-| LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [ ] |
-| LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [ ] |
-| LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-6.5, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [ ] |
-| LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [ ] |
+| LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7, TODO-5.21 | LOT-2, LOT-3, LOT-4 | [~] 5.5, 5.6, 5.7 en partie ; 5.21 : météo bloquée (Q-21) |
+| LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [~] essais sur téléphone à faire |
+| LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [~] 4.7 bloquée (Q-80) ; 5.10 : carte générale (Q-31) ; 6.1, 6.2 non commencées |
+| LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [~] 5.11 bloquée (D-45) |
+| LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [~] 8.2 : essais sur téléphone |
+| LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [~] reste : inviter un ami sans compte, écran « Rejoindre » |
+| LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-6.5, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [~] reste à faire par l'utilisateur (INPI, stores, altitude) |
+| LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [~] études faites ; décisions Q-83 à Q-85 |
 | LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
 
 ## 0. Dépôt
