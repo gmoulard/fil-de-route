@@ -413,7 +413,9 @@ class _EvenementSuiviTileState extends State<EvenementSuiviTile> {
           contentPadding: EdgeInsets.zero,
           leading: Icon(icone, color: sos ? NlColors.alert : NlColors.teal),
           title: Text(
-            '${fmtTime(e.heure)} · $titre',
+            e.auteur == null
+                ? '${fmtTime(e.heure)} · $titre'
+                : '${fmtTime(e.heure)} · $titre · ${e.auteur}',
             style: TextStyle(
               fontWeight: FontWeight.w600,
               color: sos ? NlColors.alert : null,

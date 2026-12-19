@@ -565,5 +565,15 @@
   "bookFiltreTous": "All",
   "bookParAnnee": "By year",
   "bookParType": "By outing type",
-  "bookTotal": "Total"
+  "bookTotal": "Total",
+  "groupButton": "Go with others",
+  "groupTitle": "Go with others",
+  "groupIntro": "Friends who have an account write in the same outing: one logbook, one page. Only you end it for everyone.",
+  "groupCreator": "creator",
+  "groupAdd": "Add a participant",
+  "groupNoFriend": "No friend with an account to add.",
+  "groupRemove": "Remove",
+  "groupLeave": "Leave",
+  "groupError": "Not possible: {erreur}",
+  "@groupError": {"placeholders": {"erreur": {"type": "String"}}}
 }

@@ -565,5 +565,15 @@
   "bookFiltreTous": "Todas",
   "bookParAnnee": "Por año",
   "bookParType": "Por tipo de salida",
-  "bookTotal": "Total"
+  "bookTotal": "Total",
+  "groupButton": "Salir en grupo",
+  "groupTitle": "Salir en grupo",
+  "groupIntro": "Los amigos con cuenta escriben en la misma salida: un solo logbook, una sola página. Solo usted la termina para todos.",
+  "groupCreator": "creador",
+  "groupAdd": "Añadir un participante",
+  "groupNoFriend": "Ningún amigo con cuenta que añadir.",
+  "groupRemove": "Quitar",
+  "groupLeave": "Salir",
+  "groupError": "No es posible: {erreur}",
+  "@groupError": {"placeholders": {"erreur": {"type": "String"}}}
 }

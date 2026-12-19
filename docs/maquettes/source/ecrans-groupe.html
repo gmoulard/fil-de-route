@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Roadlink — Partir à plusieurs</title>
+<style>
+:root{--ink:#14231C;--gr:#F1F5F2;--pine:#173B2D;--mut:#4B5F55;--y:#FFC61A;--sos:#C22F2F}
+body{margin:0;background:#ddd;font-family:Figtree,Arial,sans-serif;font-size:16px;line-height:1.4;color:var(--ink)}
+.ecran{width:390px;height:844px;box-sizing:border-box;background:var(--gr);display:flex;flex-direction:column;overflow:hidden;position:relative;margin:0 0 20px}
+h1{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:28px;line-height:1.1;margin:0;letter-spacing:-.02em}
+.haut{padding:28px 20px 12px}
+.corps{padding:8px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+p{margin:0}.mut{color:var(--mut);font-size:15px}
+button{height:52px;border-radius:26px;border:0;font:700 17px inherit;font-family:inherit;width:100%}
+.sos{background:var(--sos);color:#fff}.pine{background:var(--pine);color:#fff}.jaune{background:var(--y);color:var(--ink)}
+.contour{background:#fff;color:var(--ink);border:1.5px solid var(--pine)}
+.bas{padding:12px 20px 28px;display:flex;flex-direction:column;gap:10px}
+textarea{height:96px;border:1.5px solid #9DB0A6;border-radius:12px;padding:12px;font:16px inherit;font-family:inherit;background:#fff;resize:none}
+.carte{background:#fff;border-radius:14px;padding:14px 16px}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.ligne{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid #CBD8D0}
+.bar{height:6px;border-radius:3px;background:#CBD8D0}.bar i{display:block;height:6px;width:60%;border-radius:3px;background:var(--y)}
+.trois{display:flex;gap:8px}.trois button{font-size:15px;padding:0 4px}
+.pers{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #CBD8D0}
+.pas{width:36px;height:36px;border-radius:18px;background:var(--pine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tag{margin-left:auto;font-size:13px;color:var(--mut)}
+.note{background:#fff;border-radius:12px;padding:10px 14px;border-left:5px solid var(--pine)}
+.note b{display:block;font-size:14px;color:var(--mut)}
+</style></head><body>
+<div class="ecran" id="groupe-depart"><div class="haut"><h1>Vous partez comment&#8239;?</h1></div>
+<div class="corps"><p class="mut">Vélo · Balade du 19 décembre</p>
+<div class="carte"><b>Amis alertés</b><div class="ligne"><span>Camille</span><span class="mut">E-mail, SMS</span></div><div class="ligne"><span>Marc</span><span class="mut">E-mail, SMS</span></div></div>
+<button class="contour">Ajouter un ami</button><button class="contour">Partir à plusieurs</button></div>
+<div class="bas"><button class="pine">Partir</button><button class="sos">SOS - Problème</button></div></div>
+
+<div class="ecran" id="groupe-inviter"><div class="haut"><h1>Partir à plusieurs</h1></div>
+<div class="corps"><p class="mut">Les personnes invitées ont leur propre compte. Vous formez une seule aventure : un logbook et une page communs. Vous seul la terminez pour tous.</p>
+<div class="carte"><b>Participants</b>
+<div class="pers"><span class="pas">V</span><span>Vous</span><span class="tag">créateur</span></div>
+<div class="pers"><span class="pas">L</span><span>Léa</span><span class="tag">invitation envoyée</span></div></div>
+<button class="contour">Inviter par e-mail</button><button class="contour">Inviter par SMS</button>
+<p class="mut">L’invitation est valable un mois.</p></div>
+<div class="bas"><button class="pine">Partir</button><button class="contour">Annuler</button></div></div>
+
+<div class="ecran" id="groupe-rejoindre"><div class="haut"><h1>Rejoindre l’aventure</h1></div>
+<div class="corps"><p>Guillaume vous invite à « Balade du 19 décembre » (vélo).</p>
+<p class="mut">Vous écrirez dans le même logbook. Vos lignes portent votre prénom ; vous ne modifiez que les vôtres. Vous pouvez quitter l’aventure avant son départ.</p>
+<div class="carte mut">Les amis de chaque participant voient toute l’aventure.</div></div>
+<div class="bas"><button class="pine">Rejoindre</button><button class="contour">Refuser</button></div></div>
+
+<div class="ecran" id="groupe-encours"><div class="haut"><h1>Sortie en cours</h1></div>
+<div class="corps"><p class="mut">3 participants · un tracé par personne</p>
+<div class="note"><b>Guillaume · 14 h 10</b>Pause au col, belle vue.</div>
+<div class="note"><b>Léa · 14 h 22</b>Photo de la descente.</div>
+<div class="note"><b>Vous · 14 h 31</b>On repart.</div>
+<button class="contour">Quitter l’aventure</button></div>
+<div class="bas"><button class="pine">Tout va bien</button><button class="sos">SOS - Problème</button></div></div>
+</body></html>
