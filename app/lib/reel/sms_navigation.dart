@@ -102,6 +102,7 @@ const smsDesactivesParDefaut = {
   'notes',
   'photos',
   'notesVocales',
+  'toutVaBien',
 };
 
 /// Valeur d'un type de SMS que les paramètres ne précisent pas.
@@ -249,6 +250,7 @@ class SmsNavigation {
     'photo' => 'photos',
     'note_vocale' => 'notesVocales',
     'incident' => 'incidents',
+    'tout_va_bien' => 'toutVaBien',
     'fin' => 'fin',
     _ => null,
   };
@@ -284,6 +286,7 @@ class SmsNavigation {
       'photo' => l.smsKindPhoto,
       'note_vocale' => l.smsKindVoice,
       'incident' => l.smsKindIncident,
+      'tout_va_bien' => l.smsKindAllGood,
       'fin' => l.smsKindEnd,
       _ => l.smsKindPosition,
     };
@@ -298,6 +301,7 @@ class SmsNavigation {
     final avecPosition = const {
       'debut',
       'position_manuelle',
+      'tout_va_bien',
       'fin',
     }.contains(type);
     return [

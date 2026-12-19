@@ -207,6 +207,7 @@ class SmsIPhone implements CanalSms {
     'photo',
     'note_vocale',
     'incident',
+    'tout_va_bien',
     'fin',
   };
 

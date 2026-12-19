@@ -305,6 +305,7 @@
   "smsKindPhoto": "foto",
   "smsKindVoice": "nota de voz",
   "smsKindIncident": "incidente o avería",
+  "smsKindAllGood": "todo bien",
   "smsKindEnd": "fin de la salida",
   "smsPositionLine": "Posición {position}: {link}",
   "smsGpsUnavailable": "GPS NO DISPONIBLE",

@@ -352,6 +352,7 @@
   "smsKindPhoto": "photo",
   "smsKindVoice": "note vocale",
   "smsKindIncident": "incident - avarie",
+  "smsKindAllGood": "tout va bien",
   "smsKindEnd": "fin de la sortie",
   "smsPositionLine": "Position {position} : {link}",
   "@smsPositionLine": {"placeholders": {"position": {"type": "String"}, "link": {"type": "String"}}},

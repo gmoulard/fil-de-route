@@ -231,6 +231,26 @@ void main() {
     expect(canal.preremplis.length, 1);
   });
 
+  test('« Tout va bien » : SMS seulement si activé (RG-SOR-05, RG-PRM-01)',
+      () async {
+    // Désactivé par défaut : aucun SMS, pas même la copie au navigateur.
+    final r = await sms.ordinaire(navigation(), 'tout_va_bien');
+    expect(r, (IssueSms.aucun, 0));
+    expect(canal.preremplis, isEmpty);
+    final on = navigation(
+      parametres: const ParametresGeneraux(
+        smsActifs: true,
+        smsParType: {'toutVaBien': true},
+        photoEnMms: false,
+        frequenceParDefaut: 60,
+      ),
+    );
+    final (i, nombre) = await sms.ordinaire(on, 'tout_va_bien');
+    expect(i, IssueSms.prerempli);
+    expect(nombre, 2);
+    expect(sms.texte(on, 'tout_va_bien'), contains('tout va bien'));
+  });
+
   test('sans ami coché « SMS » : aucun SMS, pas de copie au navigateur (NL-RG-SMS-08, NL-D-361)', () async {
     // Navigation dont tous les amis sont décochés « SMS » (NL-RG-NAV-25).
     NavigationLocale decochee() => NavigationLocale(
