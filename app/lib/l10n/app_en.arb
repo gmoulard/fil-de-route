@@ -516,5 +516,6 @@
   "limitEmailsSms": "Text messages still go out.",
   "outingType": "Outing type",
   "outingTypeOther": "Other",
-  "outingTypeOtherName": "Type name"
+  "outingTypeOtherName": "Type name",
+  "outingName": "Adventure name (optional)"
 }

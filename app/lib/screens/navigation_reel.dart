@@ -199,6 +199,8 @@ class _StartReelScreenState extends State<StartReelScreen> {
   /// « Autre » : champ de 20 caractères au plus (RG-TYP-02).
   bool autreOuvert = false;
   final autre = TextEditingController();
+  // RG-SOR-02 : nom de l'aventure, facultatif.
+  final nomSortie = TextEditingController();
 
   /// Personnes cochées « E-mail » (alertes du serveur : e-mails et
   /// notifications) et « SMS » (SMS du téléphone), toutes cochées au départ
@@ -219,6 +221,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
   @override
   void dispose() {
     autre.dispose();
+    nomSortie.dispose();
     super.dispose();
   }
 
@@ -395,6 +398,18 @@ class _StartReelScreenState extends State<StartReelScreen> {
     });
   }
 
+  /// RG-SOR-02 : nom choisi au départ, donné au serveur après le début ;
+  /// sans nom, celui du serveur reste.
+  Future<void> _nommer(DepotReel depot, String id) async {
+    final nom = nomSortie.text.trim();
+    if (nom.isEmpty) return;
+    try {
+      await depot.modifierNavigation(id, {'nom': nom});
+    } catch (e) {
+      debugPrint('Nom de la sortie non envoyé : $e');
+    }
+  }
+
   Future<void> _demarrer() async {
     final depot = _depot(context);
     final l = AppLocalizations.of(context);
@@ -431,6 +446,8 @@ class _StartReelScreenState extends State<StartReelScreen> {
         ),
         parametres: _parametres(depot),
       );
+      if (!mounted) return;
+      await _nommer(depot, n.id);
       if (!mounted) return;
       await _enregistrerNouvelles(depot, n.id);
       final etat = await depot.file.etat('demarrage:${n.id}');
@@ -617,6 +634,17 @@ class _StartReelScreenState extends State<StartReelScreen> {
                   ),
                 ],
                 const SizedBox(height: 16),
+                // RG-SOR-02 : nom de l'aventure, facultatif.
+                TextField(
+                  key: const Key('start-name'),
+                  controller: nomSortie,
+                  maxLength: 80,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    labelText: l.outingName,
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
                 // RG-APP-07 : pas de destination.
                 const SizedBox(height: 20),
                 // NL-TODO-5.13, NL-TODO-5.14 : « Début de navigation » au-dessus des

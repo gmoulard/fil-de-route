@@ -516,5 +516,6 @@
   "limitEmailsSms": "SMS werden weiterhin gesendet.",
   "outingType": "Art der Tour",
   "outingTypeOther": "Andere",
-  "outingTypeOtherName": "Name der Art"
+  "outingTypeOtherName": "Name der Art",
+  "outingName": "Name des Abenteuers (optional)"
 }

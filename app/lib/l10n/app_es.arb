@@ -516,5 +516,6 @@
   "limitEmailsSms": "Los SMS siguen saliendo.",
   "outingType": "Tipo de salida",
   "outingTypeOther": "Otro",
-  "outingTypeOtherName": "Nombre del tipo"
+  "outingTypeOtherName": "Nombre del tipo",
+  "outingName": "Nombre de la aventura (opcional)"
 }

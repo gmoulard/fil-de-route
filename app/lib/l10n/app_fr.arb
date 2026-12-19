@@ -588,5 +588,6 @@
   "limitEmailsSms": "Les SMS partent toujours.",
   "outingType": "Type de sortie",
   "outingTypeOther": "Autre",
-  "outingTypeOtherName": "Nom du type"
+  "outingTypeOtherName": "Nom du type",
+  "outingName": "Nom de l'aventure (facultatif)"
 }
