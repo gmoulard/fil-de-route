@@ -16,7 +16,7 @@ Les [règles d'usage des tuiles OpenStreetMap](https://operations.osmfoundation.
 
 ## Plan de réalisation (non validé)
 
-1. Choisir l'hébergeur ou le serveur propre (Q-84).
+1. Hébergeur écarté : pas de serveur de cartes, cache des tuiles déjà vues ([D-72](../07-decisions.md#d-72)).
 2. Fabriquer ou récupérer les fichiers par région.
 3. Écran « Cartes hors ligne » : liste, téléchargement, suppression, espace utilisé.
 4. Tests sur téléphone sans réseau.

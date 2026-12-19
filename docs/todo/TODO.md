@@ -21,7 +21,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [~] 8.2 : essais sur téléphone |
 | LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [~] reste : inviter un ami sans compte, écran « Rejoindre » |
 | LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-6.5, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [~] reste à faire par l'utilisateur (INPI, stores, altitude) |
-| LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [~] études faites ; décisions Q-83 à Q-85 |
+| LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [~] études faites ; décisions D-71 à D-73 |
 | LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
 
 ## 0. Dépôt
@@ -191,6 +191,6 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 ## 9. Évolutions futures
 
-- [~] **TODO-9.1**: Plan IGN comme second fond de carte en France. Dépend de : LOT-11. Étude faite : [plan-ign](../etudes/plan-ign.md), décision en attente.
-- [~] **TODO-9.2**: Cartes hors ligne et hébergeur de cartes ([D-58](../07-decisions.md#d-58)). Dépend de : LOT-11. Étude faite : [cartes-hors-ligne](../etudes/cartes-hors-ligne.md), décision en attente.
-- [~] **TODO-9.3**: Publicité ([D-56](../07-decisions.md#d-56)). Dépend de : LOT-11. Étude faite : [publicite](../etudes/publicite.md), décision en attente.
+- [~] **TODO-9.1**: Plan IGN comme second fond de carte en France. Dépend de : LOT-11. Étude faite : [plan-ign](../etudes/plan-ign.md). [!] débloquée : [D-71](../07-decisions.md#d-71).
+- [~] **TODO-9.2**: Cartes hors ligne et hébergeur de cartes ([D-58](../07-decisions.md#d-58)). Dépend de : LOT-11. Étude faite : [cartes-hors-ligne](../etudes/cartes-hors-ligne.md). [!] débloquée : cache des tuiles vues, pas de serveur ([D-72](../07-decisions.md#d-72)).
+- [~] **TODO-9.3**: Publicité ([D-56](../07-decisions.md#d-56)). Dépend de : LOT-11. Étude faite : [publicite](../etudes/publicite.md). [!] débloquée : pas avant 50 000 actifs ([D-73](../07-decisions.md#d-73)).

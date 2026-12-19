@@ -16,4 +16,4 @@ Lancement sans publicité. Si elle vient : dans la liste des sorties seulement, 
 
 ## Conclusion
 
-Intérêt financier faible au début ; risque de confiance (application de sécurité). Décision à prendre plus tard, sur la base du nombre d'utilisateurs (Q-85).
+Intérêt financier faible au début ; risque de confiance (application de sécurité). Décision à prendre plus tard, sur la base du nombre d'utilisateurs ([D-73](../07-decisions.md#d-73) : pas avant 50 000 utilisateurs actifs).

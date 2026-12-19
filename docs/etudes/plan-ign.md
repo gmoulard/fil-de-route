@@ -21,4 +21,4 @@ Aucun coût de service. Développement estimé : environ 1 jour (source de tuile
 
 ## Plan de réalisation
 
-Source de tuiles WMTS dans la carte, réglage mémorisé, mention, test de repli hors France. Non commencé : le choix de proposer ce fond et de la bascule automatique est une décision (Q-83).
+Source de tuiles WMTS dans la carte, réglage mémorisé, mention, test de repli hors France. Non commencé : le choix de proposer ce fond et de la bascule automatique a été décidé ([D-71](../07-decisions.md#d-71)).

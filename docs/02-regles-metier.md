@@ -156,8 +156,9 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 ## 11. Cartes
 
 - <a id="rg-car-01"></a>**RG-CAR-01** — Toutes les cartes utilisent OpenStreetMap, avec la mention « © les contributeurs d'OpenStreetMap » toujours visible. Pas de balisage marin ([D-16](07-decisions.md#d-16)).
-- <a id="rg-car-02"></a>**RG-CAR-02** — Pas de carte hors ligne : les serveurs d'OpenStreetMap ne le permettent pas. Sans réseau, le tracé s'affiche sur un fond uni ([D-16](07-decisions.md#d-16), [étude](etudes/cartes.md)). La couverture du réseau gardée autour du départ (NL-RG-NAV-58) s'affiche sur ce fond uni ([D-36](07-decisions.md#d-36)).
+- <a id="rg-car-02"></a>**RG-CAR-02** — Pas de carte hors ligne téléchargée ni de serveur de cartes : l'application garde en cache les tuiles déjà vues ([D-72](07-decisions.md#d-72)). Sans réseau, le tracé s'affiche sur un fond uni ([D-16](07-decisions.md#d-16), [étude](etudes/cartes.md)). La couverture du réseau gardée autour du départ (NL-RG-NAV-58) s'affiche sur ce fond uni ([D-36](07-decisions.md#d-36)).
 - <a id="rg-car-03"></a>**RG-CAR-03** — Le menu ⋮ de l'accueil porte « Couverture réseau », avant « Assistance » : il ouvre dans le navigateur Internet la carte publique de couverture du réseau mobile de l'Application web (NL-RG-NAV-64) ([D-46](07-decisions.md#d-46)).
+- <a id="rg-car-04"></a>**RG-CAR-04** — En France, le plan IGN est proposé comme second fond de carte (couches libres sans clé, Licence ouverte), avec la mention « © IGN » toujours visible ; hors de France, l'application repasse seule sur OpenStreetMap. Conditions d'usage à revérifier en ligne avant la mise en service ([D-71](07-decisions.md#d-71)).
 
 ## 12. Offre et abonnement
 
