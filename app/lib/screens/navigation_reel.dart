@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -2619,6 +2620,8 @@ class _ParametresNavigationScreenState
               ],
             ),
           const SizedBox(height: 20),
+          _LienDeLaSortie(depot: depot),
+          const SizedBox(height: 20),
           FilledButton(
             key: const Key('params-save'),
             onPressed: envoi ? null : _enregistrer,
@@ -2628,6 +2631,91 @@ class _ParametresNavigationScreenState
           const PiedDePage(),
         ],
       ),
+    );
+  }
+}
+
+/// Lien de la sortie dans « Réglages » (RG-SOR-11, RG-PAR-04) : copier,
+/// remplacer (l'ancien est coupé), désactiver ou réactiver.
+class _LienDeLaSortie extends StatelessWidget {
+  const _LienDeLaSortie({required this.depot});
+  final DepotReel depot;
+
+  Future<void> _changer(BuildContext context, bool actif) async {
+    final l = AppLocalizations.of(context);
+    final messager = ScaffoldMessenger.of(context);
+    if (actif && depot.conduite.enCours?.lienPublic != null) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.linkReplace),
+          content: Text(l.linkReplaceWarning),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              key: const Key('link-replace-confirm'),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l.linkReplace),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    String texte;
+    try {
+      await depot.changerLienPublic(actif);
+      texte = actif ? l.linkReplaced : l.linkDisabled;
+    } catch (e) {
+      texte = l.linkFailed;
+    }
+    messager.showSnackBar(SnackBar(content: Text(texte)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lien = depot.conduite.enCours?.lienPublic;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.linkTitle, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 4),
+        if (lien == null)
+          Text(l.linkNone, key: const Key('link-none'))
+        else
+          SelectableText(lien, key: const Key('link-url')),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            if (lien != null)
+              OutlinedButton(
+                key: const Key('link-copy'),
+                onPressed: () async {
+                  final messager = ScaffoldMessenger.of(context);
+                  await Clipboard.setData(ClipboardData(text: lien));
+                  messager.showSnackBar(SnackBar(content: Text(l.linkCopied)));
+                },
+                child: Text(l.linkCopy),
+              ),
+            OutlinedButton(
+              key: const Key('link-replace'),
+              onPressed: () => _changer(context, true),
+              child: Text(lien == null ? l.linkOn : l.linkReplace),
+            ),
+            if (lien != null)
+              OutlinedButton(
+                key: const Key('link-off'),
+                onPressed: () => _changer(context, false),
+                child: Text(l.linkOff),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

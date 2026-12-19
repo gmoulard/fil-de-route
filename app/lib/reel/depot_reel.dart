@@ -886,6 +886,19 @@ class DepotReel extends Depot {
     await actualiser();
   }
 
+  /// RG-SOR-11, RG-PAR-04, D-63 : [actif] vrai donne un nouveau lien à la
+  /// sortie en cours (l'ancien cesse de marcher), faux le désactive ; le
+  /// lien lu est celui du serveur.
+  Future<void> changerLienPublic(bool actif) async {
+    final id = conduite.enCours?.id;
+    if (id == null) return;
+    await api.appel('PATCH', '/v1/navigations/$id', json: {'lienPublic': actif});
+    await conduite.reprendreParametres(
+      await api.appelObjet('GET', '/v1/navigations/$id'),
+    );
+    _notifier();
+  }
+
   /// Élément du journal d'une navigation modifié (texte) ou supprimé depuis
   /// l'écran « Modification » (NL-RG-JRN-06, NL-RG-NAV-41) ; si c'est la
   /// navigation en cours sur ce téléphone, son journal suit.

@@ -480,6 +480,36 @@ void main() {
     },
   );
 
+  testWidgets('« Réglages » : lien de la sortie remplacé puis désactivé '
+      '(RG-SOR-11, D-63)', (tester) async {
+    await naviguer(tester);
+    await reveal(tester, find.byKey(const Key('voyage-params')));
+    await tester.tap(find.byKey(const Key('voyage-params')));
+    await attendre(tester);
+    await reveal(tester, find.byKey(const Key('link-replace')));
+    final id = serveur.demarrees.keys.single;
+    serveur.demarrees[id]!.remove('lienPublic');
+    // Sans lien actif : « Activer le lien » donne un lien.
+    await tester.tap(find.byKey(const Key('link-replace')));
+    await attendre(tester);
+    expect(serveur.corps['PATCH /v1/navigations/$id'], {'lienPublic': true});
+    expect(find.byKey(const Key('link-url')), findsOneWidget);
+    final premier = serveur.demarrees[id]!['lienPublic'];
+    // Remplacer : confirmation, nouveau lien.
+    await reveal(tester, find.byKey(const Key('link-replace')));
+    await tester.tap(find.byKey(const Key('link-replace')));
+    await attendre(tester);
+    await tester.tap(find.byKey(const Key('link-replace-confirm')));
+    await attendre(tester);
+    expect(serveur.demarrees[id]!['lienPublic'], isNot(premier));
+    // Désactiver.
+    await reveal(tester, find.byKey(const Key('link-off')));
+    await tester.tap(find.byKey(const Key('link-off')));
+    await attendre(tester);
+    expect(serveur.corps['PATCH /v1/navigations/$id'], {'lienPublic': false});
+    expect(find.byKey(const Key('link-none')), findsOneWidget);
+  });
+
   testWidgets(
     'position, NOTE, Photo, Vocal : envoi et résultat de chaque circuit (NL-TODO-5.4, NL-RG-COM-03)',
     (tester) async {

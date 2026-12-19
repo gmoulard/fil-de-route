@@ -29,6 +29,8 @@ class FauxServeur {
   /// Vrai : `GET /v1/contacts` ne rend aucun ami (NL-D-359).
   bool sansAmi = false;
 
+  int versionLien = 0;
+
   /// Champs facultatifs de `Parametres` reçus par `PATCH /v1/parametres`.
   final parametresPlus = <String, Object?>{};
 
@@ -602,6 +604,22 @@ class FauxServeur {
         if (c.containsKey(k)) n[k] = c[k];
       }
       if (c.containsKey('destination')) n['destination'] = c['destination'];
+      return reponse(200, n);
+    }
+    // `lienPublic` (booléen) : nouveau lien ou lien désactivé (D-63).
+    if (r.method == 'PATCH' &&
+        chemin.startsWith('/v1/navigations/') &&
+        chemin.split('/').length == 4 &&
+        demarrees.containsKey(chemin.split('/')[3])) {
+      final n = demarrees[chemin.split('/')[3]]!;
+      final c = jsonDecode(r.body) as Map<String, Object?>;
+      if (c['lienPublic'] is bool) {
+        if (c['lienPublic'] == true) {
+          n['lienPublic'] = 'https://essai.example/public/jeton${++versionLien}';
+        } else {
+          n.remove('lienPublic');
+        }
+      }
       return reponse(200, n);
     }
     if (r.method == 'GET' && chemin.startsWith('/v1/navigations/')) {
