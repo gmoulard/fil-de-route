@@ -923,6 +923,11 @@ class SettingsScreen extends StatelessWidget {
               titre(l.settingsTypes, 'settings-types'),
               RubriqueTypesSortie(depot: reel),
             ]),
+            // NL-RG-PRM-10, NL-RG-PRM-11 : couverture du réseau mobile.
+            bloc([
+              titre(l.settingsNetwork, 'settings-network'),
+              RubriqueReseau(depot: reel),
+            ]),
           ],
           bloc(navigationSms),
           if (reel != null) ...[

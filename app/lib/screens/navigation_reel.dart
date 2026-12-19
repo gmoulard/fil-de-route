@@ -2068,11 +2068,19 @@ class _SosReelScreenState extends State<SosReelScreen> {
 
   /// Après le résultat : écran « Que faire maintenant » à la place de
   /// celui-ci, avec le nom du bateau de l'alerte (NL-RG-SOS-24, NL-D-226).
-  void _suite() {
+  Future<void> _suite() async {
     final d = _depot(context);
     final nom = widget.bateau?.nom ?? d.conduite.enCours?.bateauNom;
+    final p = position?.$1;
+    // RG-SOS-04 : rappel du 112 quand le réseau du téléphone ne capte pas.
+    final rappel = p == null
+        ? false
+        : await d.sansCouvertureAppels(p.latitude, p.longitude);
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => ConduiteApresSosScreen(bateau: nom)),
+      MaterialPageRoute(
+        builder: (_) => ConduiteApresSosScreen(bateau: nom, rappel112: rappel),
+      ),
     );
   }
 
@@ -2301,7 +2309,14 @@ class _SosReelScreenState extends State<SosReelScreen> {
 /// hors connexion ; il ne se ferme pas seul, « J'ai compris » ramène à
 /// l'écran d'où le SOS est parti (NL-RG-SOS-24, NL-RG-COM-03, NL-D-226).
 class ConduiteApresSosScreen extends StatelessWidget {
-  const ConduiteApresSosScreen({super.key, this.bateau});
+  const ConduiteApresSosScreen({
+    super.key,
+    this.bateau,
+    this.rappel112 = false,
+  });
+
+  /// Le réseau du téléphone ne capte pas au point du SOS (RG-SOS-04, D-36).
+  final bool rappel112;
 
   /// Nom du bateau de l'alerte ; inconnu : « le nom de votre bateau ».
   final String? bateau;
@@ -2340,6 +2355,17 @@ class ConduiteApresSosScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text('${i + 1}. $t', style: theme.textTheme.bodyLarge),
+            ),
+          if (rappel112)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(
+                l.sosAfterNetwork112,
+                key: const Key('sos-after-112'),
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           const SizedBox(height: 8),
           FilledButton(

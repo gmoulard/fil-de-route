@@ -601,5 +601,16 @@
   "groupRemove": "Remove",
   "groupLeave": "Leave",
   "groupError": "Not possible: {erreur}",
-  "@groupError": {"placeholders": {"erreur": {"type": "String"}}}
+  "@groupError": {"placeholders": {"erreur": {"type": "String"}}},
+  "settingsNetwork": "My phone's network",
+  "settingsNetworkUnknown": "I don't know",
+  "settingsNetworkHint": "Used for the mobile network coverage on maps and in alerts. Kept for this phone.",
+  "settingsContribute": "Contribute to the network dead-zone map",
+  "coverageButton": "Coverage",
+  "coverageHide": "Hide coverage",
+  "coverageHoles": "Network often missing",
+  "coverageLegendLate": "Points that arrived late (no network?)",
+  "coverageLegendHoles": "Network often missing (users' positions)",
+  "coverageSource": "Source: Arcep, Mon réseau mobile. Theoretical map, which guarantees nothing.",
+  "sosAfterNetwork112": "112 works over the network of every operator."
 }

@@ -230,15 +230,51 @@ class _NavigationSuivieScreenState extends State<NavigationSuivieScreen> {
 }
 
 /// Carte de la navigation : tracé, dernière position (cahier des charges §6.2),
-/// fond OpenStreetMap (RG-CAR-01).
-class CarteSuivi extends StatelessWidget {
+/// fond OpenStreetMap (RG-CAR-01). Bouton « Couverture » (NL-RG-NAV-58,
+/// désactivé par défaut) : couche de l'opérateur du téléphone et cases
+/// « Réseau souvent absent » (NL-RG-NAV-60) ; le tracé est en pointillé là où
+/// les points sont arrivés en retard (NL-RG-NAV-59).
+class CarteSuivi extends StatefulWidget {
   const CarteSuivi({super.key, required this.trace, required this.enCours});
   final List<PositionGps> trace;
   final bool enCours;
 
   @override
+  State<CarteSuivi> createState() => _CarteSuiviState();
+}
+
+/// Tronçons du tracé, en pointillé quand le point d'arrivée est en retard.
+List<(List<LatLng>, bool)> tronconsDeTrace(List<PositionGps> trace) =>
+    _CarteSuiviState.troncons(trace);
+
+class _CarteSuiviState extends State<CarteSuivi> {
+  bool couverture = false;
+  bool trous = true;
+
+  /// Tronçons du tracé : un tronçon est en pointillé quand son point d'arrivée
+  /// est arrivé en retard.
+  static List<(List<LatLng>, bool)> troncons(List<PositionGps> trace) {
+    final r = <(List<LatLng>, bool)>[];
+    for (var i = 1; i < trace.length; i++) {
+      final a = LatLng(trace[i - 1].latitude, trace[i - 1].longitude);
+      final b = LatLng(trace[i].latitude, trace[i].longitude);
+      final retard = trace[i].enRetard;
+      if (r.isNotEmpty && r.last.$2 == retard) {
+        r.last.$1.add(b);
+      } else {
+        r.add(([a, b], retard));
+      }
+    }
+    return r;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final trace = widget.trace;
+    final enCours = widget.enCours;
+    final scope = DepotScope.of(context);
+    final reel = scope is DepotReel ? scope : null;
     final pts = [for (final p in trace) LatLng(p.latitude, p.longitude)];
     if (pts.isEmpty) {
       return Center(child: Text(l.followNoPosition));
@@ -253,52 +289,122 @@ class CarteSuivi extends StatelessWidget {
         border: anneau ? Border.all(color: NlColors.white, width: 4) : null,
       ),
     );
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: FlutterMap(
-        key: const Key('follow-map'),
-        options: MapOptions(
-          initialCameraFit: CameraFit.bounds(
-            bounds: bounds,
-            padding: const EdgeInsets.all(36),
-            maxZoom: 14,
-          ),
-          backgroundColor: const Color(0xFFDCEFF8),
+    final parties = troncons(trace);
+    final avecRetard = parties.any((t) => t.$2);
+    final carte = FlutterMap(
+      key: const Key('follow-map'),
+      options: MapOptions(
+        initialCameraFit: CameraFit.bounds(
+          bounds: bounds,
+          padding: const EdgeInsets.all(36),
+          maxZoom: 14,
         ),
-        children: [
-          if (SeaMap.tilesEnabled) ...[
+        backgroundColor: const Color(0xFFDCEFF8),
+      ),
+      children: [
+        if (SeaMap.tilesEnabled) ...[
+          TileLayer(
+            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            userAgentPackageName: 'org.moulard.roadlink',
+          ),
+        ],
+        if (couverture && reel != null) ...[
+          TileLayer(
+            key: const Key('coverage-layer'),
+            urlTemplate: reel.modeleCouverture(),
+            userAgentPackageName: 'org.moulard.roadlink',
+            evictErrorTileStrategy: EvictErrorTileStrategy.dispose,
+          ),
+          if (trous)
             TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+              key: const Key('holes-layer'),
+              urlTemplate: reel.modeleCouverture(trous: true),
               userAgentPackageName: 'org.moulard.roadlink',
+              evictErrorTileStrategy: EvictErrorTileStrategy.dispose,
+            ),
+        ],
+        PolylineLayer(
+          polylines: [
+            if (parties.isEmpty)
+              Polyline(points: pts, strokeWidth: 3.5, color: NlColors.ink)
+            else
+              for (final t in parties)
+                Polyline(
+                  points: t.$1,
+                  strokeWidth: 3.5,
+                  color: NlColors.ink,
+                  pattern: t.$2
+                      ? StrokePattern.dashed(segments: const [6, 6])
+                      : const StrokePattern.solid(),
+                ),
+          ],
+        ),
+        MarkerLayer(
+          markers: [
+            Marker(
+              point: pts.first,
+              width: 16,
+              height: 16,
+              child: point(NlColors.ink),
+            ),
+            Marker(
+              point: pts.last,
+              width: 22,
+              height: 22,
+              child: point(
+                enCours ? NlColors.alert : NlColors.accent,
+                anneau: true,
+              ),
             ),
           ],
-          PolylineLayer(
-            polylines: [
-              Polyline(points: pts, strokeWidth: 3.5, color: NlColors.ink),
-            ],
-          ),
-          MarkerLayer(
-            markers: [
-              Marker(
-                point: pts.first,
-                width: 16,
-                height: 16,
-                child: point(NlColors.ink),
-              ),
-              Marker(
-                point: pts.last,
-                width: 22,
-                height: 22,
-                child: point(
-                  enCours ? NlColors.alert : NlColors.accent,
-                  anneau: true,
+        ),
+        const MentionCarte(),
+      ],
+    );
+    final cadre = ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: carte,
+    );
+    if (reel == null) return cadre;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: cadre),
+        Row(
+          children: [
+            TextButton.icon(
+              key: const Key('coverage-button'),
+              onPressed: () => setState(() => couverture = !couverture),
+              icon: const Icon(Icons.signal_cellular_alt),
+              label: Text(couverture ? l.coverageHide : l.coverageButton),
+            ),
+            if (couverture)
+              Expanded(
+                child: CheckboxListTile(
+                  key: const Key('coverage-holes'),
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(l.coverageHoles),
+                  value: trous,
+                  onChanged: (v) => setState(() => trous = v ?? true),
                 ),
               ),
-            ],
+          ],
+        ),
+        if (couverture)
+          Text(
+            l.coverageSource,
+            key: const Key('coverage-source'),
+            style: Theme.of(context).textTheme.bodySmall,
           ),
-          const MentionCarte(),
-        ],
-      ),
+        if (avecRetard)
+          Text(
+            l.coverageLegendLate,
+            key: const Key('coverage-late'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+      ],
     );
   }
 }

@@ -239,6 +239,14 @@ class StockageSession {
   Future<void> choisirUniteVitesse(String code) =>
       _p.setString(_uniteVitesse, code);
 
+  /// « Réseau de mon téléphone » (NL-RG-PRM-10) : `orange`, `sfr`, `bouygues`,
+  /// `free` ; vide : « Je ne sais pas ». Gardé aussi par le serveur pour ce
+  /// téléphone (champ `operateur` de l'appareil).
+  static const _operateur = 'roadlink.operateur';
+  String? get operateur => _p.getString(_operateur);
+  Future<void> choisirOperateur(String? code) =>
+      code == null ? _p.remove(_operateur) : _p.setString(_operateur, code);
+
   /// Réglages « Mes sorties » et « SMS à mes amis » de RG-PRM-01 que le
   /// serveur ne garde pas encore (Q-35) : gardés sur le téléphone.
   static const _lienParAventure = 'roadlink.lienParAventure';

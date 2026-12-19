@@ -601,5 +601,16 @@
   "groupRemove": "Rimuovi",
   "groupLeave": "Esci",
   "groupError": "Non possibile: {erreur}",
-  "@groupError": {"placeholders": {"erreur": {"type": "String"}}}
+  "@groupError": {"placeholders": {"erreur": {"type": "String"}}},
+  "settingsNetwork": "Rete del mio telefono",
+  "settingsNetworkUnknown": "Non lo so",
+  "settingsNetworkHint": "Serve per la copertura della rete mobile sulle mappe e negli avvisi. Impostazione salvata per questo telefono.",
+  "settingsContribute": "Contribuire alla mappa delle zone senza rete",
+  "coverageButton": "Copertura",
+  "coverageHide": "Nascondi la copertura",
+  "coverageHoles": "Rete spesso assente",
+  "coverageLegendLate": "Punti arrivati in ritardo (niente rete?)",
+  "coverageLegendHoles": "Rete spesso assente (posizioni degli utenti)",
+  "coverageSource": "Fonte: Arcep, Mon réseau mobile. Mappa teorica, che non garantisce nulla.",
+  "sosAfterNetwork112": "Il 112 passa dalla rete di tutti gli operatori."
 }

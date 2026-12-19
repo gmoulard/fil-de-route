@@ -24,11 +24,24 @@ class PositionGps {
     required this.longitude,
     required this.heureAcquisition,
     this.precisionMetres,
+    this.enRetard = false,
   });
+
+  /// Arrivée au serveur plus de 10 minutes après son acquisition (NL-RG-NAV-59) :
+  /// le tracé qui y mène est en pointillé.
+  final bool enRetard;
   final double latitude;
   final double longitude;
   final DateTime heureAcquisition;
   final double? precisionMetres;
+
+  PositionGps avecRetard(bool retard) => PositionGps(
+    latitude: latitude,
+    longitude: longitude,
+    heureAcquisition: heureAcquisition,
+    precisionMetres: precisionMetres,
+    enRetard: retard,
+  );
 
   Map<String, Object?> versJson() => {
     'latitude': latitude,
@@ -623,6 +636,7 @@ class ProfilNl {
     this.push = const {},
     this.avecMotDePasse = true,
     this.lienPublic = true,
+    this.contribuerTrousReseau = true,
     this.recevoirSms = true,
     this.emailsDebut = true,
     this.parDefaut = false,
@@ -665,6 +679,10 @@ class ProfilNl {
   /// coché par défaut.
   final bool lienPublic;
 
+  /// « Contribuer à la carte des trous de réseau » (NL-RG-PRM-11), coché par
+  /// défaut.
+  final bool contribuerTrousReseau;
+
   /// « Recevoir les SMS des navigations que je suis » (NL-RG-SMS-01, NL-D-241).
   final bool recevoirSms;
 
@@ -682,6 +700,7 @@ class ProfilNl {
       id: j['id'] as String?,
       avecMotDePasse: j['avecMotDePasse'] != false,
       lienPublic: j['lienPublic'] != false,
+      contribuerTrousReseau: j['contribuerTrousReseau'] != false,
       recevoirSms: j['recevoirSms'] != false,
       emailsDebut: j['emailsDebut'] != false,
       parDefaut: j['parDefaut'] == true,
