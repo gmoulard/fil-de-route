@@ -122,49 +122,45 @@ void main() {
     },
   );
 
-  test(
-    'langue inconnue du téléphone : anglais par défaut (NL-D-255, NL-D-356)',
-    () {
-      expect(langueParDefaut('fr'), 'fr');
-      expect(langueParDefaut('en'), 'en');
-      expect(langueParDefaut('es'), 'es');
-      expect(langueParDefaut('it'), 'it');
-      expect(langueParDefaut('de'), 'de');
-      expect(langueParDefaut('pt'), 'en');
-      expect(langueParDefaut(null), 'en');
-    },
-  );
+  test('langue inconnue du téléphone : anglais par défaut (NL-D-255, NL-D-356)', () {
+    expect(langueParDefaut('fr'), 'fr');
+    expect(langueParDefaut('en'), 'en');
+    expect(langueParDefaut('es'), 'es');
+    expect(langueParDefaut('it'), 'it');
+    expect(langueParDefaut('de'), 'de');
+    expect(langueParDefaut('pt'), 'en');
+    expect(langueParDefaut(null), 'en');
+  });
 
   for (final (nom, locale, bouton, code, libelle) in const [
     ('allemand', Locale('de', 'DE'), 'Anmelden', 'de', 'Deutsch'),
     ('portugais', Locale('pt', 'PT'), 'Sign in', 'en', 'English'),
   ]) {
-    testWidgets(
-      'téléphone en $nom : application en « $libelle » (NL-D-255, NL-D-356)',
-      (tester) async {
-        SharedPreferences.setMockInitialValues({
-          // Téléphone qui a déjà porté un compte : écran de connexion (NL-RG-CPT-18).
-          'roadlink.compteEmail': 'ancien@exemple.fr',
-        });
-        tester.platformDispatcher.localeTestValue = locale;
-        tester.platformDispatcher.localesTestValue = [locale];
-        addTearDown(tester.platformDispatcher.clearAllTestValues);
-        final serveur = FauxServeur()..navigationEnCours = false;
-        setPhone(tester);
-        final session = await tester.runAsync(StockageSession.ouvrir);
-        await tester.pumpWidget(
-          RoadlinkApp(
-            depot: serveur.depot(session!, BaseMemoire()),
-            langueDuTelephone: true,
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.widgetWithText(FilledButton, bouton), findsOneWidget);
-        expect(
-          tester.getSemantics(find.byKey(Key('language-$code'))),
-          isSemantics(isButton: true, isSelected: true, label: libelle),
-        );
-      },
-    );
+    testWidgets('téléphone en $nom : application en « $libelle » (NL-D-255, NL-D-356)', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        // Téléphone qui a déjà porté un compte : écran de connexion (NL-RG-CPT-18).
+        'roadlink.compteEmail': 'ancien@exemple.fr',
+      });
+      tester.platformDispatcher.localeTestValue = locale;
+      tester.platformDispatcher.localesTestValue = [locale];
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      final serveur = FauxServeur()..navigationEnCours = false;
+      setPhone(tester);
+      final session = await tester.runAsync(StockageSession.ouvrir);
+      await tester.pumpWidget(
+        RoadlinkApp(
+          depot: serveur.depot(session!, BaseMemoire()),
+          langueDuTelephone: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(FilledButton, bouton), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byKey(Key('language-$code'))),
+        isSemantics(isButton: true, isSelected: true, label: libelle),
+      );
+    });
   }
 }

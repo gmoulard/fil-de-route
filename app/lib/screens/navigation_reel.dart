@@ -137,46 +137,23 @@ Future<void> proposerBatterie(BuildContext context, DepotReel depot) async {
 /// Nom affiché d'un type de sortie (RG-TYP-08, D-68) : les quatre types de
 /// base sont traduits, le nom enregistré (français) reste l'identité
 /// (`cleType`) ; un type créé par le voyageur s'affiche tel quel.
-String nomTypeAffiche(AppLocalizations l, String nom) => switch (cleType(nom)) {
-  'balade' => l.outingTypeBaseWalk,
-  'marche' => l.outingTypeBaseMarch,
-  'roller' => l.outingTypeBaseSkate,
-  'velo' => l.outingTypeBaseBike,
-  _ => nom,
-};
+String nomTypeAffiche(AppLocalizations l, String nom) =>
+    switch (cleType(nom)) {
+      'balade' => l.outingTypeBaseWalk,
+      'marche' => l.outingTypeBaseMarch,
+      'roller' => l.outingTypeBaseSkate,
+      'velo' => l.outingTypeBaseBike,
+      _ => nom,
+    };
 
 /// Clé de comparaison de deux types de sortie (RG-TYP-02) : sans
 /// majuscules, accents ni espaces en trop.
 String cleType(String s) {
   const accents = {
-    'à': 'a',
-    'â': 'a',
-    'ä': 'a',
-    'á': 'a',
-    'ã': 'a',
-    'ç': 'c',
-    'é': 'e',
-    'è': 'e',
-    'ê': 'e',
-    'ë': 'e',
-    'í': 'i',
-    'î': 'i',
-    'ï': 'i',
-    'ì': 'i',
-    'ñ': 'n',
-    'ó': 'o',
-    'ô': 'o',
-    'ö': 'o',
-    'ò': 'o',
-    'õ': 'o',
-    'ú': 'u',
-    'û': 'u',
-    'ü': 'u',
-    'ù': 'u',
-    'ÿ': 'y',
-    'œ': 'oe',
-    'æ': 'ae',
-    'ß': 'ss',
+    'à': 'a', 'â': 'a', 'ä': 'a', 'á': 'a', 'ã': 'a', 'ç': 'c', 'é': 'e',
+    'è': 'e', 'ê': 'e', 'ë': 'e', 'í': 'i', 'î': 'i', 'ï': 'i', 'ì': 'i',
+    'ñ': 'n', 'ó': 'o', 'ô': 'o', 'ö': 'o', 'ò': 'o', 'õ': 'o', 'ú': 'u',
+    'û': 'u', 'ü': 'u', 'ù': 'u', 'ÿ': 'y', 'œ': 'oe', 'æ': 'ae', 'ß': 'ss',
   };
   final b = StringBuffer();
   for (final c in s.trim().toLowerCase().split('')) {
@@ -221,17 +198,16 @@ class _StartReelScreenState extends State<StartReelScreen> {
 
   /// Types proposés : ceux du compte encore en service, du dernier utilisé
   /// au plus ancien, puis les types de base absents (RG-TYP-03).
-  late final List<String> types =
-      [
-        for (final n in [
-          ...widget.bateaux.where((b) => !b.masque).map((b) => b.nom.trim()),
-          ...typesDeBase,
-        ])
-          if (n.isNotEmpty) n,
-      ].fold<List<String>>([], (l, n) {
-        if (!l.any((x) => cleType(x) == cleType(n))) l.add(n);
-        return l;
-      });
+  late final List<String> types = [
+    for (final n in [
+      ...widget.bateaux.where((b) => !b.masque).map((b) => b.nom.trim()),
+      ...typesDeBase,
+    ])
+      if (n.isNotEmpty) n,
+  ].fold<List<String>>([], (l, n) {
+    if (!l.any((x) => cleType(x) == cleType(n))) l.add(n);
+    return l;
+  });
 
   /// Type choisi : celui de la dernière sortie, « Balade » à la première
   /// (RG-TYP-04).
@@ -1084,7 +1060,8 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
     final nav = Navigator.of(context);
     await showSendResult(context, l.voyageFinished, [
       ...lignesResultat(l, etat, sms: sms),
-      if (heureCorrigee != null) l.returnCorrected(fmtTime(heureCorrigee)),
+      if (heureCorrigee != null)
+        l.returnCorrected(fmtTime(heureCorrigee)),
       if (!etat.recu && !etat.refuse) l.pageOffline,
     ]);
     if (!nav.mounted) return;
@@ -1600,7 +1577,9 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                         const SizedBox(height: 24),
                         // RG-SOS-01 : « SOS » seul, en pleine largeur ; pas de
                         // « PAN - Incident » à terre (RG-APP-07).
-                        SosButton(onPressed: () => confirmSosReel(context)),
+                        SosButton(
+                          onPressed: () => confirmSosReel(context),
+                        ),
                         const SizedBox(height: 12),
                         // NL-RG-NAV-39 : la fin reste au téléphone qui a démarré.
                         if (n.rejointe)
@@ -1705,8 +1684,9 @@ class AvisCloture extends StatelessWidget {
         subtitle: Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const QuotaScreen())),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const QuotaScreen())),
             child: Text(l.menuQuota),
           ),
         ),
@@ -1758,7 +1738,11 @@ class _PoliceCommune extends StatelessWidget {
       final deux = (largeur - 12) / 2 - 12, trois = (largeur - 16) / 3 - 12;
       return TaillePoliceBoutons(
         taille: TaillePoliceBoutons.calculer(context, [
-          for (final t in [l.sendPosition, l.speedCourseButton, l.sosButton])
+          for (final t in [
+            l.sendPosition,
+            l.speedCourseButton,
+            l.sosButton,
+          ])
             (t, deux),
           for (final t in [l.noteButton, l.photoButton, l.voiceButton])
             (t, trois),
@@ -1808,10 +1792,11 @@ class BoutonCompact extends StatelessWidget {
 /// Pluie 0,4 mm/h » ; seulement les valeurs relevées, null sans relevé.
 String? ligneMeteo(AppLocalizations l, MeteoSortie? m) {
   if (m == null || m.vide) return null;
-  String nb(double v, int d) => NumberFormat.decimalPatternDigits(
-    locale: l.localeName,
-    decimalDigits: d,
-  ).format(v);
+  String nb(double v, int d) =>
+      NumberFormat.decimalPatternDigits(
+        locale: l.localeName,
+        decimalDigits: d,
+      ).format(v);
   return [
     if (m.ventKmh != null) l.meteoWind(nb(m.ventKmh!, 0)),
     if (m.temperature != null) l.meteoTemperature(nb(m.temperature!, 1)),

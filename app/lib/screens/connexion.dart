@@ -430,8 +430,9 @@ class _CreationCompteScreenState extends State<CreationCompteScreen> {
     final l = AppLocalizations.of(context);
     final depot = _depot(context);
     final code = Localizations.localeOf(context).languageCode;
-    final langue =
-        AppLocalizations.supportedLocales.any((x) => x.languageCode == code)
+    final langue = AppLocalizations.supportedLocales.any(
+      (x) => x.languageCode == code,
+    )
         ? code
         : 'fr';
     if (_nom.text.trim().isEmpty || _email.text.trim().isEmpty) {
@@ -518,7 +519,10 @@ class _CreationCompteScreenState extends State<CreationCompteScreen> {
                     ),
                     if (_erreur != null) ...[
                       const SizedBox(height: 8),
-                      MessageErreur(_erreur!, key: const Key('account-error')),
+                      MessageErreur(
+                        _erreur!,
+                        key: const Key('account-error'),
+                      ),
                     ],
                     const SizedBox(height: 8),
                     FilledButton(

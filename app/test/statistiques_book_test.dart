@@ -2,24 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:roadlink/depot/modeles.dart';
 import 'package:roadlink/reel/statistiques_book.dart';
 
-ResumeNavigation n(
-  String id,
-  String type,
-  DateTime d,
-  double m,
-  int min, {
-  bool cours = false,
-  bool ami = false,
-}) => ResumeNavigation(
-  id: id,
-  nom: id,
-  enCours: cours,
-  debut: d,
-  bateauNom: type,
-  distanceMetres: m,
-  dureeMinutes: min,
-  commeAmi: ami,
-);
+ResumeNavigation n(String id, String type, DateTime d, double m, int min,
+        {bool cours = false, bool ami = false}) =>
+    ResumeNavigation(
+      id: id, nom: id, enCours: cours, debut: d, bateauNom: type,
+      distanceMetres: m, dureeMinutes: min, commeAmi: ami,
+    );
 
 void main() {
   test('statistiques par année et par type, sorties terminées du compte', () {

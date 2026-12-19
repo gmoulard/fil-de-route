@@ -892,11 +892,7 @@ class DepotReel extends Depot {
   Future<void> changerLienPublic(bool actif) async {
     final id = conduite.enCours?.id;
     if (id == null) return;
-    await api.appel(
-      'PATCH',
-      '/v1/navigations/$id',
-      json: {'lienPublic': actif},
-    );
+    await api.appel('PATCH', '/v1/navigations/$id', json: {'lienPublic': actif});
     await conduite.reprendreParametres(
       await api.appelObjet('GET', '/v1/navigations/$id'),
     );

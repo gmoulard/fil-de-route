@@ -162,7 +162,9 @@ class _VitesseCapScreenState extends State<VitesseCapScreen> {
 
     String routeDe(FiltreVitesseRoute f) {
       final r = f.valeurA(maintenant).routeDegres;
-      return r == null ? '—' : (r.round() % 360).toString().padLeft(3, '0');
+      return r == null
+          ? '—'
+          : (r.round() % 360).toString().padLeft(3, '0');
     }
 
     // Étiquette, filtre, suffixe des clés, historiques de la vitesse et de
@@ -172,7 +174,9 @@ class _VitesseCapScreenState extends State<VitesseCapScreen> {
       Lissage.reactif => [
         ('', _reactif, '', _histReactif, _routesReactif, false),
       ],
-      Lissage.stable => [('', _stable, '', _histStable, _routesStable, false)],
+      Lissage.stable => [
+        ('', _stable, '', _histStable, _routesStable, false),
+      ],
       Lissage.mixte => [
         (
           l.smoothingReactive,
@@ -372,11 +376,14 @@ class _VitesseCapScreenState extends State<VitesseCapScreen> {
                       () => _lissage = Lissage
                           .values[(_lissage.index + 1) % Lissage.values.length],
                     ),
-                    child: Text(switch (_lissage) {
-                      Lissage.reactif => l.smoothingReactive,
-                      Lissage.stable => l.smoothingStable,
-                      Lissage.mixte => l.smoothingMixed,
-                    }, style: texteBouton),
+                    child: Text(
+                      switch (_lissage) {
+                        Lissage.reactif => l.smoothingReactive,
+                        Lissage.stable => l.smoothingStable,
+                        Lissage.mixte => l.smoothingMixed,
+                      },
+                      style: texteBouton,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

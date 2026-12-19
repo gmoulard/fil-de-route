@@ -40,11 +40,8 @@ void main() {
       (NlColors.onChoiceDark, NlColors.choiceDark),
       (NlColors.alertDark, NlColors.skyDark),
     ]) {
-      expect(
-        contraste(texte, fond),
-        greaterThanOrEqualTo(4.5),
-        reason: '$texte sur $fond',
-      );
+      expect(contraste(texte, fond), greaterThanOrEqualTo(4.5),
+          reason: '$texte sur $fond');
     }
   });
 
@@ -139,7 +136,9 @@ void main() {
     });
   }
 
-  testWidgets('SOS à la taille des autres boutons (NL-D-325)', (tester) async {
+  testWidgets('SOS à la taille des autres boutons (NL-D-325)', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: nlTheme(Brightness.light, reel: true),
@@ -147,13 +146,18 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('fr'),
         home: Scaffold(
-          body: Column(children: [SosButton(onPressed: () {})]),
+          body: Column(
+            children: [
+              SosButton(onPressed: () {}),
+            ],
+          ),
         ),
       ),
     );
     for (final libelle in ['SOS - Problème']) {
-      final style = DefaultTextStyle.of(tester.element(find.text(libelle)))
-          .style;
+      final style = DefaultTextStyle.of(
+        tester.element(find.text(libelle)),
+      ).style;
       expect(style.fontSize, kTaillePoliceBouton);
     }
   });

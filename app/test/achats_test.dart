@@ -67,19 +67,14 @@ void main() {
     });
   }
 
-  testWidgets(
-    'l\'écran dit que l\'abonnement vaut dans NautiLink et restaure les achats',
-    (tester) async {
-      final achats = FauxAchats(ResultatAchat.ouvert, prixAffiche: '15,00 €');
-      await ouvrirQuota(tester, achats);
-      expect(
-        find.textContaining('Il vaut aussi dans NautiLink'),
-        findsOneWidget,
-      );
-      await reveal(tester, find.byKey(const Key('subscribe-restore')));
-      await tester.tap(find.byKey(const Key('subscribe-restore')));
-      await tester.pump();
-      expect(achats.restaurations, 1);
-    },
-  );
+  testWidgets('l\'écran dit que l\'abonnement vaut dans NautiLink et restaure les achats',
+      (tester) async {
+    final achats = FauxAchats(ResultatAchat.ouvert, prixAffiche: '15,00 €');
+    await ouvrirQuota(tester, achats);
+    expect(find.textContaining('Il vaut aussi dans NautiLink'), findsOneWidget);
+    await reveal(tester, find.byKey(const Key('subscribe-restore')));
+    await tester.tap(find.byKey(const Key('subscribe-restore')));
+    await tester.pump();
+    expect(achats.restaurations, 1);
+  });
 }

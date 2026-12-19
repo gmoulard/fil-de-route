@@ -618,8 +618,7 @@ class FauxServeur {
       final c = jsonDecode(r.body) as Map<String, Object?>;
       if (c['lienPublic'] is bool) {
         if (c['lienPublic'] == true) {
-          n['lienPublic'] =
-              'https://essai.example/public/jeton${++versionLien}';
+          n['lienPublic'] = 'https://essai.example/public/jeton${++versionLien}';
         } else {
           n.remove('lienPublic');
         }

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'book_carte.dart';
 import 'book_stats.dart';
-
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
@@ -164,8 +162,9 @@ class HomeScreen extends StatelessWidget {
         if (v == 'connexion') {
           // Connexion à un compte existant, puis fusion ou mise de côté du
           // compte sans mot de passe (NL-RG-CPT-22, NL-RG-CPT-23, NL-D-293).
-          Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const ConnexionScreen()));
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const ConnexionScreen()),
+          );
           return;
         }
         final page = switch (v) {
@@ -452,10 +451,7 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
     final reel = depot is DepotReel;
     final recue = reel ? depot.navigationsRecuesLe : null;
     final mine = depot.navigations
-        .where(
-          (n) =>
-              !n.commeAmi && (filtreType == null || n.bateauNom == filtreType),
-        )
+        .where((n) => !n.commeAmi && (filtreType == null || n.bateauNom == filtreType))
         .toList();
     final types = {
       for (final n in depot.navigations)
@@ -539,9 +535,7 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
             tooltip: l.bookMap,
             icon: const Icon(Icons.map_outlined),
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const CarteGeneraleBookScreen(),
-              ),
+              MaterialPageRoute(builder: (_) => const CarteGeneraleBookScreen()),
             ),
           ),
           IconButton(
@@ -686,8 +680,9 @@ class BoutonRestaurer extends StatelessWidget {
       key: const Key('subscribe-restore'),
       onPressed: () async {
         if (d.horsConnexion) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(l.subscribeOffline)));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l.subscribeOffline)),
+          );
           return;
         }
         try {

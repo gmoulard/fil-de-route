@@ -217,9 +217,7 @@ void main() {
   });
 
   testWidgets('premier lancement : avertissement, compte créé d\'office, '
-      'bandeau « Protéger mon compte » (NL-RG-CPT-18, NL-RG-CPT-22)', (
-    tester,
-  ) async {
+      'bandeau « Protéger mon compte » (NL-RG-CPT-18, NL-RG-CPT-22)', (tester) async {
     setPhone(tester);
     final s = await tester.runAsync(StockageSession.ouvrir);
     await tester.pumpWidget(

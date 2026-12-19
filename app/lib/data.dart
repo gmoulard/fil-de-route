@@ -178,9 +178,7 @@ String fmtChrono(Duration d) {
 /// dixième, sans décimale nulle, virgule ou point selon la langue.
 String fmtKmChrono(AppLocalizations l, double metres) {
   final v = (metres / 100).round() / 10;
-  var n = v == v.truncateToDouble()
-      ? v.toStringAsFixed(0)
-      : v.toStringAsFixed(1);
+  var n = v == v.truncateToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
   if (!l.localeName.startsWith('en')) n = n.replaceAll('.', ',');
   return l.distanceKm(n);
 }

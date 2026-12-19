@@ -43,14 +43,16 @@ void main() {
       if (op == 'evenement') c as Map,
   ];
 
-  Future<NavigationLocale> demarrer(DepotReel d, {String? destination}) async =>
-      d.demarrer(
-        bateau: (await d.bateauxDuTelephone()).first,
-        personnesABord: 3,
-        personnesAlertees: ['c1'],
-        destination: destination,
-        parametres: d.parametres,
-      );
+  Future<NavigationLocale> demarrer(
+    DepotReel d, {
+    String? destination,
+  }) async => d.demarrer(
+    bateau: (await d.bateauxDuTelephone()).first,
+    personnesABord: 3,
+    personnesAlertees: ['c1'],
+    destination: destination,
+    parametres: d.parametres,
+  );
 
   group('démarrage (NL-TODO-5.2)', () {
     test('démarrage envoyé au serveur avec bateau, destination, fréquence, personnes et position (NL-RG-NAV-08)', () async {
@@ -225,10 +227,7 @@ void main() {
       expect(c.questionVeille(active: true), isFalse); // 1 heure seulement
       await position(0.003);
       expect(c.questionVeille(active: true), isTrue);
-      expect(
-        c.questionVeille(active: false),
-        isFalse,
-      ); // veille coupée (RG-VEI-01)
+      expect(c.questionVeille(active: false), isFalse); // veille coupée (RG-VEI-01)
       await c.veilleRepondue();
       expect(c.questionVeille(active: true), isFalse);
       // La position de la réponse ouvre la nouvelle heure : 1 heure après, question.
@@ -335,17 +334,20 @@ void main() {
       },
     );
 
-    test('GPS sans réponse : position automatique « GPS non disponible » (NL-D-139)', () async {
-      final d = await connecte();
-      await demarrer(d);
-      gps.position = null;
-      heure = heure.add(const Duration(hours: 1));
-      await d.conduite.verifierPositionAutomatique();
-      await d.file.attendrePasse();
-      final e = evenements().single;
-      expect(e['gpsDisponible'], isFalse);
-      expect(e.containsKey('position'), isFalse);
-    });
+    test(
+      'GPS sans réponse : position automatique « GPS non disponible » (NL-D-139)',
+      () async {
+        final d = await connecte();
+        await demarrer(d);
+        gps.position = null;
+        heure = heure.add(const Duration(hours: 1));
+        await d.conduite.verifierPositionAutomatique();
+        await d.file.attendrePasse();
+        final e = evenements().single;
+        expect(e['gpsDisponible'], isFalse);
+        expect(e.containsKey('position'), isFalse);
+      },
+    );
 
     test('« Paramètres navigation » : hors connexion gardés et envoyés au retour, repris du serveur (NL-RG-NAV-42, NL-RG-COM-05)', () async {
       final d = await connecte();
