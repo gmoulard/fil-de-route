@@ -522,5 +522,6 @@
   "allGoodSent": "«Tutto bene» inviato",
   "distanceKm": "{distance} km",
   "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
-  "noNetworkDelay": "Ritardo «Nessuna rete»"
+  "noNetworkDelay": "Ritardo «Nessuna rete»",
+  "defaultOutingName": "{type} del {date}"
 }

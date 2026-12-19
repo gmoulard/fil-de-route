@@ -594,5 +594,7 @@
   "allGoodSent": "« Tout va bien » envoyé",
   "distanceKm": "{distance} km",
   "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
-  "noNetworkDelay": "Délai « Pas de réseau »"
+  "noNetworkDelay": "Délai « Pas de réseau »",
+  "defaultOutingName": "{type} du {date}",
+  "@defaultOutingName": {"description": "Nom par défaut d'une sortie (RG-SOR-02) : « Balade du 17 décembre ».", "placeholders": {"type": {"type": "String"}, "date": {"type": "String"}}}
 }

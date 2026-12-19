@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data.dart';
@@ -403,10 +404,14 @@ class _StartReelScreenState extends State<StartReelScreen> {
   }
 
   /// RG-SOR-02 : nom choisi au départ, donné au serveur après le début ;
-  /// sans nom, celui du serveur reste.
-  Future<void> _nommer(DepotReel depot, String id) async {
-    final nom = nomSortie.text.trim();
-    if (nom.isEmpty) return;
+  /// sans nom, le type et la date : « Balade du 17 décembre ».
+  Future<void> _nommer(DepotReel depot, String id, String type) async {
+    var nom = nomSortie.text.trim();
+    if (nom.isEmpty) {
+      final l = AppLocalizations.of(context);
+      final date = DateFormat.MMMMd(l.localeName).format(DateTime.now());
+      nom = l.defaultOutingName(type, date);
+    }
     try {
       await depot.modifierNavigation(id, {'nom': nom});
     } catch (e) {
@@ -452,7 +457,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
         delaiSansPointMinutes: delai ?? depot.session.dernierDelaiSansPoint,
       );
       if (!mounted) return;
-      await _nommer(depot, n.id);
+      await _nommer(depot, n.id, (autreOuvert ? autre.text : type).trim());
       if (!mounted) return;
       await _enregistrerNouvelles(depot, n.id);
       final etat = await depot.file.etat('demarrage:${n.id}');

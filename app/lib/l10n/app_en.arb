@@ -522,5 +522,6 @@
   "allGoodSent": "“All good” sent",
   "distanceKm": "{distance} km",
   "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
-  "noNetworkDelay": "“No network” delay"
+  "noNetworkDelay": "“No network” delay",
+  "defaultOutingName": "{type} on {date}"
 }
