@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -150,7 +151,11 @@ class _NavigationSuivieScreenState extends State<NavigationSuivieScreen> {
                 const SizedBox(height: 12),
                 SizedBox(
                   height: 260,
-                  child: CarteSuivi(trace: s.trace, enCours: r.enCours),
+                  child: CarteSuivi(
+                    trace: s.trace,
+                    enCours: r.enCours,
+                    reduite: true,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 // NL-RG-PAR-08 : fiche du bateau et amis.
@@ -236,9 +241,19 @@ class _NavigationSuivieScreenState extends State<NavigationSuivieScreen> {
 /// « Réseau souvent absent » (NL-RG-NAV-60) ; le tracé est en pointillé là où
 /// les points sont arrivés en retard (NL-RG-NAV-59).
 class CarteSuivi extends StatefulWidget {
-  const CarteSuivi({super.key, required this.trace, required this.enCours});
+  const CarteSuivi({
+    super.key,
+    required this.trace,
+    required this.enCours,
+    this.reduite = false,
+  });
   final List<PositionGps> trace;
   final bool enCours;
+
+  /// Petite carte d'une page (RG-CAR-07, NL-D-422) : ni bouton ni légende,
+  /// seulement le tracé et la mention du fond ; un toucher l'ouvre en plein
+  /// écran, où bouton et légende restent, « Retour » en bas à droite.
+  final bool reduite;
 
   @override
   State<CarteSuivi> createState() => _CarteSuiviState();
@@ -267,6 +282,48 @@ class _CarteSuiviState extends State<CarteSuivi> {
       }
     }
     return r;
+  }
+
+  /// Plein écran de la petite carte (NL-D-422) : même carte, bouton et
+  /// légende compris, « Retour » en bas à droite.
+  void _pleinEcran() {
+    final l = AppLocalizations.of(context);
+    final d = context.getInheritedWidgetOfExactType<DepotScope>()?.notifier;
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (c) {
+            final plein = Scaffold(
+              body: Stack(
+                children: [
+                  Positioned.fill(
+                    child: CarteSuivi(
+                      key: const Key('follow-map-full'),
+                      trace: widget.trace,
+                      enCours: widget.enCours,
+                    ),
+                  ),
+                  SafeArea(
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 28),
+                        child: FilledButton(
+                          key: const Key('follow-map-back'),
+                          onPressed: () => Navigator.of(c).pop(),
+                          child: Text(l.back),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+            return d == null ? plein : DepotScope(depot: d, child: plein);
+          },
+        ),
+      ),
+    );
   }
 
   @override
@@ -301,6 +358,7 @@ class _CarteSuiviState extends State<CarteSuivi> {
           maxZoom: 14,
         ),
         backgroundColor: const Color(0xFFDCEFF8),
+        onTap: widget.reduite ? (_, _) => _pleinEcran() : null,
       ),
       children: [
         if (SeaMap.tilesEnabled) ...[
@@ -310,7 +368,7 @@ class _CarteSuiviState extends State<CarteSuivi> {
             userAgentPackageName: 'org.moulard.roadlink',
           ),
         ],
-        if (couverture && reel != null) ...[
+        if (couverture && reel != null && !widget.reduite) ...[
           TileLayer(
             key: const Key('coverage-layer'),
             urlTemplate: reel.modeleCouverture(),
@@ -367,7 +425,7 @@ class _CarteSuiviState extends State<CarteSuivi> {
       borderRadius: BorderRadius.circular(14),
       child: carte,
     );
-    if (reel == null) return cadre;
+    if (reel == null || widget.reduite) return cadre;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import '../depot/depot.dart';
@@ -23,6 +23,7 @@ import 'sms_navigation.dart';
 import 'stockage_session.dart';
 import 'unite_vitesse.dart';
 import 'telephone.dart';
+import 'journal_gps.dart';
 import 'tuiles_prechargement.dart';
 
 /// Dépôt de la vraie application (NL-D-127) : données relues sur le serveur,
@@ -65,6 +66,11 @@ class DepotReel extends Depot {
       maintenant: horloge,
       pasVerification: pasVerification,
     )..addListener(_notifier);
+    // Journal du GPS de la sortie en cours (RG-SOR-15, D-76).
+    journalGps = JournalGps(base: base, positions: this.positions);
+    conduite.addListener(
+      () => unawaited(journalGps.suivre(conduite.enCours?.id)),
+    );
     envoisSms = EnvoisSms(canal: this.canalSms, nouvelId: this.file.nouvelId)
       ..addListener(_notifier);
     sms = SmsNavigation(
@@ -102,6 +108,27 @@ class DepotReel extends Depot {
         .listen((e) => medias?.oublier(e.id));
   }
 
+  /// Préchargement des fonds de carte au démarrage (RG-CAR-06, D-76) :
+  /// quelques secondes après l'ouverture, autour de la position actuelle
+  /// (sinon la dernière connue), sans demander l'autorisation.
+  static Future<void> _prechargerCarte(SourcePosition positions) async {
+    await Future<void>.delayed(const Duration(seconds: 10));
+    final p = await positions.positionActuelle() ?? positions.derniereConnue;
+    final cache = cacheCarte();
+    if (p == null || cache == null) return;
+    final client = http.Client();
+    try {
+      await prechargerTuiles(
+        latitude: p.latitude,
+        longitude: p.longitude,
+        cache: cache,
+        client: client,
+      );
+    } finally {
+      client.close();
+    }
+  }
+
   /// Dépôt du téléphone : préférences, base SQLite (en mémoire sur le Web,
   /// où sqflite n'existe pas) et serveur de [kApiUrl].
   static Future<DepotReel> creer() async {
@@ -115,6 +142,10 @@ class DepotReel extends Depot {
       base = BaseMemoire();
     }
     final api = ClientApi(base: kApiUrl, session: session);
+    final positions = kIsWeb && !kValidationWeb ? null : GpsTelephone();
+    // RG-CAR-06, D-76 : fonds de carte préchargés autour de la position
+    // actuelle, en arrière-plan.
+    if (positions != null && !kIsWeb) unawaited(_prechargerCarte(positions));
     final p = plateformeDuTelephone();
     final push = p == null ? null : await PushFirebase.creer(ios: p == 'ios');
     return DepotReel(
@@ -122,7 +153,7 @@ class DepotReel extends Depot {
       session: session,
       base: base,
       plateforme: plateformeDuTelephone(),
-      positions: kIsWeb && !kValidationWeb ? null : GpsTelephone(),
+      positions: positions,
       medias: kIsWeb ? null : MediasTelephone(),
       canalSms: switch (p) {
         'android' => SmsAndroid(),
@@ -210,6 +241,9 @@ class DepotReel extends Depot {
 
   @override
   final SourcePosition positions;
+
+  /// Mesures du GPS de la sortie en cours (RG-SOR-15, D-76).
+  late final JournalGps journalGps;
 
   EtatSession _etat = EtatSession.chargement;
   bool _horsConnexion = false;
@@ -1863,6 +1897,7 @@ class DepotReel extends Depot {
   @override
   void dispose() {
     _ferme = true;
+    journalGps.dispose();
     conduite.dispose();
     envoisSms.dispose();
     _fichiersDeposes?.cancel();

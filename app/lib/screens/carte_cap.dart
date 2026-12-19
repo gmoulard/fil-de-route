@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart' show LatLng;
 import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../reel/filtre_vitesse.dart';
+import '../reel/frequence_gps.dart';
 import '../reel/tuiles_prechargement.dart';
 import '../theme.dart';
 import 'dashboard.dart' show SeaMap;
@@ -17,12 +18,16 @@ import 'suivi_reel.dart' show MentionCarte, fondsEnCache;
 /// D-48 ; reprise de NL-RG-NAV-65, NL-D-421) : point bleu de la position
 /// actuelle, trait rouge vers la direction suivie (route lissée « Réactif »)
 /// qui sort de l'écran, carte sans recentrage automatique (« Recentrer », NL-D-442), trajet tracé
-/// (NL-D-444), nord en haut, zoom par
+/// (NL-D-444, journal du GPS), nord en haut, zoom par
 /// pincement, double toucher et boutons + et −, « Retour » en bas à droite.
 /// Fond OpenStreetMap seul, sans balisage marin (RG-CAR-01).
 class CarteCapScreen extends StatefulWidget {
-  const CarteCapScreen({super.key, required this.positions});
+  const CarteCapScreen({super.key, required this.positions, this.journal});
   final SourcePosition positions;
+
+  /// Mesures du GPS de la sortie en cours : trajet déjà fait, tracé sur la
+  /// carte (RG-SOR-15) ; vide sans sortie.
+  final List<MesureVitesse> Function()? journal;
 
   @override
   State<CarteCapScreen> createState() => _CarteCapScreenState();
@@ -34,24 +39,18 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   StreamSubscription<MesureVitesse>? _abonnement;
   LatLng? _point;
   double? _cap;
-
-  /// Trajet : points reçus pendant que la carte est ouverte (RG-SOR-15,
-  /// Q-91).
-  final _trace = <LatLng>[];
   bool _prete = false;
 
   @override
   void initState() {
     super.initState();
+    ecransGpsRapides.value++; // RG-SOR-15, D-76
     _abonnement = widget.positions.mesuresVitesse().listen((m) {
       _filtre.ajouter(m);
       final la = m.latitude, lo = m.longitude;
       if (!mounted) return;
       setState(() {
-        if (la != null && lo != null) {
-          _point = LatLng(la, lo);
-          _trace.add(_point!);
-        }
+        if (la != null && lo != null) _point = LatLng(la, lo);
         _cap = _filtre.valeurA(m.heure).routeDegres;
       });
       // NL-D-442 : la carte ne se recentre plus d'elle-même (« Recentrer »).
@@ -61,8 +60,18 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   @override
   void dispose() {
     unawaited(_abonnement?.cancel());
+    ecransGpsRapides.value--;
     super.dispose();
   }
+
+  /// Trajet de la sortie : positions du journal du GPS, puis la position du
+  /// moment (RG-SOR-15, NL-D-444).
+  List<LatLng> _trajet() => [
+    for (final m in widget.journal?.call() ?? const <MesureVitesse>[])
+      if (m.latitude != null && m.longitude != null)
+        LatLng(m.latitude!, m.longitude!),
+    ?_point,
+  ];
 
   void _recentrer() {
     final p = _point;
@@ -113,11 +122,11 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                     userAgentPackageName: 'org.moulard.roadlink',
                   ),
                 ],
-                if (_trace.length > 1)
+                if (_trajet() case final t when t.length > 1)
                   PolylineLayer(
                     polylines: [
                       Polyline(
-                        points: List.of(_trace),
+                        points: t,
                         strokeWidth: 3.5,
                         color: NlColors.ink,
                       ),

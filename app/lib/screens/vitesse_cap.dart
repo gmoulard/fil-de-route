@@ -6,6 +6,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../reel/filtre_vitesse.dart';
+import '../reel/frequence_gps.dart';
 import '../reel/historique_vitesse.dart';
 import '../reel/unite_vitesse.dart';
 import '../theme.dart' show rougeNuit;
@@ -90,6 +91,7 @@ class _VitesseCapScreenState extends State<VitesseCapScreen> {
     super.initState();
     modeNuit.addListener(_changerNuit);
     unawaited(widget.ecranAllume(true));
+    ecransGpsRapides.value++; // RG-SOR-15, D-76
     _abonnement = widget.positions.mesuresVitesse().listen(
       (m) => setState(() {
         if (m.metresParSeconde >= 0 &&
@@ -121,6 +123,7 @@ class _VitesseCapScreenState extends State<VitesseCapScreen> {
   @override
   void dispose() {
     unawaited(widget.ecranAllume(false));
+    ecransGpsRapides.value--;
     modeNuit.removeListener(_changerNuit);
     _horloge?.cancel();
     _abonnement?.cancel();

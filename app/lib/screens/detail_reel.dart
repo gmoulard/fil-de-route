@@ -176,7 +176,11 @@ class _DetailNavigationScreenState extends State<DetailNavigationScreen> {
                   const SizedBox(height: 12),
                   SizedBox(
                     height: 260,
-                    child: CarteSuivi(trace: s.trace, enCours: r.enCours),
+                    child: CarteSuivi(
+                      trace: s.trace,
+                      enCours: r.enCours,
+                      reduite: true,
+                    ),
                   ),
                 ],
                 const SizedBox(height: 16),

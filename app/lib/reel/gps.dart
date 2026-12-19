@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../depot/depot.dart';
+import 'frequence_gps.dart';
 
 /// Position non disponible (Web, essais) : aucune position, aucun suivi.
 class PositionsIndisponibles implements SourcePosition {
@@ -157,7 +158,8 @@ class GpsTelephone implements SourcePosition {
     return c.stream;
   }
 
-  /// Position demandée chaque seconde, à l'écran (NL-RG-NAV-44) : le flux de
+  /// Position demandée toutes les 5 secondes sur « Vitesse & cap » et « Carte »,
+  /// toutes les 5 minutes sinon (RG-SOR-15, D-76 ; frequence_gps.dart) : le flux de
   /// [suivre] peut être partagé par `geolocator` à la fréquence de la
   /// navigation, trop lente pour un affichage en direct. Une position rendue
   /// deux fois garde son heure d'acquisition : le filtre l'ignore.
@@ -186,7 +188,7 @@ class GpsTelephone implements SourcePosition {
       } catch (e) {
         debugPrint('Vitesse et route : $e');
       }
-      await Future<void>.delayed(const Duration(seconds: 1));
+      await attendreMesureGps(DateTime.now());
     }
   }
 }
