@@ -11,10 +11,10 @@ import '../reel/identites.dart';
 import '../reel/sms_navigation.dart';
 import '../reel/unite_vitesse.dart';
 import '../theme.dart';
-import 'bateaux.dart';
 import 'compte_par_defaut.dart';
 import 'mon_compte.dart';
 import 'pied.dart';
+import 'types_sortie.dart';
 import 'connexion.dart';
 import 'langue.dart';
 
@@ -903,8 +903,8 @@ class SettingsScreen extends StatelessWidget {
             ]),
           if (reel != null)
             bloc([
-              titre(l.settingsBoats, 'settings-boats'),
-              RubriqueBateaux(depot: reel),
+              titre(l.settingsTypes, 'settings-types'),
+              RubriqueTypes(depot: reel),
             ]),
           bloc(navigationSms),
           if (reel != null) ...[

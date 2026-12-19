@@ -176,140 +176,27 @@ void main() {
     expect(find.byKey(const Key('delete-account-confirm')), findsOneWidget);
   });
 
-  testWidgets('« Bateaux » dans « Paramètres » : liste, ajout, modification, '
-      '« Associer ce téléphone » (NL-RG-BAT-06, NL-D-252)', (tester) async {
+  testWidgets('« Mes types de sortie » : un type ajouté se retire, sans '
+      'suppression (RG-TYP-06, RG-PRM-01)', (tester) async {
     final (serveur, _) = await ouvrir(tester, const Locale('fr', 'FR'));
     await parametres(tester);
-    await voir(tester, 'boat-b1');
+    await voir(tester, 'type-b1');
     await tester.pumpAndSettle();
+    expect(find.text('Mes types de sortie'), findsOneWidget);
     expect(find.text('Alizé'), findsOneWidget);
-    expect(
-      find.text('Voilier · Téléphone associé : ce téléphone'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('Bateau à moteur · Téléphone associé : un autre téléphone'),
-      findsOneWidget,
-    );
-
-    // Ajout : nom obligatoire, nombre à virgule, bateau associé au téléphone.
-    await voir(tester, 'boat-add');
-    await tester.tap(find.byKey(const Key('boat-add')));
+    await tester.tap(find.byKey(const Key('type-remove-b1')));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'Nouveau bateau'), findsOneWidget);
-    final ajouter = find.byKey(const Key('boat-save'));
-    expect(tester.widget<FilledButton>(ajouter).onPressed, isNull);
-    await tester.enterText(find.byKey(const Key('boat-field-nom')), 'Mistral');
-    await tester.enterText(
-      find.byKey(const Key('boat-field-longueurPieds')),
-      '27,5',
-    );
-    await tester.enterText(
-      find.byKey(const Key('boat-field-immatriculation')),
-      'LO 1234',
-    );
-    await tester.pump();
-    await tester.ensureVisible(ajouter);
-    await tester.tap(ajouter);
-    await tester.pumpAndSettle();
-    expect(serveur.corps['POST /v1/bateaux'], {
-      'type': 'voilier',
-      'nom': 'Mistral',
-      'immatriculation': 'LO 1234',
-      'longueurPieds': 27.5,
-    });
-    expect(serveur.associations['b3'], isNotNull);
-    expect(find.widgetWithText(AppBar, 'Mistral'), findsOneWidget);
-    expect(find.text('Fiche enregistrée.'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('boat-phone')),
-      200,
-      scrollable: find.byType(Scrollable).hitTestable().first,
-    );
-    expect(find.text('Téléphone associé : ce téléphone'), findsOneWidget);
-    expect(find.byKey(const Key('boat-associate')), findsNothing);
-
-    // Modification : seul le champ changé est envoyé ; vidé, il est effacé.
-    await tester.ensureVisible(
-      find.byKey(const Key('boat-field-immatriculation')),
-    );
-    await tester.enterText(
-      find.byKey(const Key('boat-field-immatriculation')),
-      '',
-    );
-    await tester.pump();
-    await tester.ensureVisible(ajouter);
-    await tester.tap(ajouter);
-    await tester.pumpAndSettle();
-    expect(serveur.corps['PATCH /v1/bateaux/b3'], {'immatriculation': null});
-
-    // Bateau associé à un autre téléphone : « Associer ce téléphone ».
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    await voir(tester, 'boat-b2');
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('boat-b2')));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('boat-associate')),
-      200,
-      scrollable: find.byType(Scrollable).hitTestable().first,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('boat-associate')));
-    await tester.pumpAndSettle();
-    expect(serveur.appels, contains('PUT /v1/bateaux/b2/telephone'));
-    expect(find.byKey(const Key('boat-associate')), findsNothing);
-  });
-
-  testWidgets('« Supprimer le bateau » : confirmation, puis seconde '
-      'confirmation avec des navigations (NL-RG-BAT-07, NL-D-297)', (tester) async {
-    final (serveur, _) = await ouvrir(tester, const Locale('fr', 'FR'));
-    serveur.navigationsDuBateau.add('b1');
-    await parametres(tester);
-
-    Future<void> ouvrirFiche(String id) async {
-      await voir(tester, 'boat-$id');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(Key('boat-$id')));
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('boat-delete')),
-        200,
-        scrollable: find.byType(Scrollable).hitTestable().first,
-      );
-      await tester.pumpAndSettle();
-    }
-
-    // Sans navigation : une confirmation, annulable.
-    await ouvrirFiche('b2');
-    await tester.tap(find.byKey(const Key('boat-delete')));
-    await tester.pumpAndSettle();
-    expect(find.text('Supprimer ce bateau ?'), findsOneWidget);
+    expect(find.text('Retirer ce type ?'), findsOneWidget);
     await tester.tap(find.text('Annuler'));
     await tester.pumpAndSettle();
-    expect(serveur.bateauxSupprimes, isEmpty);
-    await tester.tap(find.byKey(const Key('boat-delete')));
+    expect(serveur.corps['PATCH /v1/bateaux/b1'], isNull);
+    await tester.tap(find.byKey(const Key('type-remove-b1')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('boat-delete-confirm')));
+    await tester.tap(find.byKey(const Key('type-remove-confirm')));
     await tester.pumpAndSettle();
-    expect(serveur.bateauxSupprimes, {'b2'});
-    expect(find.text('Bateau supprimé.'), findsOneWidget);
-    expect(find.byKey(const Key('boat-b2')), findsNothing);
-
-    // Avec navigations : le serveur demande une seconde confirmation.
-    await ouvrirFiche('b1');
-    await tester.tap(find.byKey(const Key('boat-delete')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('boat-delete-confirm')));
-    await tester.pumpAndSettle();
-    expect(find.text('Supprimer aussi ses navigations ?'), findsOneWidget);
-    expect(find.textContaining('2 navigation(s)'), findsOneWidget);
-    expect(serveur.bateauxSupprimes, {'b2'});
-    await tester.tap(find.byKey(const Key('boat-delete-confirm')));
-    await tester.pumpAndSettle();
-    expect(serveur.bateauxSupprimes, {'b1', 'b2'});
-    expect(serveur.appels, contains('DELETE /v1/bateaux/b1'));
+    expect(serveur.corps['PATCH /v1/bateaux/b1'], {'masque': true});
+    expect(find.byKey(const Key('type-b1')), findsNothing);
+    expect(serveur.appels, isNot(contains('DELETE /v1/bateaux/b1')));
   });
 
   testWidgets('menu ⋮ en anglais : plus de « My account » (NL-D-252)', (

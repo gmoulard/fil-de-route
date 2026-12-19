@@ -169,6 +169,9 @@ Color _fondAlerte(BuildContext context) =>
     ? NlColors.betaBgDark
     : const Color(0xFFFBE9E9);
 
+/// Les quatre types de base (RG-TYP-01).
+const typesDeSortieDeBase = ['Balade', 'Marche', 'Roller', 'Vélo'];
+
 class StartReelScreen extends StatefulWidget {
   const StartReelScreen({super.key, required this.bateaux});
   final List<BateauNl> bateaux;
@@ -178,8 +181,7 @@ class StartReelScreen extends StatefulWidget {
 }
 
 class _StartReelScreenState extends State<StartReelScreen> {
-  /// Les quatre types de base (RG-TYP-01).
-  static const typesDeBase = ['Balade', 'Marche', 'Roller', 'Vélo'];
+  static const typesDeBase = typesDeSortieDeBase;
 
   /// Types proposés : ceux du compte encore en service, du dernier utilisé
   /// au plus ancien, puis les types de base absents (RG-TYP-03).

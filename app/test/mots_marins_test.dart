@@ -51,10 +51,7 @@ const _horsEssai = {'logMonths'};
 const _enAttente = <String, List<String>>{
   // TODO-5.2 : fiche bateau, encore utilisée par les écrans.
   'TODO-5.2': [
-    'boat', 'boatAdd', 'boatDelete', 'boatDeleteBody', 'boatDeleteTitle',
-    'boatDeleteTripsTitle', 'boatDeleted', 'boatHomePort', 'boatMotorboat',
-    'boatNew', 'boatPhoto', 'boatSailboat', 'boatSaved', 'boatSpeed',
-    'boatsNone', 'settingsBoats', 'followBoatSheet', 'detailLaterFields',
+    'boat', 'boatHomePort', 'followBoatSheet', 'detailLaterFields',
     'sosReelChooseBoat', 'sosReelNoBoat', 'sosReelMotorboat',
     'sosReelSailboat', 'sosAfterUnknownBoat', 'sosSmsSecond',
     'sosConfirmText', 'sosProblemTemplate', 'joinQuestion',
