@@ -523,5 +523,8 @@
   "distanceKm": "{distance} km",
   "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
   "noNetworkDelay": "Plazo «Sin red»",
-  "defaultOutingName": "{type} del {date}"
+  "defaultOutingName": "{type} del {date}",
+  "sendLink": "Enviar el enlace",
+  "sendLinkWarning": "Quien reciba este enlace puede reenviarlo a otras personas.",
+  "sendLinkUnknown": "El enlace aún no se conoce: vuelva a intentarlo con red."
 }

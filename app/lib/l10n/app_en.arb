@@ -523,5 +523,8 @@
   "distanceKm": "{distance} km",
   "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
   "noNetworkDelay": "“No network” delay",
-  "defaultOutingName": "{type} on {date}"
+  "defaultOutingName": "{type} on {date}",
+  "sendLink": "Send the link",
+  "sendLinkWarning": "Anyone who receives this link can pass it on to other people.",
+  "sendLinkUnknown": "The link is not known yet: try again with a network connection."
 }

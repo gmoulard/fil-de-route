@@ -523,5 +523,8 @@
   "distanceKm": "{distance} km",
   "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
   "noNetworkDelay": "Frist „Kein Netz“",
-  "defaultOutingName": "{type} am {date}"
+  "defaultOutingName": "{type} am {date}",
+  "sendLink": "Link senden",
+  "sendLinkWarning": "Wer diesen Link erhält, kann ihn an andere weitergeben.",
+  "sendLinkUnknown": "Der Link ist noch nicht bekannt: Versuchen Sie es mit Netz erneut."
 }

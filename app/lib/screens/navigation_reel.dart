@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data.dart';
@@ -1284,7 +1285,45 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
           ),
         ],
       ),
+      const SizedBox(height: 12),
+      // RG-SOR-04, RG-PAR-06 : « Envoyer le lien », avec le rappel que celui
+      // qui le reçoit peut le transmettre.
+      BoutonCompact(
+        key: const Key('send-link'),
+        icon: Icons.link,
+        label: l.sendLink,
+        onPressed: () => _envoyerLien(depot),
+      ),
     ];
+  }
+
+  Future<void> _envoyerLien(DepotReel depot) async {
+    final l = AppLocalizations.of(context);
+    final lien = depot.conduite.enCours?.lienPublic;
+    if (lien == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.sendLinkUnknown)));
+      return;
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.sendLink),
+        content: Text(l.sendLinkWarning),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.sendLink),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await SharePlus.instance.share(ShareParams(text: lien));
   }
 
   @override
