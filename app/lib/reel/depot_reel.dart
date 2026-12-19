@@ -119,7 +119,7 @@ class DepotReel extends Depot {
       session: session,
       base: base,
       plateforme: plateformeDuTelephone(),
-      positions: kIsWeb ? null : GpsTelephone(),
+      positions: kIsWeb && !kValidationWeb ? null : GpsTelephone(),
       medias: kIsWeb ? null : MediasTelephone(),
       canalSms: switch (p) {
         'android' => SmsAndroid(),
@@ -426,7 +426,10 @@ class DepotReel extends Depot {
       );
       _quotaReluLe = conduite.maintenant;
 
-      final bateaux = await api.appel('GET', '/v1/bateaux?application=fil_de_route');
+      final bateaux = await api.appel(
+        'GET',
+        '/v1/bateaux?application=fil_de_route',
+      );
       await base.ecrireCopie('bateaux', bateaux, maintenant);
 
       await _actualiserContacts(maintenant);
@@ -791,7 +794,8 @@ class DepotReel extends Depot {
     if (dureeToutVaBienHeures != null) {
       await session.choisirDureeToutVaBien(dureeToutVaBienHeures);
     }
-    if (smsToutVaBien != null) await session.choisirSmsToutVaBien(smsToutVaBien);
+    if (smsToutVaBien != null)
+      await session.choisirSmsToutVaBien(smsToutVaBien);
     _notifier();
   }
 

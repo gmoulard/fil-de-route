@@ -56,7 +56,7 @@ function creer(options = {}) {
     etat.appels.push(`${methode} ${chemin}`);
     switch (`${methode} ${chemin}`) {
       case 'GET /v1/avertissement':
-        return json(200, { version: 1, adresseTexte: 'https://exemple/avertissement.html' });
+        return json(200, { version: '2026-11-24', adresseTexte: 'https://exemple/avertissement.html' });
       case 'POST /v1/comptes/par-defaut':
         return json(201, { jetonAcces: 'A1', jetonRenouvellement: 'R1', libelle: 'anonyme_042917' });
       case 'POST /v1/sessions/renouvellement':

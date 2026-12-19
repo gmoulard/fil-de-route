@@ -6,6 +6,11 @@
 ///   chemin compris, domaine des liens mis dans les SMS (NL-D-237).
 library;
 
+/// Validation visuelle sur le Web sans téléphone (`outils/validation-web/`) :
+/// `--dart-define=ROADLINK_VALIDATION_WEB=true` donne au navigateur la
+/// position GPS que Playwright simule. Jamais dans une application livrée.
+const bool kValidationWeb = bool.fromEnvironment('ROADLINK_VALIDATION_WEB');
+
 /// Adresse de l'API du serveur central (NL-D-62, 08-architecture.md §4).
 const String kApiUrl = String.fromEnvironment(
   'ROADLINK_API',
@@ -30,9 +35,7 @@ const String kProduit = String.fromEnvironment(
 /// Connexion par Google (NL-RG-CPT-02, NL-RG-CPT-11) : identifiant client OAuth de
 /// type Web, que le serveur accepte (`NAUTILINK_GOOGLE_CLIENTS`) ; sur iPhone,
 /// aussi l'identifiant client iOS. Vide : bouton désactivé.
-const String kGoogleServeur = String.fromEnvironment(
-  'ROADLINK_GOOGLE_SERVEUR',
-);
+const String kGoogleServeur = String.fromEnvironment('ROADLINK_GOOGLE_SERVEUR');
 const String kGoogleClientIos = String.fromEnvironment('ROADLINK_GOOGLE_IOS');
 
 /// Connexion par Apple sur iPhone : `--dart-define=ROADLINK_APPLE=1` une
@@ -58,7 +61,5 @@ const String kFcmCle = String.fromEnvironment('ROADLINK_FCM_CLE');
 const String kFcmApplication = String.fromEnvironment(
   'ROADLINK_FCM_APPLICATION',
 );
-const String kFcmExpediteur = String.fromEnvironment(
-  'ROADLINK_FCM_EXPEDITEUR',
-);
+const String kFcmExpediteur = String.fromEnvironment('ROADLINK_FCM_EXPEDITEUR');
 const String kFcmProjet = String.fromEnvironment('ROADLINK_FCM_PROJET');
