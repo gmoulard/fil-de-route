@@ -49,29 +49,29 @@ void main() {
         ),
       ),
       // RG-APP-07 : la destination n'est plus montrée.
-      'n° 3 · 26-nov-26 14:00-18:00 7 milles',
+      'n° 3 · 26-nov-26 14:00-18:00 13 km',
     );
     expect(
       titreLog(fr, nav('a', debut: debut, fin: fin, arrivee: 'Port-Tudy')),
-      '26-nov-26 14:00-18:00 7 milles vers Port-Tudy',
+      '26-nov-26 14:00-18:00 13 km vers Port-Tudy',
     );
     expect(
       titreLog(
         fr,
         nav('a', debut: debut, distance: 700, numero: 1, arrivee: 'Port-Tudy'),
       ),
-      'n° 1 · 26-nov-26 14:00-en cours 0,4 mille',
+      'n° 1 · 26-nov-26 14:00-en cours 0,7 km',
     );
     expect(
       titreLog(fr, nav('a', debut: debut, fin: fin, distance: 1852)),
-      '26-nov-26 14:00-18:00 1 mille',
+      '26-nov-26 14:00-18:00 1,9 km',
     );
     expect(
       titreLog(
         en,
         nav('a', debut: debut, fin: fin, numero: 2, destination: 'Groix'),
       ),
-      'No. 2 · 26-Nov-26 14:00-18:00 7 miles',
+      'No. 2 · 26-Nov-26 14:00-18:00 13 km',
     );
   });
 

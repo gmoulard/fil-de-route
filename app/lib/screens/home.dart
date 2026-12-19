@@ -340,19 +340,8 @@ String titreLog(AppLocalizations l, ResumeNavigation n) {
   s.write('${d2(d.day)}-${mois[d.month - 1]}-${d2(d.year % 100)} ');
   s.write('${fmtTime(d)}-');
   s.write(n.fin == null ? l.logUnderWay : fmtTime(n.fin!.toLocal()));
-  final m = (n.distanceMetres ?? 0) / 1852;
-  String decimal(double v) {
-    final t = v.toStringAsFixed(1);
-    return l.localeName.startsWith('en') ? t : t.replaceAll('.', ',');
-  }
-
-  if (m < 1) {
-    s.write(' ${l.logMile(decimal(m))}');
-  } else if (m.round() == 1) {
-    s.write(' ${l.logMile('1')}');
-  } else {
-    s.write(' ${l.logMiles('${m.round()}')}');
-  }
+  // RG-PRM-01 : à terre, kilomètres (comme les statistiques, RG-BOK-03).
+  s.write(' ${fmtKmChrono(l, n.distanceMetres ?? 0)}');
   // RG-APP-07 : pas de destination ; le lieu d'arrivée seulement.
   final vers = n.fin != null ? n.lieuArrivee : null;
   if (vers != null && vers.isNotEmpty) s.write(' ${l.logTowards(vers)}');
