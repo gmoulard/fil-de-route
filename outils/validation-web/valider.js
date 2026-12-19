@@ -15,7 +15,7 @@ const argsLangues = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const LANGUES = argsLangues.length ? argsLangues : ['fr', 'en', 'de', 'es', 'it'];
 const filtre = (process.argv.find((a) => a.startsWith('--parcours=')) ?? '').split('=')[1]?.split(',');
 
-const MENU = { fr: /Afficher le menu/, en: /Show menu/, de: /Menü anzeigen/, es: /Mostrar menú/, it: /Mostra menu/ };
+const MENU = /men[uùúü]/i;
 const A = { x: 47.48, y: -3.12 }; // départ
 const B = { x: 47.483, y: -3.12 }; // 330 m plus loin
 
@@ -70,7 +70,7 @@ const parcours = {
     await P.deplacer(s.page, B.x, B.y);
     await P.pause(s.page, 1500);
     await P.avancer(s.page, 65 * 60e3);
-    await attendre(s.page, 'veille');
+    await attendre(s.page, 'veille', s.t);
     await P.photo(s.page, image(langue, '06-tout-va-bien-question'));
     await P.toucher(s.page, s.t('allGood'), { attente: 3000 });
     await P.photo(s.page, image(langue, '07-tout-va-bien-reponse'));
@@ -91,7 +91,7 @@ const parcours = {
   async arret(browser, langue) {
     const s = await demarree(browser, langue);
     await P.avancer(s.page, 125 * 60e3);
-    await attendre(s.page, 'arret');
+    await attendre(s.page, 'arret', s.t);
     await P.photo(s.page, image(langue, '11-arret-oublie-proposition'));
     await P.toucher(s.page, s.t('endVoyage'), { attente: 2500 });
     // Constat : pendant le choix de l'heure, la proposition « Terminer la
@@ -123,7 +123,7 @@ const parcours = {
   async parametres(browser, langue) {
     const s = await session(browser, langue);
     await accepter(s);
-    await P.toucher(s.page, MENU[langue], { attente: 1500 });
+    await P.toucher(s.page, MENU, { attente: 1500 });
     await P.toucher(s.page, s.t('menuSettings'), { attente: 2500 });
     await P.photo(s.page, image(langue, '16-parametres'));
     await P.montrer(s.page, s.t('settingsOutings'));
@@ -133,11 +133,11 @@ const parcours = {
 };
 
 // Le contrôle de l'application passe toutes les minutes : attend la boîte.
-const BOITES = { veille: /Tout va bien \?|All good\?|Alles in Ordnung\?|¿Todo va bien\?|Tutto bene\?/, arret: /Terminer la sortie|End the outing|Den Ausflug beenden|Terminar la salida|Terminare l'uscita/ };
-async function attendre(page, quoi) {
+async function attendre(page, quoi, t) {
+  const motif = new RegExp(quoi === 'veille' ? t('veilleTitle').replace(/[?]/g, '\\?') : t('endVoyageQuestion').replace(/[?]/g, '\\?'));
   const fin = Date.now() + 90000;
   while (Date.now() < fin) {
-    if ((await P.libelles(page)).some((l) => l.startsWith('alertdialog') && BOITES[quoi].test(l))) { await P.pause(page, 1500); return; }
+    if ((await P.libelles(page)).some((l) => l.startsWith('alertdialog') && motif.test(l))) { await P.pause(page, 1500); return; }
     await P.pause(page, 1000);
   }
   throw new Error(`boîte ${quoi} jamais affichée`);
