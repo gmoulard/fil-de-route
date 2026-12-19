@@ -5,7 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../reel/api.dart' show ErreurApi, HorsConnexion;
 import '../reel/depot_reel.dart';
 import 'compte.dart' show ContactsScreen;
-import 'navigation_reel.dart' show cleType;
+import 'navigation_reel.dart' show cleType, nomTypeAffiche;
 
 /// Les quatre types de base, toujours proposés (RG-TYP-01, RG-TYP-06).
 const typesDeBaseReglage = ['Balade', 'Marche', 'Roller', 'Vélo'];
@@ -157,7 +157,7 @@ class RubriqueTypesSortie extends StatelessWidget {
           ListTile(
             key: Key('type-${t.id}'),
             contentPadding: EdgeInsets.zero,
-            title: Text(t.nom),
+            title: Text(nomTypeAffiche(l, t.nom)),
             trailing: TextButton(
               key: Key('type-remove-${t.id}'),
               onPressed: () => _retirer(context, t),

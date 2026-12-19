@@ -133,6 +133,18 @@ Future<void> proposerBatterie(BuildContext context, DepotReel depot) async {
   }
 }
 
+/// Nom affiché d'un type de sortie (RG-TYP-08, D-68) : les quatre types de
+/// base sont traduits, le nom enregistré (français) reste l'identité
+/// (`cleType`) ; un type créé par le voyageur s'affiche tel quel.
+String nomTypeAffiche(AppLocalizations l, String nom) =>
+    switch (cleType(nom)) {
+      'balade' => l.outingTypeBaseWalk,
+      'marche' => l.outingTypeBaseMarch,
+      'roller' => l.outingTypeBaseSkate,
+      'velo' => l.outingTypeBaseBike,
+      _ => nom,
+    };
+
 /// Clé de comparaison de deux types de sortie (RG-TYP-02) : sans
 /// majuscules, accents ni espaces en trop.
 String cleType(String s) {
@@ -413,7 +425,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
     if (nom.isEmpty) {
       final l = AppLocalizations.of(context);
       final date = DateFormat.MMMMd(l.localeName).format(DateTime.now());
-      nom = l.defaultOutingName(type, date);
+      nom = l.defaultOutingName(nomTypeAffiche(l, type), date);
     }
     try {
       await depot.modifierNavigation(id, {'nom': nom});
@@ -617,7 +629,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
                     for (final t in types)
                       ChoiceChip(
                         key: Key('start-type-$t'),
-                        label: Text(t),
+                        label: Text(nomTypeAffiche(l, t)),
                         selected: !autreOuvert && type == t,
                         onSelected: (_) => setState(() {
                           type = t;
