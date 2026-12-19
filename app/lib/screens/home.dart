@@ -72,6 +72,12 @@ class HomeScreen extends StatelessWidget {
       ],
       const SizedBox(height: 20),
       FilledButton.icon(
+        key: const Key('bouton-partir'),
+        // « Partir » en fil jaune, texte encre (charte, 05-identite-marque).
+        style: FilledButton.styleFrom(
+          backgroundColor: NlColors.filJaune,
+          foregroundColor: NlColors.encre,
+        ),
         // NL-D-177, NL-RG-NAV-39 : un téléphone sans navigation, démarrée ou
         // rejointe, peut en démarrer une, même si une autre est en cours
         // sur un autre bateau du compte.
