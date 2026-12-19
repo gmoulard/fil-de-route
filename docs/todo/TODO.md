@@ -172,6 +172,7 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 - [~] **TODO-8.1**: Construction de l'APK et de l'IPA par GitHub, envoi à TestFlight. Dépend de : TODO-5.8.
   - Fait (2026-12-17) : workflows `AppAndroidAPK.yml` et `AppIphoneIPA.yml`, scripts de release (sur le modèle de NautiLink) ; le build n'a pas été vérifié avant son premier passage. Signature et envoi à TestFlight par secrets optionnels, sautés s'ils manquent.
+  - Vérifié (2026-12-19, sans build) : les deux workflows sont du YAML valide, leurs scripts (`publier-release.sh`, `release-necessaire.sh`) existent, l'identifiant `org.moulard.roadlink` est le même dans Android, iOS et le workflow IPA ; `flutter analyze` sans problème, `flutter test` au vert après deux correctifs d'essais. Le premier passage réel sur GitHub reste à constater.
   - Reste à faire par l'utilisateur : application « Roadlink » à créer dans App Store Connect et Google Play Console ; secrets et variables à créer, listés dans [publication-stores.md](../etudes/publication-stores.md).
 - [ ] **TODO-8.2**: Essais réels sur iPhone et Android : une marche, une sortie à vélo, un trajet en train ; batterie mesurée sur 4 heures. Dépend de : TODO-8.1.
 - [~] **TODO-8.3**: Avertissement bêta de Roadlink, qui dit que l'application n'est pas un moyen de secours. Dépend de : TODO-1.3.
