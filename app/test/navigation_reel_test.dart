@@ -204,6 +204,42 @@ void main() {
   });
 
   group('positions automatiques (NL-TODO-5.3)', () {
+    test('veille : 1 heure à moins de 50 m et à plus de 200 m du départ : question, puis 1 nouvelle heure après la réponse (RG-VEI-02)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      final c = d.conduite;
+      Future<void> position(double dLat) async {
+        heure = heure.add(const Duration(hours: 1));
+        gps.position = PositionGps(
+          latitude: 47.38 + dLat,
+          longitude: -2.95,
+          heureAcquisition: heure,
+        );
+        await c.verifierPositionAutomatique();
+      }
+
+      // À moins de 200 m du départ : aucune question.
+      await position(0.0001);
+      await position(0.0001);
+      expect(c.questionVeille(active: true), isFalse);
+      // Loin du départ (environ 330 m), immobile.
+      await position(0.003);
+      expect(c.questionVeille(active: true), isFalse); // 1 heure seulement
+      await position(0.003);
+      expect(c.questionVeille(active: true), isTrue);
+      expect(c.questionVeille(active: false), isFalse); // veille coupée (RG-VEI-01)
+      await c.veilleRepondue();
+      expect(c.questionVeille(active: true), isFalse);
+      await position(0.003);
+      expect(c.questionVeille(active: true), isFalse);
+      await position(0.003);
+      expect(c.questionVeille(active: true), isTrue); // nouvelle heure
+      // Sans réponse : l'événement « ne répond pas » est inscrit (RG-VEI-03).
+      await c.neRepondPas();
+      expect(c.enCours!.journal.last.type, 'ne_repond_pas');
+      expect(c.questionVeille(active: true), isFalse);
+    });
+
     test('2 heures sans éloignement de plus de 20 m : proposition de fin, puis 2 nouvelles heures après « Continuer » (NL-RG-NAV-24)', () async {
       final d = await connecte();
       await demarrer(d);

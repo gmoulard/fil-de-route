@@ -89,6 +89,7 @@ class NavigationLocale {
     this.dernierePosition,
     this.refus,
     this.continuerLe,
+    this.veilleLe,
     this.rejointe = false,
     this.parametresEnAttente,
     this.chefDeBord,
@@ -214,6 +215,10 @@ class NavigationLocale {
   /// revient après 2 nouvelles heures sans éloignement.
   DateTime? continuerLe;
 
+  /// Dernière réponse (ou dernier silence) à « Tout va bien ? » (RG-VEI-02) :
+  /// la question revient après une nouvelle heure sans bouger.
+  DateTime? veilleLe;
+
   Map<String, Object?> versJson() => {
     'id': id,
     'nom': nom,
@@ -234,6 +239,7 @@ class NavigationLocale {
         : heureRfc3339(dernierePosition!),
     'refus': refus,
     'continuerLe': continuerLe == null ? null : heureRfc3339(continuerLe!),
+    'veilleLe': veilleLe == null ? null : heureRfc3339(veilleLe!),
     if (rejointe) 'rejointe': true,
     'parametresEnAttente': ?parametresEnAttente,
     'chefDeBord': ?chefDeBord,
@@ -277,6 +283,7 @@ class NavigationLocale {
       dernierePosition: _h(j['dernierePosition']),
       refus: j['refus'] as String?,
       continuerLe: _h(j['continuerLe']),
+      veilleLe: _h(j['veilleLe']),
       rejointe: j['rejointe'] == true,
       parametresEnAttente: j['parametresEnAttente'] is Map
           ? Map<String, Object?>.from(j['parametresEnAttente'] as Map)
@@ -727,6 +734,70 @@ class ConduiteNavigation extends ChangeNotifier {
           (e) =>
               distanceMetres(e.position!, derniere.position!) <= rayonImmobile,
         );
+  }
+
+  // ------------------------------------------------ veille (RG-VEI-01 à RG-VEI-03)
+
+  /// RG-VEI-02 : 1 heure à moins de 50 mètres, question toutes les 2 minutes
+  /// pendant 10 minutes, aucune question à moins de 200 mètres du départ.
+  static const dureeVeille = Duration(hours: 1);
+  static const rayonVeille = 50.0;
+  static const intervalleVeille = Duration(minutes: 2);
+  static const delaiReponseVeille = Duration(minutes: 10);
+  static const rayonDepartVeille = rayonRetour;
+
+  /// RG-VEI-02 : vrai quand les positions de la dernière heure (depuis le
+  /// début, ou depuis la dernière réponse) restent à 50 mètres au plus de la
+  /// dernière, et que celle-ci est à plus de 200 mètres du départ. [active] :
+  /// réglage « Veille » de « Paramètres » (RG-VEI-01).
+  bool questionVeille({required bool active}) {
+    final n = _nav;
+    if (!active || n == null || n.refus != null || n.rejointe) return false;
+    final tous = [
+      for (final e in n.journal)
+        if (e.position != null) e,
+    ];
+    if (tous.isEmpty) return false;
+    final depuis = n.veilleLe ?? n.debut;
+    final pts = [
+      for (final e in tous)
+        if (!e.heure.isBefore(depuis)) e,
+    ];
+    if (pts.isEmpty) return false;
+    final derniere = pts.last;
+    if (distanceMetres(tous.first.position!, derniere.position!) <=
+        rayonDepartVeille) {
+      return false;
+    }
+    final limite = derniere.heure.subtract(dureeVeille);
+    if (limite.isBefore(depuis) || pts.first.heure.isAfter(limite)) {
+      return false;
+    }
+    return pts
+        .where((e) => !e.heure.isBefore(limite))
+        .every(
+          (e) => distanceMetres(e.position!, derniere.position!) <= rayonVeille,
+        );
+  }
+
+  /// Le voyageur a répondu à « Tout va bien ? » : la question revient après
+  /// une nouvelle heure sans bouger.
+  Future<void> veilleRepondue() async {
+    final n = _nav;
+    if (n == null) return;
+    n.veilleLe = maintenant;
+    await _garder();
+    _notifier();
+  }
+
+  /// Dix minutes sans réponse (RG-VEI-03) : événement `ne_repond_pas` avec
+  /// l'heure et le point ; le serveur prévient tous les amis. La question
+  /// revient après une nouvelle heure sans bouger.
+  Future<EtatEnvoi> neRepondPas() async {
+    final p = await positions.positionActuelle(demander: true);
+    final r = await enregistrer('ne_repond_pas', position: p, gps: true);
+    await veilleRepondue();
+    return _etat(r);
   }
 
   /// « Continuer » : la proposition revient après 2 nouvelles heures (NL-RG-NAV-24).

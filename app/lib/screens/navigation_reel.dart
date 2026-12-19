@@ -27,6 +27,7 @@ import 'home.dart';
 import 'mode_nuit.dart';
 import 'navigation.dart';
 import 'suivi_reel.dart';
+import 'veille_reel.dart';
 
 /// Écrans de la navigation de la vraie application (NL-D-127) : mêmes écrans que
 /// la démonstration (`navigation.dart`), branchés sur le serveur par
@@ -830,10 +831,49 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
   Timer? ticker;
   bool envoi = false;
   bool propositionOuverte = false;
+  bool veilleOuverte = false;
 
   /// Fin confirmée, envoi en cours : l'écran dit « Navigation terminée, en
   /// cours d'envoi » au lieu de « Aucune navigation en cours » (NL-D-166).
   bool finEnCours = false;
+
+  /// RG-VEI-02, RG-VEI-03 : « Tout va bien ? » après 1 heure à moins de 50
+  /// mètres ; « Tout va bien » et « Je suis rentré » répondent, « SOS »
+  /// ouvre le SOS ; sans réponse en 10 minutes, tous les amis sont prévenus.
+  void _questionVeille(DepotReel depot) {
+    if (veilleOuverte ||
+        propositionOuverte ||
+        envoi ||
+        !depot.conduite.questionVeille(active: depot.veille)) {
+      return;
+    }
+    veilleOuverte = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final r = await showDialog<ReponseVeille>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const QuestionVeille(),
+      );
+      if (!mounted) return;
+      switch (r) {
+        case ReponseVeille.toutVaBien:
+          await depot.conduite.toutVaBien();
+          await depot.conduite.veilleRepondue();
+        case ReponseVeille.rentre:
+          await depot.conduite.veilleRepondue();
+          if (mounted) await _terminer(depot, confirme: true);
+        case ReponseVeille.sos:
+          await depot.conduite.veilleRepondue();
+          if (mounted) await confirmSosReel(context);
+        case ReponseVeille.silence:
+          await depot.conduite.neRepondPas();
+        case null:
+          break;
+      }
+      veilleOuverte = false;
+    });
+  }
 
   /// NL-RG-NAV-24 : « Terminer la navigation » ou « Continuer » après 2 heures
   /// sans éloignement de plus de 20 mètres.
@@ -1413,6 +1453,7 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
         final refus = n.refus;
         final cloture = depot.cloturePrevue;
         _proposerFin(depot);
+        _questionVeille(depot);
         return Scaffold(
           appBar: AppBar(
             title: Text(n.bateauNom),
