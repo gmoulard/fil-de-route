@@ -433,7 +433,9 @@
   "detailStart": "Start",
   "detailEnd": "End",
   "detailHoursHint": "Phone time. Changing the times does not change your quota; positions outside the new times are kept but no longer shown on the track.",
-  "detailLaterFields": "Boat and times can be changed once the trip has ended.",
+  "detailLaterFields": "The outing type and times can be changed once the outing has ended.",
+  "detailType": "Outing type",
+  "detailAddVoice": "Add a voice note",
   "detailEndBeforeStart": "The end cannot be before the start.",
   "detailSaved": "Changes saved.",
   "detailAddTitle": "Add to the logbook",
@@ -552,5 +554,16 @@
   "settingsHours": "{n} h",
   "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
   "smsTypeToutVaBien": "“All is well”",
-  "settingsLocalHint": "These settings stay on this phone."
+  "settingsLocalHint": "These settings stay on this phone.",
+  "bookStats": "Statistics",
+  "bookStatsCount": "{n, plural, =0{No outings} =1{1 outing} other{{n} outings}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} h {m} min",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "All",
+  "bookParAnnee": "By year",
+  "bookParType": "By outing type",
+  "bookTotal": "Total"
 }

@@ -504,7 +504,9 @@
   "detailStart": "Début",
   "detailEnd": "Fin",
   "detailHoursHint": "Heures du téléphone. Changer les heures ne change pas votre quota ; les positions en dehors des nouvelles heures sont gardées mais n'apparaissent plus sur le tracé.",
-  "detailLaterFields": "Le bateau et les heures se modifient une fois la navigation terminée.",
+  "detailLaterFields": "Le type de sortie et les heures se modifient une fois la sortie terminée.",
+  "detailType": "Type de sortie",
+  "detailAddVoice": "Ajouter une note vocale",
   "detailEndBeforeStart": "La fin ne peut pas précéder le début.",
   "detailSaved": "Modifications enregistrées.",
   "detailAddTitle": "Ajouter au logbook",
@@ -625,5 +627,16 @@
   "settingsHours": "{n} h",
   "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
   "smsTypeToutVaBien": "« Tout va bien »",
-  "settingsLocalHint": "Ces réglages restent sur ce téléphone."
+  "settingsLocalHint": "Ces réglages restent sur ce téléphone.",
+  "bookStats": "Statistiques",
+  "bookStatsCount": "{n, plural, =0{Aucune sortie} =1{1 sortie} other{{n} sorties}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} h {m} min",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "Toutes",
+  "bookParAnnee": "Par année",
+  "bookParType": "Par type de sortie",
+  "bookTotal": "Total"
 }

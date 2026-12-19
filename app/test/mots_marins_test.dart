@@ -54,7 +54,7 @@ const _enAttente = <String, List<String>>{
     'boat', 'boatAdd', 'boatDelete', 'boatDeleteBody', 'boatDeleteTitle',
     'boatDeleteTripsTitle', 'boatDeleted', 'boatHomePort', 'boatMotorboat',
     'boatNew', 'boatPhoto', 'boatSailboat', 'boatSaved', 'boatSpeed',
-    'boatsNone', 'settingsBoats', 'followBoatSheet', 'detailLaterFields',
+    'boatsNone', 'settingsBoats', 'followBoatSheet',
     'sosReelMotorboat', 'sosReelSailboat', 'sosAfterUnknownBoat',
     'sosSmsSecond', 'sosProblemTemplate', 'joinQuestion',
   ],

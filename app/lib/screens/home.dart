@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'book_stats.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
@@ -413,6 +414,9 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
   final Map<String, bool> ouverts = {};
   List<ResumeNavigation> amis = const [];
 
+  /// Filtre par type de sortie (RG-BOK-01) ; null : toutes.
+  String? filtreType;
+
   @override
   void initState() {
     super.initState();
@@ -456,7 +460,13 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
     final depot = DepotScope.of(context);
     final reel = depot is DepotReel;
     final recue = reel ? depot.navigationsRecuesLe : null;
-    final mine = depot.navigations.where((n) => !n.commeAmi).toList();
+    final mine = depot.navigations
+        .where((n) => !n.commeAmi && (filtreType == null || n.bateauNom == filtreType))
+        .toList();
+    final types = {
+      for (final n in depot.navigations)
+        if (!n.commeAmi && n.bateauNom != null) n.bateauNom!,
+    }.toList()..sort();
     final suivies = amis;
     Widget ligne(ResumeNavigation n) => Card(
       child: ListTile(
@@ -527,7 +537,19 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
         }(),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(l.logNav)),
+      appBar: AppBar(
+        title: Text(l.logNav),
+        actions: [
+          IconButton(
+            key: const Key('book-stats'),
+            tooltip: l.bookStats,
+            icon: const Icon(Icons.bar_chart),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const StatistiquesBookScreen()),
+            ),
+          ),
+        ],
+      ),
       body: RefreshIndicator(
         onRefresh: _actualiser,
         child: ListView(
@@ -541,6 +563,23 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
                   l.savedOffline(recue == null ? '—' : fmtDate(l, recue)),
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
+              ),
+            if (types.length > 1)
+              Wrap(
+                spacing: 8,
+                children: [
+                  ChoiceChip(
+                    label: Text(l.bookFiltreTous),
+                    selected: filtreType == null,
+                    onSelected: (_) => setState(() => filtreType = null),
+                  ),
+                  for (final t in types)
+                    ChoiceChip(
+                      label: Text(t),
+                      selected: filtreType == t,
+                      onSelected: (_) => setState(() => filtreType = t),
+                    ),
+                ],
               ),
             if (mine.isEmpty && suivies.isEmpty) Text(l.noSavedVoyages),
             ...log(mine, 'navigateur'),

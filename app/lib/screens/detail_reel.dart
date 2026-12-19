@@ -10,6 +10,7 @@ import '../reel/medias.dart';
 import '../reel/suivi.dart';
 import '../theme.dart';
 import 'connexion.dart' show messageErreur;
+import 'navigation_reel.dart' show EnregistrementVocal;
 import 'pied.dart';
 import 'suivi_reel.dart' show CarteSuivi, EvenementSuiviTile;
 
@@ -298,6 +299,8 @@ class _ModificationNavigationScreenState
   DateTime? fin;
   FichierMedia? photo;
   String? photoId;
+  FichierMedia? vocal;
+  int vocalSecondes = 0;
   bool occupe = false;
 
   DetailNavigation get d => widget.suivi.detail!;
@@ -495,6 +498,34 @@ class _ModificationNavigationScreenState
     if (f == null || !mounted) return;
     setState(() {
       photo = f;
+      vocal = null;
+      photoId = id;
+    });
+  }
+
+  Future<void> _enregistrerVocal() async {
+    final l = AppLocalizations.of(context);
+    final medias = depot.medias;
+    if (medias == null) return;
+    final id = photoId ?? depot.file.nouvelId();
+    if (!await medias.commencerVocal(id)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.micRefused)));
+      }
+      return;
+    }
+    if (!mounted) return;
+    final r = await showDialog<(FichierMedia, int)>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => EnregistrementVocal(medias: medias),
+    );
+    if (r == null || !mounted) return;
+    setState(() {
+      vocal = r.$1;
+      vocalSecondes = r.$2;
+      photo = null;
       photoId = id;
     });
   }
@@ -502,7 +533,7 @@ class _ModificationNavigationScreenState
   Future<void> _ajouter() async {
     final l = AppLocalizations.of(context);
     final texte = ajout.text.trim();
-    if (texte.isEmpty && photo == null) return;
+    if (texte.isEmpty && photo == null && vocal == null) return;
     final id = photoId ?? depot.file.nouvelId();
     final ok = await _faire(
       () => depot.ajouterAuJournal(
@@ -510,6 +541,8 @@ class _ModificationNavigationScreenState
         evenementId: id,
         texte: texte,
         photo: photo,
+        vocal: vocal,
+        dureeVocalSecondes: vocalSecondes,
       ),
       ok: l.detailAdded,
     );
@@ -517,6 +550,7 @@ class _ModificationNavigationScreenState
       setState(() {
         ajout.clear();
         photo = null;
+        vocal = null;
         photoId = null;
       });
     }
@@ -572,7 +606,7 @@ class _ModificationNavigationScreenState
                   initialValue: bateaux.any((b) => b.id == bateauId)
                       ? bateauId
                       : null,
-                  decoration: InputDecoration(labelText: l.boat),
+                  decoration: InputDecoration(labelText: l.detailType),
                   items: [
                     for (final b in bateaux)
                       DropdownMenuItem(value: b.id, child: Text(b.nom)),
@@ -656,6 +690,15 @@ class _ModificationNavigationScreenState
                     icon: const Icon(Icons.photo_camera_outlined),
                     label: Text(photo == null ? l.detailAddPhoto : l.photo),
                     onPressed: _prendrePhoto,
+                  ),
+                if (depot.medias != null)
+                  OutlinedButton.icon(
+                    key: const Key('detail-add-voice'),
+                    icon: const Icon(Icons.mic_none),
+                    label: Text(
+                      vocal == null ? l.detailAddVoice : l.voiceButton,
+                    ),
+                    onPressed: _enregistrerVocal,
                   ),
                 Text(
                   l.detailAddHint,

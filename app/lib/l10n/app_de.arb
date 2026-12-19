@@ -433,7 +433,9 @@
   "detailStart": "Beginn",
   "detailEnd": "Ende",
   "detailHoursHint": "Uhrzeit des Telefons. Das Ändern der Zeiten ändert Ihr Kontingent nicht; Positionen außerhalb der neuen Zeiten bleiben erhalten, werden aber nicht mehr auf dem Kurs gezeigt.",
-  "detailLaterFields": "Boot und Zeiten können geändert werden, sobald der Törn beendet ist.",
+  "detailLaterFields": "Ausflugsart und Zeiten können geändert werden, sobald der Ausflug beendet ist.",
+  "detailType": "Ausflugsart",
+  "detailAddVoice": "Sprachnotiz hinzufügen",
   "detailEndBeforeStart": "Das Ende kann nicht vor dem Beginn liegen.",
   "detailSaved": "Änderungen gespeichert.",
   "detailAddTitle": "Zum Logbook hinzufügen",
@@ -552,5 +554,16 @@
   "settingsHours": "{n} Std.",
   "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
   "smsTypeToutVaBien": "„Alles gut“",
-  "settingsLocalHint": "Diese Einstellungen bleiben auf diesem Telefon."
+  "settingsLocalHint": "Diese Einstellungen bleiben auf diesem Telefon.",
+  "bookStats": "Statistik",
+  "bookStatsCount": "{n, plural, =0{Keine Ausflüge} =1{1 Ausflug} other{{n} Ausflüge}}",
+  "@bookStatsCount": {"placeholders": {"n": {"type": "int"}}},
+  "bookKm": "{km} km",
+  "@bookKm": {"placeholders": {"km": {"type": "String"}}},
+  "bookDuree": "{h} Std. {m} Min.",
+  "@bookDuree": {"placeholders": {"h": {"type": "int"}, "m": {"type": "int"}}},
+  "bookFiltreTous": "Alle",
+  "bookParAnnee": "Pro Jahr",
+  "bookParType": "Pro Ausflugsart",
+  "bookTotal": "Gesamt"
 }

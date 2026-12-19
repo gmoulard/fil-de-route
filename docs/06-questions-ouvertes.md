@@ -29,3 +29,8 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : [RG-PRM-01](02-regles-metier.md#rg-prm-01) veut que les réglages du compte soient gardés par le serveur. L'API commune n'a aucun champ pour le lien de chaque nouvelle aventure, le rappel d'arrêt, la veille, le délai de « En pause », la durée du « Tout va bien » en tête, ni de clé `toutVaBien` dans `smsParType`. De plus la règle ne donne pas les valeurs à proposer pour le délai de « En pause » et la durée du « Tout va bien ».
 - Proposition (non validée) : garder ces réglages sur le téléphone en attendant ; puis ajouter au serveur commun les champs facultatifs correspondants dans `Parametres` (et `toutVaBien` dans `smsParType`), pour que les réglages suivent le compte ([RG-PRM-02](02-regles-metier.md#rg-prm-02)). Valeurs proposées : « En pause » après 15, 30, 45, 60 ou 120 minutes ; « Tout va bien » en tête pendant 1, 2, 4, 8 ou 12 heures.
 
+## <a id="q-31"></a>Q-31 — Carte générale du book : quelle requête du serveur ?
+
+- Priorité : bloquant (pour [TODO-5.10](todo/TODO.md), carte générale, [RG-BOK-02](02-regles-metier.md#rg-bok-02)).
+- Question : l'API actuelle donne le tracé d'une sortie à la fois (`GET /v1/navigations/{id}`). Une carte de tous les tracés du compte demanderait autant de requêtes que de sorties.
+- Proposition (non validée) : ajouter au serveur commun, de façon compatible ([RG-APP-05](02-regles-metier.md#rg-app-05)), une requête qui rend les tracés simplifiés de toutes les sorties terminées du compte ; sans elle, l'application relit les sorties une par une, en commençant par les plus récentes.

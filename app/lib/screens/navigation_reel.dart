@@ -1338,7 +1338,7 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                       final r = await showDialog<(FichierMedia, int)>(
                         context: context,
                         barrierDismissible: false,
-                        builder: (_) => _EnregistrementVocal(medias: medias),
+                        builder: (_) => EnregistrementVocal(medias: medias),
                       );
                       if (r == null) return null;
                       return c.noteVocale(
@@ -2285,15 +2285,15 @@ class ConduiteApresSosScreen extends StatelessWidget {
 /// automatique (NL-RG-JRN-04), sans mention de la limite à l'écran (NL-D-166,
 /// proposition appliquée en attendant). Rend le fichier et la durée en
 /// secondes.
-class _EnregistrementVocal extends StatefulWidget {
-  const _EnregistrementVocal({required this.medias});
+class EnregistrementVocal extends StatefulWidget {
+  const EnregistrementVocal({super.key, required this.medias});
   final Medias medias;
 
   @override
-  State<_EnregistrementVocal> createState() => _EnregistrementVocalState();
+  State<EnregistrementVocal> createState() => EnregistrementVocalState();
 }
 
-class _EnregistrementVocalState extends State<_EnregistrementVocal> {
+class EnregistrementVocalState extends State<EnregistrementVocal> {
   int secondes = 0;
   Timer? minuterie;
   bool fini = false;
