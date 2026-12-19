@@ -16,3 +16,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 
 - **Problème** : [RG-SOR-11](02-regles-metier.md#rg-sor-11) veut régler le lien pour cette sortie seulement, et [RG-SOR-10](02-regles-metier.md#rg-sor-10) veut « Corrigée : arrêt oublié jusqu'à <heure> » dans le logbook. L'API de NautiLink n'a pas de champ de lien par navigation (seulement `lienPublic` du compte) ni d'événement pour la correction.
 - **Proposition (non validée)** : ajouter au serveur commun un champ `lienPublic` (booléen) dans `PATCH /v1/navigations/{id}` et un événement `parametres` « Corrigée : arrêt oublié jusqu'à <heure> » à la fin avec heure corrigée.
+
+## <a id="q-30"></a>Q-30 — Qu'est-ce qui lève l'alerte « ne répond pas » ?
+
+- Priorité : bloquant (pour [TODO-5.16](todo/TODO.md)).
+- Question : [RG-VEI-06](02-regles-metier.md#rg-vei-06) lève l'alerte dès que le voyageur répond, « qu'un point arrive » ou que la sortie se termine. Or un téléphone immobile (le cas de la veille) continue d'envoyer ses positions automatiques : l'alerte « ne répond pas » serait levée à la minute suivante, sans que le voyageur ait répondu. Un point reçu doit-il lever cette alerte-là ?
+- Proposition (non validée) : seuls « Tout va bien », « Je suis rentré » (fin de la sortie) et le SOS lèvent l'alerte « ne répond pas » ; un point reçu ne lève que l'alerte « Aucune position » ([RG-VEI-04](02-regles-metier.md#rg-vei-04)). Le serveur (TODO-4.9) lève pour l'instant l'alerte « ne répond pas » par `tout_va_bien`, une position ou la fin de la sortie, comme la règle écrite.
