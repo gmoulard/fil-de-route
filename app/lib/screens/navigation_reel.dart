@@ -1130,6 +1130,21 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
     final c = depot.conduite;
     final medias = depot.medias;
     return [
+      // RG-SOR-04, RG-SOR-05 : « Tout va bien » en premier, en fil jaune,
+      // sans confirmation.
+      FilledButton.icon(
+        key: const Key('tout-va-bien'),
+        style: FilledButton.styleFrom(
+          backgroundColor: NlColors.filJaune,
+          foregroundColor: NlColors.encre,
+        ),
+        onPressed: envoi
+            ? null
+            : () => _envoyer(l.allGoodSent, 'tout_va_bien', c.toutVaBien),
+        icon: const Icon(Icons.thumb_up),
+        label: Text(l.allGood),
+      ),
+      const SizedBox(height: 12),
       Row(
         children: [
           Expanded(

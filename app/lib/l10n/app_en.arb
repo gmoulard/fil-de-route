@@ -517,5 +517,7 @@
   "outingType": "Outing type",
   "outingTypeOther": "Other",
   "outingTypeOtherName": "Type name",
-  "outingName": "Adventure name (optional)"
+  "outingName": "Adventure name (optional)",
+  "allGood": "All good",
+  "allGoodSent": "“All good” sent"
 }

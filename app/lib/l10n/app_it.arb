@@ -517,5 +517,7 @@
   "outingType": "Tipo di uscita",
   "outingTypeOther": "Altro",
   "outingTypeOtherName": "Nome del tipo",
-  "outingName": "Nome dell'avventura (facoltativo)"
+  "outingName": "Nome dell'avventura (facoltativo)",
+  "allGood": "Tutto bene",
+  "allGoodSent": "«Tutto bene» inviato"
 }

@@ -517,5 +517,7 @@
   "outingType": "Art der Tour",
   "outingTypeOther": "Andere",
   "outingTypeOtherName": "Name der Art",
-  "outingName": "Name des Abenteuers (optional)"
+  "outingName": "Name des Abenteuers (optional)",
+  "allGood": "Alles in Ordnung",
+  "allGoodSent": "„Alles in Ordnung“ gesendet"
 }

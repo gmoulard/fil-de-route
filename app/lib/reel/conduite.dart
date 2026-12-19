@@ -916,6 +916,14 @@ class ConduiteNavigation extends ChangeNotifier {
     );
   }
 
+  /// « Tout va bien » (RG-SOR-05) : en un geste, sans confirmation, avec
+  /// l'heure et le point ; inscrit dans le logbook, notifié aux amis par le
+  /// serveur.
+  Future<EtatEnvoi> toutVaBien() async {
+    final p = await positions.positionActuelle(demander: true);
+    return _etat(await enregistrer('tout_va_bien', position: p, gps: true));
+  }
+
   /// « NOTE » : note écrite (NL-RG-JRN-02).
   Future<EtatEnvoi> note(String texte) async =>
       _etat(await enregistrer('note', texte: texte.trim()));
