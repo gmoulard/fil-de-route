@@ -599,5 +599,8 @@
   "@defaultOutingName": {"description": "Nom par défaut d'une sortie (RG-SOR-02) : « Balade du 17 décembre ».", "placeholders": {"type": {"type": "String"}, "date": {"type": "String"}}},
   "sendLink": "Envoyer le lien",
   "sendLinkWarning": "Celui qui reçoit ce lien peut le transmettre à d'autres personnes.",
-  "sendLinkUnknown": "Le lien n'est pas encore connu : réessayez avec du réseau."
+  "sendLinkUnknown": "Le lien n'est pas encore connu : réessayez avec du réseau.",
+  "returnTimeHelp": "Heure réelle de retour",
+  "returnCorrected": "Corrigée : arrêt oublié jusqu'à {heure}",
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
 }

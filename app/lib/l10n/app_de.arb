@@ -526,5 +526,8 @@
   "defaultOutingName": "{type} am {date}",
   "sendLink": "Link senden",
   "sendLinkWarning": "Wer diesen Link erhält, kann ihn an andere weitergeben.",
-  "sendLinkUnknown": "Der Link ist noch nicht bekannt: Versuchen Sie es mit Netz erneut."
+  "sendLinkUnknown": "Der Link ist noch nicht bekannt: Versuchen Sie es mit Netz erneut.",
+  "returnTimeHelp": "Tatsächliche Rückkehrzeit",
+  "returnCorrected": "Korrigiert: Stopp vergessen bis {heure}",
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
 }

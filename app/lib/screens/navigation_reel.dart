@@ -863,7 +863,23 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
       if (!mounted) return;
       if (fin == true) {
         propositionOuverte = false;
-        await _terminer(depot, confirme: true);
+        // RG-SOR-10 : heure réelle de retour, confirmée ou corrigée.
+        final proposee = depot.conduite.heureRetourProposee;
+        DateTime? corrigee;
+        if (proposee != null && mounted) {
+          final h = await showTimePicker(
+            context: context,
+            helpText: l.returnTimeHelp,
+            initialTime: TimeOfDay.fromDateTime(proposee.toLocal()),
+          );
+          if (h != null) {
+            final p = proposee.toLocal();
+            final c = DateTime(p.year, p.month, p.day, h.hour, h.minute);
+            if (c.isBefore(depot.conduite.maintenant.toLocal())) corrigee = c;
+          }
+        }
+        if (!mounted) return;
+        await _terminer(depot, confirme: true, heureCorrigee: corrigee);
       } else {
         await depot.conduite.continuer();
         propositionOuverte = false;
@@ -926,7 +942,11 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
   /// Internet, NL-RG-NAV-14), résultat, puis récapitulatif de la navigation
   /// dans l'application, sans ouvrir l'Application web (NL-RG-NAV-13, NL-D-190) ;
   /// hors connexion, fait avec les données du téléphone.
-  Future<void> _terminer(DepotReel depot, {bool confirme = false}) async {
+  Future<void> _terminer(
+    DepotReel depot, {
+    bool confirme = false,
+    DateTime? heureCorrigee,
+  }) async {
     final l = AppLocalizations.of(context);
     final ok = confirme
         ? true
@@ -952,7 +972,7 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
       finEnCours = true;
     });
     final avant = depot.conduite.enCours;
-    final r = await depot.terminer();
+    final r = await depot.terminer(heureCorrigee: heureCorrigee);
     if (!mounted) return;
     if (r == null) {
       setState(() {
@@ -978,6 +998,8 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
     final nav = Navigator.of(context);
     await showSendResult(context, l.voyageFinished, [
       ...lignesResultat(l, etat, sms: sms),
+      if (heureCorrigee != null)
+        l.returnCorrected(fmtTime(heureCorrigee)),
       if (!etat.recu && !etat.refuse) l.pageOffline,
     ]);
     if (!nav.mounted) return;
@@ -2377,6 +2399,8 @@ class ParametresNavigationScreen extends StatefulWidget {
 class _ParametresNavigationScreenState
     extends State<ParametresNavigationScreen> {
   String? bateauId;
+  final nomSortie = TextEditingController();
+  String? nomInitial;
   final email = <String>{}, sms = <String>{};
   bool pret = false, envoi = false;
 
@@ -2389,6 +2413,8 @@ class _ParametresNavigationScreenState
     final n = depot.conduite.enCours;
     if (n == null) return;
     bateauId = n.bateauId;
+    nomInitial = n.nom;
+    nomSortie.text = n.nom;
     for (final c in depot.contacts) {
       if (n.personnesAlertees.contains(c.id)) email.add(c.id);
       if (n.recoitSms(c.id)) sms.add(c.id);
@@ -2400,6 +2426,16 @@ class _ParametresNavigationScreenState
     final l = AppLocalizations.of(context);
     final messager = ScaffoldMessenger.of(context);
     setState(() => envoi = true);
+    // RG-SOR-11 : nom de l'aventure, pour cette sortie seulement.
+    final nom = nomSortie.text.trim();
+    final id = depot.conduite.enCours?.id;
+    if (id != null && nom.isNotEmpty && nom != nomInitial) {
+      try {
+        await depot.modifierNavigation(id, {'nom': nom});
+      } catch (e) {
+        debugPrint('Nom de la sortie non envoyé : $e');
+      }
+    }
     final refus = await depot.changerParametres(
       bateau: depot.bateaux.where((b) => b.id == bateauId).firstOrNull,
       casesAmis: NavigationLocale.cases(
@@ -2442,6 +2478,17 @@ class _ParametresNavigationScreenState
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          TextField(
+            key: const Key('params-name'),
+            controller: nomSortie,
+            maxLength: 80,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: l.outingName,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 8),
           if (bateaux.any((b) => b.id == bateauId)) ...[
             DropdownButtonFormField<String>(
               key: const Key('params-boat'),

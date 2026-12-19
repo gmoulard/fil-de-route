@@ -526,5 +526,8 @@
   "defaultOutingName": "{type} on {date}",
   "sendLink": "Send the link",
   "sendLinkWarning": "Anyone who receives this link can pass it on to other people.",
-  "sendLinkUnknown": "The link is not known yet: try again with a network connection."
+  "sendLinkUnknown": "The link is not known yet: try again with a network connection.",
+  "returnTimeHelp": "Actual return time",
+  "returnCorrected": "Corrected: stop forgotten until {heure}",
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
 }

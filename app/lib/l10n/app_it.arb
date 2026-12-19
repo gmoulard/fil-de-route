@@ -526,5 +526,8 @@
   "defaultOutingName": "{type} del {date}",
   "sendLink": "Invia il link",
   "sendLinkWarning": "Chi riceve questo link può inoltrarlo ad altre persone.",
-  "sendLinkUnknown": "Il link non è ancora noto: riprova con la rete."
+  "sendLinkUnknown": "Il link non è ancora noto: riprova con la rete.",
+  "returnTimeHelp": "Ora reale di rientro",
+  "returnCorrected": "Corretta: arresto dimenticato fino alle {heure}",
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
 }

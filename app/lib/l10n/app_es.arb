@@ -526,5 +526,8 @@
   "defaultOutingName": "{type} del {date}",
   "sendLink": "Enviar el enlace",
   "sendLinkWarning": "Quien reciba este enlace puede reenviarlo a otras personas.",
-  "sendLinkUnknown": "El enlace aún no se conoce: vuelva a intentarlo con red."
+  "sendLinkUnknown": "El enlace aún no se conoce: vuelva a intentarlo con red.",
+  "returnTimeHelp": "Hora real de regreso",
+  "returnCorrected": "Corregida: parada olvidada hasta las {heure}",
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
 }

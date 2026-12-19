@@ -749,8 +749,8 @@ class DepotReel extends Depot {
   }
 
   /// « Terminer la navigation » (NL-RG-NAV-13, NL-RG-NAV-14), puis relecture.
-  Future<(String, EtatEnvoi)?> terminer() async {
-    final r = await conduite.terminer();
+  Future<(String, EtatEnvoi)?> terminer({DateTime? heureCorrigee}) async {
+    final r = await conduite.terminer(heureCorrigee: heureCorrigee);
     unawaited(actualiser());
     return r;
   }

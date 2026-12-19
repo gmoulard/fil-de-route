@@ -661,6 +661,31 @@ class ConduiteNavigation extends ChangeNotifier {
   static const dureeImmobile = Duration(hours: 2);
   static const rayonImmobile = 20.0;
 
+  /// RG-SOR-09 : retour près du départ.
+  static const dureeRetour = Duration(minutes: 20);
+  static const rayonRetour = 200.0;
+
+  /// RG-SOR-10 : heure réelle de retour proposée après un oubli : début de la
+  /// dernière période passée à moins de 20 mètres du dernier point.
+  DateTime? get heureRetourProposee {
+    final n = _nav;
+    if (n == null) return null;
+    final pts = [
+      for (final e in n.journal)
+        if (e.position != null) e,
+    ];
+    if (pts.isEmpty) return null;
+    final derniere = pts.last;
+    var debut = derniere.heure;
+    for (final e in pts.reversed) {
+      if (distanceMetres(e.position!, derniere.position!) > rayonImmobile) {
+        break;
+      }
+      debut = e.heure;
+    }
+    return debut;
+  }
+
   /// NL-RG-NAV-24 : vrai quand les positions des 2 dernières heures (depuis le
   /// début, ou depuis « Continuer ») restent toutes à 20 mètres au plus de
   /// la dernière ; l'application propose alors de terminer, sans jamais
@@ -675,6 +700,22 @@ class ConduiteNavigation extends ChangeNotifier {
     ];
     if (pts.isEmpty) return false;
     final derniere = pts.last;
+    // RG-SOR-09 : revenu à moins de 200 mètres du départ depuis 20 minutes.
+    final depart = pts.first;
+    final recents = pts.where(
+      (e) => !e.heure.isBefore(derniere.heure.subtract(dureeRetour)),
+    );
+    if (pts.length > 1 &&
+        !derniere.heure.difference(depart.heure).isNegative &&
+        derniere.heure.difference(depart.heure) > dureeRetour &&
+        recents.every(
+          (e) => distanceMetres(e.position!, depart.position!) <= rayonRetour,
+        ) &&
+        pts.any(
+          (e) => distanceMetres(e.position!, depart.position!) > rayonRetour,
+        )) {
+      return true;
+    }
     final limite = derniere.heure.subtract(dureeImmobile);
     // Il faut au moins 2 heures de positions après le point de départ du calcul.
     if (limite.isBefore(depuis) || pts.first.heure.isAfter(limite)) {
@@ -1009,11 +1050,12 @@ class ConduiteNavigation extends ChangeNotifier {
   /// automatiques arrêtées, fin envoyée par la file d'attente (transmise plus
   /// tard sans Internet). Rend l'identifiant de la navigation et l'état de
   /// l'envoi de la fin.
-  Future<(String, EtatEnvoi)?> terminer() async {
+  Future<(String, EtatEnvoi)?> terminer({DateTime? heureCorrigee}) async {
     final n = _nav;
     // La fin reste au téléphone qui a démarré la navigation (NL-RG-NAV-39).
     if (n == null || n.rejointe) return null;
-    final heure = maintenant;
+    // RG-SOR-10 : heure de retour corrigée après un arrêt oublié.
+    final heure = heureCorrigee ?? maintenant;
     _arreterAutomatiques();
     final p = await positions.positionActuelle(demander: true);
     derniereFin = p;
