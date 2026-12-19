@@ -55,6 +55,72 @@ class EvenementLocal {
   }
 }
 
+/// Météo de la sortie en cours (RG-SOR-16, D-64) : vent, température à 2 m
+/// et pluie de l'heure, relevés par le serveur pour la dernière position.
+class MeteoSortie {
+  const MeteoSortie({this.ventKmh, this.temperature, this.pluie, this.heure});
+
+  /// Vent en km/h (le serveur le donne en nœuds).
+  final double? ventKmh;
+  final double? temperature;
+
+  /// Pluie de l'heure, en mm.
+  final double? pluie;
+
+  /// Heure de la position à laquelle ces valeurs se rapportent.
+  final DateTime? heure;
+
+  bool get vide => ventKmh == null && temperature == null && pluie == null;
+
+  /// Valeurs de [autre] (plus récent) par-dessus celles-ci, champ par champ.
+  MeteoSortie avec(MeteoSortie autre) => MeteoSortie(
+    ventKmh: autre.ventKmh ?? ventKmh,
+    temperature: autre.temperature ?? temperature,
+    pluie: autre.pluie ?? pluie,
+    heure: autre.heure ?? heure,
+  );
+
+  /// Lit `vent` (nœuds) et `meteoTerre` d'un événement ou de la sortie
+  /// (`derniereMeteoTerre`) ; null sans aucune valeur.
+  static MeteoSortie? depuisJson({
+    Object? vent,
+    Object? meteoTerre,
+    DateTime? heure,
+  }) {
+    double? kmh;
+    if (vent is Map && vent['vitesseNoeuds'] is num) {
+      kmh = (vent['vitesseNoeuds'] as num).toDouble() * 1.852;
+    }
+    double? t, p;
+    if (meteoTerre is Map) {
+      t = (meteoTerre['temperatureCelsius'] as num?)?.toDouble();
+      p = (meteoTerre['pluieMmHeure'] as num?)?.toDouble();
+      heure ??= DateTime.tryParse('${meteoTerre['heurePrevision']}')?.toLocal();
+    }
+    final m = MeteoSortie(ventKmh: kmh, temperature: t, pluie: p, heure: heure);
+    return m.vide ? null : m;
+  }
+
+  Map<String, Object?> versJson() => {
+    'ventKmh': ?ventKmh,
+    'temperature': ?temperature,
+    'pluie': ?pluie,
+    if (heure != null) 'heure': heureRfc3339(heure!),
+  };
+
+  static MeteoSortie? depuisJsonLocal(Object? j) {
+    if (j is! Map) return null;
+    return MeteoSortie(
+      ventKmh: (j['ventKmh'] as num?)?.toDouble(),
+      temperature: (j['temperature'] as num?)?.toDouble(),
+      pluie: (j['pluie'] as num?)?.toDouble(),
+      heure: j['heure'] is String
+          ? DateTime.tryParse(j['heure'] as String)?.toLocal()
+          : null,
+    );
+  }
+}
+
 /// Cases `casesAmis` lues du serveur (NL-RG-NAV-25, schéma `CaseAmi`) :
 /// personnes cochées « E-mail » et « SMS » (nulle : cochée) ; `null` sans
 /// cases. « alerteSeulement », ancienne case (NL-D-210), est ignorée (NL-D-298).
@@ -97,11 +163,15 @@ class NavigationLocale {
     this.smsParServeur = false,
     this.curseurJournal,
     this.destinationPosition,
+    this.meteo,
   }) : journal = journal ?? [];
 
   /// Destination choisie sur une carte (NL-RG-NAV-04), changeable par
   /// « Paramètres navigation » (NL-D-221).
   PositionGps? destinationPosition;
+
+  /// Dernière météo relevée par le serveur (RG-SOR-16).
+  MeteoSortie? meteo;
 
   /// Curseur `depuis` du journal relu du serveur (événements « paramètres »,
   /// NL-D-221).
@@ -247,6 +317,7 @@ class NavigationLocale {
     if (smsParServeur) 'smsParServeur': true,
     'curseurJournal': ?curseurJournal,
     'destinationPosition': ?destinationPosition?.versJson(),
+    'meteo': ?meteo?.versJson(),
   };
 
   static DateTime? _h(Object? v) =>
@@ -293,6 +364,7 @@ class NavigationLocale {
       smsParServeur: j['smsParServeur'] == true,
       curseurJournal: j['curseurJournal'] as String?,
       destinationPosition: PositionGps.depuisJson(j['destinationPosition']),
+      meteo: MeteoSortie.depuisJsonLocal(j['meteo']),
     );
   }
 
@@ -365,7 +437,6 @@ class ConduiteNavigation extends ChangeNotifier {
   final FileAttente file;
   final BaseLocale base;
   final SourcePosition positions;
-
 
   /// Appelée à chaque changement de la navigation en cours (notification
   /// après un redémarrage, NL-RG-NAV-12).
@@ -565,6 +636,13 @@ class ConduiteNavigation extends ChangeNotifier {
         change = true;
       }
     }
+    final derniere = MeteoSortie.depuisJson(
+      meteoTerre: d['derniereMeteoTerre'],
+    );
+    if (derniere != null) {
+      n.meteo = (n.meteo ?? const MeteoSortie()).avec(derniere);
+      change = true;
+    }
     if (n.parametresEnAttente != null) {
       if (change) await _garder();
       return;
@@ -619,7 +697,19 @@ class ConduiteNavigation extends ChangeNotifier {
         if (id is String) id,
     };
     final recus = <EvenementLocal>[];
+    MeteoSortie? meteoRecue;
     for (final e in (r['evenements'] as List?) ?? const []) {
+      if (e is Map && e['type'] != 'parametres') {
+        // Vent, température et pluie de la position (RG-SOR-16, D-64).
+        final m = MeteoSortie.depuisJson(
+          vent: e['vent'],
+          meteoTerre: e['meteoTerre'],
+          heure: DateTime.tryParse('${e['heureAcquisition']}')?.toLocal(),
+        );
+        if (m != null) {
+          meteoRecue = (meteoRecue ?? const MeteoSortie()).avec(m);
+        }
+      }
       if (e is! Map || e['type'] != 'parametres' || e['id'] is! String) {
         continue;
       }
@@ -645,8 +735,13 @@ class ConduiteNavigation extends ChangeNotifier {
       i < 0 ? n.journal.add(e) : n.journal.insert(i, e);
     }
     n.curseurJournal = r['curseur'] as String? ?? n.curseurJournal;
+    if (meteoRecue != null) {
+      n.meteo = (n.meteo ?? const MeteoSortie()).avec(meteoRecue);
+    }
     await _garder();
-    if (recus.isNotEmpty || supprimes.isNotEmpty) _notifier();
+    if (recus.isNotEmpty || supprimes.isNotEmpty || meteoRecue != null) {
+      _notifier();
+    }
   }
 
   /// Distance en mètres entre deux positions (haversine).
@@ -828,8 +923,7 @@ class ConduiteNavigation extends ChangeNotifier {
     _acquisition = true;
     try {
       var p = _derniereRecue;
-      if (p == null ||
-          maintenant.difference(p.heureAcquisition) > fraicheur) {
+      if (p == null || maintenant.difference(p.heureAcquisition) > fraicheur) {
         p = await positions.positionActuelle();
       }
       if (_nav?.id != n.id) return; // navigation terminée pendant l'acquisition
