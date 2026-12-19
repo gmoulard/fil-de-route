@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -921,6 +922,32 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
     );
   }
 
+  /// RG-PAR-06 : rappel que celui qui reçoit le lien peut le transmettre,
+  /// puis feuille de partage du téléphone.
+  Future<void> _envoyerLien(String lien) async {
+    final l = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.sendLinkButton),
+        content: Text(l.sendLinkReminder, key: const Key('send-link-reminder')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            key: const Key('send-link-confirm'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.sendLinkConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await SharePlus.instance.share(ShareParams(text: lien));
+  }
+
   /// « Terminer la navigation » : confirmation, fin envoyée (ou gardée sans
   /// Internet, NL-RG-NAV-14), résultat, puis récapitulatif de la navigation
   /// dans l'application, sans ouvrir l'Application web (NL-RG-NAV-13, NL-D-190) ;
@@ -1475,6 +1502,17 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                                 }.contains(e.type)
                                 ? () => _actionsEvenement(depot, n, e)
                                 : null,
+                          ),
+                        // RG-SOR-04, RG-PAR-06 : « Envoyer le lien ».
+                        if (n.lienPublic != null)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              key: const Key('send-link'),
+                              icon: const Icon(Icons.ios_share),
+                              label: Text(l.sendLinkButton),
+                              onPressed: () => _envoyerLien(n.lienPublic!),
+                            ),
                           ),
                         // NL-RG-NAV-42 : « Paramètres navigation » sous le journal.
                         Align(

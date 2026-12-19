@@ -404,6 +404,22 @@ void main() {
     },
   );
 
+  testWidgets('« Envoyer le lien » : rappel que le lien peut être transmis (RG-PAR-06)', (
+    tester,
+  ) async {
+    await naviguer(tester);
+    final depot =
+        tester.widget<RoadlinkApp>(find.byType(RoadlinkApp)).depot as DepotReel;
+    depot.conduite.enCours!.lienPublic = 'https://exemple.test/p/abc';
+    depot.conduite.notifyListeners();
+    await attendre(tester);
+    await reveal(tester, find.byKey(const Key('send-link')));
+    await tester.tap(find.byKey(const Key('send-link')));
+    await attendre(tester);
+    expect(find.byKey(const Key('send-link-reminder')), findsOneWidget);
+    expect(find.textContaining('peut le transmettre'), findsOneWidget);
+  });
+
   List<Map> evenements() => [
     for (final (op, _, c) in serveur.elements)
       if (op == 'evenement') c as Map,
