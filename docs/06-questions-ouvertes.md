@@ -34,3 +34,21 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : bloquant (pour [TODO-5.10](todo/TODO.md), carte générale, [RG-BOK-02](02-regles-metier.md#rg-bok-02)).
 - Question : l'API actuelle donne le tracé d'une sortie à la fois (`GET /v1/navigations/{id}`). Une carte de tous les tracés du compte demanderait autant de requêtes que de sorties.
 - Proposition (non validée) : ajouter au serveur commun, de façon compatible ([RG-APP-05](02-regles-metier.md#rg-app-05)), une requête qui rend les tracés simplifiés de toutes les sorties terminées du compte ; sans elle, l'application relit les sorties une par une, en commençant par les plus récentes.
+
+## <a id="q-80"></a>Q-80 — Service d'altitude du terrain pour le dénivelé
+
+- Priorité : bloquant (pour le dénivelé du book, [RG-BOK-04](02-regles-metier.md#rg-bok-04), [D-53](07-decisions.md#d-53)).
+- Question : quel service donne l'altitude du terrain, et faut-il un service pour la France et un autre pour le monde ? Candidats et points à vérifier : [étude](etudes/altitude-denivele.md).
+- Proposition (non validée) : un service mondial gratuit appelé par le serveur à la fin de la sortie, essayé sur trois sorties au dénivelé connu avant de choisir ; l'IGN en France si l'écart est trop grand.
+
+## <a id="q-81"></a>Q-81 — Sous-titre de l'App Store plus long que la limite
+
+- Priorité : lancement (pour [TODO-8.5](todo/TODO.md)).
+- Question : « Your trail, your safety, your story. » ([D-60](07-decisions.md#d-60)) fait 36 caractères ; l'App Store limite le sous-titre à 30 (à contrôler dans App Store Connect).
+- Proposition (non validée) : garder la phrase entière sur Google Play (description courte) et pour le site, et prendre « Your trail. Your safety. » (24) ou « Your trail, your story. » (23) comme sous-titre de l'App Store.
+
+## <a id="q-82"></a>Q-82 — Déposer ou non la demande d'envoi de SMS automatique à Google Play
+
+- Priorité : plus tard (pour [TODO-8.6](todo/TODO.md), [D-54](07-decisions.md#d-54)).
+- Question : la politique de Google réserve l'envoi de SMS sans geste à des cas limités ; Roadlink risque un refus et un retard de publication si la demande est déposée avec la première version.
+- Proposition (non validée) : publier d'abord avec des SMS préremplis, relire la politique, puis déposer la demande dans une mise à jour.

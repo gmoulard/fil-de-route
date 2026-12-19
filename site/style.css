@@ -52,3 +52,6 @@ section{padding:56px 0 8px}
 .free{padding-left:1.2em}.free li{margin:.35em 0}
 footer{margin-top:64px;padding:32px 0 48px;background:var(--lichen);text-align:center}
 footer p{margin:.4em 0}
+
+.stores{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.button.store{background:var(--sapin);opacity:.75;cursor:default}
+.trois{max-width:60ch;font-size:1.1rem}details{border-bottom:1px solid var(--douce);padding:.6em 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
