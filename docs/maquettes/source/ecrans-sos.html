@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Roadlink — SOS et veille</title>
+<style>
+:root{--ink:#14231C;--gr:#F1F5F2;--pine:#173B2D;--mut:#4B5F55;--y:#FFC61A;--sos:#C22F2F}
+body{margin:0;background:#ddd;font-family:Figtree,Arial,sans-serif;font-size:16px;line-height:1.4;color:var(--ink)}
+.ecran{width:390px;height:844px;box-sizing:border-box;background:var(--gr);display:flex;flex-direction:column;overflow:hidden;position:relative;margin:0 0 20px}
+h1{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:28px;line-height:1.1;margin:0;letter-spacing:-.02em}
+.haut{padding:28px 20px 12px}
+.corps{padding:8px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+p{margin:0}.mut{color:var(--mut);font-size:15px}
+button{height:52px;border-radius:26px;border:0;font:700 17px inherit;font-family:inherit;width:100%}
+.sos{background:var(--sos);color:#fff}.pine{background:var(--pine);color:#fff}.jaune{background:var(--y);color:var(--ink)}
+.contour{background:#fff;color:var(--ink);border:1.5px solid var(--pine)}
+.bas{padding:12px 20px 28px;display:flex;flex-direction:column;gap:10px}
+textarea{height:96px;border:1.5px solid #9DB0A6;border-radius:12px;padding:12px;font:16px inherit;font-family:inherit;background:#fff;resize:none}
+.carte{background:#fff;border-radius:14px;padding:14px 16px}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.ligne{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid #CBD8D0}
+.bar{height:6px;border-radius:3px;background:#CBD8D0}.bar i{display:block;height:6px;width:60%;border-radius:3px;background:var(--y)}
+.trois{display:flex;gap:8px}.trois button{font-size:15px;padding:0 4px}
+</style></head><body>
+<div class="ecran" id="sos-confirmation"><div class="haut"><h1>Envoyer un SOS - Problème ?</h1></div>
+<div class="corps"><p class="mut">Vos amis recevront votre position et votre message par e-mail et par SMS.</p>
+<label for="q" style="font-weight:700">Que se passe-t-il ? <span class="mut" style="font-weight:400">(facultatif)</span></label>
+<textarea id="q" placeholder="Une chute, une panne, je suis perdu…"></textarea>
+<div class="carte mut">Position : 45,7640 N, 4,8357 E, à 14 h 32<br>Camille, Marc et Inès seront prévenus.</div></div>
+<div class="bas"><button class="sos">Envoyer un SOS - Problème</button><button class="contour">Annuler</button></div></div>
+
+<div class="ecran" id="que-faire"><div class="haut"><h1>Que faire maintenant</h1></div>
+<div class="corps"><p>Votre SOS est parti vers vos amis. Il ne remplace pas les secours.</p>
+<ol><li>Appelez le 112 maintenant. En France, vous pouvez aussi appeler le 15, le 17 ou le 18.</li><li>En France, si vous ne pouvez pas téléphoner ou parler, écrivez au 114 par SMS.</li><li>Indiquez où vous êtes, la nature de l’urgence et le nombre de personnes concernées.</li><li>Mettez-vous à l’abri, couvrez-vous et restez sur place si vous le pouvez.</li><li>Gardez le téléphone allumé et économisez sa batterie.</li></ol>
+<div class="carte mut">Votre position : 45,7640 N, 4,8357 E, à 14 h 32</div>
+<p class="mut">Le 112 passe par le réseau de tous les opérateurs.</p>
+<p class="mut"><u>Numéros et aide : Ma Sécurité</u></p></div>
+<div class="bas"><button class="sos">Appeler le 112</button><button class="contour">Écrire au 114</button><button class="contour">Fermer</button></div></div>
+
+<div class="ecran" id="tout-va-bien"><div class="haut" style="background:var(--y)"><h1>Tout va bien ?</h1></div>
+<div class="corps"><p>Votre téléphone n’a pas bougé depuis 1 heure.</p>
+<p class="mut">Répondez dans les 10 minutes. Sans réponse, vos amis seront prévenus.</p>
+<div class="bar"><i></i></div><p class="mut">Il reste 4 min 12 s. Le téléphone sonne et vibre toutes les 2 minutes.</p></div>
+<div class="bas"><div class="trois"><button class="jaune">Tout va bien</button><button class="pine">Je suis rentré</button><button class="sos">SOS</button></div></div></div>
+
+<div class="ecran" id="parametres-veille"><div class="haut"><h1>Paramètres</h1></div>
+<div class="corps"><div class="ligne"><b>Veille</b><span>Activée ✔</span></div>
+<p class="mut">Si votre téléphone ne bouge plus pendant 1 heure, il vous demande « Tout va bien ? ». Sans réponse en 10 minutes, vos amis sont prévenus.</p>
+<div class="carte mut">Votre téléphone est en silencieux : la question s’affichera sans sonner.</div></div>
+<div class="bas"><button class="pine">Enregistrer</button></div></div>
+</body></html>

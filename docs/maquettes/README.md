@@ -16,4 +16,10 @@ Maquettes du 2026-12-17 ([D-15](../07-decisions.md#d-15)). Les textes sont des e
 
 Les écrans sont dessinés par `source/build.py` et `source/paysage.py` (Python, numpy, contourpy), à lancer dans un dossier qui contient un sous-dossier `project/`. Les paysages portent des courbes de niveau, pas de rangées de sapins. `source/rendu.js` (Node, Playwright) exporte les PNG : `node rendu.js project/ <dossier des PNG>`.
 
-Restent à dessiner : SOS et « Que faire maintenant » (TODO-3.2), partir à plusieurs (TODO-3.3).
+| Confirmation du SOS | Que faire maintenant | Tout va bien ? | Réglage de la veille |
+|---|---|---|---|
+| ![Confirmation du SOS](sos-confirmation.png) | ![Que faire maintenant](que-faire.png) | ![Tout va bien ?](tout-va-bien.png) | ![Veille dans Paramètres](parametres-veille.png) |
+
+Ces quatre écrans (TODO-3.2, [RG-SOS-02](../02-regles-metier.md#rg-sos-02), [RG-SOS-04](../02-regles-metier.md#rg-sos-04), [RG-VEI-01](../02-regles-metier.md#rg-vei-01), [RG-VEI-02](../02-regles-metier.md#rg-vei-02)) sont en HTML simple dans `source/ecrans-sos.html`, exportés par `node source/rendu-sos.js <dossier des PNG>`.
+
+Reste à dessiner : partir à plusieurs (TODO-3.3).
