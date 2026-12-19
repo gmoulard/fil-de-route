@@ -16,7 +16,7 @@ Roadlink utilise le même serveur que [NautiLink](https://github.com/gmoulard/na
 
 | Composant | Version | Modifications majeures |
 |-----------|---------|------------------------|
-| Application mobile (Android, iPhone) | 0.2.0, à essayer, rien n'est validé sur téléphone | Couverture du réseau mobile, cartes par le relais du serveur, historique des sorties corrigé ; avant : Sorties à terre, « Tout va bien ? » et veille, SOS à terre, arrêt oublié, book et statistiques, aventure à plusieurs, abonnement commun |
+| Application mobile (Android, iPhone) | 0.3.0, à essayer, rien n'est validé sur téléphone | Cartes comme NautiLink : journal GPS et trajet, préchargement des tuiles, petite carte qui s'ouvre en plein écran ; avant : Couverture du réseau mobile, cartes par le relais du serveur, historique des sorties corrigé ; avant : Sorties à terre, « Tout va bien ? » et veille, SOS à terre, arrêt oublié, book et statistiques, aventure à plusieurs, abonnement commun |
 | Site de présentation | 0.3.0, sur [GitHub Pages](https://gmoulard.github.io/roadlink/) | Page unique à sections, sur le modèle du site de NautiLink, en français et en anglais ; cas d'usage, FAQ, avertissement, conditions et confidentialité (textes non validés) |
 | Serveur commun | voir [NautiLink](https://github.com/gmoulard/nautilink#versions) | |
 

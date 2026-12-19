@@ -18,7 +18,7 @@ Roadlink uses the same server as [NautiLink](https://github.com/gmoulard/nautili
 
 | Component | Version | Latest change |
 |-----------|---------|---------------|
-| Mobile app (Android, iPhone) | 0.2.0, to try, nothing validated on a phone yet | Mobile network coverage, maps through the server relay, outing history fixed; before: Outings on land, "All good?" and watch, SOS on land, forgotten stop, book and statistics, adventure with several people, shared subscription |
+| Mobile app (Android, iPhone) | 0.3.0, to try, nothing validated on a phone yet | Maps like NautiLink: GPS log and track, tile preloading, small map that opens full screen; before: Mobile network coverage, maps through the server relay, outing history fixed; before: Outings on land, "All good?" and watch, SOS on land, forgotten stop, book and statistics, adventure with several people, shared subscription |
 | Website | 0.3.0, on [GitHub Pages](https://gmoulard.github.io/roadlink/) | Single page with sections, modelled on the NautiLink site, in French and English; FAQ, use cases, warning, terms and privacy (texts not validated) |
 | Shared server | see [NautiLink](https://github.com/gmoulard/nautilink/blob/main/README.en.md) | |
 
