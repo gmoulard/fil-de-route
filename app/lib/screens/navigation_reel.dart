@@ -18,6 +18,7 @@ import '../reel/sms.dart';
 import '../reel/sms_navigation.dart';
 import '../reel/telephone.dart';
 import '../theme.dart';
+import 'partir_a_plusieurs.dart';
 import 'carte_cap.dart';
 import 'pied.dart';
 import 'recapitulatif_reel.dart';
@@ -1272,6 +1273,23 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
             ),
           ),
         ],
+      ),
+      const SizedBox(height: 12),
+      // RG-GRP-01 : « Partir à plusieurs », depuis la sortie en cours.
+      BoutonCompact(
+        key: const Key('partir-a-plusieurs'),
+        icon: Icons.group_add_outlined,
+        label: l.groupButton,
+        onPressed: c.enCours == null
+            ? null
+            : () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => PartirAPlusieursScreen(
+                    depot: depot,
+                    navigationId: c.enCours!.id,
+                  ),
+                ),
+              ),
       ),
       const SizedBox(height: 12),
       Row(

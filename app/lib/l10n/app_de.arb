@@ -552,5 +552,15 @@
   "settingsHours": "{n} Std.",
   "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
   "smsTypeToutVaBien": "„Alles gut“",
-  "settingsLocalHint": "Diese Einstellungen bleiben auf diesem Telefon."
+  "settingsLocalHint": "Diese Einstellungen bleiben auf diesem Telefon.",
+  "groupButton": "Zu mehreren starten",
+  "groupTitle": "Zu mehreren starten",
+  "groupIntro": "Freunde mit Konto schreiben in dieselbe Tour: ein gemeinsamer Verlauf, eine Seite. Nur Sie beenden sie für alle.",
+  "groupCreator": "Ersteller",
+  "groupAdd": "Teilnehmer hinzufügen",
+  "groupNoFriend": "Kein Freund mit Konto zum Hinzufügen.",
+  "groupRemove": "Entfernen",
+  "groupLeave": "Verlassen",
+  "groupError": "Nicht möglich: {erreur}",
+  "@groupError": {"placeholders": {"erreur": {"type": "String"}}}
 }

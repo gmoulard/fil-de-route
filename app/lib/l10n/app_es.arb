@@ -552,5 +552,15 @@
   "settingsHours": "{n} h",
   "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
   "smsTypeToutVaBien": "«Todo va bien»",
-  "settingsLocalHint": "Estos ajustes se quedan en este teléfono."
+  "settingsLocalHint": "Estos ajustes se quedan en este teléfono.",
+  "groupButton": "Salir en grupo",
+  "groupTitle": "Salir en grupo",
+  "groupIntro": "Los amigos con cuenta escriben en la misma salida: un solo logbook, una sola página. Solo usted la termina para todos.",
+  "groupCreator": "creador",
+  "groupAdd": "Añadir un participante",
+  "groupNoFriend": "Ningún amigo con cuenta que añadir.",
+  "groupRemove": "Quitar",
+  "groupLeave": "Salir",
+  "groupError": "No es posible: {erreur}",
+  "@groupError": {"placeholders": {"erreur": {"type": "String"}}}
 }
