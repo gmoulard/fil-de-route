@@ -21,7 +21,7 @@ Future<void> main() async {
   runApp(
     RoadlinkApp(
       depot: await DepotReel.creer(),
-      langueDuTelephone: !bool.hasEnvironment('ROADLINK_LANG'),
+      langueDuTelephone: !const bool.hasEnvironment('ROADLINK_LANG'),
     ),
   );
 }
