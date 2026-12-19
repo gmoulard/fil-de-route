@@ -210,6 +210,7 @@
   "eventVoice": "Nota de voz",
   "eventIncident": "Incidente o avería",
   "eventSos": "Alerta SOS",
+  "eventAllGood": "Todo va bien",
   "eventEnd": "Fin de la salida",
   "eventFrequency": "Frecuencia: {frequency}",
   "frequencyMinutes": "{count, plural, =1{1 minuto} other{{count} minutos}}",

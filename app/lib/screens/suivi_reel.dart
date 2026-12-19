@@ -32,6 +32,7 @@ import 'navigation.dart' show fmtSeconds;
       'incident' => (Icons.report_problem_outlined, l.eventIncident),
       'parametres' => (Icons.tune, l.voyageParams),
       'sos' => (Icons.sos, l.eventSos),
+      'tout_va_bien' => (Icons.check_circle_outline, l.eventAllGood),
       'fin' => (Icons.sports_score, l.eventEnd),
       _ => (Icons.circle_outlined, type),
     };

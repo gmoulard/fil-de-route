@@ -210,6 +210,7 @@
   "eventVoice": "Sprachnotiz",
   "eventIncident": "Zwischenfall oder Schaden",
   "eventSos": "SOS-Alarm",
+  "eventAllGood": "Alles in Ordnung",
   "eventEnd": "Ende des Ausflugs",
   "eventFrequency": "Intervall: {frequency}",
   "frequencyMinutes": "{count, plural, =1{1 Minute} other{{count} Minuten}}",

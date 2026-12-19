@@ -225,6 +225,7 @@
   "eventVoice": "Note vocale",
   "eventIncident": "Incident - avarie",
   "eventSos": "Alerte SOS",
+  "eventAllGood": "Tout va bien",
   "eventEnd": "Fin de la sortie",
   "eventFrequency": "Fréquence : {frequency}",
   "@eventFrequency": {"placeholders": {"frequency": {"type": "String"}}},
