@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'book_carte.dart';
 import 'book_stats.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -529,6 +530,14 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
       appBar: AppBar(
         title: Text(l.logNav),
         actions: [
+          IconButton(
+            key: const Key('book-map'),
+            tooltip: l.bookMap,
+            icon: const Icon(Icons.map_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const CarteGeneraleBookScreen()),
+            ),
+          ),
           IconButton(
             key: const Key('book-stats'),
             tooltip: l.bookStats,

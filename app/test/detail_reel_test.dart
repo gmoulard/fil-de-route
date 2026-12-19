@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roadlink/main.dart';
 import 'package:roadlink/reel/base_locale.dart';
@@ -64,6 +65,25 @@ void main() {
       find.text('Corrigée : arrêt oublié jusqu\'à 12:40'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('carte générale du book : une requête par page de tracés '
+      '(RG-BOK-02, D-65)', (tester) async {
+    await ouvrirListe(tester);
+    await tester.tap(find.byKey(const Key('book-map')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('book-map')), findsOneWidget);
+    expect(find.byType(PolylineLayer), findsOneWidget);
+    final lignes = tester.widget<PolylineLayer>(find.byType(PolylineLayer));
+    expect(lignes.polylines.length, 2);
+    expect(serveur.tracesDemandees.length, 2);
+    expect(serveur.tracesDemandees.first, {
+      'application': 'fil_de_route',
+      'role': 'navigateur',
+    });
+    expect(serveur.tracesDemandees.last['curseur'], 'p2');
+    // Aucune requête par sortie.
+    expect(serveur.appels.where((a) => a.contains('/evenements')), isEmpty);
   });
 
   testWidgets(

@@ -31,6 +31,9 @@ class FauxServeur {
 
   int versionLien = 0;
 
+  /// Paramètres des requêtes de `GET /v1/navigations/traces` (RG-BOK-02).
+  final tracesDemandees = <Map<String, String>>[];
+
   /// Champs facultatifs de `Parametres` reçus par `PATCH /v1/parametres`.
   final parametresPlus = <String, Object?>{};
 
@@ -721,6 +724,46 @@ class FauxServeur {
         return reponse(200, {});
       case ('POST', '/v1/compte/verification/envoi'):
         return reponse(204);
+      case ('GET', '/v1/navigations/traces'):
+        tracesDemandees.add(r.url.queryParameters);
+        if (r.url.queryParameters['curseur'] == null) {
+          return reponse(200, {
+            'traces': [
+              {
+                'id': 'n0',
+                'nom': 'Alizé — Belle-Île',
+                'numero': 1,
+                'bateauId': 'b1',
+                'role': 'navigateur',
+                'debut': '2026-11-20T09:00:00+01:00',
+                'distanceMetres': 5200.0,
+                'points': [
+                  {'latitude': 47.48, 'longitude': -3.12},
+                  {'latitude': 47.34, 'longitude': -3.15},
+                ],
+              },
+            ],
+            'curseurSuivant': 'p2',
+          });
+        }
+        return reponse(200, {
+          'traces': [
+            {
+              'id': 'n2',
+              'nom': 'Sortie 2',
+              'numero': 2,
+              'bateauId': 'b1',
+              'role': 'navigateur',
+              'debut': '2026-11-22T09:00:00+01:00',
+              'distanceMetres': 800.0,
+              'points': [
+                {'latitude': 47.5, 'longitude': -3.0},
+                {'latitude': 47.51, 'longitude': -3.01},
+              ],
+            },
+          ],
+          'curseurSuivant': null,
+        });
       case ('GET', '/v1/navigations'):
         final role = r.url.queryParameters['role'];
         return reponse(200, {
