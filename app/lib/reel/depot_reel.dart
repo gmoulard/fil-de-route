@@ -794,8 +794,9 @@ class DepotReel extends Depot {
     if (dureeToutVaBienHeures != null) {
       await session.choisirDureeToutVaBien(dureeToutVaBienHeures);
     }
-    if (smsToutVaBien != null)
+    if (smsToutVaBien != null) {
       await session.choisirSmsToutVaBien(smsToutVaBien);
+    }
     _notifier();
   }
 
