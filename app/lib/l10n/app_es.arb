@@ -535,5 +535,22 @@
   "sendLinkUnknown": "El enlace aún no se conoce: vuelva a intentarlo con red.",
   "returnTimeHelp": "Hora real de regreso",
   "returnCorrected": "Corregida: parada olvidada hasta las {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "settingsOutings": "Mis salidas",
+  "settingsTypes": "Mis tipos de salida",
+  "settingsTypesNone": "Ningún tipo añadido: los cuatro tipos básicos siempre se ofrecen.",
+  "settingsTypeRemove": "Quitar",
+  "settingsTypeRemoveConfirm": "¿Quitar el tipo «{name}»? Ya no se ofrecerá; sus salidas ya hechas lo conservan.",
+  "@settingsTypeRemoveConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "settingsLinkPerAdventure": "Un enlace para cada nueva aventura",
+  "settingsStopReminder": "Recordatorio de parada",
+  "settingsWatch": "Avisar a mis amigos si dejo de responder",
+  "settingsPauseDelay": "«En pausa» visto por mis amigos después de",
+  "settingsTopDuration": "«Todo va bien» arriba durante",
+  "settingsMinutes": "{n} min",
+  "@settingsMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "settingsHours": "{n} h",
+  "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
+  "smsTypeToutVaBien": "«Todo va bien»",
+  "settingsLocalHint": "Estos ajustes se quedan en este teléfono."
 }

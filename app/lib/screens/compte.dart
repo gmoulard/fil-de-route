@@ -11,10 +11,10 @@ import '../reel/identites.dart';
 import '../reel/sms_navigation.dart';
 import '../reel/unite_vitesse.dart';
 import '../theme.dart';
-import 'bateaux.dart';
 import 'compte_par_defaut.dart';
 import 'mon_compte.dart';
 import 'pied.dart';
+import 'reglages_sortie.dart';
 import 'connexion.dart';
 import 'langue.dart';
 
@@ -878,6 +878,18 @@ class SettingsScreen extends StatelessWidget {
             ? (v) => depot.modifierParametres({'photoEnMms': v})
             : null,
       ),
+      // RG-PRM-01 : « Tout va bien », désactivé par défaut (gardé sur le
+      // téléphone en attendant le serveur, Q-35).
+      if (reel != null)
+        SwitchListTile(
+          key: const Key('sms-tout-va-bien'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.smsTypeToutVaBien),
+          value: reel.smsToutVaBien,
+          onChanged: p.smsActifs
+              ? (v) => reel.reglerSortie(smsToutVaBien: v)
+              : null,
+        ),
       const SizedBox(height: 8),
       Text(l.sosAlwaysSent),
     ];
@@ -901,11 +913,17 @@ class SettingsScreen extends StatelessWidget {
               titre(l.menuAccount, 'settings-account'),
               RubriqueCompte(depot: reel),
             ]),
-          if (reel != null)
+          if (reel != null) ...[
+            // RG-PRM-01 : « Mes sorties », puis « Mes types de sortie » (RG-TYP-06).
             bloc([
-              titre(l.settingsBoats, 'settings-boats'),
-              RubriqueBateaux(depot: reel),
+              titre(l.settingsOutings, 'settings-outings'),
+              RubriqueMesSorties(depot: reel),
             ]),
+            bloc([
+              titre(l.settingsTypes, 'settings-types'),
+              RubriqueTypesSortie(depot: reel),
+            ]),
+          ],
           bloc(navigationSms),
           if (reel != null) ...[
             // NL-RG-NAV-47, NL-D-368 : unité de « Vitesse & cap ».

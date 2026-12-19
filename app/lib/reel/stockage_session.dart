@@ -240,6 +240,38 @@ class StockageSession {
   Future<void> choisirUniteVitesse(String code) =>
       _p.setString(_uniteVitesse, code);
 
+  /// Réglages « Mes sorties » et « SMS à mes amis » de RG-PRM-01 que le
+  /// serveur ne garde pas encore (Q-35) : gardés sur le téléphone.
+  static const _lienParAventure = 'roadlink.lienParAventure';
+  bool get lienParAventure => _p.getBool(_lienParAventure) ?? true;
+  Future<void> choisirLienParAventure(bool v) =>
+      _p.setBool(_lienParAventure, v);
+
+  static const _rappelArret = 'roadlink.rappelArret';
+  bool get rappelArret => _p.getBool(_rappelArret) ?? true;
+  Future<void> choisirRappelArret(bool v) => _p.setBool(_rappelArret, v);
+
+  static const _veille = 'roadlink.veille';
+  bool get veille => _p.getBool(_veille) ?? true;
+  Future<void> choisirVeille(bool v) => _p.setBool(_veille, v);
+
+  /// Délai de « En pause » vu par les amis, en minutes (30 par défaut).
+  static const _delaiPause = 'roadlink.delaiPauseMinutes';
+  int get delaiPauseMinutes => _p.getInt(_delaiPause) ?? 30;
+  Future<void> choisirDelaiPause(int minutes) =>
+      _p.setInt(_delaiPause, minutes);
+
+  /// Durée du « Tout va bien » en tête, en heures (2 par défaut).
+  static const _dureeToutVaBien = 'roadlink.dureeToutVaBienHeures';
+  int get dureeToutVaBienHeures => _p.getInt(_dureeToutVaBien) ?? 2;
+  Future<void> choisirDureeToutVaBien(int heures) =>
+      _p.setInt(_dureeToutVaBien, heures);
+
+  /// SMS « Tout va bien » aux amis, désactivé par défaut (RG-PRM-01).
+  static const _smsToutVaBien = 'roadlink.smsToutVaBien';
+  bool get smsToutVaBien => _p.getBool(_smsToutVaBien) ?? false;
+  Future<void> choisirSmsToutVaBien(bool v) => _p.setBool(_smsToutVaBien, v);
+
   /// Identifiant du téléphone (`PUT /v1/appareils/{id}`), tiré au hasard à
   /// la première ouverture puis gardé.
   Future<String> appareilId() async {

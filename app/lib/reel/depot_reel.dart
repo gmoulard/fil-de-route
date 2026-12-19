@@ -764,6 +764,43 @@ class DepotReel extends Depot {
     _notifier();
   }
 
+  /// Réglages de RG-PRM-01 gardés sur le téléphone (Q-35).
+  bool get lienParAventure => session.lienParAventure;
+  bool get rappelArret => session.rappelArret;
+  bool get veille => session.veille;
+  int get delaiPauseMinutes => session.delaiPauseMinutes;
+  int get dureeToutVaBienHeures => session.dureeToutVaBienHeures;
+  bool get smsToutVaBien => session.smsToutVaBien;
+
+  Future<void> reglerSortie({
+    bool? lienParAventure,
+    bool? rappelArret,
+    bool? veille,
+    int? delaiPauseMinutes,
+    int? dureeToutVaBienHeures,
+    bool? smsToutVaBien,
+  }) async {
+    if (lienParAventure != null) {
+      await session.choisirLienParAventure(lienParAventure);
+    }
+    if (rappelArret != null) await session.choisirRappelArret(rappelArret);
+    if (veille != null) await session.choisirVeille(veille);
+    if (delaiPauseMinutes != null) {
+      await session.choisirDelaiPause(delaiPauseMinutes);
+    }
+    if (dureeToutVaBienHeures != null) {
+      await session.choisirDureeToutVaBien(dureeToutVaBienHeures);
+    }
+    if (smsToutVaBien != null) await session.choisirSmsToutVaBien(smsToutVaBien);
+    _notifier();
+  }
+
+  /// RG-TYP-06 : retire un type ajouté (il n'est plus proposé, les sorties
+  /// déjà faites le gardent) : `masque` du type, jamais une suppression.
+  Future<void> retirerType(BateauNl type) async {
+    await enregistrerBateau(type.id, {'masque': true});
+  }
+
   /// Langue choisie dans les paramètres ; vide : langue du téléphone (NL-RG-PRM-03).
   String? get langueChoisie => session.langue;
 

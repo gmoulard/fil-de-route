@@ -878,7 +878,12 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
   /// NL-RG-NAV-24 : « Terminer la navigation » ou « Continuer » après 2 heures
   /// sans éloignement de plus de 20 mètres.
   void _proposerFin(DepotReel depot) {
-    if (propositionOuverte || envoi || !depot.conduite.propositionFin) return;
+    if (propositionOuverte ||
+        envoi ||
+        !depot.rappelArret ||
+        !depot.conduite.propositionFin) {
+      return;
+    }
     propositionOuverte = true;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final l = AppLocalizations.of(context);

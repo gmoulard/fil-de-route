@@ -608,5 +608,22 @@
   "sendLinkUnknown": "Le lien n'est pas encore connu : réessayez avec du réseau.",
   "returnTimeHelp": "Heure réelle de retour",
   "returnCorrected": "Corrigée : arrêt oublié jusqu'à {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "settingsOutings": "Mes sorties",
+  "settingsTypes": "Mes types de sortie",
+  "settingsTypesNone": "Aucun type ajouté : les quatre types de base restent toujours proposés.",
+  "settingsTypeRemove": "Retirer",
+  "settingsTypeRemoveConfirm": "Retirer le type « {name} » ? Il ne sera plus proposé ; vos sorties déjà faites le gardent.",
+  "@settingsTypeRemoveConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "settingsLinkPerAdventure": "Un lien pour chaque nouvelle aventure",
+  "settingsStopReminder": "Rappel d'arrêt",
+  "settingsWatch": "Prévenir mes amis si je ne réponds plus",
+  "settingsPauseDelay": "« En pause » vu par mes amis après",
+  "settingsTopDuration": "« Tout va bien » en tête pendant",
+  "settingsMinutes": "{n} min",
+  "@settingsMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "settingsHours": "{n} h",
+  "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
+  "smsTypeToutVaBien": "« Tout va bien »",
+  "settingsLocalHint": "Ces réglages restent sur ce téléphone."
 }

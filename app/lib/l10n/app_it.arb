@@ -535,5 +535,22 @@
   "sendLinkUnknown": "Il link non è ancora noto: riprova con la rete.",
   "returnTimeHelp": "Ora reale di rientro",
   "returnCorrected": "Corretta: arresto dimenticato fino alle {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "settingsOutings": "Le mie uscite",
+  "settingsTypes": "I miei tipi di uscita",
+  "settingsTypesNone": "Nessun tipo aggiunto: i quattro tipi di base sono sempre proposti.",
+  "settingsTypeRemove": "Rimuovi",
+  "settingsTypeRemoveConfirm": "Rimuovere il tipo «{name}»? Non sarà più proposto; le uscite già fatte lo mantengono.",
+  "@settingsTypeRemoveConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "settingsLinkPerAdventure": "Un link per ogni nuova avventura",
+  "settingsStopReminder": "Promemoria di arresto",
+  "settingsWatch": "Avvisare i miei amici se non rispondo più",
+  "settingsPauseDelay": "«In pausa» visto dai miei amici dopo",
+  "settingsTopDuration": "«Tutto bene» in cima per",
+  "settingsMinutes": "{n} min",
+  "@settingsMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "settingsHours": "{n} h",
+  "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
+  "smsTypeToutVaBien": "«Tutto bene»",
+  "settingsLocalHint": "Queste impostazioni restano su questo telefono."
 }

@@ -535,5 +535,22 @@
   "sendLinkUnknown": "Der Link ist noch nicht bekannt: Versuchen Sie es mit Netz erneut.",
   "returnTimeHelp": "Tatsächliche Rückkehrzeit",
   "returnCorrected": "Korrigiert: Stopp vergessen bis {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "settingsOutings": "Meine Ausflüge",
+  "settingsTypes": "Meine Ausflugsarten",
+  "settingsTypesNone": "Keine Art hinzugefügt: die vier Grundarten werden immer angeboten.",
+  "settingsTypeRemove": "Entfernen",
+  "settingsTypeRemoveConfirm": "Die Art „{name}“ entfernen? Sie wird nicht mehr angeboten; Ihre bisherigen Ausflüge behalten sie.",
+  "@settingsTypeRemoveConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "settingsLinkPerAdventure": "Ein Link für jedes neue Abenteuer",
+  "settingsStopReminder": "Stopp-Erinnerung",
+  "settingsWatch": "Meine Freunde warnen, wenn ich nicht mehr antworte",
+  "settingsPauseDelay": "„Pause“ für meine Freunde nach",
+  "settingsTopDuration": "„Alles gut“ oben für",
+  "settingsMinutes": "{n} Min.",
+  "@settingsMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "settingsHours": "{n} Std.",
+  "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
+  "smsTypeToutVaBien": "„Alles gut“",
+  "settingsLocalHint": "Diese Einstellungen bleiben auf diesem Telefon."
 }

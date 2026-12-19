@@ -22,3 +22,10 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : bloquant (pour [TODO-5.16](todo/TODO.md)).
 - Question : [RG-VEI-06](02-regles-metier.md#rg-vei-06) lève l'alerte dès que le voyageur répond, « qu'un point arrive » ou que la sortie se termine. Or un téléphone immobile (le cas de la veille) continue d'envoyer ses positions automatiques : l'alerte « ne répond pas » serait levée à la minute suivante, sans que le voyageur ait répondu. Un point reçu doit-il lever cette alerte-là ?
 - Proposition (non validée) : seuls « Tout va bien », « Je suis rentré » (fin de la sortie) et le SOS lèvent l'alerte « ne répond pas » ; un point reçu ne lève que l'alerte « Aucune position » ([RG-VEI-04](02-regles-metier.md#rg-vei-04)). Le serveur (TODO-4.9) lève pour l'instant l'alerte « ne répond pas » par `tout_va_bien`, une position ou la fin de la sortie, comme la règle écrite.
+
+## <a id="q-35"></a>Q-35 — Réglages « Mes sorties » : où les garder, quelles valeurs proposer
+
+- Priorité : lancement.
+- Question : [RG-PRM-01](02-regles-metier.md#rg-prm-01) veut que les réglages du compte soient gardés par le serveur. L'API commune n'a aucun champ pour le lien de chaque nouvelle aventure, le rappel d'arrêt, la veille, le délai de « En pause », la durée du « Tout va bien » en tête, ni de clé `toutVaBien` dans `smsParType`. De plus la règle ne donne pas les valeurs à proposer pour le délai de « En pause » et la durée du « Tout va bien ».
+- Proposition (non validée) : garder ces réglages sur le téléphone en attendant ; puis ajouter au serveur commun les champs facultatifs correspondants dans `Parametres` (et `toutVaBien` dans `smsParType`), pour que les réglages suivent le compte ([RG-PRM-02](02-regles-metier.md#rg-prm-02)). Valeurs proposées : « En pause » après 15, 30, 45, 60 ou 120 minutes ; « Tout va bien » en tête pendant 1, 2, 4, 8 ou 12 heures.
+

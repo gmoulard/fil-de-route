@@ -535,5 +535,22 @@
   "sendLinkUnknown": "The link is not known yet: try again with a network connection.",
   "returnTimeHelp": "Actual return time",
   "returnCorrected": "Corrected: stop forgotten until {heure}",
-  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}}
+  "@returnCorrected": {"placeholders": {"heure": {"type": "String"}}},
+  "settingsOutings": "My outings",
+  "settingsTypes": "My outing types",
+  "settingsTypesNone": "No type added: the four basic types are always offered.",
+  "settingsTypeRemove": "Remove",
+  "settingsTypeRemoveConfirm": "Remove the type “{name}”? It will no longer be offered; your past outings keep it.",
+  "@settingsTypeRemoveConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "settingsLinkPerAdventure": "A link for each new adventure",
+  "settingsStopReminder": "Stop reminder",
+  "settingsWatch": "Warn my friends if I stop answering",
+  "settingsPauseDelay": "“Paused” shown to my friends after",
+  "settingsTopDuration": "“All is well” kept on top for",
+  "settingsMinutes": "{n} min",
+  "@settingsMinutes": {"placeholders": {"n": {"type": "int"}}},
+  "settingsHours": "{n} h",
+  "@settingsHours": {"placeholders": {"n": {"type": "int"}}},
+  "smsTypeToutVaBien": "“All is well”",
+  "settingsLocalHint": "These settings stay on this phone."
 }
