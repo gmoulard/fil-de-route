@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_map/flutter_map.dart' show PolylineLayer;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roadlink/depot/depot.dart';
 import 'package:roadlink/l10n/app_localizations.dart';
@@ -56,6 +57,10 @@ void main() {
     expect(find.byKey(const Key('carte-cap')), findsOneWidget);
     expect(find.byKey(const Key('carte-point')), findsOneWidget);
     expect(find.byKey(const Key('carte-trait')), findsOneWidget);
+    // NL-D-442, NL-D-444 : « Recentrer » et trajet tracé.
+    expect(find.byType(PolylineLayer), findsOneWidget);
+    await tester.tap(find.byKey(const Key('carte-recentrer')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('carte-plus')));
     await tester.tap(find.byKey(const Key('carte-moins')));
     await tester.pump();

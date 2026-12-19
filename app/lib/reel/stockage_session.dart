@@ -234,6 +234,10 @@ class StockageSession {
 
   /// Unité de la vitesse dans « Vitesse & cap » (NL-RG-NAV-47), gardée sur le
   /// téléphone seulement ; vide : les nœuds.
+  static const _cacheCarte = 'roadlink.cacheCarteMo';
+  int? get cacheCarteMo => _p.getInt(_cacheCarte);
+  Future<void> choisirCacheCarteMo(int mo) => _p.setInt(_cacheCarte, mo);
+
   static const _uniteVitesse = 'roadlink.uniteVitesse';
   String? get uniteVitesse => _p.getString(_uniteVitesse);
   Future<void> choisirUniteVitesse(String code) =>

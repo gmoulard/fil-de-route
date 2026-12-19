@@ -11,6 +11,7 @@ import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../reel/depot_reel.dart';
 import '../reel/suivi.dart';
+import '../reel/tuiles_prechargement.dart';
 import '../theme.dart';
 import 'photo_plein_ecran.dart';
 import 'pied.dart';
@@ -408,6 +409,15 @@ class _CarteSuiviState extends State<CarteSuivi> {
     );
   }
 }
+
+TileProvider? _fonds;
+
+/// Fournisseur de dalles du fond de carte, avec le cache de [cacheCarte] :
+/// les dalles déjà vues ne sont pas retéléchargées (RG-CAR-02, RG-CAR-05).
+TileProvider fondsEnCache() => _fonds ??= NetworkTileProvider(
+  cachingProvider: cacheCarte(),
+  httpClient: ClientDallesSecours(),
+);
 
 /// Mention du fond de carte, sur toutes les cartes (RG-CAR-01) :
 /// « © les contributeurs d'OpenStreetMap », en bas de la carte, sur un fond

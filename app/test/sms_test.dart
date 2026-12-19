@@ -112,47 +112,50 @@ void main() {
     expect(ancien.amisSos(navigation()).length, 1);
   });
 
-  test('heures envoyées : heure locale puis UTC (NL-RG-PRM-07, NL-D-146)', () async {
-    await initializeDateFormatting('fr');
-    await initializeDateFormatting('en');
-    final fr = lookupAppLocalizations(const Locale('fr'));
-    final en = lookupAppLocalizations(const Locale('en'));
-    const hiver = Duration(hours: 1);
-    final t = DateTime.utc(2026, 11, 26, 13, 32);
-    expect(heureEnvoyee(fr, t, decalage: hiver), '14:32 (13:32 UTC)');
-    expect(heureEnvoyee(en, t, decalage: hiver), '14:32 (13:32 UTC)');
-    expect(
-      heureEnvoyee(fr, t, decalage: hiver, avecDate: true),
-      '26 nov. 2026, 14:32 (13:32 UTC)',
-    );
-    // Jour local différent du jour UTC : date UTC dans la parenthèse.
-    expect(
-      heureEnvoyee(
-        fr,
-        DateTime.utc(2026, 11, 26, 23, 30),
-        decalage: hiver,
-        avecDate: true,
-      ),
-      '27 nov. 2026, 00:30 (26 nov. 2026, 23:30 UTC)',
-    );
-    expect(
-      heureEnvoyee(
-        fr,
-        DateTime.utc(2026, 7, 1, 2, 5),
-        decalage: const Duration(hours: -4),
-      ),
-      '22:05 (02:05 UTC)',
-    );
-    // Sans décalage donné : celui du téléphone.
-    final ici = DateTime(2026, 11, 26, 9, 15);
-    expect(heureEnvoyee(fr, ici), '09:15 (${fmtTime(ici.toUtc())} UTC)');
-    expect(
-      sms.texte(navigation(), 'position_manuelle', heure: ici),
-      startsWith(
-        'Roadlink Alizé — position à 09:15 (${fmtTime(ici.toUtc())} UTC).',
-      ),
-    );
-  });
+  test(
+    'heures envoyées : heure locale puis UTC (NL-RG-PRM-07, NL-D-146)',
+    () async {
+      await initializeDateFormatting('fr');
+      await initializeDateFormatting('en');
+      final fr = lookupAppLocalizations(const Locale('fr'));
+      final en = lookupAppLocalizations(const Locale('en'));
+      const hiver = Duration(hours: 1);
+      final t = DateTime.utc(2026, 11, 26, 13, 32);
+      expect(heureEnvoyee(fr, t, decalage: hiver), '14:32 (13:32 UTC)');
+      expect(heureEnvoyee(en, t, decalage: hiver), '14:32 (13:32 UTC)');
+      expect(
+        heureEnvoyee(fr, t, decalage: hiver, avecDate: true),
+        '26 nov. 2026, 14:32 (13:32 UTC)',
+      );
+      // Jour local différent du jour UTC : date UTC dans la parenthèse.
+      expect(
+        heureEnvoyee(
+          fr,
+          DateTime.utc(2026, 11, 26, 23, 30),
+          decalage: hiver,
+          avecDate: true,
+        ),
+        '27 nov. 2026, 00:30 (26 nov. 2026, 23:30 UTC)',
+      );
+      expect(
+        heureEnvoyee(
+          fr,
+          DateTime.utc(2026, 7, 1, 2, 5),
+          decalage: const Duration(hours: -4),
+        ),
+        '22:05 (02:05 UTC)',
+      );
+      // Sans décalage donné : celui du téléphone.
+      final ici = DateTime(2026, 11, 26, 9, 15);
+      expect(heureEnvoyee(fr, ici), '09:15 (${fmtTime(ici.toUtc())} UTC)');
+      expect(
+        sms.texte(navigation(), 'position_manuelle', heure: ici),
+        startsWith(
+          'Roadlink Alizé — position à 09:15 (${fmtTime(ici.toUtc())} UTC).',
+        ),
+      );
+    },
+  );
 
   test('texte : position ou « GPS NON DISPONIBLE », liens (NL-RG-SMS-04, NL-RG-SMS-06, NL-RG-SMS-09)', () {
     final p = PositionGps(
@@ -231,25 +234,27 @@ void main() {
     expect(canal.preremplis.length, 1);
   });
 
-  test('« Tout va bien » : SMS seulement si activé (RG-SOR-05, RG-PRM-01)',
-      () async {
-    // Désactivé par défaut : aucun SMS, pas même la copie au navigateur.
-    final r = await sms.ordinaire(navigation(), 'tout_va_bien');
-    expect(r, (IssueSms.aucun, 0));
-    expect(canal.preremplis, isEmpty);
-    final on = navigation(
-      parametres: const ParametresGeneraux(
-        smsActifs: true,
-        smsParType: {'toutVaBien': true},
-        photoEnMms: false,
-        frequenceParDefaut: 60,
-      ),
-    );
-    final (i, nombre) = await sms.ordinaire(on, 'tout_va_bien');
-    expect(i, IssueSms.prerempli);
-    expect(nombre, 2);
-    expect(sms.texte(on, 'tout_va_bien'), contains('tout va bien'));
-  });
+  test(
+    '« Tout va bien » : SMS seulement si activé (RG-SOR-05, RG-PRM-01)',
+    () async {
+      // Désactivé par défaut : aucun SMS, pas même la copie au navigateur.
+      final r = await sms.ordinaire(navigation(), 'tout_va_bien');
+      expect(r, (IssueSms.aucun, 0));
+      expect(canal.preremplis, isEmpty);
+      final on = navigation(
+        parametres: const ParametresGeneraux(
+          smsActifs: true,
+          smsParType: {'toutVaBien': true},
+          photoEnMms: false,
+          frequenceParDefaut: 60,
+        ),
+      );
+      final (i, nombre) = await sms.ordinaire(on, 'tout_va_bien');
+      expect(i, IssueSms.prerempli);
+      expect(nombre, 2);
+      expect(sms.texte(on, 'tout_va_bien'), contains('tout va bien'));
+    },
+  );
 
   test('sans ami coché « SMS » : aucun SMS, pas de copie au navigateur (NL-RG-SMS-08, NL-D-361)', () async {
     // Navigation dont tous les amis sont décochés « SMS » (NL-RG-NAV-25).
@@ -294,32 +299,35 @@ void main() {
     );
   });
 
-  test('photo : MMS prévu, sinon SMS avec le lien (NL-RG-SMS-05, NL-D-49)', () async {
-    final mms = navigation(
-      parametres: const ParametresGeneraux(
-        smsActifs: true,
-        smsParType: {'photos': true},
-        photoEnMms: true,
-        frequenceParDefaut: 60,
-      ),
-    );
-    var r = await sms.ordinaire(
-      mms,
-      'photo',
-      evenementId: 'e1',
-      photo: '/tmp/p.jpg',
-    );
-    expect(r.$1, IssueSms.mms);
-    expect(canal.preremplis.last.$3, '/tmp/p.jpg');
-    canal.ouvre = false;
-    r = await sms.ordinaire(
-      mms,
-      'photo',
-      evenementId: 'e1',
-      photo: '/tmp/p.jpg',
-    );
-    expect(r.$1, IssueSms.echec);
-  });
+  test(
+    'photo : MMS prévu, sinon SMS avec le lien (NL-RG-SMS-05, NL-D-49)',
+    () async {
+      final mms = navigation(
+        parametres: const ParametresGeneraux(
+          smsActifs: true,
+          smsParType: {'photos': true},
+          photoEnMms: true,
+          frequenceParDefaut: 60,
+        ),
+      );
+      var r = await sms.ordinaire(
+        mms,
+        'photo',
+        evenementId: 'e1',
+        photo: '/tmp/p.jpg',
+      );
+      expect(r.$1, IssueSms.mms);
+      expect(canal.preremplis.last.$3, '/tmp/p.jpg');
+      canal.ouvre = false;
+      r = await sms.ordinaire(
+        mms,
+        'photo',
+        evenementId: 'e1',
+        photo: '/tmp/p.jpg',
+      );
+      expect(r.$1, IssueSms.echec);
+    },
+  );
 
   test('position à la main, note, photo, note vocale : aucun SMS tant que le navigateur ne les active pas (NL-D-304)', () async {
     final reglagesParDefaut = navigation(
@@ -700,24 +708,27 @@ void main() {
       expect(declares, isEmpty);
     });
 
-    test('iPhone : SOS déclaré pour chaque ami quand « Envoyer » est touché', () async {
-      canal
-        ..automatique = false
-        ..touche = true;
-      await sms.sos(
-        alerteId: 'a9',
-        navigation: navigation(),
-        premier: 'SOS 1',
-        second: 'SOS 2',
-      );
-      await Future<void>.delayed(Duration.zero);
-      expect(statuts.single.$1, 'a9');
-      expect(statuts.single.$2.map((x) => x['telephone']), [
-        '+33611111111',
-        '+33622222222',
-        '+33644444444',
-      ]);
-      expect(statuts.single.$2.first['statut'], 'accepte_pour_envoi');
-    });
+    test(
+      'iPhone : SOS déclaré pour chaque ami quand « Envoyer » est touché',
+      () async {
+        canal
+          ..automatique = false
+          ..touche = true;
+        await sms.sos(
+          alerteId: 'a9',
+          navigation: navigation(),
+          premier: 'SOS 1',
+          second: 'SOS 2',
+        );
+        await Future<void>.delayed(Duration.zero);
+        expect(statuts.single.$1, 'a9');
+        expect(statuts.single.$2.map((x) => x['telephone']), [
+          '+33611111111',
+          '+33622222222',
+          '+33644444444',
+        ]);
+        expect(statuts.single.$2.first['statut'], 'accepte_pour_envoi');
+      },
+    );
   });
 }

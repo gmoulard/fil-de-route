@@ -61,10 +61,7 @@ void main() {
     await ouvrirListe(tester);
     await tapText(tester, 'Alizé — Belle-Île');
     await tester.pumpAndSettle();
-    expect(
-      find.text('Corrigée : arrêt oublié jusqu\'à 12:40'),
-      findsOneWidget,
-    );
+    expect(find.text('Corrigée : arrêt oublié jusqu\'à 12:40'), findsOneWidget);
   });
 
   testWidgets('carte générale du book : une requête par page de tracés '
@@ -103,8 +100,14 @@ void main() {
         }
       }
       expect(valeurs, containsAll(['1', 'Alizé']));
-      expect(valeurs, isNot(contains('Belle-Île'))); // RG-APP-07 : pas de destination
-      expect(valeurs, isNot(contains('Marin'))); // RG-APP-07 : pas de chef de bord
+      expect(
+        valeurs,
+        isNot(contains('Belle-Île')),
+      ); // RG-APP-07 : pas de destination
+      expect(
+        valeurs,
+        isNot(contains('Marin')),
+      ); // RG-APP-07 : pas de chef de bord
       expect(find.text('Dauphins par le travers'), findsWidgets);
       // Lecture seule : aucun champ de saisie sur l'écran de détail.
       expect(find.byType(TextField), findsNothing);
@@ -172,7 +175,10 @@ void main() {
       expect(find.text('En direct'), findsOneWidget);
       await toucher(tester, const Key('detail-edit'));
       expect(find.byKey(const Key('detail-name')), findsOneWidget);
-      expect(find.byKey(const Key('detail-skipper')), findsNothing); // RG-APP-07
+      expect(
+        find.byKey(const Key('detail-skipper')),
+        findsNothing,
+      ); // RG-APP-07
       expect(find.byKey(const Key('detail-later')), findsOneWidget);
       for (final k in [
         'detail-boat',
@@ -185,49 +191,51 @@ void main() {
     },
   );
 
-  testWidgets('flèches : suivante à gauche, précédente à droite (NL-RG-WEB-13)', (
-    tester,
-  ) async {
-    serveur.n0['suivanteId'] = 'n1';
-    await ouvrirListe(tester);
-    await tapText(tester, 'Alizé — Belle-Île');
-    expect(find.byKey(const Key('detail-previous')), findsNothing);
-    final gauche = tester.getCenter(find.byKey(const Key('detail-next')));
-    expect(gauche.dx, lessThan(200));
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('detail-next')),
-        matching: find.byIcon(Icons.arrow_back),
-      ),
-      findsOneWidget,
-    );
-    await toucher(tester, const Key('detail-next'));
-    expect(find.text('Alizé — Houat'), findsWidgets);
-    expect(find.text('Alizé — Belle-Île'), findsNothing);
-  });
+  testWidgets(
+    'flèches : suivante à gauche, précédente à droite (NL-RG-WEB-13)',
+    (tester) async {
+      serveur.n0['suivanteId'] = 'n1';
+      await ouvrirListe(tester);
+      await tapText(tester, 'Alizé — Belle-Île');
+      expect(find.byKey(const Key('detail-previous')), findsNothing);
+      final gauche = tester.getCenter(find.byKey(const Key('detail-next')));
+      expect(gauche.dx, lessThan(200));
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('detail-next')),
+          matching: find.byIcon(Icons.arrow_back),
+        ),
+        findsOneWidget,
+      );
+      await toucher(tester, const Key('detail-next'));
+      expect(find.text('Alizé — Houat'), findsWidgets);
+      expect(find.text('Alizé — Belle-Île'), findsNothing);
+    },
+  );
 
-  testWidgets('lien public du navigateur et « Copier le lien » (NL-RG-PAR-15)', (
-    tester,
-  ) async {
-    String? copie;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        if (call.method == 'Clipboard.setData') {
-          copie = (call.arguments as Map)['text'] as String?;
-        }
-        return null;
-      },
-    );
-    serveur.n0['lienPublic'] = 'https://essai.example/public/jeton1';
-    await ouvrirListe(tester);
-    await tapText(tester, 'Alizé — Belle-Île');
-    expect(find.text('Lien public'), findsOneWidget);
-    expect(find.text('https://essai.example/public/jeton1'), findsOneWidget);
-    await toucher(tester, const Key('detail-copy-public-link'));
-    expect(copie, 'https://essai.example/public/jeton1');
-    expect(find.text('Lien copié.'), findsOneWidget);
-  });
+  testWidgets(
+    'lien public du navigateur et « Copier le lien » (NL-RG-PAR-15)',
+    (tester) async {
+      String? copie;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copie = (call.arguments as Map)['text'] as String?;
+          }
+          return null;
+        },
+      );
+      serveur.n0['lienPublic'] = 'https://essai.example/public/jeton1';
+      await ouvrirListe(tester);
+      await tapText(tester, 'Alizé — Belle-Île');
+      expect(find.text('Lien public'), findsOneWidget);
+      expect(find.text('https://essai.example/public/jeton1'), findsOneWidget);
+      await toucher(tester, const Key('detail-copy-public-link'));
+      expect(copie, 'https://essai.example/public/jeton1');
+      expect(find.text('Lien copié.'), findsOneWidget);
+    },
+  );
 
   testWidgets('sans lien public : pas de section « Lien public »', (
     tester,

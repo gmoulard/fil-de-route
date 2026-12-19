@@ -10,3 +10,5 @@ Faite le 2026-12-17, pour [RG-CAR-01](../02-regles-metier.md#rg-car-01) et [D-16
 | Hébergeur de cartes OpenStreetMap | Payant selon l'usage | Selon l'hébergeur ; certains permettent le hors ligne | À étudier si l'application grandit ([D-58](../07-decisions.md#d-58)) |
 
 Les requêtes de cartes de Roadlink doivent porter le nom de Roadlink, pas celui de NautiLink : la fondation peut bloquer une application qui ne s'identifie pas.
+
+Mise à jour du 2026-12-19 ([D-74](../07-decisions.md#d-74)) : les tuiles passent par le relais du serveur commun, qui les garde et plafonne ses demandes à OpenStreetMap (NL-D-424 : 60 par minute et 2 000 par jour pour tout le serveur) ; l'application ne s'adresse directement à OpenStreetMap qu'en secours, sous son propre nom ([RG-CAR-05](../02-regles-metier.md#rg-car-05), [Q-88](../06-questions-ouvertes.md#q-88), [Q-89](../06-questions-ouvertes.md#q-89)).

@@ -8,14 +8,16 @@ import 'package:latlong2/latlong.dart' show LatLng;
 import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../reel/filtre_vitesse.dart';
+import '../reel/tuiles_prechargement.dart';
 import '../theme.dart';
 import 'dashboard.dart' show SeaMap;
-import 'suivi_reel.dart' show MentionCarte;
+import 'suivi_reel.dart' show MentionCarte, fondsEnCache;
 
 /// Carte plein écran du bouton « Carte » de la sortie en cours (RG-SOR-15,
 /// D-48 ; reprise de NL-RG-NAV-65, NL-D-421) : point bleu de la position
 /// actuelle, trait rouge vers la direction suivie (route lissée « Réactif »)
-/// qui sort de l'écran, carte qui suit la position, nord en haut, zoom par
+/// qui sort de l'écran, carte sans recentrage automatique (« Recentrer », NL-D-442), trajet tracé
+/// (NL-D-444), nord en haut, zoom par
 /// pincement, double toucher et boutons + et −, « Retour » en bas à droite.
 /// Fond OpenStreetMap seul, sans balisage marin (RG-CAR-01).
 class CarteCapScreen extends StatefulWidget {
@@ -32,6 +34,10 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   StreamSubscription<MesureVitesse>? _abonnement;
   LatLng? _point;
   double? _cap;
+
+  /// Trajet : points reçus pendant que la carte est ouverte (RG-SOR-15,
+  /// Q-91).
+  final _trace = <LatLng>[];
   bool _prete = false;
 
   @override
@@ -42,11 +48,13 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
       final la = m.latitude, lo = m.longitude;
       if (!mounted) return;
       setState(() {
-        if (la != null && lo != null) _point = LatLng(la, lo);
+        if (la != null && lo != null) {
+          _point = LatLng(la, lo);
+          _trace.add(_point!);
+        }
         _cap = _filtre.valeurA(m.heure).routeDegres;
       });
-      final p = _point;
-      if (p != null && _prete) _carte.move(p, _carte.camera.zoom);
+      // NL-D-442 : la carte ne se recentre plus d'elle-même (« Recentrer »).
     });
   }
 
@@ -54,6 +62,11 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   void dispose() {
     unawaited(_abonnement?.cancel());
     super.dispose();
+  }
+
+  void _recentrer() {
+    final p = _point;
+    if (p != null && _prete) _carte.move(p, _carte.camera.zoom);
   }
 
   void _zoomer(double pas) {
@@ -95,11 +108,21 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
               children: [
                 if (SeaMap.tilesEnabled) ...[
                   TileLayer(
-                    urlTemplate:
-                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    urlTemplate: modeleFondCarte,
+                    tileProvider: fondsEnCache(),
                     userAgentPackageName: 'org.moulard.roadlink',
                   ),
                 ],
+                if (_trace.length > 1)
+                  PolylineLayer(
+                    polylines: [
+                      Polyline(
+                        points: List.of(_trace),
+                        strokeWidth: 3.5,
+                        color: NlColors.ink,
+                      ),
+                    ],
+                  ),
                 _TraitCap(point: p, cap: _cap),
                 MarkerLayer(
                   markers: [
@@ -131,6 +154,15 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     if (p != null) ...[
+                      // NL-D-442 : recentrer à la demande sur la position.
+                      FloatingActionButton.small(
+                        key: const Key('carte-recentrer'),
+                        heroTag: 'carte-recentrer',
+                        tooltip: l.mapRecenter,
+                        onPressed: _recentrer,
+                        child: const Icon(Icons.my_location),
+                      ),
+                      const SizedBox(height: 8),
                       FloatingActionButton.small(
                         key: const Key('carte-plus'),
                         heroTag: 'carte-plus',

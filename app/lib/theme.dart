@@ -20,7 +20,9 @@ class NlColors {
   static const foret = Color(0xFF2E6049);
   static const versant = Color(0xFF9DBFAE);
   static const ciel = Color(0xFFC5DDD6);
-  static const filJaune = Color(0xFFFFC61A); // « Partir », « Tout va bien », tracés
+  static const filJaune = Color(
+    0xFFFFC61A,
+  ); // « Partir », « Tout va bien », tracés
   static const sky = neige; // fond des écrans
   static const skyTop = ciel; // haut du dégradé ciel
   static const ink = encre; // titres, texte
@@ -95,9 +97,8 @@ class TaillePoliceBoutons extends InheritedWidget {
   /// Taille finale en pixels logiques, réglage du téléphone compris.
   final double taille;
 
-  static double? de(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<TaillePoliceBoutons>()
-      ?.taille;
+  static double? de(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TaillePoliceBoutons>()?.taille;
 
   /// [libelles] : libellé de chaque bouton et largeur dont il dispose.
   static double calculer(
@@ -482,19 +483,18 @@ ThemeData _themeNuit() {
   final t = nlTheme(Brightness.dark, reel: true);
   const noir = Colors.black;
   const bord = BorderSide(color: _traitNuit);
-  ButtonStyle bouton(ButtonStyle? s) =>
-      (s ?? const ButtonStyle()).copyWith(
-        backgroundColor: const WidgetStatePropertyAll(noir),
-        foregroundColor: WidgetStateProperty.resolveWith(
-          (e) => e.contains(WidgetState.disabled) ? _traitNuit : rougeNuit,
-        ),
-        side: WidgetStateProperty.resolveWith(
-          (e) => BorderSide(
-            color: e.contains(WidgetState.disabled) ? _traitNuit : rougeNuit,
-          ),
-        ),
-        elevation: const WidgetStatePropertyAll(0),
-      );
+  ButtonStyle bouton(ButtonStyle? s) => (s ?? const ButtonStyle()).copyWith(
+    backgroundColor: const WidgetStatePropertyAll(noir),
+    foregroundColor: WidgetStateProperty.resolveWith(
+      (e) => e.contains(WidgetState.disabled) ? _traitNuit : rougeNuit,
+    ),
+    side: WidgetStateProperty.resolveWith(
+      (e) => BorderSide(
+        color: e.contains(WidgetState.disabled) ? _traitNuit : rougeNuit,
+      ),
+    ),
+    elevation: const WidgetStatePropertyAll(0),
+  );
   OutlineInputBorder cadre(Color c) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(22),
     borderSide: BorderSide(color: c),
@@ -536,10 +536,7 @@ ThemeData _themeNuit() {
       onInverseSurface: rougeNuit,
       inversePrimary: rougeNuit,
     ),
-    textTheme: t.textTheme.apply(
-      bodyColor: rougeNuit,
-      displayColor: rougeNuit,
-    ),
+    textTheme: t.textTheme.apply(bodyColor: rougeNuit, displayColor: rougeNuit),
     appBarTheme: t.appBarTheme.copyWith(
       backgroundColor: noir,
       foregroundColor: rougeNuit,

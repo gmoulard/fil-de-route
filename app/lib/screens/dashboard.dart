@@ -5,7 +5,9 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
 
 import '../data.dart';
+import '../reel/tuiles_prechargement.dart';
 import '../theme.dart';
+import 'suivi_reel.dart' show fondsEnCache;
 
 /// Carte simplifiée du tracé, sans fond cartographique (navigation sans point).
 class TrackMap extends StatelessWidget {
@@ -118,7 +120,8 @@ class SeaMap extends StatelessWidget {
         children: [
           if (tilesEnabled) ...[
             TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+              urlTemplate: modeleFondCarte,
+              tileProvider: fondsEnCache(),
               userAgentPackageName: 'org.moulard.roadlink',
             ),
           ],

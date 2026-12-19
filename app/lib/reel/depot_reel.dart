@@ -23,6 +23,7 @@ import 'sms_navigation.dart';
 import 'stockage_session.dart';
 import 'unite_vitesse.dart';
 import 'telephone.dart';
+import 'tuiles_prechargement.dart';
 
 /// Dépôt de la vraie application (NL-D-127) : données relues sur le serveur,
 /// gardées dans la base locale pour l'usage hors connexion (NL-RG-COM-06),
@@ -105,6 +106,8 @@ class DepotReel extends Depot {
   /// où sqflite n'existe pas) et serveur de [kApiUrl].
   static Future<DepotReel> creer() async {
     final session = await StockageSession.ouvrir();
+    // RG-CAR-06 : taille du cache des fonds de carte, avant toute carte.
+    tailleCacheCarteMo = session.cacheCarteMo ?? tailleCacheCarteParDefautMo;
     BaseLocale base;
     try {
       base = kIsWeb ? BaseMemoire() : await BaseSqlite.ouvrir();
@@ -763,6 +766,15 @@ class DepotReel extends Depot {
   UniteVitesse get uniteVitesse =>
       UniteVitesse.depuisCode(session.uniteVitesse);
 
+  /// Taille du cache des fonds de carte, en Mo (RG-CAR-06) ; appliquée au
+  /// démarrage suivant.
+  int get cacheCarteMo => session.cacheCarteMo ?? tailleCacheCarteParDefautMo;
+
+  Future<void> choisirCacheCarteMo(int mo) async {
+    await session.choisirCacheCarteMo(mo);
+    _notifier();
+  }
+
   Future<void> choisirUniteVitesse(UniteVitesse unite) async {
     await session.choisirUniteVitesse(unite.code);
     _notifier();
@@ -892,7 +904,11 @@ class DepotReel extends Depot {
   Future<void> changerLienPublic(bool actif) async {
     final id = conduite.enCours?.id;
     if (id == null) return;
-    await api.appel('PATCH', '/v1/navigations/$id', json: {'lienPublic': actif});
+    await api.appel(
+      'PATCH',
+      '/v1/navigations/$id',
+      json: {'lienPublic': actif},
+    );
     await conduite.reprendreParametres(
       await api.appelObjet('GET', '/v1/navigations/$id'),
     );

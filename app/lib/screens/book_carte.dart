@@ -5,9 +5,10 @@ import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../reel/depot_reel.dart';
 import '../reel/traces_book.dart';
+import '../reel/tuiles_prechargement.dart';
 import '../theme.dart';
 import 'dashboard.dart' show SeaMap;
-import 'suivi_reel.dart' show MentionCarte;
+import 'suivi_reel.dart' show MentionCarte, fondsEnCache;
 
 /// Carte générale du book (RG-BOK-02, D-65) : tous les tracés des sorties
 /// terminées du compte sur une seule carte, demandés au serveur en une
@@ -74,7 +75,8 @@ class _CarteGeneraleBookScreenState extends State<CarteGeneraleBookScreen> {
             children: [
               if (SeaMap.tilesEnabled)
                 TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  urlTemplate: modeleFondCarte,
+                  tileProvider: fondsEnCache(),
                   userAgentPackageName: 'org.moulard.roadlink',
                 ),
               PolylineLayer(
