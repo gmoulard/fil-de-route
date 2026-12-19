@@ -563,7 +563,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.textContaining('ici Alizé (3 fois)'), findsOneWidget);
+      expect(find.textContaining('Appelez le 112 maintenant'), findsOneWidget);
       // Il ne se ferme pas seul.
       await tester.pump(const Duration(minutes: 2));
       expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
