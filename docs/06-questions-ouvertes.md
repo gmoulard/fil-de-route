@@ -52,3 +52,22 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : plus tard (pour [TODO-8.6](todo/TODO.md), [D-54](07-decisions.md#d-54)).
 - Question : la politique de Google réserve l'envoi de SMS sans geste à des cas limités ; Roadlink risque un refus et un retard de publication si la demande est déposée avec la première version.
 - Proposition (non validée) : publier d'abord avec des SMS préremplis, relire la politique, puis déposer la demande dans une mise à jour.
+
+## <a id="q-83"></a>Q-83 — Proposer le plan IGN et basculer seul hors de France
+
+- Priorité : plus tard (pour [TODO-9.1](todo/TODO.md), [étude](etudes/plan-ign.md)).
+- Question : proposer le plan IGN comme second fond, et repasser seul sur OpenStreetMap hors de France ?
+- Proposition (non validée) : oui aux deux, avec la mention « © IGN ».
+
+## <a id="q-84"></a>Q-84 — Hébergeur ou fichiers de cartes pour le hors ligne
+
+- Priorité : plus tard (pour [TODO-9.2](todo/TODO.md), [D-58](07-decisions.md#d-58), [étude](etudes/cartes-hors-ligne.md)).
+- Question : hébergeur payant de tuiles, ou fichiers de région servis depuis un stockage à nous ?
+- Proposition (non validée) : fichiers PMTiles par région sur un stockage, pour un coût de quelques euros par mois.
+
+## <a id="q-85"></a>Q-85 — Quand revoir la publicité
+
+- Priorité : plus tard (pour [TODO-9.3](todo/TODO.md), [D-56](07-decisions.md#d-56), [étude](etudes/publicite.md)).
+- Question : à partir de quel nombre d'utilisateurs gratuits reconsidérer la publicité ?
+- Proposition (non validée) : ne pas la reconsidérer avant 10 000 utilisateurs actifs.
+

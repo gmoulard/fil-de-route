@@ -191,6 +191,6 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 ## 9. Évolutions futures
 
-- [ ] **TODO-9.1**: Plan IGN comme second fond de carte en France. Dépend de : LOT-11.
+- [~] **TODO-9.1**: Plan IGN comme second fond de carte en France. Dépend de : LOT-11. Étude faite : [plan-ign](../etudes/plan-ign.md), décision en attente.
 - [ ] **TODO-9.2**: Cartes hors ligne et hébergeur de cartes ([D-58](../07-decisions.md#d-58)). Dépend de : LOT-11.
 - [ ] **TODO-9.3**: Publicité ([D-56](../07-decisions.md#d-56)). Dépend de : LOT-11.
