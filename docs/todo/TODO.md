@@ -35,9 +35,9 @@ Critères d'acceptation communs : choix de l'utilisateur tracé en `D-nn`, règl
 
 ## 2. Études
 
-- [ ] **TODO-2.2**: Nom « Roadlink » : INPI, EUIPO, domaines, réseaux sociaux, stores ([D-55](../07-decisions.md#d-55)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots.
+- [~] **TODO-2.2**: Nom « Roadlink » : INPI, EUIPO, domaines, réseaux sociaux, stores ([D-55](../07-decisions.md#d-55)). Dépend de : aucune ; à faire par l'utilisateur pour l'INPI, dont le site refuse les robots. Fait (2026-12-19) : [étude](../etudes/nom-roadlink.md), antériorités par moteur de recherche (trois entreprises de transport nommées Roadlink, aucune application). Reste à l'utilisateur : INPI, EUIPO, TMview, OMPI (classes 9, 39, 42), domaines, réseaux sociaux, noms dans les stores ; confirmer ou changer le nom.
   - Critères d'acceptation : résultat de chaque recherche écrit dans `docs/etudes/nom-roadlink.md` ; nom confirmé ou changé.
-- [ ] **TODO-2.3**: Dénivelé : choisir le service d'altitude du terrain et l'essayer sur de vraies sorties ([D-53](../07-decisions.md#d-53)). Dépend de : TODO-4.7.
+- [~] **TODO-2.3**: Dénivelé : choisir le service d'altitude du terrain et l'essayer sur de vraies sorties ([D-53](../07-decisions.md#d-53)). Dépend de : TODO-4.7. Fait (2026-12-19) : [étude](../etudes/altitude-denivele.md) des candidats (non relus sur les sites officiels), question [Q-80](../06-questions-ouvertes.md#q-80). Reste : choix par l'utilisateur, essai sur trois sorties réelles.
   - Critères d'acceptation : écart mesuré sur trois sorties au dénivelé connu ; source choisie.
 - [~] **TODO-2.4**: Abonnement commun ([D-24](../07-decisions.md#d-24)) : règles d'Apple et de Google sur un achat qui ouvre des fonctions dans une autre application du même auteur. Dépend de : aucune.
   - Critères d'acceptation : règles officielles lues et citées ; texte de l'écran d'achat d'accord avec elles.
