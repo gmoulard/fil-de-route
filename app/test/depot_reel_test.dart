@@ -21,6 +21,17 @@ void main() {
     serveur = FauxServeur();
   });
 
+  test(
+    'RG-CAR-06 : taille du cache des cartes, 500 Mo par défaut, gardée',
+    () async {
+      final d = serveur.depot(session, base);
+      expect(d.cacheCarteMo, 500);
+      await d.choisirCacheCarteMo(1000);
+      expect(d.cacheCarteMo, 1000);
+      expect((await StockageSession.ouvrir()).cacheCarteMo, 1000);
+    },
+  );
+
   test('réglages « Mes sorties » : valeurs locales envoyées au serveur une '
       'fois, puis lues du serveur (D-66)', () async {
     SharedPreferences.setMockInitialValues({

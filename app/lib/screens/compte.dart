@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -9,6 +10,7 @@ import '../reel/api.dart' show ErreurApi, HorsConnexion;
 import '../reel/depot_reel.dart';
 import '../reel/identites.dart';
 import '../reel/sms_navigation.dart';
+import '../reel/tuiles_prechargement.dart' show taillesCacheCarteMo;
 import '../reel/unite_vitesse.dart';
 import '../theme.dart';
 import 'compte_par_defaut.dart';
@@ -944,6 +946,31 @@ class SettingsScreen extends StatelessWidget {
                 },
               ),
             ]),
+            // RG-CAR-06 : taille du cache des fonds de carte (téléphone).
+            if (!kIsWeb)
+              bloc([
+                titre(l.mapCacheSetting, 'settings-map-cache'),
+                Text(l.mapCacheHint, style: theme.textTheme.bodySmall),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<int>(
+                  key: const Key('map-cache'),
+                  isExpanded: true,
+                  initialValue: reel.cacheCarteMo,
+                  items: [
+                    for (final mo in {
+                      ...taillesCacheCarteMo,
+                      reel.cacheCarteMo,
+                    }.toList()..sort())
+                      DropdownMenuItem(
+                        value: mo,
+                        child: Text(l.mapCacheSize(mo)),
+                      ),
+                  ],
+                  onChanged: (mo) {
+                    if (mo != null) reel.choisirCacheCarteMo(mo);
+                  },
+                ),
+              ]),
             // « Quand je suis une navigation » : e-mail du début et
             // notifications push (NL-D-241, NL-RG-IOS-06, NL-RG-AND-08).
             if (reel.profil != null)
