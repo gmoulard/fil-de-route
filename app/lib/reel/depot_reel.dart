@@ -858,6 +858,8 @@ class DepotReel extends Depot {
     required String evenementId,
     String? texte,
     FichierMedia? photo,
+    FichierMedia? vocal,
+    int dureeVocalSecondes = 1,
   }) async {
     final t = texte?.trim();
     await api.appel(
@@ -873,9 +875,25 @@ class DepotReel extends Depot {
           'fichier': {
             'typeMedia': 'image/jpeg',
             'tailleOctets': photo.tailleOctets,
+          }
+        else if (vocal != null)
+          'fichier': {
+            'typeMedia': 'audio/mp4',
+            'tailleOctets': vocal.tailleOctets,
+            'dureeSecondes': dureeVocalSecondes.clamp(1, 60),
           },
       },
     );
+    if (vocal != null) {
+      final r = await api.requete(
+        'PUT',
+        '/v1/fichiers/$evenementId',
+        octets: await lireFichier(vocal.chemin),
+        typeContenu: 'audio/mp4',
+      );
+      if (!r.reussie) throw ErreurApi.depuis(r);
+      await medias?.oublier(evenementId);
+    }
     if (photo != null) {
       final r = await api.requete(
         'PUT',

@@ -22,3 +22,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : bloquant (pour [TODO-5.16](todo/TODO.md)).
 - Question : [RG-VEI-06](02-regles-metier.md#rg-vei-06) lève l'alerte dès que le voyageur répond, « qu'un point arrive » ou que la sortie se termine. Or un téléphone immobile (le cas de la veille) continue d'envoyer ses positions automatiques : l'alerte « ne répond pas » serait levée à la minute suivante, sans que le voyageur ait répondu. Un point reçu doit-il lever cette alerte-là ?
 - Proposition (non validée) : seuls « Tout va bien », « Je suis rentré » (fin de la sortie) et le SOS lèvent l'alerte « ne répond pas » ; un point reçu ne lève que l'alerte « Aucune position » ([RG-VEI-04](02-regles-metier.md#rg-vei-04)). Le serveur (TODO-4.9) lève pour l'instant l'alerte « ne répond pas » par `tout_va_bien`, une position ou la fin de la sortie, comme la règle écrite.
+
+## <a id="q-31"></a>Q-31 — Carte générale du book : quelle requête du serveur ?
+
+- Priorité : bloquant (pour [TODO-5.10](todo/TODO.md), carte générale, [RG-BOK-02](02-regles-metier.md#rg-bok-02)).
+- Question : l'API actuelle donne le tracé d'une sortie à la fois (`GET /v1/navigations/{id}`). Une carte de tous les tracés du compte demanderait autant de requêtes que de sorties.
+- Proposition (non validée) : ajouter au serveur commun, de façon compatible ([RG-APP-05](02-regles-metier.md#rg-app-05)), une requête qui rend les tracés simplifiés de toutes les sorties terminées du compte ; sans elle, l'application relit les sorties une par une, en commençant par les plus récentes.
