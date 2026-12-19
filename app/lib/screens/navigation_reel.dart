@@ -908,7 +908,6 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
       );
       if (!mounted) return;
       if (fin == true) {
-        propositionOuverte = false;
         // RG-SOR-10 : heure réelle de retour, confirmée ou corrigée.
         final proposee = depot.conduite.heureRetourProposee;
         DateTime? corrigee;
@@ -924,8 +923,12 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
             if (c.isBefore(depot.conduite.maintenant.toLocal())) corrigee = c;
           }
         }
-        if (!mounted) return;
+        if (!mounted) {
+          propositionOuverte = false;
+          return;
+        }
         await _terminer(depot, confirme: true, heureCorrigee: corrigee);
+        propositionOuverte = false;
       } else {
         await depot.conduite.continuer();
         propositionOuverte = false;

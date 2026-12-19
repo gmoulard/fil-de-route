@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roadlink/data.dart' show fmtTime;
 import 'package:roadlink/depot/depot.dart' show heureRfc3339;
+import 'package:roadlink/depot/modeles.dart' show PositionGps;
 import 'package:roadlink/l10n/app_localizations.dart';
 import 'package:roadlink/main.dart';
 import 'package:roadlink/screens/mode_nuit.dart';
@@ -63,6 +64,7 @@ void main() {
   Future<void> connecter(
     WidgetTester tester, {
     String plateforme = 'android',
+    DateTime Function()? horloge,
   }) async {
     setPhone(tester);
     final session = await tester.runAsync(StockageSession.ouvrir);
@@ -72,6 +74,7 @@ void main() {
           session!,
           BaseMemoire(),
           positions: gps,
+          horloge: horloge,
           medias: medias,
           // Pas de SMS sur iPhone (NL-RG-IOS-02).
           sms: plateforme == 'ios' ? null : sms,
@@ -353,6 +356,40 @@ void main() {
     await toucher(tester, 'OK');
     serveur.elements.clear();
   }
+
+  testWidgets(
+    'arrêt oublié : pendant le choix de l\'heure de retour, la proposition ne se rouvre pas (RG-SOR-10)',
+    (tester) async {
+      var heure = DateTime.now();
+      await connecter(tester, horloge: () => heure);
+      await toucher(tester, 'Partir');
+      await demarrer(tester);
+      await toucher(tester, 'OK');
+      final depot =
+          tester.widget<RoadlinkApp>(find.byType(RoadlinkApp)).depot
+              as DepotReel;
+      for (var i = 0; i < 2; i++) {
+        heure = heure.add(const Duration(hours: 1));
+        gps.position = PositionGps(
+          latitude: 47.38,
+          longitude: -2.95,
+          heureAcquisition: heure,
+        );
+        await tester.runAsync(depot.conduite.verifierPositionAutomatique);
+      }
+      expect(depot.conduite.propositionFin, isTrue);
+      await attendre(tester);
+      expect(find.byKey(const Key('stationary')), findsOneWidget);
+      await tester.tap(
+        find.descendant(of: find.byType(AlertDialog), matching: find.text('Je suis rentré')),
+      );
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(find.byType(TimePickerDialog), findsOneWidget);
+      expect(find.byKey(const Key('stationary')), findsNothing);
+    },
+  );
 
   testWidgets(
     'quota épuisé en mer : message à l\'écran de navigation, puis 1 heure avant la clôture, puis navigation clôturée (NL-RG-ECO-05, NL-RG-ECO-12)',
