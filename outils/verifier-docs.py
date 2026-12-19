@@ -8,7 +8,10 @@ import sys
 import unicodedata
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
-IDENTIFIANT = re.compile(r"(?<![\w-])(RG-[A-Z]+-\d\d|Q-\d\d|D-\d\d|TODO-\d+\.\d+|LOT-\d+)(?![\w])")
+HORODATAGE = r"\d{1,2}[a-z]{3}\d{2}-\d\d:\d\d-\d{1,3}"  # 6may26-22:12-583
+IDENTIFIANT = re.compile(
+    r"(?<![\w-])(RG-[A-Z]+-\d\d|Q-\d\d|D-\d\d|TODO-\d+\.\d+|LOT-\d+|(?:Q|D|TODO)-" + HORODATAGE + r")(?![\w])"
+)
 erreurs = []
 
 
@@ -28,8 +31,8 @@ for p, t in textes.items():
     for a in posees:
         definis.setdefault(a.upper(), []).append(p)
     if p.parent.name == "todo":
-        for a in re.findall(r"^- \[.\] \*\*(TODO-[\d.]+)\*\*|^\| (LOT-\d+) \|", t, re.M):
-            definis.setdefault(a[0] or a[1], []).append(p)
+        for a in re.findall(r"^- \[.\] \*\*(TODO-(?:[\d.]+|" + HORODATAGE + r"))\*\*|^\| (LOT-\d+) \|", t, re.M):
+            definis.setdefault((a[0] or a[1]).upper(), []).append(p)
 for i, ou in definis.items():
     if len(ou) > 1:
         erreurs.append(f"{i} défini {len(ou)} fois")
@@ -37,7 +40,7 @@ for p, t in textes.items():
     nom = p.relative_to(RACINE)
     hors_code = re.sub(r"```.*?```", "", t, flags=re.S)
     for i in sorted(set(IDENTIFIANT.findall(hors_code))):
-        if i not in definis:
+        if i.upper() not in definis:
             erreurs.append(f"{nom} : {i} cité mais non défini")
     for cible in re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", re.sub(r"`[^`]*`", "", hors_code)):
         chemin, _, a = cible.partition("#")

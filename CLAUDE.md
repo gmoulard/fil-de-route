@@ -18,7 +18,7 @@ Dépôt de Roadlink : spécification fonctionnelle, application mobile (Flutter,
 | Architecture, règles de modification du serveur | `docs/08-architecture.md` |
 | Versions, matrice de compatibilité | `docs/09-versions.md` |
 | Scénarios de tests | `docs/tests/scenarios-fonctionnels.md` (`TS-<DOMAINE>-<nn>`) |
-| Ce qu'il reste à faire, dans quel ordre | `docs/todo/TODO.md` (`TODO-x.y`), `docs/todo/Todo-done.md` |
+| Ce qu'il reste à faire, dans quel ordre | `docs/todo/TODO.md` (`TODO-x.y` ou horodaté), `docs/todo/Todo-done.md` |
 | Demandes en vrac de l'utilisateur | `docs/todo/Todo-ithem-for-todo.md` |
 | Textes de sécurité | `docs/textes/` |
 | API commune : existant et ajouts | `docs/etudes/api-commune.md` |
@@ -44,7 +44,12 @@ Un écart entre documents est un défaut : le signaler et le corriger, ne pas ch
 - **Une information, un seul endroit.** Une règle est écrite dans `02-regles-metier.md` ; les autres documents la citent par son identifiant. Une règle commune reste dans NautiLink et se cite avec le préfixe `NL-` : `NL-RG-PAR-15`, `NL-D-367`. Le code copié de NautiLink suit la même convention ; ce qui est écrit pour Roadlink cite les règles de ce dépôt.
 - **Ne rien inventer.** Un comportement non décidé va dans `06-questions-ouvertes.md`, avec une proposition marquée non validée, jamais directement dans les règles. Pour trancher, demander à l'utilisateur.
 - **Identifiants stables.** `RG-…`, `Q-nn`, `D-nn`, `TODO-x.y` ne sont jamais renumérotés ni réutilisés. Règle abandonnée : la barrer avec un renvoi vers la décision.
-- **Ancres** : chaque identifiant porte une ancre HTML minuscule (`<a id="rg-sor-05"></a>`).
+- **Nouveaux `D-`, `Q-` et `TODO-` : horodatage, plus de numéro** (demande de l'utilisateur du 2026-12-19, comme dans NautiLink, pour ne plus avoir de conflit de numéro entre sessions et agents qui travaillent en parallèle). Forme `<jour><mois><année>-<heure:minute>-<aléa>`, par exemple (bloc ci-dessous) : jour sans zéro, mois en trois lettres anglaises minuscules, année sur deux chiffres, heure UTC, aléa de 0 à 999. Pris à la création avec `echo "$(LC_ALL=C date -u +%-d%b%y | tr A-Z a-z)-$(date -u +%H:%M)-$((RANDOM%1000))"`. Le TODO se range sous la section de son sujet. Les identifiants numérotés existants restent tels quels. `RG-<DOMAINE>-<nn>` reste numéroté par domaine. `outils/verifier-docs.py` accepte les deux formes.
+
+  ```
+  D-6may26-22:12-583
+  ```
+- **Ancres** : chaque identifiant porte une ancre HTML minuscule (`<a id="rg-sor-05"></a>`, `<a id="d-6may26-22:12-583"></a>`).
 - **Vocabulaire** du glossaire uniquement. Nouveau terme : l'ajouter au glossaire.
 - **Libellés d'interface** entre guillemets français, tels qu'affichés : « Partir », « Tout va bien ».
 - Noms de fichiers : minuscules, sans accents ni espaces ; exception : les trois fichiers de `docs/todo/`.
