@@ -821,6 +821,7 @@ class ConduiteNavigation extends ChangeNotifier {
     String? destination,
     PositionGps? destinationPosition,
     ParametresGeneraux? parametres,
+    int? delaiSansPointMinutes,
     EtatQuota? quota,
   }) async {
     if (quota != null && quota.epuise && !quota.abonnementActif) {
@@ -849,6 +850,8 @@ class ConduiteNavigation extends ChangeNotifier {
       'personnesABord': personnesABord,
       'personnesAlertees': personnesAlertees,
       'casesAmis': ?casesAmis,
+      // RG-SOR-02, RG-VEI-04 : délai sans position avant l'alerte aux amis.
+      'delaiSansPointMinutes': ?delaiSansPointMinutes,
       'debut': {
         'type': 'debut',
         'heureAcquisition': heureRfc3339(debut),

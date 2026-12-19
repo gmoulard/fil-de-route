@@ -205,6 +205,14 @@ class StockageSession {
   int get dernierNombrePersonnes => _p.getInt(_personnes) ?? 1;
   Future<void> retenirNombrePersonnes(int n) => _p.setInt(_personnes, n);
 
+  static const _delai = 'roadlink.delaiSansPointMinutes';
+
+  /// Délai « Pas de réseau » de la sortie précédente, 1 heure à la première
+  /// (RG-SOR-02, D-38).
+  int get dernierDelaiSansPoint => _p.getInt(_delai) ?? 60;
+  Future<void> retenirDelaiSansPoint(int minutes) =>
+      _p.setInt(_delai, minutes);
+
   /// Navigation en cours sur ce téléphone, lue après un redémarrage par
   /// `RedemarrageRecepteur.kt` (« flutter.navigation_en_cours », NL-RG-NAV-12).
   static const _navigationEnCours = 'navigation_en_cours';

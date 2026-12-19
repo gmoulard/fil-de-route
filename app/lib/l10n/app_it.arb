@@ -521,5 +521,6 @@
   "allGood": "Tutto bene",
   "allGoodSent": "«Tutto bene» inviato",
   "distanceKm": "{distance} km",
-  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}}
+  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
+  "noNetworkDelay": "Ritardo «Nessuna rete»"
 }

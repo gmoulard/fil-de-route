@@ -593,5 +593,6 @@
   "allGood": "Tout va bien",
   "allGoodSent": "« Tout va bien » envoyé",
   "distanceKm": "{distance} km",
-  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}}
+  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
+  "noNetworkDelay": "Délai « Pas de réseau »"
 }

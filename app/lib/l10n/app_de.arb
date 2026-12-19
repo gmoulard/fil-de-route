@@ -521,5 +521,6 @@
   "allGood": "Alles in Ordnung",
   "allGoodSent": "„Alles in Ordnung“ gesendet",
   "distanceKm": "{distance} km",
-  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}}
+  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
+  "noNetworkDelay": "Frist „Kein Netz“"
 }

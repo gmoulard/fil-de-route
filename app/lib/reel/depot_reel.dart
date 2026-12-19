@@ -991,6 +991,7 @@ class DepotReel extends Depot {
     String? destination,
     PositionGps? destinationPosition,
     ParametresGeneraux? parametres,
+    int? delaiSansPointMinutes,
   }) async {
     final appareil = await session.appareilId();
     final q = quota;
@@ -1019,8 +1020,12 @@ class DepotReel extends Depot {
       destinationPosition: destinationPosition,
       parametres: parametres,
       quota: quota,
+      delaiSansPointMinutes: delaiSansPointMinutes,
     );
     await session.retenirNombrePersonnes(personnesABord);
+    if (delaiSansPointMinutes != null) {
+      await session.retenirDelaiSansPoint(delaiSansPointMinutes);
+    }
     unawaited(actualiser());
     return n;
   }

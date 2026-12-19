@@ -202,6 +202,10 @@ class _StartReelScreenState extends State<StartReelScreen> {
   // RG-SOR-02 : nom de l'aventure, facultatif.
   final nomSortie = TextEditingController();
 
+  /// RG-SOR-02, D-38, D-39 : délai « Pas de réseau », de 15 minutes à
+  /// 12 heures par quart d'heure ; celui de la sortie précédente.
+  int? delai;
+
   /// Personnes cochées « E-mail » (alertes du serveur : e-mails et
   /// notifications) et « SMS » (SMS du téléphone), toutes cochées au départ
   /// (NL-RG-NAV-25, NL-D-166).
@@ -445,6 +449,7 @@ class _StartReelScreenState extends State<StartReelScreen> {
           sms: depot.canalSms.disponible ? alerteesSms! : null,
         ),
         parametres: _parametres(depot),
+        delaiSansPointMinutes: delai ?? depot.session.dernierDelaiSansPoint,
       );
       if (!mounted) return;
       await _nommer(depot, n.id);
@@ -644,6 +649,22 @@ class _StartReelScreenState extends State<StartReelScreen> {
                     labelText: l.outingName,
                     border: const OutlineInputBorder(),
                   ),
+                ),
+                const SizedBox(height: 8),
+                // RG-SOR-02, D-38, D-39 : délai « Pas de réseau ».
+                DropdownButtonFormField<int>(
+                  key: const Key('start-no-network-delay'),
+                  initialValue:
+                      delai ?? _depot(context).session.dernierDelaiSansPoint,
+                  decoration: InputDecoration(
+                    labelText: l.noNetworkDelay,
+                    border: const OutlineInputBorder(),
+                  ),
+                  items: [
+                    for (var m = 15; m <= 720; m += 15)
+                      DropdownMenuItem(value: m, child: Text(dureeDelai(m))),
+                  ],
+                  onChanged: envoi ? null : (m) => setState(() => delai = m),
                 ),
                 // RG-APP-07 : pas de destination.
                 const SizedBox(height: 20),
@@ -2452,4 +2473,12 @@ class _ParametresNavigationScreenState
       ),
     );
   }
+}
+
+/// Délai du menu « Pas de réseau » : « 15 min », « 1 h », « 1 h 15 ».
+String dureeDelai(int minutes) {
+  final h = minutes ~/ 60, m = minutes % 60;
+  if (h == 0) return '$m min';
+  if (m == 0) return '$h h';
+  return '$h h $m';
 }

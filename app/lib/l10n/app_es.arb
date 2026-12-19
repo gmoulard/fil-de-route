@@ -521,5 +521,6 @@
   "allGood": "Todo va bien",
   "allGoodSent": "«Todo va bien» enviado",
   "distanceKm": "{distance} km",
-  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}}
+  "@distanceKm": {"placeholders": {"distance": {"type": "String"}}},
+  "noNetworkDelay": "Plazo «Sin red»"
 }
