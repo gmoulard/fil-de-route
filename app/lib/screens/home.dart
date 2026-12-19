@@ -428,7 +428,7 @@ class _SavedVoyagesScreenState extends State<SavedVoyagesScreen> {
       final r = await d.api.appelObjet(
         'GET',
         '/v1/navigations',
-        parametres: {'role': 'ami'},
+        parametres: {'role': 'ami', 'application': 'fil_de_route'},
       );
       final l = [
         for (final n in (r['navigations'] as List?) ?? const [])

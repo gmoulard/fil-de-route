@@ -414,7 +414,7 @@ class DepotReel extends Depot {
       final nav = await api.appelObjet(
         'GET',
         '/v1/navigations',
-        parametres: {'role': 'navigateur'},
+        parametres: {'role': 'navigateur', 'application': 'fil_de_route'},
       );
       await base.ecrireCopie(
         'navigations',

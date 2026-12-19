@@ -767,6 +767,11 @@ class FauxServeur {
         });
       case ('GET', '/v1/navigations'):
         final role = r.url.queryParameters['role'];
+        // Comme le vrai serveur (RG-APP-05, RG-APP-08) : sans le filtre, ce
+        // sont les navigations de NautiLink, jamais les sorties de Roadlink.
+        if (r.url.queryParameters['application'] != 'fil_de_route') {
+          return reponse(200, {'navigations': []});
+        }
         return reponse(200, {
           'navigations': [
             if (role != 'navigateur')
