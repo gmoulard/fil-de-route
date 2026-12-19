@@ -305,7 +305,8 @@ class _CarteSuiviState extends State<CarteSuivi> {
       children: [
         if (SeaMap.tilesEnabled) ...[
           TileLayer(
-            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            urlTemplate: modeleFondCarte,
+            tileProvider: fondsEnCache(),
             userAgentPackageName: 'org.moulard.roadlink',
           ),
         ],
