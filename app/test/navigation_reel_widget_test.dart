@@ -114,7 +114,9 @@ void main() {
       }
       expect(find.byKey(const Key('start-type-other')), findsOneWidget);
       expect(
-        tester.widget<ChoiceChip>(find.byKey(const Key('start-type-Alizé'))).selected,
+        tester
+            .widget<ChoiceChip>(find.byKey(const Key('start-type-Alizé')))
+            .selected,
         isTrue,
       );
       expect(find.text('Claire'), findsOneWidget); // personne alertée, cochée
@@ -150,21 +152,22 @@ void main() {
     },
   );
 
-  testWidgets('sans aucun ami : avertissement sur « Démarrer navigation » (NL-D-359)', (
-    tester,
-  ) async {
-    serveur.sansAmi = true;
-    await connecter(tester);
-    await toucher(tester, 'Partir');
-    expect(find.byKey(const Key('start-no-friend')), findsOneWidget);
-    expect(
-      find.text(
-        'Aucun ami dans votre liste : personne ne recevra votre alerte SOS. Ajoutez un ami ci-dessous.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const Key('start-add-person')), findsOneWidget);
-  });
+  testWidgets(
+    'sans aucun ami : avertissement sur « Démarrer navigation » (NL-D-359)',
+    (tester) async {
+      serveur.sansAmi = true;
+      await connecter(tester);
+      await toucher(tester, 'Partir');
+      expect(find.byKey(const Key('start-no-friend')), findsOneWidget);
+      expect(
+        find.text(
+          'Aucun ami dans votre liste : personne ne recevra votre alerte SOS. Ajoutez un ami ci-dessous.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('start-add-person')), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'autorisation d\'envoi de SMS : paramètres d\'Android ouverts (NL-D-286)',
@@ -248,10 +251,7 @@ void main() {
       // TODO-5.21 : distance en km dans le chronomètre.
       expect(
         find.byWidgetPredicate(
-          (w) =>
-              w is Text &&
-              RegExp(r'^\d+(,\d)? km$')
-                  .hasMatch(w.data ?? ''),
+          (w) => w is Text && RegExp(r'^\d+(,\d)? km$').hasMatch(w.data ?? ''),
         ),
         findsOneWidget,
       );
@@ -288,7 +288,9 @@ void main() {
     await toucher(tester, 'Partir');
     expect(serveur.bateauxAjoutes, isEmpty); // plus de « Mon bateau »
     expect(
-      tester.widget<ChoiceChip>(find.byKey(const Key('start-type-Balade'))).selected,
+      tester
+          .widget<ChoiceChip>(find.byKey(const Key('start-type-Balade')))
+          .selected,
       isTrue,
     );
     await demarrer(tester);
@@ -381,7 +383,10 @@ void main() {
       await attendre(tester);
       expect(find.byKey(const Key('stationary')), findsOneWidget);
       await tester.tap(
-        find.descendant(of: find.byType(AlertDialog), matching: find.text('Je suis rentré')),
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('Je suis rentré'),
+        ),
       );
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(seconds: 1));
@@ -640,53 +645,54 @@ void main() {
     },
   );
 
-  testWidgets('SOS pendant la navigation, annulé puis confirmé (NL-RG-SOS-02)', (
-    tester,
-  ) async {
-    ouvrirLien = (_) async => true;
-    addTearDown(() => ouvrirLien = (_) async => false);
-    await naviguer(tester);
-    await toucher(tester, 'SOS - Problème');
-    await toucher(tester, 'Annuler');
-    expect(serveur.alertesRecues, isEmpty);
-    await toucher(tester, 'SOS - Problème');
-    // NL-RG-SOS-02, NL-D-211 : texte modèle, curseur à la fin.
-    final champ = tester.widget<TextField>(
-      find.byKey(const Key('sos-problem')),
-    );
-    expect(champ.controller!.text, 'Détresse sur Alizé : ');
-    expect(
-      champ.controller!.selection.baseOffset,
-      champ.controller!.text.length,
-    );
-    // Modèle laissé tel quel : SOS sans problème rencontré.
-    await toucher(tester, 'Confirmer le SOS');
-    await attendre(tester);
-    final alerte = serveur.alertesRecues.values.single as Map;
-    expect(alerte['navigationId'], isNotNull);
-    expect(alerte['personnesABord'], 1);
-    expect(alerte.containsKey('problemeRencontre'), isFalse);
-    final texte = sms.preremplis.last.$2;
-    expect(texte, isNot(contains('Problème')));
-    expect(texte, isNot(contains('Détresse sur')));
-    // RG-APP-07 : ni chef de bord ni personnes à bord.
-    expect(texte, isNot(contains('Chef de bord')));
-    expect(texte, isNot(contains('à bord')));
-    // NL-RG-SOS-07, NL-D-217 : procédure, sans numéro connu du navigateur.
-    expect(
-      texte,
-      contains(
-        'Appelez d\'abord Marin, puis, sans réponse, prévenez les secours au 112 en donnant cette position.',
-      ),
-    );
-    // NL-RG-SOS-24 : le retour du téléphone mène aussi à « Que faire
-    // maintenant » ; « J'ai compris » ramène à l'écran de navigation.
-    await tester.binding.handlePopRoute();
-    await attendre(tester);
-    expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
-    await toucher(tester, "J'ai compris");
-    expect(find.byKey(const Key('send-position')), findsOneWidget);
-  });
+  testWidgets(
+    'SOS pendant la navigation, annulé puis confirmé (NL-RG-SOS-02)',
+    (tester) async {
+      ouvrirLien = (_) async => true;
+      addTearDown(() => ouvrirLien = (_) async => false);
+      await naviguer(tester);
+      await toucher(tester, 'SOS - Problème');
+      await toucher(tester, 'Annuler');
+      expect(serveur.alertesRecues, isEmpty);
+      await toucher(tester, 'SOS - Problème');
+      // NL-RG-SOS-02, NL-D-211 : texte modèle, curseur à la fin.
+      final champ = tester.widget<TextField>(
+        find.byKey(const Key('sos-problem')),
+      );
+      expect(champ.controller!.text, 'Détresse sur Alizé : ');
+      expect(
+        champ.controller!.selection.baseOffset,
+        champ.controller!.text.length,
+      );
+      // Modèle laissé tel quel : SOS sans problème rencontré.
+      await toucher(tester, 'Confirmer le SOS');
+      await attendre(tester);
+      final alerte = serveur.alertesRecues.values.single as Map;
+      expect(alerte['navigationId'], isNotNull);
+      expect(alerte['personnesABord'], 1);
+      expect(alerte.containsKey('problemeRencontre'), isFalse);
+      final texte = sms.preremplis.last.$2;
+      expect(texte, isNot(contains('Problème')));
+      expect(texte, isNot(contains('Détresse sur')));
+      // RG-APP-07 : ni chef de bord ni personnes à bord.
+      expect(texte, isNot(contains('Chef de bord')));
+      expect(texte, isNot(contains('à bord')));
+      // NL-RG-SOS-07, NL-D-217 : procédure, sans numéro connu du navigateur.
+      expect(
+        texte,
+        contains(
+          'Appelez d\'abord Marin, puis, sans réponse, prévenez les secours au 112 en donnant cette position.',
+        ),
+      );
+      // NL-RG-SOS-24 : le retour du téléphone mène aussi à « Que faire
+      // maintenant » ; « J'ai compris » ramène à l'écran de navigation.
+      await tester.binding.handlePopRoute();
+      await attendre(tester);
+      expect(find.byKey(const Key('sos-after-screen')), findsOneWidget);
+      await toucher(tester, "J'ai compris");
+      expect(find.byKey(const Key('send-position')), findsOneWidget);
+    },
+  );
 
   testWidgets(
     '« Que faire maintenant » en français et en anglais (NL-RG-SOS-24, NL-D-226)',
@@ -705,17 +711,11 @@ void main() {
 
       await afficher(const Locale('fr'));
       expect(find.text('Que faire maintenant'), findsOneWidget);
-      expect(
-        find.textContaining('écrivez au 114 par SMS'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('écrivez au 114 par SMS'), findsOneWidget);
       expect(find.text("J'ai compris"), findsOneWidget);
       await afficher(const Locale('en'));
       expect(find.text('What to do now'), findsOneWidget);
-      expect(
-        find.textContaining('send a text message to 114'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('send a text message to 114'), findsOneWidget);
     },
   );
 
@@ -978,7 +978,9 @@ void main() {
   );
 
   testWidgets('mode nuit de l\'écran de navigation, le même dans « Vitesse & '
-      'cap » et les boîtes de dialogue (NL-RG-NAV-46, NL-D-344)', (tester) async {
+      'cap » et les boîtes de dialogue (NL-RG-NAV-46, NL-D-344)', (
+    tester,
+  ) async {
     addTearDown(() => modeNuit.value = false);
     await naviguer(tester);
     Color? fondBouton() => tester
@@ -1044,8 +1046,7 @@ void main() {
         );
         // Taille vraiment affichée : celle du texte, réduction comprise.
         final affichee = tester.getRect(f).height / p.size.height;
-        tailles[b] =
-            p.textScaler.scale(p.text.style!.fontSize!) * affichee;
+        tailles[b] = p.textScaler.scale(p.text.style!.fontSize!) * affichee;
       }
       final premiere = tailles.values.first;
       for (final e in tailles.entries) {

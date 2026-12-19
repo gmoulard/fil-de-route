@@ -8,9 +8,10 @@ import 'package:latlong2/latlong.dart' show LatLng;
 import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../reel/filtre_vitesse.dart';
+import '../reel/tuiles_prechargement.dart';
 import '../theme.dart';
 import 'dashboard.dart' show SeaMap;
-import 'suivi_reel.dart' show MentionCarte;
+import 'suivi_reel.dart' show MentionCarte, fondsEnCache;
 
 /// Carte plein écran du bouton « Carte » de la sortie en cours (RG-SOR-15,
 /// D-48 ; reprise de NL-RG-NAV-65, NL-D-421) : point bleu de la position
@@ -95,8 +96,8 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
               children: [
                 if (SeaMap.tilesEnabled) ...[
                   TileLayer(
-                    urlTemplate:
-                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    urlTemplate: modeleFondCarte,
+                    tileProvider: fondsEnCache(),
                     userAgentPackageName: 'org.moulard.roadlink',
                   ),
                 ],

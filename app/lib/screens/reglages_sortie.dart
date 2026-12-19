@@ -39,9 +39,8 @@ class RubriqueMesSorties extends StatelessWidget {
           leading: const Icon(Icons.people_outline),
           title: Text(l.menuContacts),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const ContactsScreen()),
-          ),
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const ContactsScreen())),
         ),
         SwitchListTile(
           key: const Key('settings-link'),
