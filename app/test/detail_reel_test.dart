@@ -49,6 +49,23 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('note « Corrigée : arrêt oublié jusqu\'à » écrite par le serveur '
+      'affichée dans le logbook (RG-SOR-10, D-63)', (tester) async {
+    serveur.journalN0.insert(2, {
+      'id': 'corr0',
+      'type': 'note',
+      'heureAcquisition': '2026-11-20T13:05:00+01:00',
+      'texte': 'Corrigée : arrêt oublié jusqu\'à 12:40',
+    });
+    await ouvrirListe(tester);
+    await tapText(tester, 'Alizé — Belle-Île');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Corrigée : arrêt oublié jusqu\'à 12:40'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets(
     'navigation terminée : détail en lecture seule, informations en gras, « Modification »',
     (tester) async {
