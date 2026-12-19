@@ -665,7 +665,40 @@ class ConduiteNavigation extends ChangeNotifier {
   /// début, ou depuis « Continuer ») restent toutes à 20 mètres au plus de
   /// la dernière ; l'application propose alors de terminer, sans jamais
   /// terminer d'elle-même.
-  bool get propositionFin {
+  bool get propositionFin => _immobile || _retourAuDepart;
+
+  /// Durée et distance du retour au départ (RG-SOR-09).
+  static const dureeRetour = Duration(minutes: 20);
+  static const rayonRetour = 200.0;
+
+  /// RG-SOR-09 : revenu à moins de 200 mètres du départ depuis 20 minutes,
+  /// après s'en être éloigné ; après « Continuer », la proposition revient
+  /// 2 heures plus tard.
+  bool get _retourAuDepart {
+    final n = _nav;
+    if (n == null || n.refus != null || n.rejointe) return false;
+    final pts = [
+      for (final e in n.journal)
+        if (e.position != null) e,
+    ];
+    if (pts.length < 2) return false;
+    final depart = pts.first.position!;
+    final derniere = pts.last;
+    final continuer = n.continuerLe;
+    if (continuer != null &&
+        derniere.heure.difference(continuer) < dureeImmobile) {
+      return false;
+    }
+    bool loin(EvenementLocal e) =>
+        distanceMetres(e.position!, depart) > rayonRetour;
+    final dernierLoin = pts.lastIndexWhere(loin);
+    if (dernierLoin < 0 || dernierLoin == pts.length - 1) return false;
+    // Premier point proche après le dernier éloignement.
+    final retour = pts[dernierLoin + 1];
+    return derniere.heure.difference(retour.heure) >= dureeRetour;
+  }
+
+  bool get _immobile {
     final n = _nav;
     if (n == null || n.refus != null || n.rejointe) return false;
     final depuis = n.continuerLe ?? n.debut;

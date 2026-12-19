@@ -238,6 +238,32 @@ void main() {
       expect(c.enCours, isNotNull);
     });
 
+    test('retour à moins de 200 m du départ depuis 20 minutes : proposition de fin (RG-SOR-09)', () async {
+      final d = await connecte();
+      await demarrer(d);
+      final c = d.conduite;
+      Future<void> position(double dLat, Duration pas) async {
+        heure = heure.add(pas);
+        gps.position = PositionGps(
+          latitude: 47.38 + dLat,
+          longitude: -2.95,
+          heureAcquisition: heure,
+        );
+        await c.verifierPositionAutomatique();
+      }
+
+      await position(0.01, const Duration(minutes: 30)); // 1,1 km
+      expect(c.propositionFin, isFalse);
+      await position(0.0005, const Duration(minutes: 30)); // 55 m
+      expect(c.propositionFin, isFalse); // pas encore 20 minutes
+      await position(0.0006, const Duration(minutes: 25)); // 25 min depuis le retour
+      expect(c.propositionFin, isTrue);
+      await c.continuer();
+      await position(0.0006, const Duration(minutes: 30));
+      expect(c.propositionFin, isFalse);
+      expect(c.enCours, isNotNull);
+    });
+
     test('une position toutes les 5 minutes, pas plus, envoyées dans l\'ordre (NL-RG-NAV-05, NL-D-342)', () async {
       final d = await connecte();
       await demarrer(d);

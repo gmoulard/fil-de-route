@@ -135,7 +135,7 @@
   "add": "Hinzufügen",
 
   "serverSent": "Server: gesendet",
-  "stationaryText": "Sie haben sich in 2 Stunden nicht mehr als 20 Meter bewegt.",
+  "stationaryText": "Sie bewegen sich nicht mehr oder sind wieder in der Nähe des Starts. Möchten Sie den Ausflug beenden?",
   "endVoyage": "Ich bin zurück",
   "endVoyageQuestion": "Den Ausflug beenden?",
   "end": "Beenden",

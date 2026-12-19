@@ -135,7 +135,7 @@
   "add": "Add",
 
   "serverSent": "Server: sent",
-  "stationaryText": "You have not moved more than 20 metres in 2 hours.",
+  "stationaryText": "You have stopped moving, or you are back near the start. Do you want to end the outing?",
   "endVoyage": "I'm back",
   "endVoyageQuestion": "End the outing?",
   "end": "End",

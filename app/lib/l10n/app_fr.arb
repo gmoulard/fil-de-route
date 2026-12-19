@@ -146,7 +146,7 @@
   "add": "Ajouter",
 
   "serverSent": "Serveur : envoyé",
-  "stationaryText": "Vous ne vous êtes pas éloigné de plus de 20 mètres depuis 2 heures.",
+  "stationaryText": "Vous ne bougez plus, ou vous êtes revenu près du départ. Voulez-vous arrêter la sortie ?",
   "endVoyage": "Je suis rentré",
   "endVoyageQuestion": "Terminer la sortie ?",
   "end": "Terminer",
