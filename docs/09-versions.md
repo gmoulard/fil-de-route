@@ -18,6 +18,7 @@ La plus récente en haut.
 
 | Date | Application | Site | Serveur commun nécessaire | Contenu |
 |------|-------------|------|---------------------------|---------|
+| 2026-12-19 | 0.1.0 | 0.3.0 | 0.2.178 et ajouts non encore versionnés | Première version à essayer : sorties à terre, « Tout va bien ? » et veille, SOS à terre, arrêt oublié, book et statistiques, aventure à plusieurs, lien par sortie, météo de terre, abonnement commun, types de base traduits. Le serveur doit porter les ajouts de la branche claude/blissful-gates-1hwwh8 de NautiLink (lien par sortie, météo de terre, tracés, réglages) : à versionner avant la mise en service. Rien n'est validé sur téléphone |
 | 2026-12-19 | 0.0.1 | 0.3.0 | 0.2.114 | Site : « Pour qui », trois étapes, boutons des stores « Bientôt », FAQ, avertissement, conditions et confidentialité (textes non validés) (TODO-6.3, TODO-6.5) |
 | 2026-12-17 | 0.0.1 | 0.2.0 | 0.2.114 | Workflows de construction de l'APK et de l'IPA avec release GitHub (TODO-8.1), non vérifiés avant leur premier passage |
 | 2026-12-17 | 0.0.1 | 0.2.0 | 0.2.114 | Site sur le modèle de celui de NautiLink : accueil, fonctions, comment ça marche, installer (bientôt), tarifs, NautiLink, à propos ; pages fabriquées par `outils/site.py` |
