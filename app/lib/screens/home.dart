@@ -610,6 +610,9 @@ class QuotaScreen extends StatelessWidget {
             if (q?.abonnementActif != true) ...[
               const BoutonAbonnement(),
               const SizedBox(height: 12),
+              // Apple 3.1.1 : moyen de restaurer les achats.
+              const BoutonRestaurer(),
+              const SizedBox(height: 12),
             ],
             // NL-RG-ECO-10 : page d'information sur l'abonnement du site.
             OutlinedButton.icon(
@@ -624,6 +627,34 @@ class QuotaScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// « Restaurer mes achats » (RG-ECO-03, étude de l'abonnement commun).
+class BoutonRestaurer extends StatelessWidget {
+  const BoutonRestaurer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final d = DepotScope.of(context);
+    return OutlinedButton(
+      key: const Key('subscribe-restore'),
+      onPressed: () async {
+        if (d.horsConnexion) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l.subscribeOffline)),
+          );
+          return;
+        }
+        try {
+          await (d is DepotReel ? d.achats : null)?.restaurer();
+        } catch (e) {
+          debugPrint('Restauration : $e');
+        }
+      },
+      child: Text(l.subscribeRestore),
     );
   }
 }

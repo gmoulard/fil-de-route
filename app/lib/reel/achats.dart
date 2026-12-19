@@ -36,6 +36,10 @@ abstract class AchatsAbonnement {
 
   Future<ResultatAchat> acheter();
 
+  /// Rejoue les achats du magasin (Apple 3.1.1) ; ceux qui sont rendus passent
+  /// par le même chemin qu'un achat, vers le serveur.
+  Future<void> restaurer();
+
   /// Appelé après un abonnement ouvert, pour relire le quota.
   set surOuvert(void Function()? f);
 }
@@ -91,6 +95,12 @@ class AchatsMagasin implements AchatsAbonnement {
     return c.future;
   }
 
+  @override
+  Future<void> restaurer() async {
+    if (!await _iap.isAvailable()) return;
+    await _iap.restorePurchases();
+  }
+
   void _finir(ResultatAchat r) {
     final c = _enCours;
     _enCours = null;
@@ -121,7 +131,9 @@ class AchatsMagasin implements AchatsAbonnement {
       await api.appel(
         'POST',
         ios ? '/v1/abonnement/app-store' : '/v1/abonnement/google-play',
-        json: ios ? {'transactionSignee': jeton} : {'jetonAchat': jeton},
+        json: ios
+            ? {'transactionSignee': jeton, 'application': 'fil_de_route'}
+            : {'jetonAchat': jeton, 'application': 'fil_de_route'},
       );
       if (a.pendingCompletePurchase) await _iap.completePurchase(a);
       _surOuvert?.call();

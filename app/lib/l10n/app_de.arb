@@ -54,7 +54,7 @@
 
   "quotaHeading": "Kostenlose Ausflüge, ohne Zeitlimit",
   "subscriptionTitle": "Abonnement",
-  "subscriptionText": "15 € für 10 Jahre, ohne automatische Verlängerung: Fotos und Sprachnotizen unbegrenzt gespeichert, und SMS von Roadlink, wenn Ihr Telefon sie nicht gesendet hat (SOS, Verspätungsalarm, Beginn, Ende).",
+  "subscriptionText": "15 € für 10 Jahre, ohne automatische Verlängerung: Fotos und Sprachnotizen unbegrenzt gespeichert, und SMS von Roadlink, wenn Ihr Telefon sie nicht gesendet hat (SOS, Verspätungsalarm, Beginn, Ende). Es gilt auch in NautiLink, mit demselben Konto.",
   "freeOfferText": "Fotos und Sprachnotizen: mindestens 7 Tage gespeichert; danach können die ältesten vom Server gelöscht werden, wenn der Platz knapp wird. Roadlink sendet keine SMS von seinem Server, auch nicht bei einem SOS: Er geht per E-Mail, per Benachrichtigung und per SMS Ihres Telefons raus.",
   "mediaErased": "Datei vom Server gelöscht: älter als 7 Tage, kostenlose Version.",
   "subscriptionMore": "Mehr über das Abonnement",
@@ -118,6 +118,7 @@
   "assistanceWriteHint": "Per E-Mail: contact@nautilink.org",
   "assistanceOffline": "Ohne Internet ist kein Kontakt mit dem Team möglich.",
   "assistanceWarning": "Beta-Warnhinweis",
+  "subscribeRestore": "Käufe wiederherstellen",
   "subscribe": "Abonnieren",
   "subscribeNotYet": "Der Kauf des Abonnements über Google Play oder den App Store ist in der App noch nicht geöffnet.",
   "subscribeOffline": "Ohne Internet ist kein Abonnement möglich.",

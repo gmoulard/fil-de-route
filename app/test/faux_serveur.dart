@@ -1027,6 +1027,7 @@ class FauxAchats implements AchatsAbonnement {
   ResultatAchat resultat;
   final String? prixAffiche;
   int achats = 0;
+  int restaurations = 0;
   void Function()? _ouvert;
 
   @override
@@ -1040,5 +1041,10 @@ class FauxAchats implements AchatsAbonnement {
     achats++;
     if (resultat == ResultatAchat.ouvert) _ouvert?.call();
     return resultat;
+  }
+
+  @override
+  Future<void> restaurer() async {
+    restaurations++;
   }
 }

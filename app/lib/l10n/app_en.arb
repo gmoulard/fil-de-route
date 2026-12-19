@@ -54,7 +54,7 @@
 
   "quotaHeading": "Free outings, with no time limit",
   "subscriptionTitle": "Subscription",
-  "subscriptionText": "€15 for 10 years, no automatic renewal: photos and voice notes kept with no time limit, and text messages sent by Roadlink when your phone did not send them (SOS, overdue alert, start, end).",
+  "subscriptionText": "€15 for 10 years, no automatic renewal: photos and voice notes kept with no time limit, and text messages sent by Roadlink when your phone did not send them (SOS, overdue alert, start, end). It is also valid in NautiLink, with the same account.",
   "freeOfferText": "Photos and voice notes: kept for at least 7 days, then the oldest may be erased from the server if space runs out. Roadlink sends no text message from its server, even for an SOS: it goes by e-mail, by notification and by your phone's text messages.",
   "mediaErased": "File erased from the server: more than 7 days old, free version.",
   "subscriptionMore": "Learn more about the subscription",
@@ -118,6 +118,7 @@
   "assistanceWriteHint": "By e-mail: contact@nautilink.org",
   "assistanceOffline": "Contacting the team is not possible without Internet.",
   "assistanceWarning": "Beta warning",
+  "subscribeRestore": "Restore my purchases",
   "subscribe": "Subscribe",
   "subscribeNotYet": "Buying the subscription through Google Play or the App Store is not open in the app yet.",
   "subscribeOffline": "Subscribing is not possible without Internet.",

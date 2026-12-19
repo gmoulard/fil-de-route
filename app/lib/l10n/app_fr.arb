@@ -57,7 +57,7 @@
 
   "quotaHeading": "Sorties gratuites, sans limite de temps",
   "subscriptionTitle": "Abonnement",
-  "subscriptionText": "15 € pour 10 ans, sans renouvellement automatique : photos et notes vocales gardées sans limite, et SMS envoyés par Roadlink quand votre téléphone ne l'a pas fait (SOS, alerte de retard, début, fin).",
+  "subscriptionText": "15 € pour 10 ans, sans renouvellement automatique : photos et notes vocales gardées sans limite, et SMS envoyés par Roadlink quand votre téléphone ne l'a pas fait (SOS, alerte de retard, début, fin). Il vaut aussi dans NautiLink, avec le même compte.",
   "freeOfferText": "Photos et notes vocales : gardées au moins 7 jours, puis les plus anciennes peuvent être effacées du serveur si la place manque. Roadlink n'envoie aucun SMS depuis son serveur, même pour un SOS : il part par e-mail, par notification et par les SMS de votre téléphone.",
   "mediaErased": "Fichier effacé du serveur : plus de 7 jours, version gratuite.",
   "subscriptionMore": "En savoir plus sur l'abonnement",
@@ -129,6 +129,7 @@
   "assistanceWriteHint": "Par e-mail : contact@nautilink.org",
   "assistanceOffline": "Contact de l'équipe impossible sans Internet.",
   "assistanceWarning": "Avertissement bêta",
+  "subscribeRestore": "Restaurer mes achats",
   "subscribe": "Souscrire l'abonnement",
   "subscribeNotYet": "L'achat de l'abonnement par Google Play ou par l'App Store n'est pas encore ouvert dans l'application.",
   "subscribeOffline": "Souscription impossible sans Internet.",
